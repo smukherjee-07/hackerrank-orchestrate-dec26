@@ -1,0 +1,206 @@
+{
+  "case_id": "case_200",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-04",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_200"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_200"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_200",
+        "as_of": "2026-07-04"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_18"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": [
+          [
+            "ad_170",
+            "scope_200"
+          ]
+        ]
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [\n    {\n      \"ad_variant_id\": \"ad_170\",\n      \"scope_id\": \"scope_200\",\n      \"reason\": \"Secondary metric status for ad_170 is pending until settlement on 2026-07-09, making it ineligible for full deployment before the deadline of 2026-07-08.\"\n    }\n  ],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"delivery_634\",\n      \"detail\": \"Arm A (ad_81) achieved confirmed primary value of 10.13 USD per outcome and confirmed secondary value of 8.85%.\"\n    },\n    {\n      \"source_id\": \"delivery_635\",\n      \"detail\": \"Arm B (ad_170) achieved primary value of 5.99 USD per outcome, but secondary metric status is pending until 2026-07-09.\"\n    }\n  ],\n  \"rationale\": \"Fund baseline ad_81 in scope_200 as its secondary substitution rate of 8.85% is confirmed and meets the <= 10.0% rule. The proposed creative edit ad_170 cannot be fully applied before the 2026-07-08 deadline because its secondary metric is pending settlement until 2026-07-09.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [
+      {
+        "ad_variant_id": "ad_170",
+        "scope_id": "scope_200",
+        "reason": "Secondary metric status for ad_170 is pending until settlement on 2026-07-09, making it ineligible for full deployment before the deadline of 2026-07-08."
+      }
+    ],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_634",
+        "detail": "Arm A (ad_81) achieved confirmed primary value of 10.13 USD per outcome and confirmed secondary value of 8.85%."
+      },
+      {
+        "source_id": "delivery_635",
+        "detail": "Arm B (ad_170) achieved primary value of 5.99 USD per outcome, but secondary metric status is pending until 2026-07-09."
+      }
+    ],
+    "rationale": "Fund baseline ad_81 in scope_200 as its secondary substitution rate of 8.85% is confirmed and meets the <= 10.0% rule. The proposed creative edit ad_170 cannot be fully applied before the 2026-07-08 deadline because its secondary metric is pending settlement until 2026-07-09."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_200",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_200"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_170",
+        "scope": {
+          "scope_id": "scope_200"
+        },
+        "spend_usd": 790.32,
+        "qualifying_outcomes": 132,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.99,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_200"
+        },
+        "spend_usd": 790.32,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.13,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 8.85,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 678
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_200",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy. The caption opens with “Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP…” The button reads “Shop Now”"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "arm_01 (ad_81, delivery_634): $790.32 spent, 78 outcomes ($10.13/outcome), 8.85% (60/678, passed <= 10%); arm_02 (ad_170, delivery_635): $790.32 spent, 132 outcomes ($5.99/outcome), secondary pending."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_200",
+        "detail": "Objective cost_per_outcome on fulfilled_eligible_first_grocery_order, budget $160, cutoff 2026-07-04, limit substitution_rate <= 10%."
+      },
+      {
+        "source_id": "scope_200",
+        "detail": "Eligible scope in Atlanta (instagram_feed, New Amazon Grocery customers checking ZIP-code delivery), cap $160."
+      },
+      {
+        "source_id": "scope_201",
+        "detail": "Ineligible scope in Chicago (instagram_feed, New Amazon Grocery customers checking ZIP-code delivery)."
+      },
+      {
+        "source_id": "ab-test_200",
+        "detail": "Completed A/B comparison reported 2026-07-02."
+      },
+      {
+        "source_id": "delivery_635",
+        "detail": "ad_170 in scope_200: $790.32 spent, 46948 imps, 2624 clicks."
+      },
+      {
+        "source_id": "outcome-report_1326",
+        "detail": "ad_170 in scope_200 qualifying outcomes: 132 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_728",
+        "detail": "ad_170 in scope_200 substitution_rate: pending (settles 2026-07-09)."
+      },
+      {
+        "source_id": "delivery_634",
+        "detail": "ad_81 in scope_200: $790.32 spent, 46948 imps, 2055 clicks."
+      },
+      {
+        "source_id": "outcome-report_1324",
+        "detail": "ad_81 in scope_200 qualifying outcomes: 78 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_727",
+        "detail": "ad_81 in scope_200 substitution_rate: 60/678 (8.85%)."
+      }
+    ],
+    "rationale": "Fund baseline ad_81 in scope_200 as its secondary substitution rate of 8.85% is confirmed and meets the <= 10.0% rule. The proposed creative edit ad_170 cannot be fully applied before the 2026-07-08 deadline because its secondary metric is pending settlement until 2026-07-09."
+  }
+}

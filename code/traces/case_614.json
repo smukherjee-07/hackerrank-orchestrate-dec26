@@ -1,0 +1,226 @@
+{
+  "case_id": "case_614",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-11",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_614"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_614"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_614",
+        "as_of": "2026-12-11"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_04"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 7
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"element\": \"video_cut\",\n      \"proposed_change\": \"Move the high-performing segment (00:04–00:10.01) earlier to front-load engagement.\",\n      \"reference\": \"00:04-00:10.01\",\n      \"reason\": \"This later segment shows significantly higher cta_clicks (288) compared to earlier portions.\",\n      \"source_id\": \"video-segment_501\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"video-segment_501\",\n      \"detail\": \"Segment 00:04-00:10.01 achieves 288 cta_clicks.\"\n    }\n  ],\n  \"rationale\": \"Fund ad_21 and ad_23 within the Greater London scope (scope_1373) up to the budget cap of $135.0, as both meet eligibility and compliance rules with a cost per confirmed gift claim of $5.35 and $4.55 respectively. Ad_18 is excluded due to ineligible scope (West Midlands). For the creative cut, keep the physical Postal Service sign and presenter's purple gift message board visible per sign-off limits, and front-load the video segment from 00:04 to 00:10.01 based on higher CTA engagement.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_23",
+        "element": "video_cut",
+        "proposed_change": "Move the high-performing segment (00:04–00:10.01) earlier to front-load engagement.",
+        "reference": "00:04-00:10.01",
+        "reason": "This later segment shows significantly higher cta_clicks (288) compared to earlier portions.",
+        "source_id": "video-segment_501"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "video-segment_501",
+        "detail": "Segment 00:04-00:10.01 achieves 288 cta_clicks."
+      }
+    ],
+    "rationale": "Fund ad_21 and ad_23 within the Greater London scope (scope_1373) up to the budget cap of $135.0, as both meet eligibility and compliance rules with a cost per confirmed gift claim of $5.35 and $4.55 respectively. Ad_18 is excluded due to ineligible scope (West Midlands). For the creative cut, keep the physical Postal Service sign and presenter's purple gift message board visible per sign-off limits, and front-load the video segment from 00:04 to 00:10.01 based on higher CTA engagement."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_614",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_1373"
+        },
+        "allocation_usd": 116
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_1373"
+        },
+        "allocation_usd": 19
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_1373"
+        },
+        "spend_usd": 770.24,
+        "qualifying_outcomes": 144,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.35,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 480
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_1373"
+        },
+        "spend_usd": 770.24,
+        "qualifying_outcomes": 144,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.35,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 4.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 352
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_23",
+        "element": "video_cut",
+        "proposed_change": "Move the high-performing segment (00:04–00:10.01) earlier to front-load engagement.",
+        "reference": "00:04-00:10.01",
+        "reason": "This later segment shows significantly higher cta_clicks (288) compared to earlier portions.",
+        "source_id": "video-segment_501"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_614",
+        "detail": "Objective cost_per_outcome on confirmed_eligible_gift_claim, budget $135, cutoff 2026-12-11, limit rejected_eligible_area_claim_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1373",
+        "detail": "Eligible scope in Greater London (instagram_reels, People looking for a participating Secret Santa poster), cap $135."
+      },
+      {
+        "source_id": "scope_1374",
+        "detail": "Ineligible scope in West Midlands (instagram_reels, People looking for a participating Secret Santa poster)."
+      },
+      {
+        "source_id": "ad-limit_680",
+        "detail": "Talent window for the live postal booth is cleared. Keep both the physical Postal Service sign and the presenter’s purple gift message board visible in the cut."
+      },
+      {
+        "source_id": "delivery_2363",
+        "detail": "ad_21 in scope_1373: $770.24 spent, 63289 imps, 1673 clicks."
+      },
+      {
+        "source_id": "outcome-report_4962",
+        "detail": "ad_21 in scope_1373 qualifying outcomes: 144 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2374",
+        "detail": "ad_21 in scope_1373 rejected_eligible_area_claim_rate: 24/480 (5.0%)."
+      },
+      {
+        "source_id": "ad-limit_683",
+        "detail": "Cross-check this unit against the same placement sign-off. Talent window for the live postal booth is cleared. Keep both the physical Postal Service sign and th"
+      },
+      {
+        "source_id": "delivery_2364",
+        "detail": "ad_23 in scope_1373: $770.24 spent, 67849 imps, 1883 clicks."
+      },
+      {
+        "source_id": "outcome-report_4964",
+        "detail": "ad_23 in scope_1373 qualifying outcomes: 144 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2375",
+        "detail": "ad_23 in scope_1373 rejected_eligible_area_claim_rate: 16/352 (4.55%)."
+      },
+      {
+        "source_id": "video-segment_463",
+        "detail": "Video segment 00:00–00:01.50 on delivery_2363: 18648->16305 playbacks, 91 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_464",
+        "detail": "Video segment 00:01.50–00:03.30 on delivery_2363: 16305->14948 playbacks, 69 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_465",
+        "detail": "Video segment 00:03.30–00:04.80 on delivery_2363: 14948->13698 playbacks, 220 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_500",
+        "detail": "Video segment 00:04.80–00:06.06 on delivery_2363: 13698->12508 playbacks, 121 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_466",
+        "detail": "Video segment 00:00–00:01.20 on delivery_2364: 12248->10404 playbacks, 128 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_467",
+        "detail": "Video segment 00:01.20–00:04 on delivery_2364: 10404->8477 playbacks, 152 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_501",
+        "detail": "Video segment 00:04–00:10.01 on delivery_2364: 8477->5341 playbacks, 288 CTA clicks."
+      }
+    ],
+    "rationale": "Fund ad_21 and ad_23 within the Greater London scope (scope_1373) up to the budget cap of $135.0, as both meet eligibility and compliance rules with a cost per confirmed gift claim of $5.35 and $4.55 respectively. Ad_18 is excluded due to ineligible scope (West Midlands). For the creative cut, keep the physical Postal Service sign and presenter's purple gift message board visible per sign-off limits, and front-load the video segment from 00:04 to 00:10.01 based on higher CTA engagement."
+  }
+}

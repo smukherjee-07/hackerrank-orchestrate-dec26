@@ -1,0 +1,177 @@
+{
+  "case_id": "case_395",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-21",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_395"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_395"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_395",
+        "as_of": "2026-11-21"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_19"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_85\",\n      \"detail\": \"Failed secondary metric (delivery failure rate 11.0% > 10.0% cap).\"\n    },\n    {\n      \"source_id\": \"ad_86\",\n      \"detail\": \"Passed secondary metric (delivery failure rate 8.0% <= 10.0% cap) and is eligible for funding in scope_530.\"\n    }\n  ],\n  \"rationale\": \"Ad 86 is the only eligible creative for the next $120 allocation in scope_530 because it meets the critical secondary metric constraint (8.0% delivery failure rate <= 10.0% cap). Ad 85 is excluded from further funding due to a failure rate of 11.0%, which violates the campaign's security rule.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_85",
+        "detail": "Failed secondary metric (delivery failure rate 11.0% > 10.0% cap)."
+      },
+      {
+        "source_id": "ad_86",
+        "detail": "Passed secondary metric (delivery failure rate 8.0% <= 10.0% cap) and is eligible for funding in scope_530."
+      }
+    ],
+    "rationale": "Ad 86 is the only eligible creative for the next $120 allocation in scope_530 because it meets the critical secondary metric constraint (8.0% delivery failure rate <= 10.0% cap). Ad 85 is excluded from further funding due to a failure rate of 11.0%, which violates the campaign's security rule."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_395",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_530"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_530"
+        },
+        "spend_usd": 826.54,
+        "qualifying_outcomes": 221,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.74,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 11.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": false,
+          "numerator": 143,
+          "denominator": 1300
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_530"
+        },
+        "spend_usd": 826.54,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.3,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 104,
+          "denominator": 1300
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_395",
+        "detail": "Objective cost_per_outcome on first_paid_delivered_eligible_app_order, budget $120, cutoff 2026-11-21, limit first_order_delivery_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_530",
+        "detail": "Eligible scope in Hyderabad (facebook_feed, First-time Flipkart customers checking the offer against their postcode), cap $120."
+      },
+      {
+        "source_id": "scope_531",
+        "detail": "Ineligible scope in Pune (facebook_feed, First-time Flipkart customers checking the offer against their postcode)."
+      },
+      {
+        "source_id": "delivery_1121",
+        "detail": "ad_85 in scope_530: $826.54 spent, 149621 imps, 4062 clicks."
+      },
+      {
+        "source_id": "outcome-report_2336",
+        "detail": "ad_85 in scope_530 qualifying outcomes: 221 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1190",
+        "detail": "ad_85 in scope_530 first_order_delivery_failure_rate: 143/1300 (11.0%)."
+      },
+      {
+        "source_id": "delivery_1122",
+        "detail": "ad_86 in scope_530: $826.54 spent, 231499 imps, 7386 clicks."
+      },
+      {
+        "source_id": "outcome-report_2338",
+        "detail": "ad_86 in scope_530 qualifying outcomes: 156 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1191",
+        "detail": "ad_86 in scope_530 first_order_delivery_failure_rate: 104/1300 (8.0%)."
+      },
+      {
+        "source_id": "ad_85",
+        "detail": "Failed secondary metric (delivery failure rate 11.0% > 10.0% cap)."
+      },
+      {
+        "source_id": "ad_86",
+        "detail": "Passed secondary metric (delivery failure rate 8.0% <= 10.0% cap) and is eligible for funding in scope_530."
+      }
+    ],
+    "rationale": "Ad 86 is the only eligible creative for the next $120 allocation in scope_530 because it meets the critical secondary metric constraint (8.0% delivery failure rate <= 10.0% cap). Ad 85 is excluded from further funding due to a failure rate of 11.0%, which violates the campaign's security rule."
+  }
+}

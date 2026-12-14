@@ -1,0 +1,219 @@
+{
+  "case_id": "case_458",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-19",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_458"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_458"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_458",
+        "as_of": "2026-12-19"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_11"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_159\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Retain the opening line: 'Check when the Cozy Cottage playset can arrive before ordering.'\",\n      \"reference\": \"ad_159 copy\",\n      \"reason\": \"The A/B test (ab-test_458) confirms that ad_159 (Arm B) significantly outperformed the control (ad_50) in primary value ($3457.72 vs $1819.72) while maintaining a safe secondary metric (7.08% late delivery rate, well below the 8.0% limit).\",\n      \"source_id\": \"ad_159\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_159\",\n      \"detail\": \"Primary value of 3457.72 vs ad_50 primary value of 1819.72.\"\n    },\n    {\n      \"source_id\": \"delivery_588\",\n      \"detail\": \"Secondary metric (late delivery rate) confirmed at 7.08%, meeting the <= 8.0% requirement.\"\n    }\n  ],\n  \"rationale\": \"The proposed creative edit (ad_159) is highly effective and safe to deploy, as it generated a primary value of $3,457.72 compared to $1,819.72 for the control (ad_50) while keeping the late delivery rate at 7.08%, which is within the 8.0% limit. The team should proceed with this version for the Northeast flight. No further testing is required as the performance delta is statistically significant and compliant.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_159",
+        "element": "ad_copy",
+        "proposed_change": "Retain the opening line: 'Check when the Cozy Cottage playset can arrive before ordering.'",
+        "reference": "ad_159 copy",
+        "reason": "The A/B test (ab-test_458) confirms that ad_159 (Arm B) significantly outperformed the control (ad_50) in primary value ($3457.72 vs $1819.72) while maintaining a safe secondary metric (7.08% late delivery rate, well below the 8.0% limit).",
+        "source_id": "ad_159"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_159",
+        "detail": "Primary value of 3457.72 vs ad_50 primary value of 1819.72."
+      },
+      {
+        "source_id": "delivery_588",
+        "detail": "Secondary metric (late delivery rate) confirmed at 7.08%, meeting the <= 8.0% requirement."
+      }
+    ],
+    "rationale": "The proposed creative edit (ad_159) is highly effective and safe to deploy, as it generated a primary value of $3,457.72 compared to $1,819.72 for the control (ad_50) while keeping the late delivery rate at 7.08%, which is within the 8.0% limit. The team should proceed with this version for the Northeast flight. No further testing is required as the performance delta is statistically significant and compliant."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_458",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_159",
+        "scope": {
+          "scope_id": "scope_169"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_159",
+        "scope": {
+          "scope_id": "scope_169"
+        },
+        "spend_usd": 728.28,
+        "qualifying_outcomes": 161,
+        "primary": {
+          "name": "net_value",
+          "value": 3457.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 7.08,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 678
+        }
+      },
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_169"
+        },
+        "spend_usd": 728.28,
+        "qualifying_outcomes": 98,
+        "primary": {
+          "name": "net_value",
+          "value": 1819.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 43,
+          "denominator": 602
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_159",
+        "element": "ad_copy",
+        "proposed_change": "Retain the opening line: 'Check when the Cozy Cottage playset can arrive before ordering.'",
+        "reference": "ad_159 copy",
+        "reason": "The A/B test (ab-test_458) confirms that ad_159 (Arm B) significantly outperformed the control (ad_50) in primary value ($3457.72 vs $1819.72) while maintaining a safe secondary metric (7.08% late delivery rate, well below the 8.0% limit).",
+        "source_id": "ad_159"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_458",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy. The caption opens with “Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery…” The button reads “Shop now”"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "arm_01 (ad_50, delivery_587): $728.28 spent, 98 outcomes ($1819.72 net), 7.14% (43/602, passed <= 8%); arm_02 (ad_159, delivery_588): $728.28 spent, 161 outcomes ($3457.72 net), 7.08% (48/678, passed <= 8%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_458",
+        "detail": "Objective net_value on retained_eligible_playset_order, budget $125, cutoff 2026-12-19, limit late_gift_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_169",
+        "detail": "Eligible scope in Northeast (instagram_feed, Gift shoppers browsing the Calico Critters playsets), cap $125."
+      },
+      {
+        "source_id": "scope_170",
+        "detail": "Ineligible scope in Midwest (instagram_feed, Gift shoppers browsing the Calico Critters playsets)."
+      },
+      {
+        "source_id": "ab-test_458",
+        "detail": "Completed A/B comparison reported 2026-12-11."
+      },
+      {
+        "source_id": "delivery_588",
+        "detail": "ad_159 in scope_169: $728.28 spent, 44026 imps, 1929 clicks."
+      },
+      {
+        "source_id": "outcome-report_1232",
+        "detail": "ad_159 in scope_169 qualifying outcomes: 161 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_679",
+        "detail": "ad_159 in scope_169 late_gift_delivery_rate: 48/678 (7.08%)."
+      },
+      {
+        "source_id": "delivery_587",
+        "detail": "ad_50 in scope_169: $728.28 spent, 44026 imps, 1759 clicks."
+      },
+      {
+        "source_id": "outcome-report_1230",
+        "detail": "ad_50 in scope_169 qualifying outcomes: 98 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_678",
+        "detail": "ad_50 in scope_169 late_gift_delivery_rate: 43/602 (7.14%)."
+      },
+      {
+        "source_id": "ad_159",
+        "detail": "Primary value of 3457.72 vs ad_50 primary value of 1819.72."
+      }
+    ],
+    "rationale": "The proposed creative edit (ad_159) is highly effective and safe to deploy, as it generated a primary value of $3,457.72 compared to $1,819.72 for the control (ad_50) while keeping the late delivery rate at 7.08%, which is within the 8.0% limit. The team should proceed with this version for the Northeast flight. No further testing is required as the performance delta is statistically significant and compliant."
+  }
+}

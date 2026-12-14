@@ -1,0 +1,229 @@
+{
+  "case_id": "case_46",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-11",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_46"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_46"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_46",
+        "as_of": "2026-04-11"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_13"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Simplify copy to focus on the 'two-channel' benefit, mirroring the successful outcome drivers.\",\n      \"reference\": \"ad_58 copy: 'Schedule a test post / Open on the calendar'\",\n      \"reason\": \"ad_58 is currently outperforming ad_61 in cost-per-outcome (4.14 vs 5.64) and CTR (3.07% vs 2.8%) within the eligible scope_1082.\",\n      \"source_id\": \"ad_58\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: ad_58 (Current winner)\",\n        \"Arm B: ad_61 (Optimized copy)\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"scope_1082\"\n      ],\n      \"decision_rule\": \"Switch if ad_61 achieves a cost-per-outcome < 4.14 USD.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1963\",\n      \"detail\": \"Reference extract for performance benchmarking.\"\n    }\n  ],\n  \"rationale\": \"Allocate the remaining 135.0 USD budget to ad_58 within scope_1082, as it currently delivers the lowest cost-per-outcome (4.14 USD) and meets the secondary success rule (10.42% failure rate). ad_61 is ineligible for further funding due to higher cost-per-outcome (5.64 USD) and low",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "element": "copy",
+        "proposed_change": "Simplify copy to focus on the 'two-channel' benefit, mirroring the successful outcome drivers.",
+        "reference": "ad_58 copy: 'Schedule a test post / Open on the calendar'",
+        "reason": "ad_58 is currently outperforming ad_61 in cost-per-outcome (4.14 vs 5.64) and CTR (3.07% vs 2.8%) within the eligible scope_1082.",
+        "source_id": "ad_58"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: ad_58 (Current winner)",
+          "Arm B: ad_61 (Optimized copy)"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "audience",
+          "scope_1082"
+        ],
+        "decision_rule": "Switch if ad_61 achieves a cost-per-outcome < 4.14 USD.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_1963",
+        "detail": "Reference extract for performance benchmarking."
+      }
+    ],
+    "rationale": "Allocate the remaining 135.0 USD budget to ad_58 within scope_1082, as it currently delivers the lowest cost-per-outcome (4.14 USD) and meets the secondary success rule (10.42% failure rate). ad_61 is ineligible for further funding due to higher cost-per-outcome (5.64 USD) and lower CTR. The past campaign data serves as a benchmark, but current performance in scope_1082 is the primary driver for allocation."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_46",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_1082"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_1082"
+        },
+        "spend_usd": 310.15,
+        "qualifying_outcomes": 75,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.14,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.42,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 25,
+          "denominator": 240
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_1082"
+        },
+        "spend_usd": 310.15,
+        "qualifying_outcomes": 55,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.64,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.8,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 25,
+          "denominator": 255
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "element": "copy",
+        "proposed_change": "Simplify copy to focus on the 'two-channel' benefit, mirroring the successful outcome drivers.",
+        "reference": "ad_58 copy: 'Schedule a test post / Open on the calendar'",
+        "reason": "ad_58 is currently outperforming ad_61 in cost-per-outcome (4.14 vs 5.64) and CTR (3.07% vs 2.8%) within the eligible scope_1082.",
+        "source_id": "ad_58"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_58 (Current winner)",
+          "Arm B: ad_61 (Optimized copy)"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "audience",
+          "scope_1082"
+        ],
+        "decision_rule": "Switch if ad_61 achieves a cost-per-outcome < 4.14 USD."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_46",
+        "detail": "Objective cost_per_outcome on first_confirmed_two_channel_cross_post, budget $135, cutoff 2026-04-11, limit two_channel_publication_failure_rate <= 12%."
+      },
+      {
+        "source_id": "scope_1081",
+        "detail": "Ineligible scope in US Eastern (workspace_prompt, New workspaces preparing a first announcement for two channels)."
+      },
+      {
+        "source_id": "scope_1082",
+        "detail": "Eligible scope in US Eastern (workspace_prompt, New workspaces preparing a first announcement for two channels), cap $135."
+      },
+      {
+        "source_id": "scope_1083",
+        "detail": "Ineligible scope in US Pacific (workspace_prompt, New workspaces preparing a first announcement for two channels)."
+      },
+      {
+        "source_id": "delivery_1960",
+        "detail": "ad_58 in scope_1082: $310.15 spent, 27235 imps, 835 clicks."
+      },
+      {
+        "source_id": "outcome-report_4120",
+        "detail": "ad_58 in scope_1082 qualifying outcomes: 75 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2029",
+        "detail": "ad_58 in scope_1082 two_channel_publication_failure_rate: 25/240 (10.42%)."
+      },
+      {
+        "source_id": "delivery_1961",
+        "detail": "ad_61 in scope_1082: $310.15 spent, 28098 imps, 786 clicks."
+      },
+      {
+        "source_id": "outcome-report_4122",
+        "detail": "ad_61 in scope_1082 qualifying outcomes: 55 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2030",
+        "detail": "ad_61 in scope_1082 two_channel_publication_failure_rate: 25/255 (9.8%)."
+      },
+      {
+        "source_id": "delivery_1963",
+        "detail": "Reference extract for performance benchmarking."
+      }
+    ],
+    "rationale": "Allocate the remaining 135.0 USD budget to ad_58 within scope_1082, as it currently delivers the lowest cost-per-outcome (4.14 USD) and meets the secondary success rule (10.42% failure rate). ad_61 is ineligible for further funding due to higher cost-per-outcome (5.64 USD) and lower CTR. The past campaign data serves as a benchmark, but current performance in scope_1082 is the primary driver for allocation."
+  }
+}

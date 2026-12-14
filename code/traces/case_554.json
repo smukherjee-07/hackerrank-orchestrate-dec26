@@ -1,0 +1,227 @@
+{
+  "case_id": "case_554",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-06",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_554"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_554"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_554",
+        "as_of": "2026-02-06"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_24"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_114\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Emphasize the verification step explicitly in the hook to align with the 'verified_first_published_working_project' success metric.\",\n      \"reference\": \"Start with the example brief and build a working version in Lovable. Check the starter workflow before you publish.\",\n      \"reason\": \"ad_114 is the top performer (CPA $4.79 vs $7.18) and meets the secondary verification failure rate rule (7.0% <= 10.0%).\",\n      \"source_id\": \"ad_114\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Current ad_114 copy (focus on build/workflow)\",\n        \"Arm B: New copy emphasizing 'Verified Publish' as the primary CTA\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"media\",\n        \"audience\",\n        \"placement\"\n      ],\n      \"decision_rule\": \"Switch if Arm B achieves a lower CPA while maintaining a verification failure rate <= 10.0%.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_114\",\n      \"detail\": \"CPA of $4.79 with a 7.0% verification failure rate, outperforming ad_113 ($7.18 CPA, 7.29% failure rate).\"\n    }\n  ],\n  \"rationale\": \"Allocate the full $145 to ad_1",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_114",
+        "element": "copy",
+        "proposed_change": "Emphasize the verification step explicitly in the hook to align with the 'verified_first_published_working_project' success metric.",
+        "reference": "Start with the example brief and build a working version in Lovable. Check the starter workflow before you publish.",
+        "reason": "ad_114 is the top performer (CPA $4.79 vs $7.18) and meets the secondary verification failure rate rule (7.0% <= 10.0%).",
+        "source_id": "ad_114"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Current ad_114 copy (focus on build/workflow)",
+          "Arm B: New copy emphasizing 'Verified Publish' as the primary CTA"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "media",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower CPA while maintaining a verification failure rate <= 10.0%.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_114",
+        "detail": "CPA of $4.79 with a 7.0% verification failure rate, outperforming ad_113 ($7.18 CPA, 7.29% failure rate)."
+      }
+    ],
+    "rationale": "Allocate the full $145 to ad_114, as it is the most efficient performer with a CPA of $4.79 and a verification failure rate of 7.0%, which comfortably meets the <10% threshold. ad_113 is excluded due to higher costs and lower performance. The proposed test aims to further optimize the conversion flow by explicitly highlighting the verification requirement in the ad copy."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_554",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_617"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_617"
+        },
+        "spend_usd": 689.76,
+        "qualifying_outcomes": 96,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.29,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 63,
+          "denominator": 864
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_617"
+        },
+        "spend_usd": 689.76,
+        "qualifying_outcomes": 144,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 84,
+          "denominator": 1200
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_114",
+        "element": "copy",
+        "proposed_change": "Emphasize the verification step explicitly in the hook to align with the 'verified_first_published_working_project' success metric.",
+        "reference": "Start with the example brief and build a working version in Lovable. Check the starter workflow before you publish.",
+        "reason": "ad_114 is the top performer (CPA $4.79 vs $7.18) and meets the secondary verification failure rate rule (7.0% <= 10.0%).",
+        "source_id": "ad_114"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Current ad_114 copy (focus on build/workflow)",
+          "Arm B: New copy emphasizing 'Verified Publish' as the primary CTA"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "media",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower CPA while maintaining a verification failure rate <= 10.0%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_554",
+        "detail": "Objective cost_per_outcome on verified_first_published_working_project, budget $145, cutoff 2026-02-06, limit post_publish_verification_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_617",
+        "detail": "Eligible scope in Northeast (instagram_feed, New Lovable users with a draft they have yet to publish)."
+      },
+      {
+        "source_id": "scope_618",
+        "detail": "Ineligible scope in Singapore (instagram_feed, New Lovable users with a draft they have yet to publish)."
+      },
+      {
+        "source_id": "delivery_1254",
+        "detail": "ad_113 in scope_617: $689.76 spent, 52715 imps, 1371 clicks."
+      },
+      {
+        "source_id": "outcome-report_2633",
+        "detail": "ad_113 in scope_617 qualifying outcomes: 96 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1323",
+        "detail": "ad_113 in scope_617 post_publish_verification_failure_rate: 63/864 (7.29%)."
+      },
+      {
+        "source_id": "delivery_1255",
+        "detail": "ad_114 in scope_617: $689.76 spent, 71553 imps, 2128 clicks."
+      },
+      {
+        "source_id": "outcome-report_2632",
+        "detail": "ad_114 in scope_617 qualifying outcomes: 144 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1324",
+        "detail": "ad_114 in scope_617 post_publish_verification_failure_rate: 84/1200 (7.0%)."
+      },
+      {
+        "source_id": "ad_114",
+        "detail": "CPA of $4.79 with a 7.0% verification failure rate, outperforming ad_113 ($7.18 CPA, 7.29% failure rate)."
+      }
+    ],
+    "rationale": "Allocate the full $145 to ad_114, as it is the most efficient performer with a CPA of $4.79 and a verification failure rate of 7.0%, which comfortably meets the <10% threshold. ad_113 is excluded due to higher costs and lower performance. The proposed test aims to further optimize the conversion flow by explicitly highlighting the verification requirement in the ad copy."
+  }
+}

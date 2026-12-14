@@ -1,0 +1,222 @@
+{
+  "case_id": "case_112",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-20",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_112"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_112"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_112",
+        "as_of": "2026-11-20"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_19"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_85\",\n      \"element\": \"Copy and CTA\",\n      \"proposed_change\": \"Prepend 'Check delivery for your PIN code before browsing the first-order offer.' to the existing copy and update CTA from 'Shop Now' to 'Learn More'.\",\n      \"reference\": \"ad_172 copy and CTA\",\n      \"reason\": \"The addition of the PIN-code delivery check instruction and the 'Learn More' CTA reduced the cost per first paid delivered eligible app order from 7.71 (ad_85) to 3.85 (ad_172).\",\n      \"source_id\": \"ad_172\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_172\",\n      \"detail\": \"Achieved a primary metric of 3.85 cost per outcome compared to 7.71 for ad_85, while maintaining a secondary failure rate of 8.85% (below the 10% limit).\"\n    },\n    {\n      \"source_id\": \"ad_85\",\n      \"detail\": \"Baseline control ad with higher cost per outcome (7.71) and identical media asset to the winning variant.\"\n    }\n  ],\n  \"rationale\": \"The creative edit in ad_172—specifically prepending the PIN-code delivery instruction and changing the CTA to 'Learn More'—is directly responsible for halving the cost per first paid delivered eligible app order (3.85 vs 7.71). This change should be rolled out to all similar campaigns targeting new app shoppers, as it successfully improved performance while keeping the secondary delivery failure rate at 8.85%, well within the 10% limit.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "element": "Copy and CTA",
+        "proposed_change": "Prepend 'Check delivery for your PIN code before browsing the first-order offer.' to the existing copy and update CTA from 'Shop Now' to 'Learn More'.",
+        "reference": "ad_172 copy and CTA",
+        "reason": "The addition of the PIN-code delivery check instruction and the 'Learn More' CTA reduced the cost per first paid delivered eligible app order from 7.71 (ad_85) to 3.85 (ad_172).",
+        "source_id": "ad_172"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_172",
+        "detail": "Achieved a primary metric of 3.85 cost per outcome compared to 7.71 for ad_85, while maintaining a secondary failure rate of 8.85% (below the 10% limit)."
+      },
+      {
+        "source_id": "ad_85",
+        "detail": "Baseline control ad with higher cost per outcome (7.71) and identical media asset to the winning variant."
+      }
+    ],
+    "rationale": "The creative edit in ad_172—specifically prepending the PIN-code delivery instruction and changing the CTA to 'Learn More'—is directly responsible for halving the cost per first paid delivered eligible app order (3.85 vs 7.71). This change should be rolled out to all similar campaigns targeting new app shoppers, as it successfully improved performance while keeping the secondary delivery failure rate at 8.85%, well within the 10% limit."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_112",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_172",
+        "scope": {
+          "scope_id": "scope_204"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_172",
+        "scope": {
+          "scope_id": "scope_204"
+        },
+        "spend_usd": 863.12,
+        "qualifying_outcomes": 224,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.85,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 8.85,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 80,
+          "denominator": 904
+        }
+      },
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_204"
+        },
+        "spend_usd": 863.12,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.71,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 55,
+          "denominator": 605
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "element": "Copy and CTA",
+        "proposed_change": "Prepend 'Check delivery for your PIN code before browsing the first-order offer.' to the existing copy and update CTA from 'Shop Now' to 'Learn More'.",
+        "reference": "ad_172 copy and CTA",
+        "reason": "The addition of the PIN-code delivery check instruction and the 'Learn More' CTA reduced the cost per first paid delivered eligible app order from 7.71 (ad_85) to 3.85 (ad_172).",
+        "source_id": "ad_172"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_112",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy. The CTA changed from “Shop Now” to “Learn More”"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "total arm spend"
+        ],
+        "finding": "arm_01 (ad_85, delivery_640): $863.12 spent, 112 outcomes ($7.71/outcome), 9.09% (55/605, passed <= 10%); arm_02 (ad_172, delivery_641): $863.12 spent, 224 outcomes ($3.85/outcome), 8.85% (80/904, passed <= 10%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_112",
+        "detail": "Objective cost_per_outcome on first_paid_delivered_eligible_app_order, budget $120, cutoff 2026-11-20, limit first_order_delivery_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_204",
+        "detail": "Eligible scope in Hyderabad (google_display, New Flipkart app shoppers checking PIN-code delivery), cap $120."
+      },
+      {
+        "source_id": "scope_205",
+        "detail": "Ineligible scope in Pune (google_display, New Flipkart app shoppers checking PIN-code delivery)."
+      },
+      {
+        "source_id": "ab-test_112",
+        "detail": "Completed A/B comparison reported 2026-08-03."
+      },
+      {
+        "source_id": "delivery_641",
+        "detail": "ad_172 in scope_204: $863.12 spent, 135908 imps, 3629 clicks."
+      },
+      {
+        "source_id": "outcome-report_1338",
+        "detail": "ad_172 in scope_204 qualifying outcomes: 224 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_735",
+        "detail": "ad_172 in scope_204 first_order_delivery_failure_rate: 80/904 (8.85%)."
+      },
+      {
+        "source_id": "delivery_640",
+        "detail": "ad_85 in scope_204: $863.12 spent, 135908 imps, 3267 clicks."
+      },
+      {
+        "source_id": "outcome-report_1336",
+        "detail": "ad_85 in scope_204 qualifying outcomes: 112 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_734",
+        "detail": "ad_85 in scope_204 first_order_delivery_failure_rate: 55/605 (9.09%)."
+      },
+      {
+        "source_id": "ad_172",
+        "detail": "Achieved a primary metric of 3.85 cost per outcome compared to 7.71 for ad_85, while maintaining a secondary failure rate of 8.85% (below the 10% limit)."
+      },
+      {
+        "source_id": "ad_85",
+        "detail": "Baseline control ad with higher cost per outcome (7.71) and identical media asset to the winning variant."
+      }
+    ],
+    "rationale": "The creative edit in ad_172—specifically prepending the PIN-code delivery instruction and changing the CTA to 'Learn More'—is directly responsible for halving the cost per first paid delivered eligible app order (3.85 vs 7.71). This change should be rolled out to all similar campaigns targeting new app shoppers, as it successfully improved performance while keeping the secondary delivery failure rate at 8.85%, well within the 10% limit."
+  }
+}

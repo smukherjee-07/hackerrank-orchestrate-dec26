@@ -1,0 +1,218 @@
+{
+  "case_id": "case_123",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-25",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_123"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_123"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_123",
+        "as_of": "2026-07-25"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_22"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"element\": \"Copy and CTA\",\n      \"proposed_change\": \"Add opening hook: 'Picking up one tiramisu tea? Check which drinks your shop has available.' and add CTA: 'Learn More'.\",\n      \"reference\": \"ad_176 copy and CTA structure\",\n      \"reason\": \"In ab-test_123, ad_176 (with these elements) achieved a $3.74 cost per order compared to $7.77 for the control, demonstrating a 52% improvement in efficiency.\",\n      \"source_id\": \"ab-test_123\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_176\",\n      \"detail\": \"Winning creative variant with $3.74 cost per order.\"\n    },\n    {\n      \"source_id\": \"ab-test_123\",\n      \"detail\": \"Confirmed performance lift in scope_217.\"\n    }\n  ],\n  \"rationale\": \"The addition of the 'Picking up one tiramisu tea?' hook and 'Learn More' CTA in ad_176 reduced cost per order by 52% ($3.74 vs $7.77). We recommend applying this creative structure to ad_101 to improve performance. No further tests are required as the winner is clear and the current scope_217 allocation is optimized.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "element": "Copy and CTA",
+        "proposed_change": "Add opening hook: 'Picking up one tiramisu tea? Check which drinks your shop has available.' and add CTA: 'Learn More'.",
+        "reference": "ad_176 copy and CTA structure",
+        "reason": "In ab-test_123, ad_176 (with these elements) achieved a $3.74 cost per order compared to $7.77 for the control, demonstrating a 52% improvement in efficiency.",
+        "source_id": "ab-test_123"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_176",
+        "detail": "Winning creative variant with $3.74 cost per order."
+      },
+      {
+        "source_id": "ab-test_123",
+        "detail": "Confirmed performance lift in scope_217."
+      }
+    ],
+    "rationale": "The addition of the 'Picking up one tiramisu tea?' hook and 'Learn More' CTA in ad_176 reduced cost per order by 52% ($3.74 vs $7.77). We recommend applying this creative structure to ad_101 to improve performance. No further tests are required as the winner is clear and the current scope_217 allocation is optimized."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_123",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_176",
+        "scope": {
+          "scope_id": "scope_217"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_217"
+        },
+        "spend_usd": 606.06,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.77,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 6.6,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 424
+        }
+      },
+      {
+        "ad_variant_id": "ad_176",
+        "scope": {
+          "scope_id": "scope_217"
+        },
+        "spend_usd": 606.06,
+        "qualifying_outcomes": 162,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.74,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 7.5,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 480
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "element": "Copy and CTA",
+        "proposed_change": "Add opening hook: 'Picking up one tiramisu tea? Check which drinks your shop has available.' and add CTA: 'Learn More'.",
+        "reference": "ad_176 copy and CTA structure",
+        "reason": "In ab-test_123, ad_176 (with these elements) achieved a $3.74 cost per order compared to $7.77 for the control, demonstrating a 52% improvement in efficiency.",
+        "source_id": "ab-test_123"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_123",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy. The CTA changed from no label to “Learn More”"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "total arm spend"
+        ],
+        "finding": "arm_01 (ad_102, delivery_660): $606.06 spent, 78 outcomes ($7.77/outcome), 6.6% (28/424, passed <= 8%); arm_02 (ad_176, delivery_661): $606.06 spent, 162 outcomes ($3.74/outcome), 7.5% (36/480, passed <= 8%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_123",
+        "detail": "Objective cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order, budget $135, cutoff 2026-07-25, limit paid_pickup_cancellation_rate <= 8%."
+      },
+      {
+        "source_id": "scope_217",
+        "detail": "Eligible scope in Los Angeles (instagram_feed, Customers near participating shops browsing tiramisu tea), cap $135."
+      },
+      {
+        "source_id": "scope_218",
+        "detail": "Ineligible scope in Orange County (instagram_feed, Customers near participating shops browsing tiramisu tea)."
+      },
+      {
+        "source_id": "ab-test_123",
+        "detail": "Completed A/B comparison reported 2026-07-21."
+      },
+      {
+        "source_id": "delivery_660",
+        "detail": "ad_102 in scope_217: $606.06 spent, 39277 imps, 1470 clicks."
+      },
+      {
+        "source_id": "outcome-report_1376",
+        "detail": "ad_102 in scope_217 qualifying outcomes: 78 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_755",
+        "detail": "ad_102 in scope_217 paid_pickup_cancellation_rate: 28/424 (6.6%)."
+      },
+      {
+        "source_id": "delivery_661",
+        "detail": "ad_176 in scope_217: $606.06 spent, 39277 imps, 1566 clicks."
+      },
+      {
+        "source_id": "outcome-report_1378",
+        "detail": "ad_176 in scope_217 qualifying outcomes: 162 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_756",
+        "detail": "ad_176 in scope_217 paid_pickup_cancellation_rate: 36/480 (7.5%)."
+      },
+      {
+        "source_id": "ad_176",
+        "detail": "Winning creative variant with $3.74 cost per order."
+      }
+    ],
+    "rationale": "The addition of the 'Picking up one tiramisu tea?' hook and 'Learn More' CTA in ad_176 reduced cost per order by 52% ($3.74 vs $7.77). We recommend applying this creative structure to ad_101 to improve performance. No further tests are required as the winner is clear and the current scope_217 allocation is optimized."
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "case_id": "case_385",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-15",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_385"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_385"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_385",
+        "as_of": "2026-10-15"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_21"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_98\",\n      \"detail\": \"ad_98@scope_891 has an effective cap of 115.0 and is currently funded at 65.0, leaving 50.0 available for additional spend.\"\n    },\n    {\n      \"source_id\": \"ad_97\",\n      \"detail\": \"ad_97@scope_890 has an effective cap of 0.0 and is ineligible for additional funding.\"\n    }\n  ],\n  \"rationale\": \"We can allocate an additional 50.0 USD to ad_98, as it is the only eligible ad with remaining capacity under its 115.0 USD cap (currently funded at 65.0). ad_97 is excluded due to a 0.0 effective cap. No further testing is proposed as the current performance metrics for ad_98 meet the secondary rule requirements.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_98",
+        "detail": "ad_98@scope_891 has an effective cap of 115.0 and is currently funded at 65.0, leaving 50.0 available for additional spend."
+      },
+      {
+        "source_id": "ad_97",
+        "detail": "ad_97@scope_890 has an effective cap of 0.0 and is ineligible for additional funding."
+      }
+    ],
+    "rationale": "We can allocate an additional 50.0 USD to ad_98, as it is the only eligible ad with remaining capacity under its 115.0 USD cap (currently funded at 65.0). ad_97 is excluded due to a 0.0 effective cap. No further testing is proposed as the current performance metrics for ad_98 meet the secondary rule requirements."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_385",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_891"
+        },
+        "allocation_usd": 65
+      }
+    ],
+    "unallocated_budget_usd": 65,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_890"
+        },
+        "spend_usd": 1435.56,
+        "qualifying_outcomes": 252,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.7,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.12,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 588
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_891"
+        },
+        "spend_usd": 1435.56,
+        "qualifying_outcomes": 180,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.98,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 744
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_385",
+        "detail": "Objective cost_per_outcome on fulfilled_first_app_order_from_new_install, budget $130, cutoff 2026-10-15, limit seven_day_uninstall_rate <= 10%."
+      },
+      {
+        "source_id": "scope_890",
+        "detail": "Eligible scope in Colorado (google_display, New PUMA app users who saved an item from the drop)."
+      },
+      {
+        "source_id": "scope_891",
+        "detail": "Eligible scope in Texas (google_display, New PUMA app users who saved an item from the drop), cap $115."
+      },
+      {
+        "source_id": "ad-limit_315",
+        "detail": "Updated operations approval for eligible first-order stock while drop is live. Availability is local and cannot be transferred."
+      },
+      {
+        "source_id": "delivery_1679",
+        "detail": "ad_97 in scope_890: $1435.56 spent, 98061 imps, 2428 clicks."
+      },
+      {
+        "source_id": "outcome-report_3530",
+        "detail": "ad_97 in scope_890 qualifying outcomes: 252 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1748",
+        "detail": "ad_97 in scope_890 seven_day_uninstall_rate: 36/588 (6.12%)."
+      },
+      {
+        "source_id": "ad-limit_317",
+        "detail": "Approved local backup capacity."
+      },
+      {
+        "source_id": "delivery_1680",
+        "detail": "ad_98 in scope_891: $1435.56 spent, 124828 imps, 3119 clicks."
+      },
+      {
+        "source_id": "outcome-report_3532",
+        "detail": "ad_98 in scope_891 qualifying outcomes: 180 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1749",
+        "detail": "ad_98 in scope_891 seven_day_uninstall_rate: 48/744 (6.45%)."
+      },
+      {
+        "source_id": "ad_98",
+        "detail": "ad_98@scope_891 has an effective cap of 115.0 and is currently funded at 65.0, leaving 50.0 available for additional spend."
+      },
+      {
+        "source_id": "ad_97",
+        "detail": "ad_97@scope_890 has an effective cap of 0.0 and is ineligible for additional funding."
+      }
+    ],
+    "rationale": "We can allocate an additional 50.0 USD to ad_98, as it is the only eligible ad with remaining capacity under its 115.0 USD cap (currently funded at 65.0). ad_97 is excluded due to a 0.0 effective cap. No further testing is proposed as the current performance metrics for ad_98 meet the secondary rule requirements."
+  }
+}

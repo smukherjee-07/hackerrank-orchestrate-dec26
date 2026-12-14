@@ -1,0 +1,207 @@
+{
+  "case_id": "case_171",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-18",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_171"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_171"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_171",
+        "as_of": "2026-12-18"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_15"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": [
+          [
+            "ad_67",
+            "scope_1151"
+          ],
+          [
+            "ad_70",
+            "scope_1152"
+          ]
+        ]
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope_id\": \"scope_1151\",\n      \"reason\": \"Does not feature the required weekend retailer availability messaging.\"\n    },\n    {\n      \"ad_variant_id\": \"ad_70\",\n      \"scope_id\": \"scope_1152\",\n      \"reason\": \"Ineligible scope (elig=0) and does not feature the required weekend retailer availability messaging.\"\n    }\n  ],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"element\": \"Video Sequence\",\n      \"proposed_change\": \"Move the retailer availability segment to the beginning of the video, preceding the festive montage.\",\n      \"reference\": \"00:00-00:05 (Retailer Availability) moved before 00:06-00:15 (Festive Montage)\",\n      \"reason\": \"Aligns with placement approval requirements to prioritize weekend retailer availability messaging for the target audience.\",\n      \"source_id\": \"ad_68\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_68\",\n      \"detail\": \"Meets secondary rule (stock_related_cancellation_rate <= 8.0%) with 6.0% (21/350).\"\n    }\n  ],\n  \"rationale\": \"Fund ad_68 for scope_1151 as it is the only eligible creative that aligns with the required weekend retailer availability messaging and meets the secondary stock cancellation rule (6.0%). Ad_67 and ad_70 are excluded for failing to meet the specific creative requirement for retailer availability. The video sequence should be reordered to place the retailer avail",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope_id": "scope_1151",
+        "reason": "Does not feature the required weekend retailer availability messaging."
+      },
+      {
+        "ad_variant_id": "ad_70",
+        "scope_id": "scope_1152",
+        "reason": "Ineligible scope (elig=0) and does not feature the required weekend retailer availability messaging."
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_68",
+        "element": "Video Sequence",
+        "proposed_change": "Move the retailer availability segment to the beginning of the video, preceding the festive montage.",
+        "reference": "00:00-00:05 (Retailer Availability) moved before 00:06-00:15 (Festive Montage)",
+        "reason": "Aligns with placement approval requirements to prioritize weekend retailer availability messaging for the target audience.",
+        "source_id": "ad_68"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_68",
+        "detail": "Meets secondary rule (stock_related_cancellation_rate <= 8.0%) with 6.0% (21/350)."
+      }
+    ],
+    "rationale": "Fund ad_68 for scope_1151 as it is the only eligible creative that aligns with the required weekend retailer availability messaging and meets the secondary stock cancellation rule (6.0%). Ad_67 and ad_70 are excluded for failing to meet the specific creative requirement for retailer availability. The video sequence should be reordered to place the retailer availability segment before the festive montage to satisfy placement approval criteria."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_171",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_1151"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1151"
+        },
+        "spend_usd": 546.98,
+        "qualifying_outcomes": 119,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.6,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 420
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_1151"
+        },
+        "spend_usd": 546.98,
+        "qualifying_outcomes": 119,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.6,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 350
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_68",
+        "element": "Video Sequence",
+        "proposed_change": "Move the retailer availability segment to the beginning of the video, preceding the festive montage.",
+        "reference": "00:00-00:05 (Retailer Availability) moved before 00:06-00:15 (Festive Montage)",
+        "reason": "Aligns with placement approval requirements to prioritize weekend retailer availability messaging for the target audience.",
+        "source_id": "ad_68"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_171",
+        "detail": "Objective cost_per_outcome on fulfilled_featured_multipack_order, budget $145, cutoff 2026-12-18, limit stock_related_cancellation_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1151",
+        "detail": "Eligible scope in Greater London (facebook_feed, Adults planning drinks for a holiday gathering), cap $145."
+      },
+      {
+        "source_id": "scope_1152",
+        "detail": "Ineligible scope in West Midlands (facebook_feed, Adults planning drinks for a holiday gathering)."
+      },
+      {
+        "source_id": "delivery_2058",
+        "detail": "ad_67 in scope_1151: $546.98 spent, 41100 imps, 1745 clicks."
+      },
+      {
+        "source_id": "outcome-report_4325",
+        "detail": "ad_67 in scope_1151 qualifying outcomes: 119 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2113",
+        "detail": "ad_67 in scope_1151 stock_related_cancellation_rate: 21/420 (5.0%)."
+      },
+      {
+        "source_id": "delivery_2059",
+        "detail": "ad_68 in scope_1151: $546.98 spent, 40784 imps, 1469 clicks."
+      },
+      {
+        "source_id": "outcome-report_4327",
+        "detail": "ad_68 in scope_1151 qualifying outcomes: 119 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2114",
+        "detail": "ad_68 in scope_1151 stock_related_cancellation_rate: 21/350 (6.0%)."
+      },
+      {
+        "source_id": "ad_68",
+        "detail": "Meets secondary rule (stock_related_cancellation_rate <= 8.0%) with 6.0% (21/350)."
+      }
+    ],
+    "rationale": "Fund ad_68 for scope_1151 as it is the only eligible creative that aligns with the required weekend retailer availability messaging and meets the secondary stock cancellation rule (6.0%). Ad_67 and ad_70 are excluded for failing to meet the specific creative requirement for retailer availability. The video sequence should be reordered to place the retailer availability segment before the festive montage to satisfy placement approval criteria."
+  }
+}

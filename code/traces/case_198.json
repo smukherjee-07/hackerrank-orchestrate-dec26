@@ -1,0 +1,173 @@
+{
+  "case_id": "case_198",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-05",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_198"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_198"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_198",
+        "as_of": "2026-07-05"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_18"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"delivery_2082\", \"detail\": \"Reference extract reviewed for benchmark comparison.\"}\n  ],\n  \"rationale\": \"Fund scope_1167 with ad_81 as it is eligible (elig=1) and meets all primary and secondary criteria with a confirmed priority cost of $3.99 and secondary substitution rate of 6.25%. Scopes 1166 and 1168 are ineligible (elig=0). ad_82 is excluded from the primary allocation due to baseline budget constraints and lower outcome performance (255 outcomes vs 315 for ad_81 on scope_1167).\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_2082",
+        "detail": "Reference extract reviewed for benchmark comparison."
+      }
+    ],
+    "rationale": "Fund scope_1167 with ad_81 as it is eligible (elig=1) and meets all primary and secondary criteria with a confirmed priority cost of $3.99 and secondary substitution rate of 6.25%. Scopes 1166 and 1168 are ineligible (elig=0). ad_82 is excluded from the primary allocation due to baseline budget constraints and lower outcome performance (255 outcomes vs 315 for ad_81 on scope_1167)."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_198",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_1167"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_1167"
+        },
+        "spend_usd": 1255.65,
+        "qualifying_outcomes": 315,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.99,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 480
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_1167"
+        },
+        "spend_usd": 1255.65,
+        "qualifying_outcomes": 255,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 75,
+          "denominator": 945
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_198",
+        "detail": "Objective cost_per_outcome on fulfilled_eligible_first_grocery_order, budget $160, cutoff 2026-07-05, limit substitution_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1166",
+        "detail": "Ineligible scope in Atlanta (facebook_feed, First-time shoppers pricing their weekly grocery basket)."
+      },
+      {
+        "source_id": "scope_1167",
+        "detail": "Eligible scope in Atlanta (facebook_feed, First-time shoppers pricing their weekly grocery basket), cap $160."
+      },
+      {
+        "source_id": "scope_1168",
+        "detail": "Ineligible scope in Chicago (facebook_feed, First-time shoppers pricing their weekly grocery basket)."
+      },
+      {
+        "source_id": "delivery_2079",
+        "detail": "ad_81 in scope_1167: $1255.65 spent, 98595 imps, 2415 clicks."
+      },
+      {
+        "source_id": "outcome-report_4368",
+        "detail": "ad_81 in scope_1167 qualifying outcomes: 315 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2131",
+        "detail": "ad_81 in scope_1167 substitution_rate: 30/480 (6.25%)."
+      },
+      {
+        "source_id": "delivery_2080",
+        "detail": "ad_82 in scope_1167: $1255.65 spent, 97664 imps, 2499 clicks."
+      },
+      {
+        "source_id": "outcome-report_4370",
+        "detail": "ad_82 in scope_1167 qualifying outcomes: 255 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2132",
+        "detail": "ad_82 in scope_1167 substitution_rate: 75/945 (7.94%)."
+      },
+      {
+        "source_id": "delivery_2082",
+        "detail": "Reference extract reviewed for benchmark comparison."
+      }
+    ],
+    "rationale": "Fund scope_1167 with ad_81 as it is eligible (elig=1) and meets all primary and secondary criteria with a confirmed priority cost of $3.99 and secondary substitution rate of 6.25%. Scopes 1166 and 1168 are ineligible (elig=0). ad_82 is excluded from the primary allocation due to baseline budget constraints and lower outcome performance (255 outcomes vs 315 for ad_81 on scope_1167)."
+  }
+}

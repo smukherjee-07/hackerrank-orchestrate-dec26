@@ -1,0 +1,177 @@
+{
+  "case_id": "case_470",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-24",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_470"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_470"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_470",
+        "as_of": "2026-07-24"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_22"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_101\",\n      \"detail\": \"Historical performance: 144 outcomes / $988.47 spend = 0.1457 outcomes/$. Projected outcomes for $135 reservation: 135 * 0.1457 = 19.67 (rounded down to 19).\"\n    },\n    {\n      \"source_id\": \"ad_102\",\n      \"detail\": \"Historical performance: 108 outcomes / $988.47 spend = 0.1093 outcomes/$. Projected outcomes for $135 reservation: 135 * 0.1093 = 14.75 (rounded down to 14).\"\n    }\n  ],\n  \"rationale\": \"Neither ad is worth reserving as both yield negative net value. For ad_101, 19 projected orders at $5.85 contribution each equals $111.15, which is less than the $135 reservation price (net -$23.85). For ad_102, 14 projected orders at $7.10 contribution each equals $99.40, which is less than the $135 reservation price (net -$35.60). The budget of $135 remains unallocated.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_101",
+        "detail": "Historical performance: 144 outcomes / $988.47 spend = 0.1457 outcomes/$. Projected outcomes for $135 reservation: 135 * 0.1457 = 19.67 (rounded down to 19)."
+      },
+      {
+        "source_id": "ad_102",
+        "detail": "Historical performance: 108 outcomes / $988.47 spend = 0.1093 outcomes/$. Projected outcomes for $135 reservation: 135 * 0.1093 = 14.75 (rounded down to 14)."
+      }
+    ],
+    "rationale": "Neither ad is worth reserving as both yield negative net value. For ad_101, 19 projected orders at $5.85 contribution each equals $111.15, which is less than the $135 reservation price (net -$23.85). For ad_102, 14 projected orders at $7.10 contribution each equals $99.40, which is less than the $135 reservation price (net -$35.60). The budget of $135 remains unallocated."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_470",
+    "allocations_json": [],
+    "unallocated_budget_usd": 135,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_564"
+        },
+        "spend_usd": 988.47,
+        "qualifying_outcomes": 144,
+        "primary": {
+          "name": "net_value",
+          "value": -35.25,
+          "unit": "USD",
+          "status": "projected"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 6.19,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 54,
+          "denominator": 873
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_564"
+        },
+        "spend_usd": 988.47,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "net_value",
+          "value": -44.0,
+          "unit": "USD",
+          "status": "projected"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 595
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_470",
+        "detail": "Objective net_value on fulfilled_paid_featured_tiramisu_drink_order, budget $135, cutoff 2026-07-24, limit paid_pickup_cancellation_rate <= 8%."
+      },
+      {
+        "source_id": "scope_564",
+        "detail": "Eligible scope in Los Angeles (instagram_feed, Customers choosing between the oolong and matcha pickup drinks), cap $135."
+      },
+      {
+        "source_id": "scope_565",
+        "detail": "Ineligible scope in Ho Chi Minh City (instagram_feed, Customers choosing between the oolong and matcha pickup drinks)."
+      },
+      {
+        "source_id": "ad-limit_740",
+        "detail": "Signed account finance terms for this full $135 booking. Contribution is $5.85 per qualifying order, after merchandise and fulfillment costs and before the per-"
+      },
+      {
+        "source_id": "delivery_1173",
+        "detail": "ad_101 in scope_564: $988.47 spent, 84538 imps, 3138 clicks."
+      },
+      {
+        "source_id": "outcome-report_2451",
+        "detail": "ad_101 in scope_564 qualifying outcomes: 144 (projected)."
+      },
+      {
+        "source_id": "secondary-report_1242",
+        "detail": "ad_101 in scope_564 paid_pickup_cancellation_rate: 54/873 (6.19%)."
+      },
+      {
+        "source_id": "ad-limit_742",
+        "detail": "Signed account finance terms for this full $135 booking. Contribution is $7.10 per qualifying order, after merchandise and fulfillment costs and before the per-"
+      },
+      {
+        "source_id": "delivery_1172",
+        "detail": "ad_102 in scope_564: $988.47 spent, 78006 imps, 1455 clicks."
+      },
+      {
+        "source_id": "outcome-report_2452",
+        "detail": "ad_102 in scope_564 qualifying outcomes: 108 (projected)."
+      },
+      {
+        "source_id": "secondary-report_1241",
+        "detail": "ad_102 in scope_564 paid_pickup_cancellation_rate: 35/595 (5.88%)."
+      },
+      {
+        "source_id": "ad_101",
+        "detail": "Historical performance: 144 outcomes / $988.47 spend = 0.1457 outcomes/$. Projected outcomes for $135 reservation: 135 * 0.1457 = 19.67 (rounded down to 19)."
+      },
+      {
+        "source_id": "ad_102",
+        "detail": "Historical performance: 108 outcomes / $988.47 spend = 0.1093 outcomes/$. Projected outcomes for $135 reservation: 135 * 0.1093 = 14.75 (rounded down to 14)."
+      }
+    ],
+    "rationale": "Neither ad is worth reserving as both yield negative net value. For ad_101, 19 projected orders at $5.85 contribution each equals $111.15, which is less than the $135 reservation price (net -$23.85). For ad_102, 14 projected orders at $7.10 contribution each equals $99.40, which is less than the $135 reservation price (net -$35.60). The budget of $135 remains unallocated."
+  }
+}

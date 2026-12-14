@@ -1,0 +1,215 @@
+{
+  "case_id": "case_539",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-30",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_539"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_539"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_539",
+        "as_of": "2026-01-30"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_01"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_143\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Prepend 'Check your dresser model before requesting the free anchoring kit.' to the baseline copy\",\n      \"reference\": \"Check your dresser model before requesting the free anchoring kit.\\nOwn an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.\",\n      \"reason\": \"Adding this opening line improved primary outcome cost from $7.95 to $3.67 per confirmed eligible kit request while meeting the secondary limit.\",\n      \"source_id\": \"delivery_524\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"delivery_523\",\n      \"detail\": \"Arm A (ad_01) achieved 84 qualifying outcomes at a primary value of $7.95.\"\n    },\n    {\n      \"source_id\": \"delivery_524\",\n      \"detail\": \"Arm B (ad_143) achieved 182 qualifying outcomes at a primary value of $3.67.\"\n    }\n  ],\n  \"rationale\": \"We can claim that adding the opening line 'Check your dresser model before requesting the free anchoring kit.' improved performance, dropping the cost per verified eligible kit request from $7.95 (ad_01) to $3.67 (ad_143). This creative edit can be repeated in matching eligible scopes like scope_127 where dresser owners are looking up anchoring instructions. Baseline budget is allocated entirely to ad_143 on scope_127 based on these results.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_143",
+        "element": "ad_copy",
+        "proposed_change": "Prepend 'Check your dresser model before requesting the free anchoring kit.' to the baseline copy",
+        "reference": "Check your dresser model before requesting the free anchoring kit.\nOwn an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.",
+        "reason": "Adding this opening line improved primary outcome cost from $7.95 to $3.67 per confirmed eligible kit request while meeting the secondary limit.",
+        "source_id": "delivery_524"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_523",
+        "detail": "Arm A (ad_01) achieved 84 qualifying outcomes at a primary value of $7.95."
+      },
+      {
+        "source_id": "delivery_524",
+        "detail": "Arm B (ad_143) achieved 182 qualifying outcomes at a primary value of $3.67."
+      }
+    ],
+    "rationale": "We can claim that adding the opening line 'Check your dresser model before requesting the free anchoring kit.' improved performance, dropping the cost per verified eligible kit request from $7.95 (ad_01) to $3.67 (ad_143). This creative edit can be repeated in matching eligible scopes like scope_127 where dresser owners are looking up anchoring instructions. Baseline budget is allocated entirely to ad_143 on scope_127 based on these results."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_539",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_143",
+        "scope": {
+          "scope_id": "scope_127"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_127"
+        },
+        "spend_usd": 668.01,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.95,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 10.71,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 63,
+          "denominator": 588
+        }
+      },
+      {
+        "ad_variant_id": "ad_143",
+        "scope": {
+          "scope_id": "scope_127"
+        },
+        "spend_usd": 668.01,
+        "qualifying_outcomes": 182,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 11.02,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 78,
+          "denominator": 708
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_143",
+        "element": "ad_copy",
+        "proposed_change": "Prepend 'Check your dresser model before requesting the free anchoring kit.' to the baseline copy",
+        "reference": "Check your dresser model before requesting the free anchoring kit.\nOwn an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.",
+        "reason": "Adding this opening line improved primary outcome cost from $7.95 to $3.67 per confirmed eligible kit request while meeting the secondary limit.",
+        "source_id": "delivery_524"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_539",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "arm_01 (ad_01, delivery_523): $668.01 spent, 84 outcomes ($7.95/outcome), 10.71% (63/588, passed <= 12%); arm_02 (ad_143, delivery_524): $668.01 spent, 182 outcomes ($3.67/outcome), 11.02% (78/708, passed <= 12%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_539",
+        "detail": "Objective cost_per_outcome on confirmed_eligible_kit_request, budget $120, cutoff 2026-01-30, limit kit_eligibility_rejection_rate <= 12%."
+      },
+      {
+        "source_id": "scope_127",
+        "detail": "Eligible scope in New York City (instagram_feed, Dresser owners looking up anchoring instructions), cap $120."
+      },
+      {
+        "source_id": "scope_128",
+        "detail": "Ineligible scope in Chicago (instagram_feed, Dresser owners looking up anchoring instructions)."
+      },
+      {
+        "source_id": "ab-test_539",
+        "detail": "Completed A/B comparison reported 2025-12-15."
+      },
+      {
+        "source_id": "delivery_523",
+        "detail": "ad_01 in scope_127: $668.01 spent, 37020 imps, 1568 clicks."
+      },
+      {
+        "source_id": "outcome-report_1102",
+        "detail": "ad_01 in scope_127 qualifying outcomes: 84 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_612",
+        "detail": "ad_01 in scope_127 kit_eligibility_rejection_rate: 63/588 (10.71%)."
+      },
+      {
+        "source_id": "delivery_524",
+        "detail": "ad_143 in scope_127: $668.01 spent, 37020 imps, 1820 clicks."
+      },
+      {
+        "source_id": "outcome-report_1104",
+        "detail": "ad_143 in scope_127 qualifying outcomes: 182 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_613",
+        "detail": "ad_143 in scope_127 kit_eligibility_rejection_rate: 78/708 (11.02%)."
+      }
+    ],
+    "rationale": "We can claim that adding the opening line 'Check your dresser model before requesting the free anchoring kit.' improved performance, dropping the cost per verified eligible kit request from $7.95 (ad_01) to $3.67 (ad_143). This creative edit can be repeated in matching eligible scopes like scope_127 where dresser owners are looking up anchoring instructions. Baseline budget is allocated entirely to ad_143 on scope_127 based on these results."
+  }
+}

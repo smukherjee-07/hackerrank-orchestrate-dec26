@@ -1,0 +1,177 @@
+{
+  "case_id": "case_466",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-20",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_466"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_466"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_466",
+        "as_of": "2026-12-20"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_02"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_11\",\n      \"detail\": \"ad_11@scope_562 achieved a 4.0% late fulfillment rate (30/750), successfully meeting the <= 6.0% constraint while maintaining a 4.67% CTR.\"\n    },\n    {\n      \"source_id\": \"ad_09\",\n      \"detail\": \"ad_09@scope_562 failed the late fulfillment constraint with a 7.0% rate (49/700).\"\n    }\n  ],\n  \"rationale\": \"Allocate the remaining $125 to ad_11 in scope_562. ad_11 is the only eligible creative that satisfies the late gift fulfillment constraint (4.0% vs. the 6.0% cap), whereas ad_09 in the same scope exceeds the cap at 7.0%. No further testing is required as ad_11 demonstrates both compliance and strong engagement metrics.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_11",
+        "detail": "ad_11@scope_562 achieved a 4.0% late fulfillment rate (30/750), successfully meeting the <= 6.0% constraint while maintaining a 4.67% CTR."
+      },
+      {
+        "source_id": "ad_09",
+        "detail": "ad_09@scope_562 failed the late fulfillment constraint with a 7.0% rate (49/700)."
+      }
+    ],
+    "rationale": "Allocate the remaining $125 to ad_11 in scope_562. ad_11 is the only eligible creative that satisfies the late gift fulfillment constraint (4.0% vs. the 6.0% cap), whereas ad_09 in the same scope exceeds the cap at 7.0%. No further testing is required as ad_11 demonstrates both compliance and strong engagement metrics."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_466",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_562"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_562"
+        },
+        "spend_usd": 809.28,
+        "qualifying_outcomes": 198,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 198.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 7.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6,
+          "meets_limit": false,
+          "numerator": 49,
+          "denominator": 700
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_562"
+        },
+        "spend_usd": 809.28,
+        "qualifying_outcomes": 153,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 153.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 4.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 750
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_466",
+        "detail": "Objective max_confirmed_outcomes on net_fulfilled_featured_apple_unit, budget $125, cutoff 2026-12-20, limit late_gift_fulfillment_rate <= 6%."
+      },
+      {
+        "source_id": "scope_562",
+        "detail": "Eligible scope in Twin Cities (google_display, Gift shoppers checking stock for same-day Apple pickup)."
+      },
+      {
+        "source_id": "scope_563",
+        "detail": "Ineligible scope in Chicago (google_display, Gift shoppers checking stock for same-day Apple pickup)."
+      },
+      {
+        "source_id": "delivery_1169",
+        "detail": "ad_09 in scope_562: $809.28 spent, 77164 imps, 1755 clicks."
+      },
+      {
+        "source_id": "outcome-report_2443",
+        "detail": "ad_09 in scope_562 qualifying outcomes: 198 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1238",
+        "detail": "ad_09 in scope_562 late_gift_fulfillment_rate: 49/700 (7.0%)."
+      },
+      {
+        "source_id": "delivery_1170",
+        "detail": "ad_11 in scope_562: $809.28 spent, 83873 imps, 3915 clicks."
+      },
+      {
+        "source_id": "outcome-report_2445",
+        "detail": "ad_11 in scope_562 qualifying outcomes: 153 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1239",
+        "detail": "ad_11 in scope_562 late_gift_fulfillment_rate: 30/750 (4.0%)."
+      },
+      {
+        "source_id": "ad_11",
+        "detail": "ad_11@scope_562 achieved a 4.0% late fulfillment rate (30/750), successfully meeting the <= 6.0% constraint while maintaining a 4.67% CTR."
+      },
+      {
+        "source_id": "ad_09",
+        "detail": "ad_09@scope_562 failed the late fulfillment constraint with a 7.0% rate (49/700)."
+      }
+    ],
+    "rationale": "Allocate the remaining $125 to ad_11 in scope_562. ad_11 is the only eligible creative that satisfies the late gift fulfillment constraint (4.0% vs. the 6.0% cap), whereas ad_09 in the same scope exceeds the cap at 7.0%. No further testing is required as ad_11 demonstrates both compliance and strong engagement metrics."
+  }
+}

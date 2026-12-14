@@ -1,0 +1,237 @@
+{
+  "case_id": "case_139",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-24",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_139"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_139"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_139",
+        "as_of": "2026-03-24"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_09"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"element\": \"CTA/Messaging\",\n      \"proposed_change\": \"Shift focus from 'group chats' to 'Quick Share' feature parity.\",\n      \"reference\": \"ad_42 performance data\",\n      \"reason\": \"ad_42 is currently the only variant meeting the 9-outcome threshold (11 outcomes) with a strong secondary metric (7.41% return rate), whereas ad_41 has zero outcomes.\",\n      \"source_id\": \"ad_42\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Scale ad_42 (Quick Share focus)\",\n        \"Arm B: New variant (ad_43) testing 'Group Chat' retention messaging with updated CTA\"\n      ],\n      \"varied\": [\n        \"Creative messaging focus\"\n      ],\n      \"held_fixed\": [\n        \"Audience (scope_386)\",\n        \"Placement (instagram_feed)\"\n      ],\n      \"decision_rule\": \"Switch if Arm B achieves > 8 outcomes with return rate <= 10.0% within 14 days.\",\n      \"test_arm_cost_usd\": 80.0,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": 14,\n      \"test_reporting_days\": 3,\n      \"test_result_deadline\": \"2026-04-10\"\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_42\",\n      \"detail\": \"Confirmed 11 outcomes with a 7.41% return rate, satisfying the >9 outcome requirement and the <10% return rate constraint.\"\n    },\n    {\n      \"source_id\": \"ad_41\",\n      \"detail\": \"Zero outcomes recorded; ineligible for further funding until per",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "element": "CTA/Messaging",
+        "proposed_change": "Shift focus from 'group chats' to 'Quick Share' feature parity.",
+        "reference": "ad_42 performance data",
+        "reason": "ad_42 is currently the only variant meeting the 9-outcome threshold (11 outcomes) with a strong secondary metric (7.41% return rate), whereas ad_41 has zero outcomes.",
+        "source_id": "ad_42"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Scale ad_42 (Quick Share focus)",
+          "Arm B: New variant (ad_43) testing 'Group Chat' retention messaging with updated CTA"
+        ],
+        "varied": [
+          "Creative messaging focus"
+        ],
+        "held_fixed": [
+          "Audience (scope_386)",
+          "Placement (instagram_feed)"
+        ],
+        "decision_rule": "Switch if Arm B achieves > 8 outcomes with return rate <= 10.0% within 14 days.",
+        "test_arm_cost_usd": 80.0,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": 14,
+        "test_reporting_days": 3,
+        "test_result_deadline": "2026-04-10"
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_42",
+        "detail": "Confirmed 11 outcomes with a 7.41% return rate, satisfying the >9 outcome requirement and the <10% return rate constraint."
+      },
+      {
+        "source_id": "ad_41",
+        "detail": "Zero outcomes recorded; ineligible for further funding until performance improves."
+      }
+    ],
+    "rationale": "Fund the remaining $80 of the unallocated budget into ad_42, as it is the only variant meeting the 9-outcome threshold (11 outcomes) and the <10% return rate constraint (7.41%). ad_41 is excluded from further funding due to zero outcomes. The proposed test aims to validate if a new creative variant can match ad_42's performance before fully committing the remaining $160."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_139",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_386"
+        },
+        "allocation_usd": 80
+      }
+    ],
+    "unallocated_budget_usd": 80,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_386"
+        },
+        "spend_usd": 72.82,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 2,
+          "denominator": 28
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_386"
+        },
+        "spend_usd": 72.82,
+        "qualifying_outcomes": 11,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 2,
+          "denominator": 27
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "element": "CTA/Messaging",
+        "proposed_change": "Shift focus from 'group chats' to 'Quick Share' feature parity.",
+        "reference": "ad_42 performance data",
+        "reason": "ad_42 is currently the only variant meeting the 9-outcome threshold (11 outcomes) with a strong secondary metric (7.41% return rate), whereas ad_41 has zero outcomes.",
+        "source_id": "ad_42"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Scale ad_42 (Quick Share focus)",
+          "Arm B: New variant (ad_43) testing 'Group Chat' retention messaging with updated CTA"
+        ],
+        "varied": [
+          "Creative messaging focus"
+        ],
+        "held_fixed": [
+          "Audience (scope_386)",
+          "Placement (instagram_feed)"
+        ],
+        "decision_rule": "Switch if Arm B achieves > 8 outcomes with return rate <= 10.0% within 14 days.",
+        "estimated_cost_usd": 160,
+        "available_for_test_usd": 80,
+        "fits_budget": false,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_139",
+        "detail": "Objective cost_per_outcome on retained_eligible_fold8_switcher_order, budget $160, cutoff 2026-03-24, limit eligible_fold8_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_386",
+        "detail": "Eligible scope in California (instagram_feed, Fold8 shoppers who opened the Smart Switch guide), cap $160."
+      },
+      {
+        "source_id": "delivery_901",
+        "detail": "ad_41 in scope_386: $72.82 spent, 4712 imps, 126 clicks."
+      },
+      {
+        "source_id": "outcome-report_1832",
+        "detail": "ad_41 in scope_386 qualifying outcomes: None (pending)."
+      },
+      {
+        "source_id": "secondary-report_970",
+        "detail": "ad_41 in scope_386 eligible_fold8_return_rate: 2/28 (7.14%)."
+      },
+      {
+        "source_id": "ad-limit_85",
+        "detail": "Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "delivery_902",
+        "detail": "ad_42 in scope_386: $72.82 spent, 7598 imps, 187 clicks."
+      },
+      {
+        "source_id": "outcome-report_1831",
+        "detail": "ad_42 in scope_386 qualifying outcomes: 11 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_971",
+        "detail": "ad_42 in scope_386 eligible_fold8_return_rate: 2/27 (7.41%)."
+      },
+      {
+        "source_id": "ad_42",
+        "detail": "Confirmed 11 outcomes with a 7.41% return rate, satisfying the >9 outcome requirement and the <10% return rate constraint."
+      },
+      {
+        "source_id": "ad_41",
+        "detail": "Zero outcomes recorded; ineligible for further funding until performance improves."
+      }
+    ],
+    "rationale": "Fund the remaining $80 of the unallocated budget into ad_42, as it is the only variant meeting the 9-outcome threshold (11 outcomes) and the <10% return rate constraint (7.41%). ad_41 is excluded from further funding due to zero outcomes. The proposed test aims to validate if a new creative variant can match ad_42's performance before fully committing the remaining $160."
+  }
+}

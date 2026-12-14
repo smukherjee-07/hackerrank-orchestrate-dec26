@@ -1,0 +1,181 @@
+{
+  "case_id": "case_273",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-20",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_273"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_273"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_273",
+        "as_of": "2026-12-20"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_11"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"delivery_2128\", \"detail\": \"Reference extract for the review.\"},\n    {\"source_id\": \"ad_50\", \"detail\": \"Baseline allocation funded at scope_1199 with spend cap 125.0.\"}\n  ],\n  \"rationale\": \"Fund ad_50 at scope_1199 up to the 125.0 USD budget cap as it is eligible and meets the secondary delivery rate rule. Other placements are either ineligible or outside the scope eligibility. No peer benchmark from other scopes can be directly applied due to eligibility constraints.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_2128",
+        "detail": "Reference extract for the review."
+      },
+      {
+        "source_id": "ad_50",
+        "detail": "Baseline allocation funded at scope_1199 with spend cap 125.0."
+      }
+    ],
+    "rationale": "Fund ad_50 at scope_1199 up to the 125.0 USD budget cap as it is eligible and meets the secondary delivery rate rule. Other placements are either ineligible or outside the scope eligibility. No peer benchmark from other scopes can be directly applied due to eligibility constraints."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_273",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_1199"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_1199"
+        },
+        "spend_usd": 2037.12,
+        "qualifying_outcomes": 288,
+        "primary": {
+          "name": "net_value",
+          "value": 5450.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 4.44,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 720
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_1199"
+        },
+        "spend_usd": 2037.12,
+        "qualifying_outcomes": 224,
+        "primary": {
+          "name": "net_value",
+          "value": 3786.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 6.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 736
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_273",
+        "detail": "Objective net_value on retained_eligible_playset_order, budget $125, cutoff 2026-12-20, limit late_gift_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1198",
+        "detail": "Ineligible scope in Northeast (facebook_feed, Playset shoppers checking delivery before the holiday)."
+      },
+      {
+        "source_id": "scope_1199",
+        "detail": "Eligible scope in Northeast (facebook_feed, Playset shoppers checking delivery before the holiday), cap $125."
+      },
+      {
+        "source_id": "scope_1200",
+        "detail": "Ineligible scope in Midwest (facebook_feed, Playset shoppers checking delivery before the holiday)."
+      },
+      {
+        "source_id": "delivery_2125",
+        "detail": "ad_50 in scope_1199: $2037.12 spent, 119840 imps, 2080 clicks."
+      },
+      {
+        "source_id": "outcome-report_4463",
+        "detail": "ad_50 in scope_1199 qualifying outcomes: 288 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2173",
+        "detail": "ad_50 in scope_1199 late_gift_delivery_rate: 32/720 (4.44%)."
+      },
+      {
+        "source_id": "delivery_2126",
+        "detail": "ad_51 in scope_1199: $2037.12 spent, 149672 imps, 3019 clicks."
+      },
+      {
+        "source_id": "outcome-report_4465",
+        "detail": "ad_51 in scope_1199 qualifying outcomes: 224 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2174",
+        "detail": "ad_51 in scope_1199 late_gift_delivery_rate: 48/736 (6.52%)."
+      },
+      {
+        "source_id": "delivery_2128",
+        "detail": "Reference extract for the review."
+      },
+      {
+        "source_id": "ad_50",
+        "detail": "Baseline allocation funded at scope_1199 with spend cap 125.0."
+      }
+    ],
+    "rationale": "Fund ad_50 at scope_1199 up to the 125.0 USD budget cap as it is eligible and meets the secondary delivery rate rule. Other placements are either ineligible or outside the scope eligibility. No peer benchmark from other scopes can be directly applied due to eligibility constraints."
+  }
+}

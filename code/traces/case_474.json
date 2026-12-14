@@ -1,0 +1,215 @@
+{
+  "case_id": "case_474",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-20",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_474"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_474"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_474",
+        "as_of": "2026-06-20"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_26"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_182\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Retain the opening line 'Check availability for the Coastal Collection open earbuds first.' as it outperformed the control.\",\n      \"reference\": \"ad_182 copy\",\n      \"reason\": \"Arm B (ad_182) generated a higher primary value ($6,749.68 vs $3,725.68) and higher qualifying outcomes (176 vs 104) compared to the control (ad_123) while maintaining a return rate of 7.53%, which is below the 8.0% limit.\",\n      \"source_id\": \"ad_182\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"delivery_682\",\n      \"detail\": \"Arm B (ad_182) achieved 176 qualifying outcomes with a 7.53% return rate, meeting the secondary rule (<= 8.0%).\"\n    },\n    {\n      \"source_id\": \"delivery_681\",\n      \"detail\": \"Arm A (ad_123) achieved 104 qualifying outcomes with a 6.61% return rate.\"\n    }\n  ],\n  \"rationale\": \"The proposed creative edit (ad_182) is highly effective, generating $6,749.68 in primary value compared to $3,725.68 for the control, while keeping the return rate at 7.53% (within the 8.0% limit). Given the strong performance and compliance with the secondary rule, the team should proceed with ad_182 in New York. No further testing is required as the A/B test results are conclusive.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_182",
+        "element": "ad_copy",
+        "proposed_change": "Retain the opening line 'Check availability for the Coastal Collection open earbuds first.' as it outperformed the control.",
+        "reference": "ad_182 copy",
+        "reason": "Arm B (ad_182) generated a higher primary value ($6,749.68 vs $3,725.68) and higher qualifying outcomes (176 vs 104) compared to the control (ad_123) while maintaining a return rate of 7.53%, which is below the 8.0% limit.",
+        "source_id": "ad_182"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_682",
+        "detail": "Arm B (ad_182) achieved 176 qualifying outcomes with a 7.53% return rate, meeting the secondary rule (<= 8.0%)."
+      },
+      {
+        "source_id": "delivery_681",
+        "detail": "Arm A (ad_123) achieved 104 qualifying outcomes with a 6.61% return rate."
+      }
+    ],
+    "rationale": "The proposed creative edit (ad_182) is highly effective, generating $6,749.68 in primary value compared to $3,725.68 for the control, while keeping the return rate at 7.53% (within the 8.0% limit). Given the strong performance and compliance with the secondary rule, the team should proceed with ad_182 in New York. No further testing is required as the A/B test results are conclusive."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_474",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_182",
+        "scope": {
+          "scope_id": "scope_231"
+        },
+        "allocation_usd": 155
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_231"
+        },
+        "spend_usd": 642.32,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "net_value",
+          "value": 3725.68,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 6.61,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 605
+        }
+      },
+      {
+        "ad_variant_id": "ad_182",
+        "scope": {
+          "scope_id": "scope_231"
+        },
+        "spend_usd": 642.32,
+        "qualifying_outcomes": 176,
+        "primary": {
+          "name": "net_value",
+          "value": 6749.68,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 7.53,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 56,
+          "denominator": 744
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_182",
+        "element": "ad_copy",
+        "proposed_change": "Retain the opening line 'Check availability for the Coastal Collection open earbuds first.' as it outperformed the control.",
+        "reference": "ad_182 copy",
+        "reason": "Arm B (ad_182) generated a higher primary value ($6,749.68 vs $3,725.68) and higher qualifying outcomes (176 vs 104) compared to the control (ad_123) while maintaining a return rate of 7.53%, which is below the 8.0% limit.",
+        "source_id": "ad_182"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_474",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy. The caption opens with “Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal…” The button reads “Shop Now”"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "arm_01 (ad_123, delivery_681): $642.32 spent, 104 outcomes ($3725.68 net), 6.61% (40/605, passed <= 8%); arm_02 (ad_182, delivery_682): $642.32 spent, 176 outcomes ($6749.68 net), 7.53% (56/744, passed <= 8%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_474",
+        "detail": "Objective net_value on retained_eligible_coastal_collection_order, budget $155, cutoff 2026-06-20, limit coastal_collection_return_rate <= 8%."
+      },
+      {
+        "source_id": "scope_231",
+        "detail": "Eligible scope in New York (instagram_feed, Shoppers looking for Bose Coastal Collection stock), cap $155."
+      },
+      {
+        "source_id": "scope_232",
+        "detail": "Ineligible scope in Massachusetts (instagram_feed, Shoppers looking for Bose Coastal Collection stock)."
+      },
+      {
+        "source_id": "ab-test_474",
+        "detail": "Completed A/B comparison reported 2026-06-13."
+      },
+      {
+        "source_id": "delivery_681",
+        "detail": "ad_123 in scope_231: $642.32 spent, 42176 imps, 1808 clicks."
+      },
+      {
+        "source_id": "outcome-report_1418",
+        "detail": "ad_123 in scope_231 qualifying outcomes: 104 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_777",
+        "detail": "ad_123 in scope_231 coastal_collection_return_rate: 40/605 (6.61%)."
+      },
+      {
+        "source_id": "delivery_682",
+        "detail": "ad_182 in scope_231: $642.32 spent, 42176 imps, 2035 clicks."
+      },
+      {
+        "source_id": "outcome-report_1420",
+        "detail": "ad_182 in scope_231 qualifying outcomes: 176 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_778",
+        "detail": "ad_182 in scope_231 coastal_collection_return_rate: 56/744 (7.53%)."
+      }
+    ],
+    "rationale": "The proposed creative edit (ad_182) is highly effective, generating $6,749.68 in primary value compared to $3,725.68 for the control, while keeping the return rate at 7.53% (within the 8.0% limit). Given the strong performance and compliance with the secondary rule, the team should proceed with ad_182 in New York. No further testing is required as the A/B test results are conclusive."
+  }
+}

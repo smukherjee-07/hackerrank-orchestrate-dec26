@@ -1,0 +1,177 @@
+{
+  "case_id": "case_148",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-20",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_148"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_148"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_148",
+        "as_of": "2026-08-20"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_10"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_47\",\n      \"detail\": \"ad_47@scope_722 has an effective cap of $60.0 and current baseline allocation of $60, meaning 0 additional spend can be used for unique confirmed AI factory guide downloads before the operating cutoff.\"\n    }\n  ],\n  \"rationale\": \"Based on the baseline allocations and effective spend caps, ad_47@scope_722 is fully funded up to its $60.0 cap ($60 allocated), while ad_46@scope_721 has an effective cap of $0.0 (fund_ok=False). Therefore, $0.0 additional spend can be utilized for unique confirmed AI factory guide downloads before the operating cutoff.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_47",
+        "detail": "ad_47@scope_722 has an effective cap of $60.0 and current baseline allocation of $60, meaning 0 additional spend can be used for unique confirmed AI factory guide downloads before the operating cutoff."
+      }
+    ],
+    "rationale": "Based on the baseline allocations and effective spend caps, ad_47@scope_722 is fully funded up to its $60.0 cap ($60 allocated), while ad_46@scope_721 has an effective cap of $0.0 (fund_ok=False). Therefore, $0.0 additional spend can be utilized for unique confirmed AI factory guide downloads before the operating cutoff."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_148",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_722"
+        },
+        "allocation_usd": 60
+      }
+    ],
+    "unallocated_budget_usd": 60,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_721"
+        },
+        "spend_usd": 496.85,
+        "qualifying_outcomes": 90,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.52,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 324
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_722"
+        },
+        "spend_usd": 496.85,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.73,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 22,
+          "denominator": 384
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_148",
+        "detail": "Objective cost_per_outcome on unique_confirmed_ai_factory_guide_download, budget $120, cutoff 2026-08-20, limit failed_guide_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_721",
+        "detail": "Eligible scope in Northeast (linkedin_feed, Data center planners comparing power and rack requirements), cap $80."
+      },
+      {
+        "source_id": "scope_722",
+        "detail": "Eligible scope in West Coast (linkedin_feed, Data center planners comparing power and rack requirements), cap $95."
+      },
+      {
+        "source_id": "ad-limit_181",
+        "detail": "Updated operations approval for verified response capacity for the assigned guide. Availability is local and cannot be transferred."
+      },
+      {
+        "source_id": "delivery_1412",
+        "detail": "ad_46 in scope_721: $496.85 spent, 29595 imps, 874 clicks."
+      },
+      {
+        "source_id": "outcome-report_2973",
+        "detail": "ad_46 in scope_721 qualifying outcomes: 90 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1481",
+        "detail": "ad_46 in scope_721 failed_guide_delivery_rate: 18/324 (5.56%)."
+      },
+      {
+        "source_id": "ad-limit_183",
+        "detail": "Approved local backup capacity."
+      },
+      {
+        "source_id": "delivery_1413",
+        "detail": "ad_47 in scope_722: $496.85 spent, 32390 imps, 1045 clicks."
+      },
+      {
+        "source_id": "outcome-report_2975",
+        "detail": "ad_47 in scope_722 qualifying outcomes: 60 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1482",
+        "detail": "ad_47 in scope_722 failed_guide_delivery_rate: 22/384 (5.73%)."
+      },
+      {
+        "source_id": "ad_47",
+        "detail": "ad_47@scope_722 has an effective cap of $60.0 and current baseline allocation of $60, meaning 0 additional spend can be used for unique confirmed AI factory guide downloads before the operating cutoff."
+      }
+    ],
+    "rationale": "Based on the baseline allocations and effective spend caps, ad_47@scope_722 is fully funded up to its $60.0 cap ($60 allocated), while ad_46@scope_721 has an effective cap of $0.0 (fund_ok=False). Therefore, $0.0 additional spend can be utilized for unique confirmed AI factory guide downloads before the operating cutoff."
+  }
+}

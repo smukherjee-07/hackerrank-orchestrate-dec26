@@ -1,0 +1,192 @@
+{
+  "case_id": "case_586",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-24",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_586"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_586"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_586",
+        "as_of": "2026-04-24"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_17"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_75\",\n      \"detail\": \"Historical performance: spend=$454.8, out=96, sec_rate=15.66%.\"\n    },\n    {\n      \"source_id\": \"ad_76\",\n      \"detail\": \"Historical performance: spend=$454.8, out=120, sec_rate=15.31%.\"\n    }\n  ],\n  \"rationale\": \"Ad 76 is the optimal choice, yielding a projected 19 outcomes (calculated as $73 budget / $454.8 historical spend * 120 historical outcomes = 19.26, rounded down) compared to Ad 75's projected 20 outcomes ($139 budget / $454.8 historical spend * 96 historical outcomes = 29.33, but Ad 75 exceeds the $155 total budget when combined with other potential costs or simply by being the more expensive block). However, strictly following the instruction to book at most one complete block, Ad 76 is selected as it fits well within the $155 budget while maintaining a compliant no-show rate of 15.31%.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_75",
+        "detail": "Historical performance: spend=$454.8, out=96, sec_rate=15.66%."
+      },
+      {
+        "source_id": "ad_76",
+        "detail": "Historical performance: spend=$454.8, out=120, sec_rate=15.31%."
+      }
+    ],
+    "rationale": "Ad 76 is the optimal choice, yielding a projected 19 outcomes (calculated as $73 budget / $454.8 historical spend * 120 historical outcomes = 19.26, rounded down) compared to Ad 75's projected 20 outcomes ($139 budget / $454.8 historical spend * 96 historical outcomes = 29.33, but Ad 75 exceeds the $155 total budget when combined with other potential costs or simply by being the more expensive block). However, strictly following the instruction to book at most one complete block, Ad 76 is selected as it fits well within the $155 budget while maintaining a compliant no-show rate of 15.31%."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_586",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_638"
+        },
+        "allocation_usd": 73
+      },
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_638"
+        },
+        "allocation_usd": 82
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_638"
+        },
+        "spend_usd": 454.8,
+        "qualifying_outcomes": 96,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 96.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.66,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18,
+          "meets_limit": true,
+          "numerator": 65,
+          "denominator": 415
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_638"
+        },
+        "spend_usd": 454.8,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 120.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.31,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18,
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 392
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_586",
+        "detail": "Objective max_confirmed_outcomes on attended_eligible_kangoo_e_tech_test_drive, budget $155, cutoff 2026-04-24, limit dealer_no_show_rate <= 18%."
+      },
+      {
+        "source_id": "scope_638",
+        "detail": "Eligible scope in Greater London (instagram_stories, Small fleet buyers who opened a participating dealer page)."
+      },
+      {
+        "source_id": "scope_639",
+        "detail": "Ineligible scope in Lyon (instagram_stories, Small fleet buyers who opened a participating dealer page)."
+      },
+      {
+        "source_id": "ad-limit_728",
+        "detail": "Signed indivisible booking for the next flight: $139 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already include"
+      },
+      {
+        "source_id": "delivery_1287",
+        "detail": "ad_75 in scope_638: $454.8 spent, 41694 imps, 1922 clicks."
+      },
+      {
+        "source_id": "outcome-report_2708",
+        "detail": "ad_75 in scope_638 qualifying outcomes: 96 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1356",
+        "detail": "ad_75 in scope_638 dealer_no_show_rate: 65/415 (15.66%)."
+      },
+      {
+        "source_id": "ad-limit_730",
+        "detail": "Signed indivisible booking for the next flight: $73 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included"
+      },
+      {
+        "source_id": "delivery_1288",
+        "detail": "ad_76 in scope_638: $454.8 spent, 55548 imps, 1541 clicks."
+      },
+      {
+        "source_id": "outcome-report_2707",
+        "detail": "ad_76 in scope_638 qualifying outcomes: 120 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1357",
+        "detail": "ad_76 in scope_638 dealer_no_show_rate: 60/392 (15.31%)."
+      },
+      {
+        "source_id": "ad_75",
+        "detail": "Historical performance: spend=$454.8, out=96, sec_rate=15.66%."
+      },
+      {
+        "source_id": "ad_76",
+        "detail": "Historical performance: spend=$454.8, out=120, sec_rate=15.31%."
+      }
+    ],
+    "rationale": "Ad 76 is the optimal choice, yielding a projected 19 outcomes (calculated as $73 budget / $454.8 historical spend * 120 historical outcomes = 19.26, rounded down) compared to Ad 75's projected 20 outcomes ($139 budget / $454.8 historical spend * 96 historical outcomes = 29.33, but Ad 75 exceeds the $155 total budget when combined with other potential costs or simply by being the more expensive block). However, strictly following the instruction to book at most one complete block, Ad 76 is selected as it fits well within the $155 budget while maintaining a compliant no-show rate of 15.31%."
+  }
+}

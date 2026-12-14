@@ -1,0 +1,185 @@
+{
+  "case_id": "case_484",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-18",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_484"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_484"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_484",
+        "as_of": "2026-09-18"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_14"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_63\",\n      \"detail\": \"ad_63@scope_957 achieved primary metric efficiency of 5.21 USD per eligible first app open with secondary metric meeting requirements (2.67%, 36/1350).\"\n    },\n    {\n      \"source_id\": \"ad_64\",\n      \"detail\": \"ad_64@scope_959 achieved primary metric efficiency of 7.38 USD per eligible first app open with secondary metric meeting requirements (3.07%, 35/1141).\"\n    }\n  ],\n  \"rationale\": \"Next spend should be funded on ad_63 at scope_957, which achieved the most efficient qualified primary metric result of 5.21 USD per eligible attributed first app open compared to 7.38 USD for ad_64 at scope_959. Scopes 958 and 960 are excluded due to ineligible status (elig=0). The geographic breakdown matters most as efficiency differs significantly across designated areas.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_63",
+        "detail": "ad_63@scope_957 achieved primary metric efficiency of 5.21 USD per eligible first app open with secondary metric meeting requirements (2.67%, 36/1350)."
+      },
+      {
+        "source_id": "ad_64",
+        "detail": "ad_64@scope_959 achieved primary metric efficiency of 7.38 USD per eligible first app open with secondary metric meeting requirements (3.07%, 35/1141)."
+      }
+    ],
+    "rationale": "Next spend should be funded on ad_63 at scope_957, which achieved the most efficient qualified primary metric result of 5.21 USD per eligible attributed first app open compared to 7.38 USD for ad_64 at scope_959. Scopes 958 and 960 are excluded due to ineligible status (elig=0). The geographic breakdown matters most as efficiency differs significantly across designated areas."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_484",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_957"
+        },
+        "allocation_usd": 140
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_957"
+        },
+        "spend_usd": 796.86,
+        "qualifying_outcomes": 153,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.21,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 1350
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_959"
+        },
+        "spend_usd": 796.86,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.38,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 3.07,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 1141
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_484",
+        "detail": "Objective cost_per_outcome on eligible_attributed_first_app_open, budget $140, cutoff 2026-09-18, limit install_eligibility_rejection_rate <= 5%."
+      },
+      {
+        "source_id": "scope_957",
+        "detail": "Eligible scope in designated area A (facebook_feed, Eligible first-time app users following football), cap $140."
+      },
+      {
+        "source_id": "scope_958",
+        "detail": "Ineligible scope in designated area A (facebook_feed, Eligible first-time app users following football)."
+      },
+      {
+        "source_id": "scope_959",
+        "detail": "Eligible scope in designated area B (facebook_feed, Eligible first-time app users following football), cap $140."
+      },
+      {
+        "source_id": "scope_960",
+        "detail": "Ineligible scope in designated area B (facebook_feed, Eligible first-time app users following football)."
+      },
+      {
+        "source_id": "delivery_1775",
+        "detail": "ad_63 in scope_957: $796.86 spent, 79465 imps, 3284 clicks."
+      },
+      {
+        "source_id": "outcome-report_3730",
+        "detail": "ad_63 in scope_957 qualifying outcomes: 153 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1844",
+        "detail": "ad_63 in scope_957 install_eligibility_rejection_rate: 36/1350 (2.67%)."
+      },
+      {
+        "source_id": "delivery_1777",
+        "detail": "ad_64 in scope_959: $796.86 spent, 64209 imps, 2422 clicks."
+      },
+      {
+        "source_id": "outcome-report_3734",
+        "detail": "ad_64 in scope_959 qualifying outcomes: 108 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1846",
+        "detail": "ad_64 in scope_959 install_eligibility_rejection_rate: 35/1141 (3.07%)."
+      },
+      {
+        "source_id": "ad_63",
+        "detail": "ad_63@scope_957 achieved primary metric efficiency of 5.21 USD per eligible first app open with secondary metric meeting requirements (2.67%, 36/1350)."
+      },
+      {
+        "source_id": "ad_64",
+        "detail": "ad_64@scope_959 achieved primary metric efficiency of 7.38 USD per eligible first app open with secondary metric meeting requirements (3.07%, 35/1141)."
+      }
+    ],
+    "rationale": "Next spend should be funded on ad_63 at scope_957, which achieved the most efficient qualified primary metric result of 5.21 USD per eligible attributed first app open compared to 7.38 USD for ad_64 at scope_959. Scopes 958 and 960 are excluded due to ineligible status (elig=0). The geographic breakdown matters most as efficiency differs significantly across designated areas."
+  }
+}

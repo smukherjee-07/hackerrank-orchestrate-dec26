@@ -1,0 +1,283 @@
+{
+  "case_id": "case_261",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-28",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_261"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_261"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_261",
+        "as_of": "2026-01-28"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_01"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_05\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Incorporate the specific 'free anchoring kit' value proposition from ad_01 into the ad_05 copy.\",\n      \"reference\": \"ad_01 copy: 'Check your model and request the free anchoring kit.'\",\n      \"reason\": \"ad_05 is the top performer in NYC (CPO $3.13 vs $4.38), but ad_01's copy explicitly mentions the 'free' kit, which likely drives higher intent; merging these strengths may improve conversion efficiency.\",\n      \"source_id\": \"ad_01\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: ad_05 with original copy\",\n        \"Arm B: ad_05 with ad_01's 'free anchoring kit' value proposition\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"media\",\n        \"cta\",\n        \"audience\"\n      ],\n      \"decision_rule\": \"Switch if Arm B achieves a lower cost per eligible kit request with a statistically significant improvement in CTR.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_05\",\n      \"detail\": \"Achieved a CPO of $3.13 in scope_804, outperforming ad_01 ($4.38) and meeting the secondary rule (9.38% rejection rate <= 12%).\"\n    },\n    {\n      \"source_id\": \"ad_05\",\n     ",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_05",
+        "element": "copy",
+        "proposed_change": "Incorporate the specific 'free anchoring kit' value proposition from ad_01 into the ad_05 copy.",
+        "reference": "ad_01 copy: 'Check your model and request the free anchoring kit.'",
+        "reason": "ad_05 is the top performer in NYC (CPO $3.13 vs $4.38), but ad_01's copy explicitly mentions the 'free' kit, which likely drives higher intent; merging these strengths may improve conversion efficiency.",
+        "source_id": "ad_01"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: ad_05 with original copy",
+          "Arm B: ad_05 with ad_01's 'free anchoring kit' value proposition"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "media",
+          "cta",
+          "audience"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per eligible kit request with a statistically significant improvement in CTR.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_05",
+        "detail": "Achieved a CPO of $3.13 in scope_804, outperforming ad_01 ($4.38) and meeting the secondary rule (9.38% rejection rate <= 12%)."
+      },
+      {
+        "source_id": "ad_05",
+        "detail": "Maintains a CPO of $5.81 in scope_805, which is the most efficient option for that market."
+      }
+    ],
+    "rationale": "Fund ad_05 exclusively as it is the top performer in both markets, achieving a CPO of $3.13 in NYC and $5.81 in Chicago while meeting the 12% eligibility rejection rate cap. Allocate the remaining $120 budget to maximize ad_05 delivery across scope_804 and scope_805, as ad_01 is less efficient. A copy test is recommended to determine if ad_01's 'free kit' messaging can further improve ad_05's conversion rate."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_261",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_804"
+        },
+        "allocation_usd": 60
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_805"
+        },
+        "allocation_usd": 35
+      }
+    ],
+    "unallocated_budget_usd": 25,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_804"
+        },
+        "spend_usd": 328.35,
+        "qualifying_outcomes": 75,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.38,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.46,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 70,
+          "denominator": 740
+        }
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_804"
+        },
+        "spend_usd": 328.35,
+        "qualifying_outcomes": 105,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.13,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 45,
+          "denominator": 480
+        }
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_805"
+        },
+        "spend_usd": 348.9,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.81,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.73,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 55,
+          "denominator": 565
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_05",
+        "element": "copy",
+        "proposed_change": "Incorporate the specific 'free anchoring kit' value proposition from ad_01 into the ad_05 copy.",
+        "reference": "ad_01 copy: 'Check your model and request the free anchoring kit.'",
+        "reason": "ad_05 is the top performer in NYC (CPO $3.13 vs $4.38), but ad_01's copy explicitly mentions the 'free' kit, which likely drives higher intent; merging these strengths may improve conversion efficiency.",
+        "source_id": "ad_01"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_05 with original copy",
+          "Arm B: ad_05 with ad_01's 'free anchoring kit' value proposition"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "media",
+          "cta",
+          "audience"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per eligible kit request with a statistically significant improvement in CTR."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_261",
+        "detail": "Objective cost_per_outcome on confirmed_eligible_kit_request, budget $120, cutoff 2026-01-28, limit kit_eligibility_rejection_rate <= 12%."
+      },
+      {
+        "source_id": "scope_804",
+        "detail": "Eligible scope in New York City (google_display, Dresser owners who opened the model checker), cap $60."
+      },
+      {
+        "source_id": "scope_805",
+        "detail": "Eligible scope in Chicago (google_display, Dresser owners who opened the model checker), cap $35."
+      },
+      {
+        "source_id": "ad-limit_234",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1551",
+        "detail": "ad_01 in scope_804: $328.35 spent, 38509 imps, 2101 clicks."
+      },
+      {
+        "source_id": "outcome-report_3262",
+        "detail": "ad_01 in scope_804 qualifying outcomes: 75 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1620",
+        "detail": "ad_01 in scope_804 kit_eligibility_rejection_rate: 70/740 (9.46%)."
+      },
+      {
+        "source_id": "ad-limit_235",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1552",
+        "detail": "ad_05 in scope_804: $328.35 spent, 38315 imps, 1529 clicks."
+      },
+      {
+        "source_id": "outcome-report_3264",
+        "detail": "ad_05 in scope_804 qualifying outcomes: 105 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1621",
+        "detail": "ad_05 in scope_804 kit_eligibility_rejection_rate: 45/480 (9.38%)."
+      },
+      {
+        "source_id": "delivery_1553",
+        "detail": "ad_05 in scope_805: $348.9 spent, 48112 imps, 1405 clicks."
+      },
+      {
+        "source_id": "outcome-report_3266",
+        "detail": "ad_05 in scope_805 qualifying outcomes: 60 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1622",
+        "detail": "ad_05 in scope_805 kit_eligibility_rejection_rate: 55/565 (9.73%)."
+      },
+      {
+        "source_id": "ad_05",
+        "detail": "Achieved a CPO of $3.13 in scope_804, outperforming ad_01 ($4.38) and meeting the secondary rule (9.38% rejection rate <= 12%)."
+      }
+    ],
+    "rationale": "Fund ad_05 exclusively as it is the top performer in both markets, achieving a CPO of $3.13 in NYC and $5.81 in Chicago while meeting the 12% eligibility rejection rate cap. Allocate the remaining $120 budget to maximize ad_05 delivery across scope_804 and scope_805, as ad_01 is less efficient. A copy test is recommended to determine if ad_01's 'free kit' messaging can further improve ad_05's conversion rate."
+  }
+}

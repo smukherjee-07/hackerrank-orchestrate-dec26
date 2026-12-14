@@ -1,0 +1,214 @@
+{
+  "case_id": "case_347",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-07",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_347"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_347"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_347",
+        "as_of": "2026-11-07"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_08"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_155\",\n      \"element\": \"ad_copy and cta\",\n      \"proposed_change\": \"Add the opening qualifier line 'Check whether your Android model qualifies before starting an estimate.' and change CTA to 'Learn More'.\",\n      \"reference\": \"ad_155 copy and cta\",\n      \"reason\": \"Demonstrated superior performance in scope_158 with a primary metric (cost per completed trade-in estimate) of 3.17 compared to 7.21 for the control (ad_37).\",\n      \"source_id\": \"ad_155\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"delivery_570\",\n      \"detail\": \"Arm A control delivery data for ad_37 in scope_158.\"\n    },\n    {\n      \"source_id\": \"delivery_571\",\n      \"detail\": \"Arm B treatment delivery data for ad_155 in scope_158.\"\n    }\n  ],\n  \"rationale\": \"We can claim that adding the qualifying opening line and updating the CTA to 'Learn More' (ad_155) successfully improved the primary cost per completed estimate metric to 3.17 compared to the control's 7.21 (ad_37) in scope_158 (California). This creative edit can be repeated in eligible matching scopes or audiences checking upgrade trade-in estimates. ad_38 is excluded due to eligibility limits (elig=0). No further tests are proposed as none were requested.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_155",
+        "element": "ad_copy and cta",
+        "proposed_change": "Add the opening qualifier line 'Check whether your Android model qualifies before starting an estimate.' and change CTA to 'Learn More'.",
+        "reference": "ad_155 copy and cta",
+        "reason": "Demonstrated superior performance in scope_158 with a primary metric (cost per completed trade-in estimate) of 3.17 compared to 7.21 for the control (ad_37).",
+        "source_id": "ad_155"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_570",
+        "detail": "Arm A control delivery data for ad_37 in scope_158."
+      },
+      {
+        "source_id": "delivery_571",
+        "detail": "Arm B treatment delivery data for ad_155 in scope_158."
+      }
+    ],
+    "rationale": "We can claim that adding the qualifying opening line and updating the CTA to 'Learn More' (ad_155) successfully improved the primary cost per completed estimate metric to 3.17 compared to the control's 7.21 (ad_37) in scope_158 (California). This creative edit can be repeated in eligible matching scopes or audiences checking upgrade trade-in estimates. ad_38 is excluded due to eligibility limits (elig=0). No further tests are proposed as none were requested."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_347",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_155",
+        "scope": {
+          "scope_id": "scope_158"
+        },
+        "allocation_usd": 155
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_155",
+        "scope": {
+          "scope_id": "scope_158"
+        },
+        "spend_usd": 475.92,
+        "qualifying_outcomes": 150,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 6.8,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 515
+        }
+      },
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_158"
+        },
+        "spend_usd": 475.92,
+        "qualifying_outcomes": 66,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.21,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 7.02,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 399
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_155",
+        "element": "ad_copy and cta",
+        "proposed_change": "Add the opening qualifier line 'Check whether your Android model qualifies before starting an estimate.' and change CTA to 'Learn More'.",
+        "reference": "ad_155 copy and cta",
+        "reason": "Demonstrated superior performance in scope_158 with a primary metric (cost per completed trade-in estimate) of 3.17 compared to 7.21 for the control (ad_37).",
+        "source_id": "ad_155"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_347",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy. The CTA changed from “Check trade-in value” to “Learn More”"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "total arm spend"
+        ],
+        "finding": "arm_01 (ad_37, delivery_570): $475.92 spent, 66 outcomes ($7.21/outcome), 7.02% (28/399, passed <= 8%); arm_02 (ad_155, delivery_571): $475.92 spent, 150 outcomes ($3.17/outcome), 6.8% (35/515, passed <= 8%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_347",
+        "detail": "Objective cost_per_outcome on first_completed_eligible_trade_in_estimate, budget $155, cutoff 2026-11-07, limit invalid_estimate_rate <= 8%."
+      },
+      {
+        "source_id": "scope_158",
+        "detail": "Eligible scope in California (google_display, Phone owners checking an upgrade trade-in estimate), cap $155."
+      },
+      {
+        "source_id": "scope_159",
+        "detail": "Ineligible scope in New York (google_display, Phone owners checking an upgrade trade-in estimate)."
+      },
+      {
+        "source_id": "ab-test_347",
+        "detail": "Completed A/B comparison reported 2026-10-29."
+      },
+      {
+        "source_id": "delivery_571",
+        "detail": "ad_155 in scope_158: $475.92 spent, 39889 imps, 1506 clicks."
+      },
+      {
+        "source_id": "outcome-report_1198",
+        "detail": "ad_155 in scope_158 qualifying outcomes: 150 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_662",
+        "detail": "ad_155 in scope_158 invalid_estimate_rate: 35/515 (6.8%)."
+      },
+      {
+        "source_id": "delivery_570",
+        "detail": "ad_37 in scope_158: $475.92 spent, 39889 imps, 1257 clicks."
+      },
+      {
+        "source_id": "outcome-report_1196",
+        "detail": "ad_37 in scope_158 qualifying outcomes: 66 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_661",
+        "detail": "ad_37 in scope_158 invalid_estimate_rate: 28/399 (7.02%)."
+      }
+    ],
+    "rationale": "We can claim that adding the qualifying opening line and updating the CTA to 'Learn More' (ad_155) successfully improved the primary cost per completed estimate metric to 3.17 compared to the control's 7.21 (ad_37) in scope_158 (California). This creative edit can be repeated in eligible matching scopes or audiences checking upgrade trade-in estimates. ad_38 is excluded due to eligibility limits (elig=0). No further tests are proposed as none were requested."
+  }
+}

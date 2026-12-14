@@ -1,0 +1,242 @@
+{
+  "case_id": "case_157",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-16",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_157"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_157"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_157",
+        "as_of": "2026-10-16"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_21"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": [
+          [
+            "ad_97",
+            "scope_1141"
+          ]
+        ]
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope_id\": \"scope_1141\",\n      \"reason\": \"Placement approval requires the shipped creative to use first app order browsing wording and visual; ad_97 copy mentions checking available items before placing a first order, meeting the requirement.\"\n    }\n  ],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Highlight first app order browsing wording earlier to test if moving the first-order cue reduces low-intent installs.\",\n      \"reference\": \"Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.\",\n      \"reason\": \"Testing whether emphasizing the first-order cue earlier impacts low-intent installs under the $130 budget cap.\",\n      \"source_id\": \"ad_97\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Keep baseline copy on ad_97 focusing on early-access drops.\",\n        \"Arm B: Move the first app order browsing wording upfront.\"\n      ],\n      \"varied\": [\n        \"Position of first app order browsing cue\"\n      ],\n      \"held_fixed\": [\n        \"Media asset media/puma/app-early-access-1829335934289583.jpg\",\n        \"Targeting scope_1141\",\n        \"Budget allocation USD 130\"\n      ],\n      \"decision_rule\": \"Switch if Arm B yields a lower cost per fulfilled first app order while maintaining a seven-day uninstall rate <= 10.0%.\",\n      \"test_arm_cost_usd\": 6",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope_id": "scope_1141",
+        "reason": "Placement approval requires the shipped creative to use first app order browsing wording and visual; ad_97 copy mentions checking available items before placing a first order, meeting the requirement."
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "element": "copy",
+        "proposed_change": "Highlight first app order browsing wording earlier to test if moving the first-order cue reduces low-intent installs.",
+        "reference": "Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.",
+        "reason": "Testing whether emphasizing the first-order cue earlier impacts low-intent installs under the $130 budget cap.",
+        "source_id": "ad_97"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Keep baseline copy on ad_97 focusing on early-access drops.",
+          "Arm B: Move the first app order browsing wording upfront."
+        ],
+        "varied": [
+          "Position of first app order browsing cue"
+        ],
+        "held_fixed": [
+          "Media asset media/puma/app-early-access-1829335934289583.jpg",
+          "Targeting scope_1141",
+          "Budget allocation USD 130"
+        ],
+        "decision_rule": "Switch if Arm B yields a lower cost per fulfilled first app order while maintaining a seven-day uninstall rate <= 10.0%.",
+        "test_arm_cost_usd": 65.0,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": 4,
+        "test_reporting_days": 1,
+        "test_result_deadline": "2026-10-20"
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_97",
+        "detail": "Eligible ad in scope_1141 meeting the secondary uninstall rule of 7.41%."
+      }
+    ],
+    "rationale": "Fund existing ad_97 under scope_1141 up to its $130 cap as it meets all placement and safety requirements (secondary 7.41% <= 10.0%). Ad_98 and ad_99 are excluded or ineligible based on scope constraints. A proposed test evaluates whether moving the first-order cue earlier reduces low-intent installs within the 2026-10-20 deadline."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_157",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_1141"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1141"
+        },
+        "spend_usd": 513.18,
+        "qualifying_outcomes": 114,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 324
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_1141"
+        },
+        "spend_usd": 513.18,
+        "qualifying_outcomes": 114,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.02,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 342
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "element": "copy",
+        "proposed_change": "Highlight first app order browsing wording earlier to test if moving the first-order cue reduces low-intent installs.",
+        "reference": "Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.",
+        "reason": "Testing whether emphasizing the first-order cue earlier impacts low-intent installs under the $130 budget cap.",
+        "source_id": "ad_97"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Keep baseline copy on ad_97 focusing on early-access drops.",
+          "Arm B: Move the first app order browsing wording upfront."
+        ],
+        "varied": [
+          "Position of first app order browsing cue"
+        ],
+        "held_fixed": [
+          "Media asset media/puma/app-early-access-1829335934289583.jpg",
+          "Targeting scope_1141",
+          "Budget allocation USD 130"
+        ],
+        "decision_rule": "Switch if Arm B yields a lower cost per fulfilled first app order while maintaining a seven-day uninstall rate <= 10.0%.",
+        "estimated_cost_usd": 130,
+        "available_for_test_usd": 0,
+        "fits_budget": false,
+        "fits_deadline": false
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_157",
+        "detail": "Objective cost_per_outcome on fulfilled_first_app_order_from_new_install, budget $130, cutoff 2026-10-16, limit seven_day_uninstall_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1141",
+        "detail": "Eligible scope in Colorado (instagram_feed, First-time PUMA app shoppers comparing items in the drop), cap $130."
+      },
+      {
+        "source_id": "scope_1142",
+        "detail": "Ineligible scope in Texas (instagram_feed, First-time PUMA app shoppers comparing items in the drop)."
+      },
+      {
+        "source_id": "delivery_2044",
+        "detail": "ad_97 in scope_1141: $513.18 spent, 38582 imps, 963 clicks."
+      },
+      {
+        "source_id": "outcome-report_4295",
+        "detail": "ad_97 in scope_1141 qualifying outcomes: 114 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2101",
+        "detail": "ad_97 in scope_1141 seven_day_uninstall_rate: 24/324 (7.41%)."
+      },
+      {
+        "source_id": "delivery_2045",
+        "detail": "ad_98 in scope_1141: $513.18 spent, 28736 imps, 822 clicks."
+      },
+      {
+        "source_id": "outcome-report_4297",
+        "detail": "ad_98 in scope_1141 qualifying outcomes: 114 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2102",
+        "detail": "ad_98 in scope_1141 seven_day_uninstall_rate: 24/342 (7.02%)."
+      },
+      {
+        "source_id": "ad_97",
+        "detail": "Eligible ad in scope_1141 meeting the secondary uninstall rule of 7.41%."
+      }
+    ],
+    "rationale": "Fund existing ad_97 under scope_1141 up to its $130 cap as it meets all placement and safety requirements (secondary 7.41% <= 10.0%). Ad_98 and ad_99 are excluded or ineligible based on scope constraints. A proposed test evaluates whether moving the first-order cue earlier reduces low-intent installs within the 2026-10-20 deadline."
+  }
+}

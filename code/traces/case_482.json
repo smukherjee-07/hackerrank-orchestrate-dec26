@@ -1,0 +1,243 @@
+{
+  "case_id": "case_482",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-22",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_482"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_482"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_482",
+        "as_of": "2026-07-22"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_22"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"element\": \"visual\",\n      \"proposed_change\": \"Update creative asset from media/chagee/tiramisu-teas-1-1714832280077078-01.jpg to match the higher-performing variant style or test a revised hook.\",\n      \"reference\": \"image detail media/chagee/tiramisu-teas-1-1714832280077078-01.jpg\",\n      \"reason\": \"ad_102 has a settled count of zero fulfilled paid featured-drink orders despite $454.72 in spend.\",\n      \"source_id\": \"ad_102\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: ad_102 current creative asset\",\n        \"Arm B: ad_102 revised creative asset\"\n      ],\n      \"varied\": [\n        \"creative media\"\n      ],\n      \"held_fixed\": [\n        \"ad copy\",\n        \"audience\",\n        \"placement\"\n      ],\n      \"decision_rule\": \"Switch if Arm B achieves a lower cost per fulfilled featured-drink order than Arm A.\",\n      \"test_arm_cost_usd\": 67.0,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": 3,\n      \"test_reporting_days\": 1,\n      \"test_result_deadline\": \"2026-07-24\"\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_101\",\n      \"detail\": \"spend=$540.0, clicks=655, ctr=1.5%, out=48, pri=11.25\"\n    },\n    {\n      \"source_id\": \"ad_102\",\n      \"detail\": \"spend=$454.72, clicks=616, ctr=2.13%, out=0\"\n    }\n  ],\n  \"rationale\": \"Fund baseline allocation of USD 67 for ad_101 on scope_574, which gener",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "element": "visual",
+        "proposed_change": "Update creative asset from media/chagee/tiramisu-teas-1-1714832280077078-01.jpg to match the higher-performing variant style or test a revised hook.",
+        "reference": "image detail media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+        "reason": "ad_102 has a settled count of zero fulfilled paid featured-drink orders despite $454.72 in spend.",
+        "source_id": "ad_102"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: ad_102 current creative asset",
+          "Arm B: ad_102 revised creative asset"
+        ],
+        "varied": [
+          "creative media"
+        ],
+        "held_fixed": [
+          "ad copy",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per fulfilled featured-drink order than Arm A.",
+        "test_arm_cost_usd": 67.0,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": 3,
+        "test_reporting_days": 1,
+        "test_result_deadline": "2026-07-24"
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_101",
+        "detail": "spend=$540.0, clicks=655, ctr=1.5%, out=48, pri=11.25"
+      },
+      {
+        "source_id": "ad_102",
+        "detail": "spend=$454.72, clicks=616, ctr=2.13%, out=0"
+      }
+    ],
+    "rationale": "Fund baseline allocation of USD 67 for ad_101 on scope_574, which generated 48 fulfilled orders at a confirmed primary metric of 11.25. Exclude ad_102 from immediate funding because its current cohort has a settled count of zero outcomes despite $454.72 in spend. Propose a follow-up creative test for ad_102 with a test arm cost of USD 67.0 per arm to evaluate a revised creative asset."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_482",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_574"
+        },
+        "allocation_usd": 67
+      }
+    ],
+    "unallocated_budget_usd": 68,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_574"
+        },
+        "spend_usd": 540.0,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.25,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 303
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_574"
+        },
+        "spend_usd": 454.72,
+        "qualifying_outcomes": 0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 324
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "element": "visual",
+        "proposed_change": "Update creative asset from media/chagee/tiramisu-teas-1-1714832280077078-01.jpg to match the higher-performing variant style or test a revised hook.",
+        "reference": "image detail media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+        "reason": "ad_102 has a settled count of zero fulfilled paid featured-drink orders despite $454.72 in spend.",
+        "source_id": "ad_102"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_102 current creative asset",
+          "Arm B: ad_102 revised creative asset"
+        ],
+        "varied": [
+          "creative media"
+        ],
+        "held_fixed": [
+          "ad copy",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per fulfilled featured-drink order than Arm A.",
+        "estimated_cost_usd": 134,
+        "available_for_test_usd": 68,
+        "fits_budget": false,
+        "fits_deadline": false
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_482",
+        "detail": "Objective cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order, budget $135, cutoff 2026-07-22, limit paid_pickup_cancellation_rate <= 8%."
+      },
+      {
+        "source_id": "scope_574",
+        "detail": "Eligible scope in Los Angeles (google_display, Nearby tea shoppers who checked the pickup menu), cap $135."
+      },
+      {
+        "source_id": "scope_575",
+        "detail": "Ineligible scope in Orange County (google_display, Nearby tea shoppers who checked the pickup menu)."
+      },
+      {
+        "source_id": "ad-limit_113",
+        "detail": "Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "delivery_1188",
+        "detail": "ad_101 in scope_574: $540.0 spent, 43700 imps, 655 clicks."
+      },
+      {
+        "source_id": "outcome-report_2482",
+        "detail": "ad_101 in scope_574 qualifying outcomes: 48 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1257",
+        "detail": "ad_101 in scope_574 paid_pickup_cancellation_rate: 18/303 (5.94%)."
+      },
+      {
+        "source_id": "delivery_1187",
+        "detail": "ad_102 in scope_574: $454.72 spent, 28926 imps, 616 clicks."
+      },
+      {
+        "source_id": "outcome-report_2484",
+        "detail": "ad_102 in scope_574 qualifying outcomes: 0 (unavailable)."
+      },
+      {
+        "source_id": "secondary-report_1256",
+        "detail": "ad_102 in scope_574 paid_pickup_cancellation_rate: 18/324 (5.56%)."
+      },
+      {
+        "source_id": "ad_101",
+        "detail": "spend=$540.0, clicks=655, ctr=1.5%, out=48, pri=11.25"
+      },
+      {
+        "source_id": "ad_102",
+        "detail": "spend=$454.72, clicks=616, ctr=2.13%, out=0"
+      }
+    ],
+    "rationale": "Fund baseline allocation of USD 67 for ad_101 on scope_574, which generated 48 fulfilled orders at a confirmed primary metric of 11.25. Exclude ad_102 from immediate funding because its current cohort has a settled count of zero outcomes despite $454.72 in spend. Propose a follow-up creative test for ad_102 with a test arm cost of USD 67.0 per arm to evaluate a revised creative asset."
+  }
+}

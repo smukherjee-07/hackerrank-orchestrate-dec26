@@ -1,0 +1,239 @@
+{
+  "case_id": "case_485",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-23",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_485"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_485"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_485",
+        "as_of": "2026-08-23"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_10"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_46\",\n      \"element\": \"CTA\",\n      \"proposed_change\": \"Change 'Learn more' to 'Download'\",\n      \"reference\": \"ad_47 uses 'Download' and achieves higher conversion volume (80 vs 64) and better CTR (2.55% vs 1.36%)\",\n      \"reason\": \"The 'Download' CTA in ad_47 aligns better with the campaign objective of guide downloads, contributing to higher conversion efficiency.\",\n      \"source_id\": \"ad_47\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: ad_46 with 'Download' CTA\",\n        \"Arm B: ad_47 (Control)\"\n      ],\n      \"varied\": [\n        \"CTA button text\"\n      ],\n      \"held_fixed\": [\n        \"Audience (Data center architects)\",\n        \"Placement (Facebook Feed)\",\n        \"Region (Northeast)\"\n      ],\n      \"decision_rule\": \"Switch to the variant with the lower cost per unique confirmed AI factory guide download if statistical significance is reached.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_46\",\n      \"detail\": \"Current performance in scope_1315 shows 4.8 cost per outcome with 80 outcomes.\"\n    },\n    {\n      \"source_id\": \"ad_47\",\n      \"detail\": \"Current performance in scope_1315 shows 6.0 cost per outcome with 64 outcomes.\"\n    }\n  ",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "element": "CTA",
+        "proposed_change": "Change 'Learn more' to 'Download'",
+        "reference": "ad_47 uses 'Download' and achieves higher conversion volume (80 vs 64) and better CTR (2.55% vs 1.36%)",
+        "reason": "The 'Download' CTA in ad_47 aligns better with the campaign objective of guide downloads, contributing to higher conversion efficiency.",
+        "source_id": "ad_47"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: ad_46 with 'Download' CTA",
+          "Arm B: ad_47 (Control)"
+        ],
+        "varied": [
+          "CTA button text"
+        ],
+        "held_fixed": [
+          "Audience (Data center architects)",
+          "Placement (Facebook Feed)",
+          "Region (Northeast)"
+        ],
+        "decision_rule": "Switch to the variant with the lower cost per unique confirmed AI factory guide download if statistical significance is reached.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_46",
+        "detail": "Current performance in scope_1315 shows 4.8 cost per outcome with 80 outcomes."
+      },
+      {
+        "source_id": "ad_47",
+        "detail": "Current performance in scope_1315 shows 6.0 cost per outcome with 64 outcomes."
+      }
+    ],
+    "rationale": "Ad 46 is the more efficient performer in scope_1315 with a cost per outcome of 4.8 compared to ad 47's 6.0, despite ad 47 having a higher CTR. We should prioritize funding ad 46 within scope_1315 to maximize guide downloads. Ad 47's higher CTR suggests its creative hook is strong, but ad 46's lower cost per outcome makes it the primary driver for the current objective."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_485",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1315"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1315"
+        },
+        "spend_usd": 383.76,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.8,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 4.08,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 6,
+          "denominator": 147
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_1315"
+        },
+        "spend_usd": 383.76,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 6.12,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 196
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "element": "CTA",
+        "proposed_change": "Change 'Learn more' to 'Download'",
+        "reference": "ad_47 uses 'Download' and achieves higher conversion volume (80 vs 64) and better CTR (2.55% vs 1.36%)",
+        "reason": "The 'Download' CTA in ad_47 aligns better with the campaign objective of guide downloads, contributing to higher conversion efficiency.",
+        "source_id": "ad_47"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_46 with 'Download' CTA",
+          "Arm B: ad_47 (Control)"
+        ],
+        "varied": [
+          "CTA button text"
+        ],
+        "held_fixed": [
+          "Audience (Data center architects)",
+          "Placement (Facebook Feed)",
+          "Region (Northeast)"
+        ],
+        "decision_rule": "Switch to the variant with the lower cost per unique confirmed AI factory guide download if statistical significance is reached."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_485",
+        "detail": "Objective cost_per_outcome on unique_confirmed_ai_factory_guide_download, budget $120, cutoff 2026-08-23, limit failed_guide_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1314",
+        "detail": "Ineligible scope in Northeast (facebook_feed, Data center architects sizing DGX capacity)."
+      },
+      {
+        "source_id": "scope_1315",
+        "detail": "Eligible scope in Northeast (facebook_feed, Data center architects sizing DGX capacity), cap $120."
+      },
+      {
+        "source_id": "scope_1316",
+        "detail": "Ineligible scope in West Coast (facebook_feed, Data center architects sizing DGX capacity)."
+      },
+      {
+        "source_id": "delivery_2283",
+        "detail": "ad_46 in scope_1315: $383.76 spent, 32568 imps, 444 clicks."
+      },
+      {
+        "source_id": "outcome-report_4795",
+        "detail": "ad_46 in scope_1315 qualifying outcomes: 80 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2305",
+        "detail": "ad_46 in scope_1315 failed_guide_delivery_rate: 6/147 (4.08%)."
+      },
+      {
+        "source_id": "delivery_2284",
+        "detail": "ad_47 in scope_1315: $383.76 spent, 31386 imps, 800 clicks."
+      },
+      {
+        "source_id": "outcome-report_4797",
+        "detail": "ad_47 in scope_1315 qualifying outcomes: 64 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2306",
+        "detail": "ad_47 in scope_1315 failed_guide_delivery_rate: 12/196 (6.12%)."
+      },
+      {
+        "source_id": "ad_46",
+        "detail": "Current performance in scope_1315 shows 4.8 cost per outcome with 80 outcomes."
+      },
+      {
+        "source_id": "ad_47",
+        "detail": "Current performance in scope_1315 shows 6.0 cost per outcome with 64 outcomes."
+      }
+    ],
+    "rationale": "Ad 46 is the more efficient performer in scope_1315 with a cost per outcome of 4.8 compared to ad 47's 6.0, despite ad 47 having a higher CTR. We should prioritize funding ad 46 within scope_1315 to maximize guide downloads. Ad 47's higher CTR suggests its creative hook is strong, but ad 46's lower cost per outcome makes it the primary driver for the current objective."
+  }
+}

@@ -1,0 +1,275 @@
+{
+  "case_id": "case_80",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-24",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_80"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_80"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_80",
+        "as_of": "2026-10-24"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_23"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Ad Copy Opening Line\",\n      \"proposed_change\": \"Prepend 'Open the assigned Payment Link in test mode before starting checkout.' to existing ad copy.\",\n      \"reference\": \"ad_178 copy\",\n      \"reason\": \"This specific addition reduced the cost per completed test checkout by 50% (from 8.81 to 4.40) compared to the control (ad_107).\",\n      \"source_id\": \"ad_178\"\n    },\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"CTA\",\n      \"proposed_change\": \"Change CTA from 'Sign Up' to 'Learn More'.\",\n      \"reference\": \"ad_178 CTA\",\n      \"reason\": \"This change was part of the winning treatment (ad_178) which doubled the conversion rate of test checkouts.\",\n      \"source_id\": \"ad_178\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Existing control copy (ad_107 style)\",\n        \"Arm B: Winning copy with 'Open the assigned Payment Link in test mode before starting checkout.' and 'Learn More' CTA (ad_178 style)\"\n      ],\n      \"varied\": [\n        \"Opening line\",\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"Media asset\",\n        \"Audience\",\n        \"Placement\"\n      ],\n      \"decision_rule\": \"Switch if Arm B maintains a statistically significant lower cost per completed test checkout.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Ad Copy Opening Line",
+        "proposed_change": "Prepend 'Open the assigned Payment Link in test mode before starting checkout.' to existing ad copy.",
+        "reference": "ad_178 copy",
+        "reason": "This specific addition reduced the cost per completed test checkout by 50% (from 8.81 to 4.40) compared to the control (ad_107).",
+        "source_id": "ad_178"
+      },
+      {
+        "ad_variant_id": null,
+        "element": "CTA",
+        "proposed_change": "Change CTA from 'Sign Up' to 'Learn More'.",
+        "reference": "ad_178 CTA",
+        "reason": "This change was part of the winning treatment (ad_178) which doubled the conversion rate of test checkouts.",
+        "source_id": "ad_178"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Existing control copy (ad_107 style)",
+          "Arm B: Winning copy with 'Open the assigned Payment Link in test mode before starting checkout.' and 'Learn More' CTA (ad_178 style)"
+        ],
+        "varied": [
+          "Opening line",
+          "CTA"
+        ],
+        "held_fixed": [
+          "Media asset",
+          "Audience",
+          "Placement"
+        ],
+        "decision_rule": "Switch if Arm B maintains a statistically significant lower cost per completed test checkout.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_178",
+        "detail": "Achieved a primary metric of 4.40 cost per outcome, significantly outperforming ad_107 (8.81)."
+      },
+      {
+        "source_id": "delivery_667",
+        "detail": "Confirmed secondary metric of 0.95% misrouting rate, meeting the <2.0% requirement."
+      }
+    ],
+    "rationale": "The creative edit in ad_178—specifically adding the instruction to open the link in test mode and changing the CTA to 'Learn More'—successfully halved the cost per completed test checkout from 8.81 to 4.40. This treatment is eligible for scaling as it meets the secondary misrouting rule (0.95%). We recommend applying these specific copy and CTA changes to all future creative iterations targeting this audience."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_80",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_178",
+        "scope": {
+          "scope_id": "scope_221"
+        },
+        "allocation_usd": 140
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_221"
+        },
+        "spend_usd": 369.9,
+        "qualifying_outcomes": 42,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.81,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.99,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2,
+          "meets_limit": true,
+          "numerator": 3,
+          "denominator": 303
+        }
+      },
+      {
+        "ad_variant_id": "ad_178",
+        "scope": {
+          "scope_id": "scope_221"
+        },
+        "spend_usd": 369.9,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.95,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2,
+          "meets_limit": true,
+          "numerator": 3,
+          "denominator": 315
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Ad Copy Opening Line",
+        "proposed_change": "Prepend 'Open the assigned Payment Link in test mode before starting checkout.' to existing ad copy.",
+        "reference": "ad_178 copy",
+        "reason": "This specific addition reduced the cost per completed test checkout by 50% (from 8.81 to 4.40) compared to the control (ad_107).",
+        "source_id": "ad_178"
+      },
+      {
+        "ad_variant_id": null,
+        "element": "CTA",
+        "proposed_change": "Change CTA from 'Sign Up' to 'Learn More'.",
+        "reference": "ad_178 CTA",
+        "reason": "This change was part of the winning treatment (ad_178) which doubled the conversion rate of test checkouts.",
+        "source_id": "ad_178"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_80",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy. The CTA changed from “Sign Up” to “Learn More”"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "total arm spend"
+        ],
+        "finding": "arm_01 (ad_107, delivery_666): $369.9 spent, 42 outcomes ($8.81/outcome), 0.99% (3/303, passed <= 2%); arm_02 (ad_178, delivery_667): $369.9 spent, 84 outcomes ($4.4/outcome), 0.95% (3/315, passed <= 2%)."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Existing control copy (ad_107 style)",
+          "Arm B: Winning copy with 'Open the assigned Payment Link in test mode before starting checkout.' and 'Learn More' CTA (ad_178 style)"
+        ],
+        "varied": [
+          "Opening line",
+          "CTA"
+        ],
+        "held_fixed": [
+          "Media asset",
+          "Audience",
+          "Placement"
+        ],
+        "decision_rule": "Switch if Arm B maintains a statistically significant lower cost per completed test checkout."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_80",
+        "detail": "Objective cost_per_outcome on first_completed_assigned_test_mode_checkout, budget $140, cutoff 2026-10-24, limit live_mode_misrouting_rate <= 2%."
+      },
+      {
+        "source_id": "scope_221",
+        "detail": "Eligible scope in US Eastern (linkedin_feed, Small merchants working through their assigned Payment Link exercise), cap $140."
+      },
+      {
+        "source_id": "scope_222",
+        "detail": "Ineligible scope in US Pacific (linkedin_feed, Small merchants working through their assigned Payment Link exercise)."
+      },
+      {
+        "source_id": "ab-test_80",
+        "detail": "Completed A/B comparison reported 2026-01-03."
+      },
+      {
+        "source_id": "delivery_666",
+        "detail": "ad_107 in scope_221: $369.9 spent, 20005 imps, 740 clicks."
+      },
+      {
+        "source_id": "outcome-report_1388",
+        "detail": "ad_107 in scope_221 qualifying outcomes: 42 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_761",
+        "detail": "ad_107 in scope_221 live_mode_misrouting_rate: 3/303 (0.99%)."
+      },
+      {
+        "source_id": "delivery_667",
+        "detail": "ad_178 in scope_221: $369.9 spent, 20005 imps, 864 clicks."
+      },
+      {
+        "source_id": "outcome-report_1390",
+        "detail": "ad_178 in scope_221 qualifying outcomes: 84 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_762",
+        "detail": "ad_178 in scope_221 live_mode_misrouting_rate: 3/315 (0.95%)."
+      },
+      {
+        "source_id": "ad_178",
+        "detail": "Achieved a primary metric of 4.40 cost per outcome, significantly outperforming ad_107 (8.81)."
+      }
+    ],
+    "rationale": "The creative edit in ad_178—specifically adding the instruction to open the link in test mode and changing the CTA to 'Learn More'—successfully halved the cost per completed test checkout from 8.81 to 4.40. This treatment is eligible for scaling as it meets the secondary misrouting rule (0.95%). We recommend applying these specific copy and CTA changes to all future creative iterations targeting this audience."
+  }
+}

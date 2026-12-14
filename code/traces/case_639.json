@@ -1,0 +1,209 @@
+{
+  "case_id": "case_639",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-22",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_639"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_639"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_639",
+        "as_of": "2026-05-22"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_16"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"delivery_2473\", \"detail\": \"Delivered ad_188 in scope_1455 meeting criteria.\"}\n  ],\n  \"rationale\": \"Ad 188 in scope_1455 is fully funded with $150.00, achieving 27 outcomes at a primary cost of $4.28. Ad 71 uses English copy violating the Marathi preference and is excluded from the Nashik rollout. Ad 72 targets Parbhani and is ineligible for the Nashik campaign.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_2473",
+        "detail": "Delivered ad_188 in scope_1455 meeting criteria."
+      }
+    ],
+    "rationale": "Ad 188 in scope_1455 is fully funded with $150.00, achieving 27 outcomes at a primary cost of $4.28. Ad 71 uses English copy violating the Marathi preference and is excluded from the Nashik rollout. Ad 72 targets Parbhani and is ineligible for the Nashik campaign."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_639",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_188",
+        "scope": {
+          "scope_id": "scope_1455"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_188",
+        "scope": {
+          "scope_id": "scope_1455"
+        },
+        "spend_usd": 115.62,
+        "qualifying_outcomes": 27,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 107
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1455"
+        },
+        "spend_usd": 115.62,
+        "qualifying_outcomes": 16,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 9.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 10,
+          "denominator": 109
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_639",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Primary ad copy language from English to Marathi. The caption opens with “In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.” The button reads “Learn more”"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "destination",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "arm_01 (ad_71, delivery_2472): $115.62 spent, 16 outcomes ($7.23/outcome), 9.17% (10/109, passed <= 10%); arm_02 (ad_188, delivery_2473,delivery_2475): $115.62 spent, 27 outcomes ($4.28/outcome), 8.41% (9/107, passed <= 10%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_639",
+        "detail": "Objective cost_per_outcome on verified_eligible_in_store_purchase, budget $150, cutoff 2026-05-22, limit invalid_campaign_code_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1455",
+        "detail": "Eligible scope in Nashik (facebook_feed, shoppers near participating parlours. Preferred language: Marathi), cap $150."
+      },
+      {
+        "source_id": "scope_1456",
+        "detail": "Ineligible scope in Parbhani (facebook_feed, shoppers near participating parlours)."
+      },
+      {
+        "source_id": "scope_1457",
+        "detail": "Ineligible scope in Nashik (facebook_feed, Open prospecting outside the assigned eligibility cohort. Preferred language: Marathi)."
+      },
+      {
+        "source_id": "ab-test_639",
+        "detail": "Completed A/B comparison reported 2026-05-20."
+      },
+      {
+        "source_id": "delivery_2473",
+        "detail": "ad_188 in scope_1455: $115.62 spent, 14790 imps, 895 clicks."
+      },
+      {
+        "source_id": "delivery_2475",
+        "detail": "ad_188 in scope_1455: $115.62 spent, 14790 imps, 895 clicks."
+      },
+      {
+        "source_id": "outcome-report_5182",
+        "detail": "ad_188 in scope_1455 qualifying outcomes: 27 (confirmed)."
+      },
+      {
+        "source_id": "outcome-report_5186",
+        "detail": "ad_188 in scope_1455 qualifying outcomes: 27 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2484",
+        "detail": "ad_188 in scope_1455 invalid_campaign_code_rate: 9/107 (8.41%)."
+      },
+      {
+        "source_id": "secondary-report_2486",
+        "detail": "ad_188 in scope_1455 invalid_campaign_code_rate: 9/107 (8.41%)."
+      },
+      {
+        "source_id": "delivery_2472",
+        "detail": "ad_71 in scope_1455: $115.62 spent, 14790 imps, 689 clicks."
+      },
+      {
+        "source_id": "outcome-report_5180",
+        "detail": "ad_71 in scope_1455 qualifying outcomes: 16 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2483",
+        "detail": "ad_71 in scope_1455 invalid_campaign_code_rate: 10/109 (9.17%)."
+      }
+    ],
+    "rationale": "Ad 188 in scope_1455 is fully funded with $150.00, achieving 27 outcomes at a primary cost of $4.28. Ad 71 uses English copy violating the Marathi preference and is excluded from the Nashik rollout. Ad 72 targets Parbhani and is ineligible for the Nashik campaign."
+  }
+}

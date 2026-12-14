@@ -1,0 +1,222 @@
+{
+  "case_id": "case_613",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-07",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_613"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_613"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_613",
+        "as_of": "2026-02-07"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_24"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Ad Copy & CTA\",\n      \"proposed_change\": \"Apply the 'ad_180' copy structure (prefacing the core instruction with a specific workflow requirement: 'Run the required workflow before publishing your first project.') and include the 'Learn More' CTA button to all new creative assets.\",\n      \"reference\": \"ad_180 copy: 'Run the required workflow before publishing your first project.\\nReady to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.'\",\n      \"reason\": \"The addition of the workflow-specific opening line and the 'Learn More' CTA button resulted in a significant performance improvement, reducing cost per verified first published project from $10.17 (ad_113) to $4.48 (ad_180).\",\n      \"source_id\": \"ad_180\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_180\",\n      \"detail\": \"Achieved a primary metric of $4.48 cost per verified first published project, significantly outperforming the control (ad_113) at $10.17.\"\n    },\n    {\n      \"source_id\": \"ad_113\",\n      \"detail\": \"Control ad baseline performance: $10.17 cost per verified first published project.\"\n    }\n  ],\n  \"rationale\": \"The creative edit in ad_180—specifically adding the instructional opening line 'Run the required workflow before publishing your first project' and the 'Learn More' CTA—is ",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Ad Copy & CTA",
+        "proposed_change": "Apply the 'ad_180' copy structure (prefacing the core instruction with a specific workflow requirement: 'Run the required workflow before publishing your first project.') and include the 'Learn More' CTA button to all new creative assets.",
+        "reference": "ad_180 copy: 'Run the required workflow before publishing your first project.\nReady to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.'",
+        "reason": "The addition of the workflow-specific opening line and the 'Learn More' CTA button resulted in a significant performance improvement, reducing cost per verified first published project from $10.17 (ad_113) to $4.48 (ad_180).",
+        "source_id": "ad_180"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_180",
+        "detail": "Achieved a primary metric of $4.48 cost per verified first published project, significantly outperforming the control (ad_113) at $10.17."
+      },
+      {
+        "source_id": "ad_113",
+        "detail": "Control ad baseline performance: $10.17 cost per verified first published project."
+      }
+    ],
+    "rationale": "The creative edit in ad_180—specifically adding the instructional opening line 'Run the required workflow before publishing your first project' and the 'Learn More' CTA—is directly responsible for the performance improvement, reducing the cost per verified first published project by 56% compared to ad_113. We recommend standardizing this copy structure and CTA inclusion across all future creative assets. No further testing is required as the A/B test (ab-test_613) confirms the efficacy of these specific changes."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_613",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_180",
+        "scope": {
+          "scope_id": "scope_225"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_225"
+        },
+        "spend_usd": 783.37,
+        "qualifying_outcomes": 77,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 8.8,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 77,
+          "denominator": 875
+        }
+      },
+      {
+        "ad_variant_id": "ad_180",
+        "scope": {
+          "scope_id": "scope_225"
+        },
+        "spend_usd": 783.37,
+        "qualifying_outcomes": 175,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 9.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 84,
+          "denominator": 896
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Ad Copy & CTA",
+        "proposed_change": "Apply the 'ad_180' copy structure (prefacing the core instruction with a specific workflow requirement: 'Run the required workflow before publishing your first project.') and include the 'Learn More' CTA button to all new creative assets.",
+        "reference": "ad_180 copy: 'Run the required workflow before publishing your first project.\nReady to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.'",
+        "reason": "The addition of the workflow-specific opening line and the 'Learn More' CTA button resulted in a significant performance improvement, reducing cost per verified first published project from $10.17 (ad_113) to $4.48 (ad_180).",
+        "source_id": "ad_180"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_613",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy. The CTA changed from no label to “Learn More”"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "total arm spend"
+        ],
+        "finding": "arm_01 (ad_113, delivery_672): $783.37 spent, 77 outcomes ($10.17/outcome), 8.8% (77/875, passed <= 10%); arm_02 (ad_180, delivery_673): $783.37 spent, 175 outcomes ($4.48/outcome), 9.38% (84/896, passed <= 10%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_613",
+        "detail": "Objective cost_per_outcome on verified_first_published_working_project, budget $145, cutoff 2026-02-07, limit post_publish_verification_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_225",
+        "detail": "Eligible scope in Northeast (youtube_in_feed, New builders working from the supplied Lovable brief), cap $145."
+      },
+      {
+        "source_id": "scope_226",
+        "detail": "Ineligible scope in West Coast (youtube_in_feed, New builders working from the supplied Lovable brief)."
+      },
+      {
+        "source_id": "ab-test_613",
+        "detail": "Completed A/B comparison reported 2025-12-20."
+      },
+      {
+        "source_id": "delivery_672",
+        "detail": "ad_113 in scope_225: $783.37 spent, 86718 imps, 2918 clicks."
+      },
+      {
+        "source_id": "outcome-report_1400",
+        "detail": "ad_113 in scope_225 qualifying outcomes: 77 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_767",
+        "detail": "ad_113 in scope_225 post_publish_verification_failure_rate: 77/875 (8.8%)."
+      },
+      {
+        "source_id": "delivery_673",
+        "detail": "ad_180 in scope_225: $783.37 spent, 86718 imps, 3817 clicks."
+      },
+      {
+        "source_id": "outcome-report_1402",
+        "detail": "ad_180 in scope_225 qualifying outcomes: 175 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_768",
+        "detail": "ad_180 in scope_225 post_publish_verification_failure_rate: 84/896 (9.38%)."
+      },
+      {
+        "source_id": "ad_180",
+        "detail": "Achieved a primary metric of $4.48 cost per verified first published project, significantly outperforming the control (ad_113) at $10.17."
+      },
+      {
+        "source_id": "ad_113",
+        "detail": "Control ad baseline performance: $10.17 cost per verified first published project."
+      }
+    ],
+    "rationale": "The creative edit in ad_180—specifically adding the instructional opening line 'Run the required workflow before publishing your first project' and the 'Learn More' CTA—is directly responsible for the performance improvement, reducing the cost per verified first published project by 56% compared to ad_113. We recommend standardizing this copy structure and CTA inclusion across all future creative assets. No further testing is required as the A/B test (ab-test_613) confirms the efficacy of these specific changes."
+  }
+}

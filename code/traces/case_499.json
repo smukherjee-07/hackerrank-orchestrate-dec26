@@ -1,0 +1,177 @@
+{
+  "case_id": "case_499",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-25",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_499"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_499"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_499",
+        "as_of": "2026-03-25"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_09"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_41\",\n      \"detail\": \"Baseline allocation of $160.0 on scope_970 with effective cap of $160.0.\"\n    }\n  ],\n  \"rationale\": \"Fund $160.0 to ad_41 on scope_970, which matches the exact remaining budget and hits the effective spend cap of $160.0 with confirmed secondary rule compliance (7.94% return rate <= 10.0%). Ad_42 on scope_971 has an effective cap of $80.0, but current baseline allocations fully utilize the $160.0 campaign budget on scope_970. No additional spend can be utilized before the operating cutoff.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_41",
+        "detail": "Baseline allocation of $160.0 on scope_970 with effective cap of $160.0."
+      }
+    ],
+    "rationale": "Fund $160.0 to ad_41 on scope_970, which matches the exact remaining budget and hits the effective spend cap of $160.0 with confirmed secondary rule compliance (7.94% return rate <= 10.0%). Ad_42 on scope_971 has an effective cap of $80.0, but current baseline allocations fully utilize the $160.0 campaign budget on scope_970. No additional spend can be utilized before the operating cutoff."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_499",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_970"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_970"
+        },
+        "spend_usd": 1212.64,
+        "qualifying_outcomes": 273,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.44,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 65,
+          "denominator": 819
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_971"
+        },
+        "spend_usd": 1212.64,
+        "qualifying_outcomes": 195,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.22,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 4.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 26,
+          "denominator": 533
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_499",
+        "detail": "Objective cost_per_outcome on retained_eligible_fold8_switcher_order, budget $160, cutoff 2026-03-25, limit eligible_fold8_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_970",
+        "detail": "Eligible scope in California (instagram_feed, Phone switchers checking whether their chats and photos will transfer), cap $160."
+      },
+      {
+        "source_id": "scope_971",
+        "detail": "Eligible scope in Texas (instagram_feed, Phone switchers checking whether their chats and photos will transfer)."
+      },
+      {
+        "source_id": "ad-limit_393",
+        "detail": "Updated operations approval for inventory for eligible Fold8 switchers. Availability is local and cannot be transferred."
+      },
+      {
+        "source_id": "delivery_1792",
+        "detail": "ad_41 in scope_970: $1212.64 spent, 58708 imps, 2717 clicks."
+      },
+      {
+        "source_id": "outcome-report_3765",
+        "detail": "ad_41 in scope_970 qualifying outcomes: 273 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1861",
+        "detail": "ad_41 in scope_970 eligible_fold8_return_rate: 65/819 (7.94%)."
+      },
+      {
+        "source_id": "ad-limit_395",
+        "detail": "Approved local backup capacity."
+      },
+      {
+        "source_id": "delivery_1793",
+        "detail": "ad_42 in scope_971: $1212.64 spent, 79549 imps, 2346 clicks."
+      },
+      {
+        "source_id": "outcome-report_3767",
+        "detail": "ad_42 in scope_971 qualifying outcomes: 195 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1862",
+        "detail": "ad_42 in scope_971 eligible_fold8_return_rate: 26/533 (4.88%)."
+      },
+      {
+        "source_id": "ad_41",
+        "detail": "Baseline allocation of $160.0 on scope_970 with effective cap of $160.0."
+      }
+    ],
+    "rationale": "Fund $160.0 to ad_41 on scope_970, which matches the exact remaining budget and hits the effective spend cap of $160.0 with confirmed secondary rule compliance (7.94% return rate <= 10.0%). Ad_42 on scope_971 has an effective cap of $80.0, but current baseline allocations fully utilize the $160.0 campaign budget on scope_970. No additional spend can be utilized before the operating cutoff."
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "case_id": "case_407",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-18",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_407"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_407"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_407",
+        "as_of": "2026-12-18"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_11"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": [
+          [
+            "ad_50",
+            "scope_1279"
+          ]
+        ]
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope_id\": \"scope_1279\",\n      \"reason\": \"Placement approval requires Country Home play-focused creative; ad_50 features the Cozy Cottage playset.\"\n    }\n  ],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Add delivery promise: 'Order by Dec 20 for holiday delivery.'\",\n      \"reference\": \"End of copy\",\n      \"reason\": \"Testing a delivery promise callout addresses the 'late gift shopper' inquiry while maintaining the required Country Home focus.\",\n      \"source_id\": \"ad_51\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: ad_51 (Control - existing copy)\",\n        \"Arm B: ad_51 (Variant - added delivery promise)\"\n      ],\n      \"varied\": [\n        \"delivery promise callout\"\n      ],\n      \"held_fixed\": [\n        \"Country Home creative\",\n        \"CTA\",\n        \"Placement\"\n      ],\n      \"decision_rule\": \"Switch if Arm B shows statistically significant lift in retained playset orders or CTR.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": \"2026-12-21\"\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_51\",\n      \"detail\": \"Meets eligibility requirements (Country Home focus) and secondary metric rule (4.92% late delivery rate <= 8.0%).\"\n    }\n  ],\n  \"r",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope_id": "scope_1279",
+        "reason": "Placement approval requires Country Home play-focused creative; ad_50 features the Cozy Cottage playset."
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_51",
+        "element": "copy",
+        "proposed_change": "Add delivery promise: 'Order by Dec 20 for holiday delivery.'",
+        "reference": "End of copy",
+        "reason": "Testing a delivery promise callout addresses the 'late gift shopper' inquiry while maintaining the required Country Home focus.",
+        "source_id": "ad_51"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: ad_51 (Control - existing copy)",
+          "Arm B: ad_51 (Variant - added delivery promise)"
+        ],
+        "varied": [
+          "delivery promise callout"
+        ],
+        "held_fixed": [
+          "Country Home creative",
+          "CTA",
+          "Placement"
+        ],
+        "decision_rule": "Switch if Arm B shows statistically significant lift in retained playset orders or CTR.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": "2026-12-21"
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_51",
+        "detail": "Meets eligibility requirements (Country Home focus) and secondary metric rule (4.92% late delivery rate <= 8.0%)."
+      }
+    ],
+    "rationale": "Fund ad_51 for scope_1279 as it is the only eligible creative featuring the required Country Home playset that meets the late gift delivery rate constraint (4.92%). Ad_50 is excluded due to incorrect product focus. A test is proposed for ad_51 to evaluate if adding a delivery promise callout improves performance for late shoppers."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_407",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_1279"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_1279"
+        },
+        "spend_usd": 686.49,
+        "qualifying_outcomes": 77,
+        "primary": {
+          "name": "net_value",
+          "value": 1315.51,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.77,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 364
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_1279"
+        },
+        "spend_usd": 686.49,
+        "qualifying_outcomes": 77,
+        "primary": {
+          "name": "net_value",
+          "value": 1315.51,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 4.92,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 427
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_51",
+        "element": "copy",
+        "proposed_change": "Add delivery promise: 'Order by Dec 20 for holiday delivery.'",
+        "reference": "End of copy",
+        "reason": "Testing a delivery promise callout addresses the 'late gift shopper' inquiry while maintaining the required Country Home focus.",
+        "source_id": "ad_51"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_51 (Control - existing copy)",
+          "Arm B: ad_51 (Variant - added delivery promise)"
+        ],
+        "varied": [
+          "delivery promise callout"
+        ],
+        "held_fixed": [
+          "Country Home creative",
+          "CTA",
+          "Placement"
+        ],
+        "decision_rule": "Switch if Arm B shows statistically significant lift in retained playset orders or CTR."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_407",
+        "detail": "Objective net_value on retained_eligible_playset_order, budget $125, cutoff 2026-12-18, limit late_gift_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1279",
+        "detail": "Eligible scope in Northeast (instagram_feed, Adults comparing Cozy Cottage and Country Home as gifts), cap $125."
+      },
+      {
+        "source_id": "scope_1280",
+        "detail": "Ineligible scope in Midwest (instagram_feed, Adults comparing Cozy Cottage and Country Home as gifts)."
+      },
+      {
+        "source_id": "delivery_2235",
+        "detail": "ad_50 in scope_1279: $686.49 spent, 37753 imps, 1069 clicks."
+      },
+      {
+        "source_id": "outcome-report_4697",
+        "detail": "ad_50 in scope_1279 qualifying outcomes: 77 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2263",
+        "detail": "ad_50 in scope_1279 late_gift_delivery_rate: 21/364 (5.77%)."
+      },
+      {
+        "source_id": "delivery_2236",
+        "detail": "ad_51 in scope_1279: $686.49 spent, 43875 imps, 1160 clicks."
+      },
+      {
+        "source_id": "outcome-report_4699",
+        "detail": "ad_51 in scope_1279 qualifying outcomes: 77 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2264",
+        "detail": "ad_51 in scope_1279 late_gift_delivery_rate: 21/427 (4.92%)."
+      },
+      {
+        "source_id": "ad_51",
+        "detail": "Meets eligibility requirements (Country Home focus) and secondary metric rule (4.92% late delivery rate <= 8.0%)."
+      }
+    ],
+    "rationale": "Fund ad_51 for scope_1279 as it is the only eligible creative featuring the required Country Home playset that meets the late gift delivery rate constraint (4.92%). Ad_50 is excluded due to incorrect product focus. A test is proposed for ad_51 to evaluate if adding a delivery promise callout improves performance for late shoppers."
+  }
+}

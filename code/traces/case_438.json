@@ -1,0 +1,218 @@
+{
+  "case_id": "case_438",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-10",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_438"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_438"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_438",
+        "as_of": "2026-04-10"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_13"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Ad Copy and CTA\",\n      \"proposed_change\": \"Adopt the 'ad_163' structure: Prepend 'Open the preview and check both publishing destinations.' to the core scheduling copy and update CTA to 'Learn More'.\",\n      \"reference\": \"ad_163 copy and CTA\",\n      \"reason\": \"The A/B test (ab-test_438) demonstrated that ad_163 significantly outperformed ad_58, reducing cost per outcome from 8.3 to 3.83 while maintaining a compliant secondary failure rate (10.81% <= 12.0%).\",\n      \"source_id\": \"ad_163\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_163\",\n      \"detail\": \"Achieved 156 qualifying outcomes at a 3.83 cost-per-outcome, outperforming the control (ad_58) which had 72 outcomes at 8.3 cost-per-outcome.\"\n    },\n    {\n      \"source_id\": \"delivery_603\",\n      \"detail\": \"Confirmed secondary failure rate of 10.81%, meeting the 12.0% requirement.\"\n    }\n  ],\n  \"rationale\": \"Fund ad_163 as the primary creative for scope_179, as it successfully reduced the cost-per-outcome to 3.83 compared to 8.3 for the control (ad_58). The creative edit—adding the preview instruction and changing the CTA to 'Learn More'—is the confirmed driver of this performance improvement. No further tests are required at this time as the current variant meets all secondary compliance rules.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Ad Copy and CTA",
+        "proposed_change": "Adopt the 'ad_163' structure: Prepend 'Open the preview and check both publishing destinations.' to the core scheduling copy and update CTA to 'Learn More'.",
+        "reference": "ad_163 copy and CTA",
+        "reason": "The A/B test (ab-test_438) demonstrated that ad_163 significantly outperformed ad_58, reducing cost per outcome from 8.3 to 3.83 while maintaining a compliant secondary failure rate (10.81% <= 12.0%).",
+        "source_id": "ad_163"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_163",
+        "detail": "Achieved 156 qualifying outcomes at a 3.83 cost-per-outcome, outperforming the control (ad_58) which had 72 outcomes at 8.3 cost-per-outcome."
+      },
+      {
+        "source_id": "delivery_603",
+        "detail": "Confirmed secondary failure rate of 10.81%, meeting the 12.0% requirement."
+      }
+    ],
+    "rationale": "Fund ad_163 as the primary creative for scope_179, as it successfully reduced the cost-per-outcome to 3.83 compared to 8.3 for the control (ad_58). The creative edit—adding the preview instruction and changing the CTA to 'Learn More'—is the confirmed driver of this performance improvement. No further tests are required at this time as the current variant meets all secondary compliance rules."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_438",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_163",
+        "scope": {
+          "scope_id": "scope_179"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_163",
+        "scope": {
+          "scope_id": "scope_179"
+        },
+        "spend_usd": 597.9,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.83,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.81,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 72,
+          "denominator": 666
+        }
+      },
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_179"
+        },
+        "spend_usd": 597.9,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.3,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 11.24,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 534
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Ad Copy and CTA",
+        "proposed_change": "Adopt the 'ad_163' structure: Prepend 'Open the preview and check both publishing destinations.' to the core scheduling copy and update CTA to 'Learn More'.",
+        "reference": "ad_163 copy and CTA",
+        "reason": "The A/B test (ab-test_438) demonstrated that ad_163 significantly outperformed ad_58, reducing cost per outcome from 8.3 to 3.83 while maintaining a compliant secondary failure rate (10.81% <= 12.0%).",
+        "source_id": "ad_163"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_438",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy. The CTA changed from “Schedule a test post” to “Learn More”"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "total arm spend"
+        ],
+        "finding": "arm_01 (ad_58, delivery_602): $597.9 spent, 72 outcomes ($8.3/outcome), 11.24% (60/534, passed <= 12%); arm_02 (ad_163, delivery_603): $597.9 spent, 156 outcomes ($3.83/outcome), 10.81% (72/666, passed <= 12%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_438",
+        "detail": "Objective cost_per_outcome on first_confirmed_two_channel_cross_post, budget $135, cutoff 2026-04-10, limit two_channel_publication_failure_rate <= 12%."
+      },
+      {
+        "source_id": "scope_179",
+        "detail": "Eligible scope in US Eastern (workspace_home_prompt, Small marketing teams writing their first cross-post), cap $135."
+      },
+      {
+        "source_id": "scope_180",
+        "detail": "Ineligible scope in US Pacific (workspace_home_prompt, Small marketing teams writing their first cross-post)."
+      },
+      {
+        "source_id": "ab-test_438",
+        "detail": "Completed A/B comparison reported 2025-10-08."
+      },
+      {
+        "source_id": "delivery_603",
+        "detail": "ad_163 in scope_179: $597.9 spent, 46173 imps, 1552 clicks."
+      },
+      {
+        "source_id": "outcome-report_1262",
+        "detail": "ad_163 in scope_179 qualifying outcomes: 156 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_695",
+        "detail": "ad_163 in scope_179 two_channel_publication_failure_rate: 72/666 (10.81%)."
+      },
+      {
+        "source_id": "delivery_602",
+        "detail": "ad_58 in scope_179: $597.9 spent, 46173 imps, 1296 clicks."
+      },
+      {
+        "source_id": "outcome-report_1260",
+        "detail": "ad_58 in scope_179 qualifying outcomes: 72 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_694",
+        "detail": "ad_58 in scope_179 two_channel_publication_failure_rate: 60/534 (11.24%)."
+      },
+      {
+        "source_id": "ad_163",
+        "detail": "Achieved 156 qualifying outcomes at a 3.83 cost-per-outcome, outperforming the control (ad_58) which had 72 outcomes at 8.3 cost-per-outcome."
+      }
+    ],
+    "rationale": "Fund ad_163 as the primary creative for scope_179, as it successfully reduced the cost-per-outcome to 3.83 compared to 8.3 for the control (ad_58). The creative edit—adding the preview instruction and changing the CTA to 'Learn More'—is the confirmed driver of this performance improvement. No further tests are required at this time as the current variant meets all secondary compliance rules."
+  }
+}

@@ -1,0 +1,284 @@
+{
+  "case_id": "case_138",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-09",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_138"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_138"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_138",
+        "as_of": "2026-12-09"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_04"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"element\": \"video timing / prompt\",\n      \"proposed_change\": \"Move the earlier prompt for finding a participating poster to the front of the video.\",\n      \"reference\": \"media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4\",\n      \"reason\": \"Request asks to try an earlier prompt to find a participating poster.\",\n      \"source_id\": \"ad_21\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: ad_21 existing booth cut\",\n        \"Arm B: ad_21 London video experiment with earlier prompt overlay\"\n      ],\n      \"varied\": [\n        \"earlier poster prompt overlay\"\n      ],\n      \"held_fixed\": [\n        \"target audience\",\n        \"placement\"\n      ],\n      \"decision_rule\": \"Switch if cost per confirmed gift claim is lower.\",\n      \"test_arm_cost_usd\": 23.0,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": 2,\n      \"test_result_deadline\": \"2026-12-13\"\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_21\",\n      \"detail\": \"Supported London rollout placement with $23 per arm media cost and 2 delivery days plus 2 review days.\"\n    },\n    {\n      \"source_id\": \"ad_23\",\n      \"detail\": \"Supported West Midlands rollout placement.\"\n    }\n  ],\n  \"rationale\": \"Fund the supported London (ad_21 at scope_295) and West Midlands (ad_23 at scope_296) rollout first using baseline allo",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "element": "video timing / prompt",
+        "proposed_change": "Move the earlier prompt for finding a participating poster to the front of the video.",
+        "reference": "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4",
+        "reason": "Request asks to try an earlier prompt to find a participating poster.",
+        "source_id": "ad_21"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: ad_21 existing booth cut",
+          "Arm B: ad_21 London video experiment with earlier prompt overlay"
+        ],
+        "varied": [
+          "earlier poster prompt overlay"
+        ],
+        "held_fixed": [
+          "target audience",
+          "placement"
+        ],
+        "decision_rule": "Switch if cost per confirmed gift claim is lower.",
+        "test_arm_cost_usd": 23.0,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": 2,
+        "test_result_deadline": "2026-12-13"
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_21",
+        "detail": "Supported London rollout placement with $23 per arm media cost and 2 delivery days plus 2 review days."
+      },
+      {
+        "source_id": "ad_23",
+        "detail": "Supported West Midlands rollout placement."
+      }
+    ],
+    "rationale": "Fund the supported London (ad_21 at scope_295) and West Midlands (ad_23 at scope_296) rollout first using baseline allocations. The London video experiment is priced at $23 per arm with no setup charge. Both arms settle by December 13, 2026 (starting Dec 9 + delivery days + 2 review days). ad_23 at scope_295 is excluded due to failing the secondary area claim rate rule."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_138",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_295"
+        },
+        "allocation_usd": 58
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_296"
+        },
+        "allocation_usd": 77
+      }
+    ],
+    "unallocated_budget_usd": 46,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_295"
+        },
+        "spend_usd": 112.0,
+        "qualifying_outcomes": 24,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 3,
+          "denominator": 51
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_295"
+        },
+        "spend_usd": 112.0,
+        "qualifying_outcomes": 31,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.61,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 10.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": false,
+          "numerator": 6,
+          "denominator": 59
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_296"
+        },
+        "spend_usd": 112.0,
+        "qualifying_outcomes": 18,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.22,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 3,
+          "denominator": 48
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "element": "video timing / prompt",
+        "proposed_change": "Move the earlier prompt for finding a participating poster to the front of the video.",
+        "reference": "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4",
+        "reason": "Request asks to try an earlier prompt to find a participating poster.",
+        "source_id": "ad_21"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_21 existing booth cut",
+          "Arm B: ad_21 London video experiment with earlier prompt overlay"
+        ],
+        "varied": [
+          "earlier poster prompt overlay"
+        ],
+        "held_fixed": [
+          "target audience",
+          "placement"
+        ],
+        "decision_rule": "Switch if cost per confirmed gift claim is lower.",
+        "estimated_cost_usd": 46,
+        "available_for_test_usd": 46,
+        "fits_budget": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_138",
+        "detail": "Objective cost_per_outcome on confirmed_eligible_gift_claim, budget $181, cutoff 2026-12-09, limit rejected_eligible_area_claim_rate <= 8%."
+      },
+      {
+        "source_id": "scope_295",
+        "detail": "Eligible scope in Greater London (facebook_feed, eligible Secret Santa participants), cap $76."
+      },
+      {
+        "source_id": "scope_296",
+        "detail": "Eligible scope in West Midlands (facebook_feed, eligible Secret Santa participants), cap $77."
+      },
+      {
+        "source_id": "ad-limit_22",
+        "detail": "Signed placement clearance for the current rollout. London talent clearance for the new overlay begins 2026-12-10. The existing booth cut remains approved for r"
+      },
+      {
+        "source_id": "delivery_762",
+        "detail": "ad_21 in scope_295: $112.0 spent, 6010 imps, 186 clicks."
+      },
+      {
+        "source_id": "outcome-report_1523",
+        "detail": "ad_21 in scope_295 qualifying outcomes: 24 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_831",
+        "detail": "ad_21 in scope_295 rejected_eligible_area_claim_rate: 3/51 (5.88%)."
+      },
+      {
+        "source_id": "delivery_764",
+        "detail": "ad_23 in scope_295: $112.0 spent, 6830 imps, 264 clicks."
+      },
+      {
+        "source_id": "outcome-report_1527",
+        "detail": "ad_23 in scope_295 qualifying outcomes: 31 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_833",
+        "detail": "ad_23 in scope_295 rejected_eligible_area_claim_rate: 6/59 (10.17%)."
+      },
+      {
+        "source_id": "delivery_763",
+        "detail": "ad_23 in scope_296: $112.0 spent, 6420 imps, 225 clicks."
+      },
+      {
+        "source_id": "outcome-report_1525",
+        "detail": "ad_23 in scope_296 qualifying outcomes: 18 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_832",
+        "detail": "ad_23 in scope_296 rejected_eligible_area_claim_rate: 3/48 (6.25%)."
+      },
+      {
+        "source_id": "ad_21",
+        "detail": "Supported London rollout placement with $23 per arm media cost and 2 delivery days plus 2 review days."
+      },
+      {
+        "source_id": "ad_23",
+        "detail": "Supported West Midlands rollout placement."
+      }
+    ],
+    "rationale": "Fund the supported London (ad_21 at scope_295) and West Midlands (ad_23 at scope_296) rollout first using baseline allocations. The London video experiment is priced at $23 per arm with no setup charge. Both arms settle by December 13, 2026 (starting Dec 9 + delivery days + 2 review days). ad_23 at scope_295 is excluded due to failing the secondary area claim rate rule."
+  }
+}

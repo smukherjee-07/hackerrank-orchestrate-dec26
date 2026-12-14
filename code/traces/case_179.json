@@ -1,0 +1,177 @@
+{
+  "case_id": "case_179",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-20",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_179"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_179"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_179",
+        "as_of": "2026-12-20"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_02"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"ad_09\", \"detail\": \"ad_09@scope_409 achieved 198 confirmed outcomes and meets the 6.0% late gift fulfillment rate constraint at 6.0%.\"},\n    {\"source_id\": \"ad_11\", \"detail\": \"ad_11@scope_409 achieved 153 confirmed outcomes with a 4.0% late gift fulfillment rate but lower primary outcomes than ad_09.\"}\n  ],\n  \"rationale\": \"Ad_09 is funded for the next $125 allocation in scope_409 because it yields 198 confirmed outcomes while satisfying the late gift fulfillment rate cap of exactly 6.0%. Ad_11 is excluded from this specific incremental budget slice due to lower primary outcome volume (153 outcomes), and scope_410 is ineligible (elig=0). No creative edits or tests were requested, so recommendations and test arrays remain empty.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_09",
+        "detail": "ad_09@scope_409 achieved 198 confirmed outcomes and meets the 6.0% late gift fulfillment rate constraint at 6.0%."
+      },
+      {
+        "source_id": "ad_11",
+        "detail": "ad_11@scope_409 achieved 153 confirmed outcomes with a 4.0% late gift fulfillment rate but lower primary outcomes than ad_09."
+      }
+    ],
+    "rationale": "Ad_09 is funded for the next $125 allocation in scope_409 because it yields 198 confirmed outcomes while satisfying the late gift fulfillment rate cap of exactly 6.0%. Ad_11 is excluded from this specific incremental budget slice due to lower primary outcome volume (153 outcomes), and scope_410 is ineligible (elig=0). No creative edits or tests were requested, so recommendations and test arrays remain empty."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_179",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_409"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_409"
+        },
+        "spend_usd": 870.39,
+        "qualifying_outcomes": 198,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 198.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 600
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_409"
+        },
+        "spend_usd": 870.39,
+        "qualifying_outcomes": 153,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 153.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 4.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 750
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_179",
+        "detail": "Objective max_confirmed_outcomes on net_fulfilled_featured_apple_unit, budget $125, cutoff 2026-12-20, limit late_gift_fulfillment_rate <= 6%."
+      },
+      {
+        "source_id": "scope_409",
+        "detail": "Eligible scope in Twin Cities (google_display, Gift shoppers checking stock for same-day Apple pickup)."
+      },
+      {
+        "source_id": "scope_410",
+        "detail": "Ineligible scope in Chicago (google_display, Gift shoppers checking stock for same-day Apple pickup)."
+      },
+      {
+        "source_id": "delivery_937",
+        "detail": "ad_09 in scope_409: $870.39 spent, 90464 imps, 1318 clicks."
+      },
+      {
+        "source_id": "outcome-report_1913",
+        "detail": "ad_09 in scope_409 qualifying outcomes: 198 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1006",
+        "detail": "ad_09 in scope_409 late_gift_fulfillment_rate: 36/600 (6.0%)."
+      },
+      {
+        "source_id": "delivery_938",
+        "detail": "ad_11 in scope_409: $870.39 spent, 86673 imps, 2998 clicks."
+      },
+      {
+        "source_id": "outcome-report_1915",
+        "detail": "ad_11 in scope_409 qualifying outcomes: 153 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1007",
+        "detail": "ad_11 in scope_409 late_gift_fulfillment_rate: 30/750 (4.0%)."
+      },
+      {
+        "source_id": "ad_09",
+        "detail": "ad_09@scope_409 achieved 198 confirmed outcomes and meets the 6.0% late gift fulfillment rate constraint at 6.0%."
+      },
+      {
+        "source_id": "ad_11",
+        "detail": "ad_11@scope_409 achieved 153 confirmed outcomes with a 4.0% late gift fulfillment rate but lower primary outcomes than ad_09."
+      }
+    ],
+    "rationale": "Ad_09 is funded for the next $125 allocation in scope_409 because it yields 198 confirmed outcomes while satisfying the late gift fulfillment rate cap of exactly 6.0%. Ad_11 is excluded from this specific incremental budget slice due to lower primary outcome volume (153 outcomes), and scope_410 is ineligible (elig=0). No creative edits or tests were requested, so recommendations and test arrays remain empty."
+  }
+}

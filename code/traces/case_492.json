@@ -1,0 +1,214 @@
+{
+  "case_id": "case_492",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-18",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_492"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_492"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_492",
+        "as_of": "2026-06-18"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_26"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": [
+          [
+            "ad_123",
+            "scope_966"
+          ]
+        ]
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope_id\": \"scope_966\",\n      \"reason\": \"Operations approval restricts stock availability to local fulfillment; ad_123 is ineligible for further funding due to zero effective cap.\"\n    }\n  ],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Remove redundant 'Limited-edition Coastal Collection' phrase.\",\n      \"reference\": \"Copy line: 'QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection'\",\n      \"reason\": \"The repetition is unnecessary and potentially degrades ad quality score; cleaning this up may improve CTR.\",\n      \"source_id\": \"ad_124\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_124\",\n      \"detail\": \"Confirmed eligible for funding with $77 baseline allocation and remaining effective cap capacity within scope_967.\"\n    },\n    {\n      \"source_id\": \"ad_123\",\n      \"detail\": \"Effective cap is $0.0 due to local stock limitations, rendering it ineligible for additional spend.\"\n    }\n  ],\n  \"rationale\": \"We should allocate the remaining $78 of the $155 budget to ad_124, as it is the only eligible ad with remaining capacity in scope_967. Ad_123 is excluded from further funding due to a $0 effective cap caused by local stock constraints. A minor copy edit is recommended for ad_124 to remove redundant text and improve ad qu",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope_id": "scope_966",
+        "reason": "Operations approval restricts stock availability to local fulfillment; ad_123 is ineligible for further funding due to zero effective cap."
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_124",
+        "element": "copy",
+        "proposed_change": "Remove redundant 'Limited-edition Coastal Collection' phrase.",
+        "reference": "Copy line: 'QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection'",
+        "reason": "The repetition is unnecessary and potentially degrades ad quality score; cleaning this up may improve CTR.",
+        "source_id": "ad_124"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_124",
+        "detail": "Confirmed eligible for funding with $77 baseline allocation and remaining effective cap capacity within scope_967."
+      },
+      {
+        "source_id": "ad_123",
+        "detail": "Effective cap is $0.0 due to local stock limitations, rendering it ineligible for additional spend."
+      }
+    ],
+    "rationale": "We should allocate the remaining $78 of the $155 budget to ad_124, as it is the only eligible ad with remaining capacity in scope_967. Ad_123 is excluded from further funding due to a $0 effective cap caused by local stock constraints. A minor copy edit is recommended for ad_124 to remove redundant text and improve ad quality."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_492",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_967"
+        },
+        "allocation_usd": 77
+      }
+    ],
+    "unallocated_budget_usd": 78,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_966"
+        },
+        "spend_usd": 943.32,
+        "qualifying_outcomes": 276,
+        "primary": {
+          "name": "net_value",
+          "value": 10648.68,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 4.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 504
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_967"
+        },
+        "spend_usd": 943.32,
+        "qualifying_outcomes": 204,
+        "primary": {
+          "name": "net_value",
+          "value": 7624.68,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 4.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 276
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_124",
+        "element": "copy",
+        "proposed_change": "Remove redundant 'Limited-edition Coastal Collection' phrase.",
+        "reference": "Copy line: 'QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection'",
+        "reason": "The repetition is unnecessary and potentially degrades ad quality score; cleaning this up may improve CTR.",
+        "source_id": "ad_124"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_492",
+        "detail": "Objective net_value on retained_eligible_coastal_collection_order, budget $155, cutoff 2026-06-18, limit coastal_collection_return_rate <= 8%."
+      },
+      {
+        "source_id": "scope_966",
+        "detail": "Eligible scope in New York (instagram_stories, Audio shoppers checking whether the Coastal finish can ship locally), cap $155."
+      },
+      {
+        "source_id": "scope_967",
+        "detail": "Eligible scope in Massachusetts (instagram_stories, Audio shoppers checking whether the Coastal finish can ship locally), cap $125."
+      },
+      {
+        "source_id": "ad-limit_387",
+        "detail": "Updated operations approval for stock and contribution by Coastal Collection SKU. Availability is local and cannot be transferred."
+      },
+      {
+        "source_id": "delivery_1787",
+        "detail": "ad_123 in scope_966: $943.32 spent, 66192 imps, 1848 clicks."
+      },
+      {
+        "source_id": "outcome-report_3754",
+        "detail": "ad_123 in scope_966 qualifying outcomes: 276 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1856",
+        "detail": "ad_123 in scope_966 coastal_collection_return_rate: 24/504 (4.76%)."
+      },
+      {
+        "source_id": "ad-limit_389",
+        "detail": "Approved local backup capacity."
+      },
+      {
+        "source_id": "delivery_1788",
+        "detail": "ad_124 in scope_967: $943.32 spent, 87770 imps, 1848 clicks."
+      },
+      {
+        "source_id": "outcome-report_3756",
+        "detail": "ad_124 in scope_967 qualifying outcomes: 204 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1857",
+        "detail": "ad_124 in scope_967 coastal_collection_return_rate: 12/276 (4.35%)."
+      },
+      {
+        "source_id": "ad_124",
+        "detail": "Confirmed eligible for funding with $77 baseline allocation and remaining effective cap capacity within scope_967."
+      },
+      {
+        "source_id": "ad_123",
+        "detail": "Effective cap is $0.0 due to local stock limitations, rendering it ineligible for additional spend."
+      }
+    ],
+    "rationale": "We should allocate the remaining $78 of the $155 budget to ad_124, as it is the only eligible ad with remaining capacity in scope_967. Ad_123 is excluded from further funding due to a $0 effective cap caused by local stock constraints. A minor copy edit is recommended for ad_124 to remove redundant text and improve ad quality."
+  }
+}

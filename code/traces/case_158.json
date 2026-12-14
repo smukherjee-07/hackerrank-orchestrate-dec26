@@ -1,0 +1,183 @@
+{
+  "case_id": "case_158",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-17",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_158"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_158"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_158",
+        "as_of": "2026-06-17"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_26"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Highlight the specific Coastal Collection finish availability to align with scope_1387 audience intent.\",\n      \"reference\": \"Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.\",\n      \"reason\": \"ad_123 is the high-performing variant; optimizing copy to match the specific local shipping intent of the audience will likely improve the 5.0% CTR.\",\n      \"source_id\": \"ad_123\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_123\",\n      \"detail\": \"Performance: 220 orders, $22 contribution/unit, 5.13% return rate.\"\n    },\n    {\n      \"source_id\": \"ad_124\",\n      \"detail\": \"Performance: 176 orders, $25 contribution/unit, 4.17% return rate.\"\n    }\n  ],\n  \"rationale\": \"Allocate the full $155 budget to ad_123. While ad_124 has a higher contribution per unit ($25 vs $22), ad_123 generates significantly higher volume (220 vs 176 orders) and a superior CTR (5.0% vs 2.6%), resulting in a higher total net contribution potential within the limited budget. Both ads meet the return rate service limit (<8.0%), ensuring compliance.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "element": "copy",
+        "proposed_change": "Highlight the specific Coastal Collection finish availability to align with scope_1387 audience intent.",
+        "reference": "Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.",
+        "reason": "ad_123 is the high-performing variant; optimizing copy to match the specific local shipping intent of the audience will likely improve the 5.0% CTR.",
+        "source_id": "ad_123"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_123",
+        "detail": "Performance: 220 orders, $22 contribution/unit, 5.13% return rate."
+      },
+      {
+        "source_id": "ad_124",
+        "detail": "Performance: 176 orders, $25 contribution/unit, 4.17% return rate."
+      }
+    ],
+    "rationale": "Allocate the full $155 budget to ad_123. While ad_124 has a higher contribution per unit ($25 vs $22), ad_123 generates significantly higher volume (220 vs 176 orders) and a superior CTR (5.0% vs 2.6%), resulting in a higher total net contribution potential within the limited budget. Both ads meet the return rate service limit (<8.0%), ensuring compliance."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_158",
+    "allocations_json": [],
+    "unallocated_budget_usd": 155,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1387"
+        },
+        "spend_usd": 996.93,
+        "qualifying_outcomes": 220,
+        "primary": {
+          "name": "net_value",
+          "value": null,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.13,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 44,
+          "denominator": 858
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_1387"
+        },
+        "spend_usd": 996.93,
+        "qualifying_outcomes": 176,
+        "primary": {
+          "name": "net_value",
+          "value": null,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 4.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 720
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "element": "copy",
+        "proposed_change": "Highlight the specific Coastal Collection finish availability to align with scope_1387 audience intent.",
+        "reference": "Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.",
+        "reason": "ad_123 is the high-performing variant; optimizing copy to match the specific local shipping intent of the audience will likely improve the 5.0% CTR.",
+        "source_id": "ad_123"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_158",
+        "detail": "Objective net_value on retained_eligible_coastal_collection_order, budget $155, cutoff 2026-06-17, limit coastal_collection_return_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1387",
+        "detail": "Eligible scope in New York (instagram_stories, Audio shoppers checking whether the Coastal finish can ship locally), cap $155."
+      },
+      {
+        "source_id": "delivery_2383",
+        "detail": "ad_123 in scope_1387: $996.93 spent, 69096 imps, 3457 clicks."
+      },
+      {
+        "source_id": "outcome-report_5002",
+        "detail": "ad_123 in scope_1387 qualifying outcomes: 220 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2394",
+        "detail": "ad_123 in scope_1387 coastal_collection_return_rate: 44/858 (5.13%)."
+      },
+      {
+        "source_id": "delivery_2384",
+        "detail": "ad_124 in scope_1387: $996.93 spent, 88510 imps, 2304 clicks."
+      },
+      {
+        "source_id": "outcome-report_5004",
+        "detail": "ad_124 in scope_1387 qualifying outcomes: 176 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2395",
+        "detail": "ad_124 in scope_1387 coastal_collection_return_rate: 30/720 (4.17%)."
+      },
+      {
+        "source_id": "ad_123",
+        "detail": "Performance: 220 orders, $22 contribution/unit, 5.13% return rate."
+      },
+      {
+        "source_id": "ad_124",
+        "detail": "Performance: 176 orders, $25 contribution/unit, 4.17% return rate."
+      }
+    ],
+    "rationale": "Allocate the full $155 budget to ad_123. While ad_124 has a higher contribution per unit ($25 vs $22), ad_123 generates significantly higher volume (220 vs 176 orders) and a superior CTR (5.0% vs 2.6%), resulting in a higher total net contribution potential within the limited budget. Both ads meet the return rate service limit (<8.0%), ensuring compliance."
+  }
+}

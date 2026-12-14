@@ -1,0 +1,225 @@
+{
+  "case_id": "case_441",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-20",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_441"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_441"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_441",
+        "as_of": "2026-08-20"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_10"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_47\",\n      \"detail\": \"ad_47 outperforms ad_46 in scope_921 with a lower primary cost per outcome ($3.62 vs $5.28) and higher CTR (2.49% vs 1.56%).\"\n    },\n    {\n      \"source_id\": \"delivery_scope_922\",\n      \"detail\": \"ad_47 in scope_922 shows a primary cost per outcome of $7.30, which is significantly higher than the $3.62 achieved in scope_921.\"\n    }\n  ],\n  \"rationale\": \"Fund ad_47 exclusively in scope_921, as it demonstrates superior efficiency with a $3.62 cost per outcome compared to ad_46 ($5.28) and ad_47 in scope_922 ($7.30). Allocate the full $120.0 budget to ad_47 in scope_921 to maximize confirmed guide downloads, as this segment meets all secondary delivery rate requirements (5.84% < 8.0%). Exclude ad_46 and ad_47 in scope_922 due to higher relative costs per outcome.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_47",
+        "detail": "ad_47 outperforms ad_46 in scope_921 with a lower primary cost per outcome ($3.62 vs $5.28) and higher CTR (2.49% vs 1.56%)."
+      },
+      {
+        "source_id": "delivery_scope_922",
+        "detail": "ad_47 in scope_922 shows a primary cost per outcome of $7.30, which is significantly higher than the $3.62 achieved in scope_921."
+      }
+    ],
+    "rationale": "Fund ad_47 exclusively in scope_921, as it demonstrates superior efficiency with a $3.62 cost per outcome compared to ad_46 ($5.28) and ad_47 in scope_922 ($7.30). Allocate the full $120.0 budget to ad_47 in scope_921 to maximize confirmed guide downloads, as this segment meets all secondary delivery rate requirements (5.84% < 8.0%). Exclude ad_46 and ad_47 in scope_922 due to higher relative costs per outcome."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_441",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_921"
+        },
+        "allocation_usd": 60
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_922"
+        },
+        "allocation_usd": 35
+      }
+    ],
+    "unallocated_budget_usd": 25,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_921"
+        },
+        "spend_usd": 206.07,
+        "qualifying_outcomes": 39,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 6.06,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 6,
+          "denominator": 99
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_921"
+        },
+        "spend_usd": 206.07,
+        "qualifying_outcomes": 57,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 8,
+          "denominator": 137
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_922"
+        },
+        "spend_usd": 218.94,
+        "qualifying_outcomes": 30,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.3,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 4.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 6,
+          "denominator": 124
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_441",
+        "detail": "Objective cost_per_outcome on unique_confirmed_ai_factory_guide_download, budget $120, cutoff 2026-08-20, limit failed_guide_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_921",
+        "detail": "Eligible scope in Northeast (linkedin_feed, Infrastructure teams pricing their first DGX deployment), cap $60."
+      },
+      {
+        "source_id": "scope_922",
+        "detail": "Eligible scope in West Coast (linkedin_feed, Infrastructure teams pricing their first DGX deployment), cap $35."
+      },
+      {
+        "source_id": "ad-limit_344",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1722",
+        "detail": "ad_46 in scope_921: $206.07 spent, 13804 imps, 216 clicks."
+      },
+      {
+        "source_id": "outcome-report_3619",
+        "detail": "ad_46 in scope_921 qualifying outcomes: 39 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1791",
+        "detail": "ad_46 in scope_921 failed_guide_delivery_rate: 6/99 (6.06%)."
+      },
+      {
+        "source_id": "ad-limit_345",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1723",
+        "detail": "ad_47 in scope_921: $206.07 spent, 16483 imps, 411 clicks."
+      },
+      {
+        "source_id": "outcome-report_3621",
+        "detail": "ad_47 in scope_921 qualifying outcomes: 57 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1792",
+        "detail": "ad_47 in scope_921 failed_guide_delivery_rate: 8/137 (5.84%)."
+      },
+      {
+        "source_id": "delivery_1724",
+        "detail": "ad_47 in scope_922: $218.94 spent, 15668 imps, 292 clicks."
+      },
+      {
+        "source_id": "outcome-report_3623",
+        "detail": "ad_47 in scope_922 qualifying outcomes: 30 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1793",
+        "detail": "ad_47 in scope_922 failed_guide_delivery_rate: 6/124 (4.84%)."
+      },
+      {
+        "source_id": "ad_47",
+        "detail": "ad_47 outperforms ad_46 in scope_921 with a lower primary cost per outcome ($3.62 vs $5.28) and higher CTR (2.49% vs 1.56%)."
+      }
+    ],
+    "rationale": "Fund ad_47 exclusively in scope_921, as it demonstrates superior efficiency with a $3.62 cost per outcome compared to ad_46 ($5.28) and ad_47 in scope_922 ($7.30). Allocate the full $120.0 budget to ad_47 in scope_921 to maximize confirmed guide downloads, as this segment meets all secondary delivery rate requirements (5.84% < 8.0%). Exclude ad_46 and ad_47 in scope_922 due to higher relative costs per outcome."
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "case_id": "case_339",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-18",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_339"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_339"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_339",
+        "as_of": "2026-12-18"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_11"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Emphasize 'check delivery' and 'in-stock' status more prominently to align with the high-performing Northeast audience's focus on holiday stock.\",\n      \"reference\": \"Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.\",\n      \"reason\": \"Ad 50 is outperforming Ad 51 in net contribution (8771.85 vs 6431.85) within the eligible scope, suggesting the Cozy Cottage creative resonates better with the current audience.\",\n      \"source_id\": \"ad_50\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Current Ad 50 creative (Cozy Cottage)\",\n        \"Arm B: Ad 51 creative (Country Home) with updated 'check delivery' copy\"\n      ],\n      \"varied\": [\n        \"Creative/Copy\"\n      ],\n      \"held_fixed\": [\n        \"Audience (Northeast)\",\n        \"Placement (Instagram Feed)\"\n      ],\n      \"decision_rule\": \"Switch if Arm B yields a higher net contribution per dollar spent while maintaining a late gift delivery rate <= 8.0%.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_50\",\n      \"detail\": \"Ad 50 generated 8771.85 in net contribution comp",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "element": "copy",
+        "proposed_change": "Emphasize 'check delivery' and 'in-stock' status more prominently to align with the high-performing Northeast audience's focus on holiday stock.",
+        "reference": "Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.",
+        "reason": "Ad 50 is outperforming Ad 51 in net contribution (8771.85 vs 6431.85) within the eligible scope, suggesting the Cozy Cottage creative resonates better with the current audience.",
+        "source_id": "ad_50"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Current Ad 50 creative (Cozy Cottage)",
+          "Arm B: Ad 51 creative (Country Home) with updated 'check delivery' copy"
+        ],
+        "varied": [
+          "Creative/Copy"
+        ],
+        "held_fixed": [
+          "Audience (Northeast)",
+          "Placement (Instagram Feed)"
+        ],
+        "decision_rule": "Switch if Arm B yields a higher net contribution per dollar spent while maintaining a late gift delivery rate <= 8.0%.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_50",
+        "detail": "Ad 50 generated 8771.85 in net contribution compared to 6431.85 for Ad 51 in the eligible scope_498."
+      }
+    ],
+    "rationale": "Allocate the remaining $125 to ad_50 within scope_498, as it currently delivers a higher net contribution (8771.85) compared to ad_51 (6431.85) while meeting the delivery rate constraint of 5.34%. Ad_50 is the clear performance leader for the Northeast audience, and further investment here maximizes the return on the remaining budget."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_339",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_498"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_498"
+        },
+        "spend_usd": 1368.15,
+        "qualifying_outcomes": 390,
+        "primary": {
+          "name": "net_value",
+          "value": 8771.85,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.34,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 91,
+          "denominator": 1703
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_498"
+        },
+        "spend_usd": 1368.15,
+        "qualifying_outcomes": 300,
+        "primary": {
+          "name": "net_value",
+          "value": 6431.85,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 1125
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "element": "copy",
+        "proposed_change": "Emphasize 'check delivery' and 'in-stock' status more prominently to align with the high-performing Northeast audience's focus on holiday stock.",
+        "reference": "Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.",
+        "reason": "Ad 50 is outperforming Ad 51 in net contribution (8771.85 vs 6431.85) within the eligible scope, suggesting the Cozy Cottage creative resonates better with the current audience.",
+        "source_id": "ad_50"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Current Ad 50 creative (Cozy Cottage)",
+          "Arm B: Ad 51 creative (Country Home) with updated 'check delivery' copy"
+        ],
+        "varied": [
+          "Creative/Copy"
+        ],
+        "held_fixed": [
+          "Audience (Northeast)",
+          "Placement (Instagram Feed)"
+        ],
+        "decision_rule": "Switch if Arm B yields a higher net contribution per dollar spent while maintaining a late gift delivery rate <= 8.0%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_339",
+        "detail": "Objective net_value on retained_eligible_playset_order, budget $125, cutoff 2026-12-18, limit late_gift_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_498",
+        "detail": "Eligible scope in Northeast (instagram_feed, Parents and relatives checking store stock for the holiday), cap $125."
+      },
+      {
+        "source_id": "scope_499",
+        "detail": "Ineligible scope in Toronto (instagram_feed, Parents and relatives checking store stock for the holiday)."
+      },
+      {
+        "source_id": "delivery_1072",
+        "detail": "ad_50 in scope_498: $1368.15 spent, 108519 imps, 5402 clicks."
+      },
+      {
+        "source_id": "outcome-report_2223",
+        "detail": "ad_50 in scope_498 qualifying outcomes: 390 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1141",
+        "detail": "ad_50 in scope_498 late_gift_delivery_rate: 91/1703 (5.34%)."
+      },
+      {
+        "source_id": "delivery_1073",
+        "detail": "ad_51 in scope_498: $1368.15 spent, 86611 imps, 4812 clicks."
+      },
+      {
+        "source_id": "outcome-report_2225",
+        "detail": "ad_51 in scope_498 qualifying outcomes: 300 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1142",
+        "detail": "ad_51 in scope_498 late_gift_delivery_rate: 60/1125 (5.33%)."
+      },
+      {
+        "source_id": "ad_50",
+        "detail": "Ad 50 generated 8771.85 in net contribution compared to 6431.85 for Ad 51 in the eligible scope_498."
+      }
+    ],
+    "rationale": "Allocate the remaining $125 to ad_50 within scope_498, as it currently delivers a higher net contribution (8771.85) compared to ad_51 (6431.85) while meeting the delivery rate constraint of 5.34%. Ad_50 is the clear performance leader for the Northeast audience, and further investment here maximizes the return on the remaining budget."
+  }
+}

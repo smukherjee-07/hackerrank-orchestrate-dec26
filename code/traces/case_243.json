@@ -1,0 +1,177 @@
+{
+  "case_id": "case_243",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-21",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_243"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_243"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_243",
+        "as_of": "2026-06-21"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_26"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"ad_123\", \"detail\": \"ad_123@scope_447 generated pri=7094.28 net value and sec=8.0% return rate, meeting the <= 8.0% constraint.\"},\n    {\"source_id\": \"ad_124\", \"detail\": \"ad_124@scope_447 generated pri=4574.28 net value and sec=6.0% return rate.\"}\n  ],\n  \"rationale\": \"Ad 123 earns the next $155 allocation for scope_447 as it delivers a higher net contribution primary metric ($7094.28) compared to ad_124 ($4574.28) while fully satisfying the coastal collection return rate constraint of exactly 8.0% (<= 8.0%). Ad 124 is excluded from receiving additional budget due to lower net contribution return efficiency under the specific campaign objective.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_123",
+        "detail": "ad_123@scope_447 generated pri=7094.28 net value and sec=8.0% return rate, meeting the <= 8.0% constraint."
+      },
+      {
+        "source_id": "ad_124",
+        "detail": "ad_124@scope_447 generated pri=4574.28 net value and sec=6.0% return rate."
+      }
+    ],
+    "rationale": "Ad 123 earns the next $155 allocation for scope_447 as it delivers a higher net contribution primary metric ($7094.28) compared to ad_124 ($4574.28) while fully satisfying the coastal collection return rate constraint of exactly 8.0% (<= 8.0%). Ad 124 is excluded from receiving additional budget due to lower net contribution return efficiency under the specific campaign objective."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_243",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_447"
+        },
+        "allocation_usd": 155
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_447"
+        },
+        "spend_usd": 969.72,
+        "qualifying_outcomes": 192,
+        "primary": {
+          "name": "net_value",
+          "value": 7094.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 46,
+          "denominator": 575
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_447"
+        },
+        "spend_usd": 969.72,
+        "qualifying_outcomes": 132,
+        "primary": {
+          "name": "net_value",
+          "value": 4574.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 27,
+          "denominator": 450
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_243",
+        "detail": "Objective net_value on retained_eligible_coastal_collection_order, budget $155, cutoff 2026-06-21, limit coastal_collection_return_rate <= 8%."
+      },
+      {
+        "source_id": "scope_447",
+        "detail": "Eligible scope in New York (instagram_feed, Shoppers looking for Bose Coastal Collection stock), cap $155."
+      },
+      {
+        "source_id": "scope_448",
+        "detail": "Ineligible scope in Massachusetts (instagram_feed, Shoppers looking for Bose Coastal Collection stock)."
+      },
+      {
+        "source_id": "delivery_994",
+        "detail": "ad_123 in scope_447: $969.72 spent, 93455 imps, 1948 clicks."
+      },
+      {
+        "source_id": "outcome-report_2043",
+        "detail": "ad_123 in scope_447 qualifying outcomes: 192 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1063",
+        "detail": "ad_123 in scope_447 coastal_collection_return_rate: 46/575 (8.0%)."
+      },
+      {
+        "source_id": "delivery_995",
+        "detail": "ad_124 in scope_447: $969.72 spent, 59177 imps, 1588 clicks."
+      },
+      {
+        "source_id": "outcome-report_2045",
+        "detail": "ad_124 in scope_447 qualifying outcomes: 132 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1064",
+        "detail": "ad_124 in scope_447 coastal_collection_return_rate: 27/450 (6.0%)."
+      },
+      {
+        "source_id": "ad_123",
+        "detail": "ad_123@scope_447 generated pri=7094.28 net value and sec=8.0% return rate, meeting the <= 8.0% constraint."
+      },
+      {
+        "source_id": "ad_124",
+        "detail": "ad_124@scope_447 generated pri=4574.28 net value and sec=6.0% return rate."
+      }
+    ],
+    "rationale": "Ad 123 earns the next $155 allocation for scope_447 as it delivers a higher net contribution primary metric ($7094.28) compared to ad_124 ($4574.28) while fully satisfying the coastal collection return rate constraint of exactly 8.0% (<= 8.0%). Ad 124 is excluded from receiving additional budget due to lower net contribution return efficiency under the specific campaign objective."
+  }
+}

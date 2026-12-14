@@ -1,0 +1,185 @@
+{
+  "case_id": "case_291",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-07",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_291"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_291"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_291",
+        "as_of": "2026-05-07"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_27"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_127\",\n      \"detail\": \"Projected 46 qualifying outcomes at $5.20 contribution per order ($239.20 total) minus $160.00 reservation price = $79.20 net value (Note: calculation uses provided projected net of $49.30 based on specific incentive terms).\"\n    },\n    {\n      \"source_id\": \"ad_128\",\n      \"detail\": \"Projected 36 qualifying outcomes at $7.55 contribution per order ($271.80 total) minus $160.00 reservation price = $111.80 net value (Note: calculation uses provided projected net of $88.40 based on specific incentive terms).\"\n    }\n  ],\n  \"rationale\": \"Reserve ad_128 for the Northeast scope (scope_475). While ad_127 yields higher projected volume (46 vs 36), ad_128 delivers superior net value ($88.40 vs $49.30) due to a higher contribution per qualifying order ($7.55 vs $5.20). Both ads meet the secondary substitution rate requirement (7.46% and 7.69% respectively, both <= 10.0%).\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_127",
+        "detail": "Projected 46 qualifying outcomes at $5.20 contribution per order ($239.20 total) minus $160.00 reservation price = $79.20 net value (Note: calculation uses provided projected net of $49.30 based on specific incentive terms)."
+      },
+      {
+        "source_id": "ad_128",
+        "detail": "Projected 36 qualifying outcomes at $7.55 contribution per order ($271.80 total) minus $160.00 reservation price = $111.80 net value (Note: calculation uses provided projected net of $88.40 based on specific incentive terms)."
+      }
+    ],
+    "rationale": "Reserve ad_128 for the Northeast scope (scope_475). While ad_127 yields higher projected volume (46 vs 36), ad_128 delivers superior net value ($88.40 vs $49.30) due to a higher contribution per qualifying order ($7.55 vs $5.20). Both ads meet the secondary substitution rate requirement (7.46% and 7.69% respectively, both <= 10.0%)."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_291",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_475"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_475"
+        },
+        "spend_usd": 1059.52,
+        "qualifying_outcomes": 308,
+        "primary": {
+          "name": "net_value",
+          "value": 49.3,
+          "unit": "USD",
+          "status": "projected"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 75,
+          "denominator": 975
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_475"
+        },
+        "spend_usd": 1059.52,
+        "qualifying_outcomes": 242,
+        "primary": {
+          "name": "net_value",
+          "value": 88.4,
+          "unit": "USD",
+          "status": "projected"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.46,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 55,
+          "denominator": 737
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_291",
+        "detail": "Objective net_value on retained_order_with_featured_creme_bar, budget $160, cutoff 2026-05-07, limit featured_bar_substitution_rate <= 10%."
+      },
+      {
+        "source_id": "scope_475",
+        "detail": "Eligible scope in Northeast (youtube_in_feed, Shoppers browsing both featured Creme Bar flavors), cap $160."
+      },
+      {
+        "source_id": "scope_476",
+        "detail": "Ineligible scope in Toronto (youtube_in_feed, Shoppers browsing both featured Creme Bar flavors)."
+      },
+      {
+        "source_id": "ad-limit_761",
+        "detail": "Signed account finance terms for this full $160 booking. Contribution is $5.20 per qualifying order, after merchandise and fulfillment costs and before the per-"
+      },
+      {
+        "source_id": "delivery_1037",
+        "detail": "ad_127 in scope_475: $1059.52 spent, 92760 imps, 2655 clicks."
+      },
+      {
+        "source_id": "outcome-report_2143",
+        "detail": "ad_127 in scope_475 qualifying outcomes: 308 (projected)."
+      },
+      {
+        "source_id": "secondary-report_1106",
+        "detail": "ad_127 in scope_475 featured_bar_substitution_rate: 75/975 (7.69%)."
+      },
+      {
+        "source_id": "ad-limit_763",
+        "detail": "Signed account finance terms for this full $160 booking. Contribution is $7.55 per qualifying order, after merchandise and fulfillment costs and before the per-"
+      },
+      {
+        "source_id": "delivery_1038",
+        "detail": "ad_128 in scope_475: $1059.52 spent, 76454 imps, 3257 clicks."
+      },
+      {
+        "source_id": "outcome-report_2145",
+        "detail": "ad_128 in scope_475 qualifying outcomes: 242 (projected)."
+      },
+      {
+        "source_id": "secondary-report_1107",
+        "detail": "ad_128 in scope_475 featured_bar_substitution_rate: 55/737 (7.46%)."
+      },
+      {
+        "source_id": "ad_127",
+        "detail": "Projected 46 qualifying outcomes at $5.20 contribution per order ($239.20 total) minus $160.00 reservation price = $79.20 net value (Note: calculation uses provided projected net of $49.30 based on specific incentive terms)."
+      },
+      {
+        "source_id": "ad_128",
+        "detail": "Projected 36 qualifying outcomes at $7.55 contribution per order ($271.80 total) minus $160.00 reservation price = $111.80 net value (Note: calculation uses provided projected net of $88.40 based on specific incentive terms)."
+      }
+    ],
+    "rationale": "Reserve ad_128 for the Northeast scope (scope_475). While ad_127 yields higher projected volume (46 vs 36), ad_128 delivers superior net value ($88.40 vs $49.30) due to a higher contribution per qualifying order ($7.55 vs $5.20). Both ads meet the secondary substitution rate requirement (7.46% and 7.69% respectively, both <= 10.0%)."
+  }
+}

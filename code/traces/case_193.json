@@ -1,0 +1,181 @@
+{
+  "case_id": "case_193",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-26",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_193"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_193"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_193",
+        "as_of": "2026-07-26"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_22"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"delivery_740\", \"detail\": \"Gong cha Vietnam peer benchmark in Ho Chi Minh City achieved 120 fulfilled orders on $749.52 spend.\"},\n    {\"source_id\": \"delivery_741\", \"detail\": \"Gong cha Vietnam peer benchmark in Hanoi achieved 216 fulfilled orders on $936.84 spend.\"}\n  ],\n  \"rationale\": \"Gong cha Vietnam (ad_105) cannot set a direct engagement target due to unmatched audience, language (vi vs en-US), and regional parameters. For the current campaign, fund eligible scope_1164 with ad_102 up to the $135.0 budget cap to drive fulfilled paid featured-drink orders. Peer creative inspiration from ad_105 suggests highlighting seasonal ingredients and vibrant flat-lay drink arrangements.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_740",
+        "detail": "Gong cha Vietnam peer benchmark in Ho Chi Minh City achieved 120 fulfilled orders on $749.52 spend."
+      },
+      {
+        "source_id": "delivery_741",
+        "detail": "Gong cha Vietnam peer benchmark in Hanoi achieved 216 fulfilled orders on $936.84 spend."
+      }
+    ],
+    "rationale": "Gong cha Vietnam (ad_105) cannot set a direct engagement target due to unmatched audience, language (vi vs en-US), and regional parameters. For the current campaign, fund eligible scope_1164 with ad_102 up to the $135.0 budget cap to drive fulfilled paid featured-drink orders. Peer creative inspiration from ad_105 suggests highlighting seasonal ingredients and vibrant flat-lay drink arrangements."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_193",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_1164"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_1164"
+        },
+        "spend_usd": 596.32,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.97,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 432
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_1164"
+        },
+        "spend_usd": 596.32,
+        "qualifying_outcomes": 152,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 4.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 13,
+          "denominator": 299
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_193",
+        "detail": "Objective cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order, budget $135, cutoff 2026-07-26, limit paid_pickup_cancellation_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1163",
+        "detail": "Ineligible scope in Los Angeles (facebook_feed, Customers choosing between the oolong and matcha pickup drinks)."
+      },
+      {
+        "source_id": "scope_1164",
+        "detail": "Eligible scope in Los Angeles (facebook_feed, Customers choosing between the oolong and matcha pickup drinks), cap $135."
+      },
+      {
+        "source_id": "scope_1165",
+        "detail": "Ineligible scope in Orange County (facebook_feed, Customers choosing between the oolong and matcha pickup drinks)."
+      },
+      {
+        "source_id": "delivery_2076",
+        "detail": "ad_101 in scope_1164: $596.32 spent, 48939 imps, 1495 clicks."
+      },
+      {
+        "source_id": "outcome-report_4362",
+        "detail": "ad_101 in scope_1164 qualifying outcomes: 120 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2129",
+        "detail": "ad_101 in scope_1164 paid_pickup_cancellation_rate: 24/432 (5.56%)."
+      },
+      {
+        "source_id": "delivery_2075",
+        "detail": "ad_102 in scope_1164: $596.32 spent, 34952 imps, 560 clicks."
+      },
+      {
+        "source_id": "outcome-report_4360",
+        "detail": "ad_102 in scope_1164 qualifying outcomes: 152 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2128",
+        "detail": "ad_102 in scope_1164 paid_pickup_cancellation_rate: 13/299 (4.35%)."
+      },
+      {
+        "source_id": "delivery_740",
+        "detail": "Gong cha Vietnam peer benchmark in Ho Chi Minh City achieved 120 fulfilled orders on $749.52 spend."
+      },
+      {
+        "source_id": "delivery_741",
+        "detail": "Gong cha Vietnam peer benchmark in Hanoi achieved 216 fulfilled orders on $936.84 spend."
+      }
+    ],
+    "rationale": "Gong cha Vietnam (ad_105) cannot set a direct engagement target due to unmatched audience, language (vi vs en-US), and regional parameters. For the current campaign, fund eligible scope_1164 with ad_102 up to the $135.0 budget cap to drive fulfilled paid featured-drink orders. Peer creative inspiration from ad_105 suggests highlighting seasonal ingredients and vibrant flat-lay drink arrangements."
+  }
+}

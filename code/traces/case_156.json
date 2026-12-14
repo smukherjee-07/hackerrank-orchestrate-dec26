@@ -1,0 +1,239 @@
+{
+  "case_id": "case_156",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-17",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_156"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_156"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_156",
+        "as_of": "2026-12-17"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_02"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"element\": \"Creative Strategy\",\n      \"proposed_change\": \"Prioritize ad_11 across all eligible scopes.\",\n      \"reference\": \"ad_11 performance metrics\",\n      \"reason\": \"ad_11 demonstrates superior CTR (3.45% vs 2.38% in scope_725) and higher conversion efficiency compared to ad_09, while maintaining a safe late fulfillment rate (3.7% vs 6.0% limit).\",\n      \"source_id\": \"ad_11\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_11\",\n      \"detail\": \"Outperforms ad_09 in CTR (3.45% vs 2.38%) and maintains a compliant late fulfillment rate of 3.7%.\"\n    }\n  ],\n  \"rationale\": \"Fund ad_11 exclusively across scope_725 and scope_726, as it significantly outperforms ad_09 in CTR and conversion volume while remaining well within the 6.0% late fulfillment threshold. The remaining budget of $28 should be allocated to scale ad_11 in the highest-performing scope (scope_725) to maximize net fulfilled units. ad_09 is excluded due to lower engagement and conversion efficiency.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_11",
+        "element": "Creative Strategy",
+        "proposed_change": "Prioritize ad_11 across all eligible scopes.",
+        "reference": "ad_11 performance metrics",
+        "reason": "ad_11 demonstrates superior CTR (3.45% vs 2.38% in scope_725) and higher conversion efficiency compared to ad_09, while maintaining a safe late fulfillment rate (3.7% vs 6.0% limit).",
+        "source_id": "ad_11"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_11",
+        "detail": "Outperforms ad_09 in CTR (3.45% vs 2.38%) and maintains a compliant late fulfillment rate of 3.7%."
+      }
+    ],
+    "rationale": "Fund ad_11 exclusively across scope_725 and scope_726, as it significantly outperforms ad_09 in CTR and conversion volume while remaining well within the 6.0% late fulfillment threshold. The remaining budget of $28 should be allocated to scale ad_11 in the highest-performing scope (scope_725) to maximize net fulfilled units. ad_09 is excluded due to lower engagement and conversion efficiency."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_156",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_725"
+        },
+        "allocation_usd": 62
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_726"
+        },
+        "allocation_usd": 35
+      }
+    ],
+    "unallocated_budget_usd": 28,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_725"
+        },
+        "spend_usd": 1090.65,
+        "qualifying_outcomes": 187,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 187.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 2.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6,
+          "meets_limit": true,
+          "numerator": 22,
+          "denominator": 913
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_725"
+        },
+        "spend_usd": 1090.65,
+        "qualifying_outcomes": 121,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 121.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.7,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6,
+          "meets_limit": true,
+          "numerator": 52,
+          "denominator": 1404
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_726"
+        },
+        "spend_usd": 1158.85,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 88.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6,
+          "meets_limit": true,
+          "numerator": 22,
+          "denominator": 638
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_11",
+        "element": "Creative Strategy",
+        "proposed_change": "Prioritize ad_11 across all eligible scopes.",
+        "reference": "ad_11 performance metrics",
+        "reason": "ad_11 demonstrates superior CTR (3.45% vs 2.38% in scope_725) and higher conversion efficiency compared to ad_09, while maintaining a safe late fulfillment rate (3.7% vs 6.0% limit).",
+        "source_id": "ad_11"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_156",
+        "detail": "Objective max_confirmed_outcomes on net_fulfilled_featured_apple_unit, budget $125, cutoff 2026-12-17, limit late_gift_fulfillment_rate <= 6%."
+      },
+      {
+        "source_id": "scope_725",
+        "detail": "Eligible scope in Twin Cities (instagram_stories, Holiday shoppers browsing Apple gifts at Target), cap $62."
+      },
+      {
+        "source_id": "scope_726",
+        "detail": "Eligible scope in Chicago (instagram_stories, Holiday shoppers browsing Apple gifts at Target), cap $35."
+      },
+      {
+        "source_id": "ad-limit_186",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1417",
+        "detail": "ad_09 in scope_725: $1090.65 spent, 103226 imps, 2457 clicks."
+      },
+      {
+        "source_id": "outcome-report_2984",
+        "detail": "ad_09 in scope_725 qualifying outcomes: 187 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1486",
+        "detail": "ad_09 in scope_725 late_gift_fulfillment_rate: 22/913 (2.41%)."
+      },
+      {
+        "source_id": "ad-limit_187",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1418",
+        "detail": "ad_11 in scope_725: $1090.65 spent, 82942 imps, 2865 clicks."
+      },
+      {
+        "source_id": "outcome-report_2986",
+        "detail": "ad_11 in scope_725 qualifying outcomes: 121 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1487",
+        "detail": "ad_11 in scope_725 late_gift_fulfillment_rate: 52/1404 (3.7%)."
+      },
+      {
+        "source_id": "delivery_1419",
+        "detail": "ad_11 in scope_726: $1158.85 spent, 88193 imps, 2672 clicks."
+      },
+      {
+        "source_id": "outcome-report_2988",
+        "detail": "ad_11 in scope_726 qualifying outcomes: 88 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1488",
+        "detail": "ad_11 in scope_726 late_gift_fulfillment_rate: 22/638 (3.45%)."
+      },
+      {
+        "source_id": "ad_11",
+        "detail": "Outperforms ad_09 in CTR (3.45% vs 2.38%) and maintains a compliant late fulfillment rate of 3.7%."
+      }
+    ],
+    "rationale": "Fund ad_11 exclusively across scope_725 and scope_726, as it significantly outperforms ad_09 in CTR and conversion volume while remaining well within the 6.0% late fulfillment threshold. The remaining budget of $28 should be allocated to scale ad_11 in the highest-performing scope (scope_725) to maximize net fulfilled units. ad_09 is excluded due to lower engagement and conversion efficiency."
+  }
+}

@@ -1,0 +1,239 @@
+{
+  "case_id": "case_190",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-26",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_190"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_190"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_190",
+        "as_of": "2026-07-26"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_22"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"element\": \"Visual Composition\",\n      \"proposed_change\": \"Adopt a high-angle, flat-lay product arrangement similar to the Gong cha peer creative.\",\n      \"reference\": \"media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg\",\n      \"reason\": \"The peer creative (ad_105) uses a high-angle, flat-lay style that effectively showcases multiple product variations, which may improve the lower CTR (1.23%) of ad_102 compared to ad_101 (2.73%).\",\n      \"source_id\": \"ad_105\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Current flat-lay product shot (ad_102)\",\n        \"Arm B: New flat-lay product shot (ad_102 variant with high-angle composition)\"\n      ],\n      \"varied\": [\n        \"Visual composition (standard vs. high-angle flat-lay)\"\n      ],\n      \"held_fixed\": [\n        \"Copy\",\n        \"Placement\",\n        \"Audience\"\n      ],\n      \"decision_rule\": \"Switch if Arm B achieves a statistically significant increase in CTR and fulfilled order volume.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2071\",\n      \"detail\": \"Reference delivery data for engagement target benchmarking.\"\n    },\n    {\n      \"source_id\": \"ad_105\"",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "element": "Visual Composition",
+        "proposed_change": "Adopt a high-angle, flat-lay product arrangement similar to the Gong cha peer creative.",
+        "reference": "media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg",
+        "reason": "The peer creative (ad_105) uses a high-angle, flat-lay style that effectively showcases multiple product variations, which may improve the lower CTR (1.23%) of ad_102 compared to ad_101 (2.73%).",
+        "source_id": "ad_105"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Current flat-lay product shot (ad_102)",
+          "Arm B: New flat-lay product shot (ad_102 variant with high-angle composition)"
+        ],
+        "varied": [
+          "Visual composition (standard vs. high-angle flat-lay)"
+        ],
+        "held_fixed": [
+          "Copy",
+          "Placement",
+          "Audience"
+        ],
+        "decision_rule": "Switch if Arm B achieves a statistically significant increase in CTR and fulfilled order volume.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_2071",
+        "detail": "Reference delivery data for engagement target benchmarking."
+      },
+      {
+        "source_id": "ad_105",
+        "detail": "Peer creative uses a high-angle, flat-lay style to showcase multiple drinks, inspiring the proposed test for ad_102."
+      }
+    ],
+    "rationale": "Ad_101 is the top performer with a cost per order of $5.48, making it the primary driver for fulfilled orders; ad_102 should be optimized via a high-angle flat-lay test to improve its 1.23% CTR. The Gong cha peer creative (ad_105) demonstrates that a high-angle, flat-lay composition effectively drives engagement, which serves as the target benchmark for the proposed test. Continue funding ad_101 within the $135 scope cap as it meets the <8.0% cancellation rate rule."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_190",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_1159"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_1159"
+        },
+        "spend_usd": 657.76,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 432
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_1159"
+        },
+        "spend_usd": 657.76,
+        "qualifying_outcomes": 152,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 4.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 10,
+          "denominator": 230
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "element": "Visual Composition",
+        "proposed_change": "Adopt a high-angle, flat-lay product arrangement similar to the Gong cha peer creative.",
+        "reference": "media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg",
+        "reason": "The peer creative (ad_105) uses a high-angle, flat-lay style that effectively showcases multiple product variations, which may improve the lower CTR (1.23%) of ad_102 compared to ad_101 (2.73%).",
+        "source_id": "ad_105"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Current flat-lay product shot (ad_102)",
+          "Arm B: New flat-lay product shot (ad_102 variant with high-angle composition)"
+        ],
+        "varied": [
+          "Visual composition (standard vs. high-angle flat-lay)"
+        ],
+        "held_fixed": [
+          "Copy",
+          "Placement",
+          "Audience"
+        ],
+        "decision_rule": "Switch if Arm B achieves a statistically significant increase in CTR and fulfilled order volume."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_190",
+        "detail": "Objective cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order, budget $135, cutoff 2026-07-26, limit paid_pickup_cancellation_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1158",
+        "detail": "Ineligible scope in Los Angeles (mixed_retail_placements, Customers choosing between the oolong and matcha pickup drinks)."
+      },
+      {
+        "source_id": "scope_1159",
+        "detail": "Eligible scope in Los Angeles (facebook_feed, Customers choosing between the oolong and matcha pickup drinks), cap $135."
+      },
+      {
+        "source_id": "scope_1160",
+        "detail": "Ineligible scope in Orange County (facebook_feed, Customers choosing between the oolong and matcha pickup drinks)."
+      },
+      {
+        "source_id": "delivery_2069",
+        "detail": "ad_101 in scope_1159: $657.76 spent, 48314 imps, 1317 clicks."
+      },
+      {
+        "source_id": "outcome-report_4348",
+        "detail": "ad_101 in scope_1159 qualifying outcomes: 120 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2123",
+        "detail": "ad_101 in scope_1159 paid_pickup_cancellation_rate: 24/432 (5.56%)."
+      },
+      {
+        "source_id": "delivery_2068",
+        "detail": "ad_102 in scope_1159: $657.76 spent, 45480 imps, 560 clicks."
+      },
+      {
+        "source_id": "outcome-report_4346",
+        "detail": "ad_102 in scope_1159 qualifying outcomes: 152 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2122",
+        "detail": "ad_102 in scope_1159 paid_pickup_cancellation_rate: 10/230 (4.35%)."
+      },
+      {
+        "source_id": "delivery_2071",
+        "detail": "Reference delivery data for engagement target benchmarking."
+      },
+      {
+        "source_id": "ad_105",
+        "detail": "Peer creative uses a high-angle, flat-lay style to showcase multiple drinks, inspiring the proposed test for ad_102."
+      }
+    ],
+    "rationale": "Ad_101 is the top performer with a cost per order of $5.48, making it the primary driver for fulfilled orders; ad_102 should be optimized via a high-angle flat-lay test to improve its 1.23% CTR. The Gong cha peer creative (ad_105) demonstrates that a high-angle, flat-lay composition effectively drives engagement, which serves as the target benchmark for the proposed test. Continue funding ad_101 within the $135 scope cap as it meets the <8.0% cancellation rate rule."
+  }
+}

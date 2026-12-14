@@ -1,0 +1,185 @@
+{
+  "case_id": "case_312",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-17",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_312"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_312"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_312",
+        "as_of": "2026-12-17"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_15"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_67\",\n      \"detail\": \"Current performance in scope_838 shows a cost per outcome of 4.75 with a cancellation rate of 5.56%, which is well within the 8.0% limit.\"\n    },\n    {\n      \"source_id\": \"ad_68\",\n      \"detail\": \"Current performance in scope_839 shows a cost per outcome of 7.13 with a cancellation rate of 6.35%, which is within the 8.0% limit.\"\n    }\n  ],\n  \"rationale\": \"The full remaining budget of 145.0 USD should be allocated to ad_67 in scope_838, as it demonstrates a significantly more efficient cost per outcome (4.75 vs 7.13) while maintaining a compliant cancellation rate of 5.56%. Ad_68 is ineligible for additional funding due to its higher cost per outcome and the specific local fulfillment constraints noted in the evidence. No further testing is required as the performance delta is clear and the budget is constrained.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_67",
+        "detail": "Current performance in scope_838 shows a cost per outcome of 4.75 with a cancellation rate of 5.56%, which is well within the 8.0% limit."
+      },
+      {
+        "source_id": "ad_68",
+        "detail": "Current performance in scope_839 shows a cost per outcome of 7.13 with a cancellation rate of 6.35%, which is within the 8.0% limit."
+      }
+    ],
+    "rationale": "The full remaining budget of 145.0 USD should be allocated to ad_67 in scope_838, as it demonstrates a significantly more efficient cost per outcome (4.75 vs 7.13) while maintaining a compliant cancellation rate of 5.56%. Ad_68 is ineligible for additional funding due to its higher cost per outcome and the specific local fulfillment constraints noted in the evidence. No further testing is required as the performance delta is clear and the budget is constrained."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_312",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_838"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_838"
+        },
+        "spend_usd": 941.05,
+        "qualifying_outcomes": 198,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.75,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 44,
+          "denominator": 792
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_839"
+        },
+        "spend_usd": 941.05,
+        "qualifying_outcomes": 132,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.13,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 6.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 44,
+          "denominator": 693
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_312",
+        "detail": "Objective cost_per_outcome on fulfilled_featured_multipack_order, budget $145, cutoff 2026-12-17, limit stock_related_cancellation_rate <= 8%."
+      },
+      {
+        "source_id": "scope_838",
+        "detail": "Eligible scope in Greater London (youtube_in_feed, Grocery shoppers who opened the retailer finder for a festive pack)."
+      },
+      {
+        "source_id": "scope_839",
+        "detail": "Eligible scope in West Midlands (youtube_in_feed, Grocery shoppers who opened the retailer finder for a festive pack)."
+      },
+      {
+        "source_id": "ad-limit_269",
+        "detail": "Updated operations approval for featured multipacks in the local fulfillment window. Availability is local and cannot be transferred."
+      },
+      {
+        "source_id": "delivery_1602",
+        "detail": "ad_67 in scope_838: $941.05 spent, 126585 imps, 2272 clicks."
+      },
+      {
+        "source_id": "outcome-report_3369",
+        "detail": "ad_67 in scope_838 qualifying outcomes: 198 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1671",
+        "detail": "ad_67 in scope_838 stock_related_cancellation_rate: 44/792 (5.56%)."
+      },
+      {
+        "source_id": "ad-limit_271",
+        "detail": "Approved local backup capacity."
+      },
+      {
+        "source_id": "delivery_1603",
+        "detail": "ad_68 in scope_839: $941.05 spent, 84236 imps, 2431 clicks."
+      },
+      {
+        "source_id": "outcome-report_3371",
+        "detail": "ad_68 in scope_839 qualifying outcomes: 132 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1672",
+        "detail": "ad_68 in scope_839 stock_related_cancellation_rate: 44/693 (6.35%)."
+      },
+      {
+        "source_id": "ad_67",
+        "detail": "Current performance in scope_838 shows a cost per outcome of 4.75 with a cancellation rate of 5.56%, which is well within the 8.0% limit."
+      },
+      {
+        "source_id": "ad_68",
+        "detail": "Current performance in scope_839 shows a cost per outcome of 7.13 with a cancellation rate of 6.35%, which is within the 8.0% limit."
+      }
+    ],
+    "rationale": "The full remaining budget of 145.0 USD should be allocated to ad_67 in scope_838, as it demonstrates a significantly more efficient cost per outcome (4.75 vs 7.13) while maintaining a compliant cancellation rate of 5.56%. Ad_68 is ineligible for additional funding due to its higher cost per outcome and the specific local fulfillment constraints noted in the evidence. No further testing is required as the performance delta is clear and the budget is constrained."
+  }
+}

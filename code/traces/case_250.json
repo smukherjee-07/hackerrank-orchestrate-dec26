@@ -1,0 +1,196 @@
+{
+  "case_id": "case_250",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-16",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_250"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_250"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_250",
+        "as_of": "2026-01-16"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_12"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"delivery_596\", \"detail\": \"Control arm delivery and performance metrics for ad_54.\"},\n    {\"source_id\": \"delivery_597\", \"detail\": \"Treatment arm delivery and performance metrics for ad_161.\"}\n  ],\n  \"rationale\": \"We can claim that adding the opening hook line 'See which team owns a charge before your next AI-spend review.' and changing the CTA from 'Learn More' to 'See Details' (ad_161 vs ad_54) improved primary cost per attended qualified demo from $8.82 to $3.88 while meeting the secondary no-show limit (19.09% <= 20.0%). We can repeat this winning creative edit in eligible matching scopes.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_596",
+        "detail": "Control arm delivery and performance metrics for ad_54."
+      },
+      {
+        "source_id": "delivery_597",
+        "detail": "Treatment arm delivery and performance metrics for ad_161."
+      }
+    ],
+    "rationale": "We can claim that adding the opening hook line 'See which team owns a charge before your next AI-spend review.' and changing the CTA from 'Learn More' to 'See Details' (ad_161 vs ad_54) improved primary cost per attended qualified demo from $8.82 to $3.88 while meeting the secondary no-show limit (19.09% <= 20.0%). We can repeat this winning creative edit in eligible matching scopes."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_250",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_161",
+        "scope": {
+          "scope_id": "scope_175"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_161",
+        "scope": {
+          "scope_id": "scope_175"
+        },
+        "spend_usd": 291.06,
+        "qualifying_outcomes": 75,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 19.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20,
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 110
+        }
+      },
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_175"
+        },
+        "spend_usd": 291.06,
+        "qualifying_outcomes": 33,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.82,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 18.75,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20,
+          "meets_limit": true,
+          "numerator": 39,
+          "denominator": 208
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_250",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy. The CTA changed from “Learn More” to “See Details”"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "total arm spend"
+        ],
+        "finding": "arm_01 (ad_54, delivery_596): $291.06 spent, 33 outcomes ($8.82/outcome), 18.75% (39/208, passed <= 20%); arm_02 (ad_161, delivery_597): $291.06 spent, 75 outcomes ($3.88/outcome), 19.09% (21/110, passed <= 20%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_250",
+        "detail": "Objective cost_per_outcome on attended_qualified_token_spend_demo, budget $130, cutoff 2026-01-16, limit qualified_demo_no_show_rate <= 20%."
+      },
+      {
+        "source_id": "scope_175",
+        "detail": "Eligible scope in Northeast (linkedin_feed, Finance leads trying to trace AI charges to teams), cap $130."
+      },
+      {
+        "source_id": "scope_176",
+        "detail": "Ineligible scope in West Coast (linkedin_feed, Finance leads trying to trace AI charges to teams)."
+      },
+      {
+        "source_id": "ab-test_250",
+        "detail": "Completed A/B comparison reported 2025-10-12."
+      },
+      {
+        "source_id": "delivery_597",
+        "detail": "ad_161 in scope_175: $291.06 spent, 19584 imps, 958 clicks."
+      },
+      {
+        "source_id": "outcome-report_1250",
+        "detail": "ad_161 in scope_175 qualifying outcomes: 75 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_689",
+        "detail": "ad_161 in scope_175 qualified_demo_no_show_rate: 21/110 (19.09%)."
+      },
+      {
+        "source_id": "delivery_596",
+        "detail": "ad_54 in scope_175: $291.06 spent, 19584 imps, 751 clicks."
+      },
+      {
+        "source_id": "outcome-report_1248",
+        "detail": "ad_54 in scope_175 qualifying outcomes: 33 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_688",
+        "detail": "ad_54 in scope_175 qualified_demo_no_show_rate: 39/208 (18.75%)."
+      }
+    ],
+    "rationale": "We can claim that adding the opening hook line 'See which team owns a charge before your next AI-spend review.' and changing the CTA from 'Learn More' to 'See Details' (ad_161 vs ad_54) improved primary cost per attended qualified demo from $8.82 to $3.88 while meeting the secondary no-show limit (19.09% <= 20.0%). We can repeat this winning creative edit in eligible matching scopes."
+  }
+}

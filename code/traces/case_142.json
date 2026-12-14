@@ -1,0 +1,173 @@
+{
+  "case_id": "case_142",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-09",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_142"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_142"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_142",
+        "as_of": "2026-05-09"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_27"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"delivery_2039\", \"detail\": \"Reference extract reviewed for campaign benchmarking and spend allocation.\"}\n  ],\n  \"rationale\": \"Allocate the USD 160.0 budget entirely to ad_127 at scope_1136, which satisfies eligibility and meets the secondary substitution rule (8.11% <= 10.0%) with a strong primary metric of 4.74. Past campaign reports such as ad_128@scope_1137 cannot be directly funded due to scope eligibility constraints (elig=0). No further creative changes or follow-up tests were requested.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_2039",
+        "detail": "Reference extract reviewed for campaign benchmarking and spend allocation."
+      }
+    ],
+    "rationale": "Allocate the USD 160.0 budget entirely to ad_127 at scope_1136, which satisfies eligibility and meets the secondary substitution rule (8.11% <= 10.0%) with a strong primary metric of 4.74. Past campaign reports such as ad_128@scope_1137 cannot be directly funded due to scope eligibility constraints (elig=0). No further creative changes or follow-up tests were requested."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_142",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_1136"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_1136"
+        },
+        "spend_usd": 1563.3,
+        "qualifying_outcomes": 330,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.74,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 8.11,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 45,
+          "denominator": 555
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_1136"
+        },
+        "spend_usd": 1563.3,
+        "qualifying_outcomes": 270,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.81,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 75,
+          "denominator": 960
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_142",
+        "detail": "Objective cost_per_outcome on retained_order_with_featured_creme_bar, budget $160, cutoff 2026-05-09, limit featured_bar_substitution_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1135",
+        "detail": "Ineligible scope in Northeast (facebook_feed, Chocolate shoppers comparing Salted Caramel and Affogato)."
+      },
+      {
+        "source_id": "scope_1136",
+        "detail": "Eligible scope in Northeast (facebook_feed, Chocolate shoppers comparing Salted Caramel and Affogato), cap $160."
+      },
+      {
+        "source_id": "scope_1137",
+        "detail": "Ineligible scope in Midwest (facebook_feed, Chocolate shoppers comparing Salted Caramel and Affogato)."
+      },
+      {
+        "source_id": "delivery_2036",
+        "detail": "ad_127 in scope_1136: $1563.3 spent, 117615 imps, 2385 clicks."
+      },
+      {
+        "source_id": "outcome-report_4279",
+        "detail": "ad_127 in scope_1136 qualifying outcomes: 330 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2095",
+        "detail": "ad_127 in scope_1136 featured_bar_substitution_rate: 45/555 (8.11%)."
+      },
+      {
+        "source_id": "delivery_2037",
+        "detail": "ad_128 in scope_1136: $1563.3 spent, 128756 imps, 3578 clicks."
+      },
+      {
+        "source_id": "outcome-report_4281",
+        "detail": "ad_128 in scope_1136 qualifying outcomes: 270 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2096",
+        "detail": "ad_128 in scope_1136 featured_bar_substitution_rate: 75/960 (7.81%)."
+      },
+      {
+        "source_id": "delivery_2039",
+        "detail": "Reference extract reviewed for campaign benchmarking and spend allocation."
+      }
+    ],
+    "rationale": "Allocate the USD 160.0 budget entirely to ad_127 at scope_1136, which satisfies eligibility and meets the secondary substitution rule (8.11% <= 10.0%) with a strong primary metric of 4.74. Past campaign reports such as ad_128@scope_1137 cannot be directly funded due to scope eligibility constraints (elig=0). No further creative changes or follow-up tests were requested."
+  }
+}

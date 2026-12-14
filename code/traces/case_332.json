@@ -1,0 +1,252 @@
+{
+  "case_id": "case_332",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-19",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_332"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_332"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_332",
+        "as_of": "2026-08-19"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_10"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Visual/Copy\",\n      \"proposed_change\": \"Explicitly feature data center planners or infrastructure teams in the creative visual and copy to address the sizing guide audience question.\",\n      \"reference\": \"ad_47 copy: 'Sizing your next AI deployment?'\",\n      \"reason\": \"The current creative focuses on the guide itself; testing explicit audience representation may improve relevance for the 'sizing guide' inquiry.\",\n      \"source_id\": \"ad_47\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Control (Current ad_47 copy/visual)\",\n        \"Arm B: Explicit Audience (Visual showing infrastructure team/planner, copy: 'For data center planners: Sizing your next AI deployment...')\"\n      ],\n      \"varied\": [\n        \"Visual representation of audience\",\n        \"Headline specificity\"\n      ],\n      \"held_fixed\": [\n        \"CTA\",\n        \"Landing page\",\n        \"Placement (Facebook Feed)\"\n      ],\n      \"decision_rule\": \"Switch if Arm B achieves a statistically significant improvement in unique confirmed AI factory guide downloads (primary metric) while maintaining a failed guide delivery rate <= 8.0%.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"so",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Visual/Copy",
+        "proposed_change": "Explicitly feature data center planners or infrastructure teams in the creative visual and copy to address the sizing guide audience question.",
+        "reference": "ad_47 copy: 'Sizing your next AI deployment?'",
+        "reason": "The current creative focuses on the guide itself; testing explicit audience representation may improve relevance for the 'sizing guide' inquiry.",
+        "source_id": "ad_47"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Control (Current ad_47 copy/visual)",
+          "Arm B: Explicit Audience (Visual showing infrastructure team/planner, copy: 'For data center planners: Sizing your next AI deployment...')"
+        ],
+        "varied": [
+          "Visual representation of audience",
+          "Headline specificity"
+        ],
+        "held_fixed": [
+          "CTA",
+          "Landing page",
+          "Placement (Facebook Feed)"
+        ],
+        "decision_rule": "Switch if Arm B achieves a statistically significant improvement in unique confirmed AI factory guide downloads (primary metric) while maintaining a failed guide delivery rate <= 8.0%.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_46",
+        "detail": "ad_46 primary cost per outcome is 4.83."
+      },
+      {
+        "source_id": "delivery_47",
+        "detail": "ad_47 primary cost per outcome is 6.45."
+      }
+    ],
+    "rationale": "The client has $120 remaining, but the effective shared cap for ad_46 and ad_47 is $105, limiting the total deployable budget to $105 for the next period. Current allocation remains split between ad_46 ($70) and ad_47 ($50) baseline, but should be adjusted to prioritize ad_46 due to its lower cost per outcome ($4.83 vs $6.45). The proposed test compares the current sizing guide creative against an explicit audience-focused variant to determine if visual/copy specificity improves conversion."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_332",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1411"
+        },
+        "allocation_usd": 70
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_1412"
+        },
+        "allocation_usd": 50
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1411"
+        },
+        "spend_usd": 464.12,
+        "qualifying_outcomes": 96,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.83,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 3.03,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 132
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_1412"
+        },
+        "spend_usd": 464.12,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.45,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.26,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 380
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Visual/Copy",
+        "proposed_change": "Explicitly feature data center planners or infrastructure teams in the creative visual and copy to address the sizing guide audience question.",
+        "reference": "ad_47 copy: 'Sizing your next AI deployment?'",
+        "reason": "The current creative focuses on the guide itself; testing explicit audience representation may improve relevance for the 'sizing guide' inquiry.",
+        "source_id": "ad_47"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Control (Current ad_47 copy/visual)",
+          "Arm B: Explicit Audience (Visual showing infrastructure team/planner, copy: 'For data center planners: Sizing your next AI deployment...')"
+        ],
+        "varied": [
+          "Visual representation of audience",
+          "Headline specificity"
+        ],
+        "held_fixed": [
+          "CTA",
+          "Landing page",
+          "Placement (Facebook Feed)"
+        ],
+        "decision_rule": "Switch if Arm B achieves a statistically significant improvement in unique confirmed AI factory guide downloads (primary metric) while maintaining a failed guide delivery rate <= 8.0%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_332",
+        "detail": "Objective cost_per_outcome on unique_confirmed_ai_factory_guide_download, budget $120, cutoff 2026-08-19, limit failed_guide_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1411",
+        "detail": "Eligible scope in Northeast (facebook_feed, Data center planners comparing power and rack requirements), cap $120."
+      },
+      {
+        "source_id": "scope_1412",
+        "detail": "Eligible scope in West Coast (facebook_feed, Data center planners comparing power and rack requirements), cap $85."
+      },
+      {
+        "source_id": "ad-limit_546",
+        "detail": "Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "delivery_2416",
+        "detail": "ad_46 in scope_1411: $464.12 spent, 24978 imps, 496 clicks."
+      },
+      {
+        "source_id": "outcome-report_5068",
+        "detail": "ad_46 in scope_1411 qualifying outcomes: 96 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2427",
+        "detail": "ad_46 in scope_1411 failed_guide_delivery_rate: 4/132 (3.03%)."
+      },
+      {
+        "source_id": "ad-limit_547",
+        "detail": "Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "delivery_2417",
+        "detail": "ad_47 in scope_1412: $464.12 spent, 37797 imps, 1050 clicks."
+      },
+      {
+        "source_id": "outcome-report_5070",
+        "detail": "ad_47 in scope_1412 qualifying outcomes: 72 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2428",
+        "detail": "ad_47 in scope_1412 failed_guide_delivery_rate: 20/380 (5.26%)."
+      },
+      {
+        "source_id": "delivery_46",
+        "detail": "ad_46 primary cost per outcome is 4.83."
+      },
+      {
+        "source_id": "delivery_47",
+        "detail": "ad_47 primary cost per outcome is 6.45."
+      }
+    ],
+    "rationale": "The client has $120 remaining, but the effective shared cap for ad_46 and ad_47 is $105, limiting the total deployable budget to $105 for the next period. Current allocation remains split between ad_46 ($70) and ad_47 ($50) baseline, but should be adjusted to prioritize ad_46 due to its lower cost per outcome ($4.83 vs $6.45). The proposed test compares the current sizing guide creative against an explicit audience-focused variant to determine if visual/copy specificity improves conversion."
+  }
+}

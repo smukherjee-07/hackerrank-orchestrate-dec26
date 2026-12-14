@@ -1,0 +1,188 @@
+{
+  "case_id": "case_436",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-17",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_436"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_436"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_436",
+        "as_of": "2026-12-17"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_15"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": [
+          [
+            "ad_67",
+            "scope_919"
+          ]
+        ]
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"scope_id\": \"scope_919\",\n      \"reason\": \"Scope cap of 15.0 is reached and fund_ok=False due to local fulfillment constraints.\"\n    }\n  ],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_68\",\n      \"detail\": \"Current primary metric (cost per outcome) is 8.62 with 156 outcomes; scope_920 has no cap and is the only eligible funding source.\"\n    }\n  ],\n  \"rationale\": \"The remaining unallocated budget of USD 73 should be fully deployed to ad_68 in scope_920, as it is the only eligible placement with approved local backup capacity. ad_67 in scope_919 is ineligible for further funding due to a strict local fulfillment cap. No further testing is proposed as the primary objective is immediate fulfillment of existing demand within the remaining budget window.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope_id": "scope_919",
+        "reason": "Scope cap of 15.0 is reached and fund_ok=False due to local fulfillment constraints."
+      }
+    ],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_68",
+        "detail": "Current primary metric (cost per outcome) is 8.62 with 156 outcomes; scope_920 has no cap and is the only eligible funding source."
+      }
+    ],
+    "rationale": "The remaining unallocated budget of USD 73 should be fully deployed to ad_68 in scope_920, as it is the only eligible placement with approved local backup capacity. ad_67 in scope_919 is ineligible for further funding due to a strict local fulfillment cap. No further testing is proposed as the primary objective is immediate fulfillment of existing demand within the remaining budget window."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_436",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_920"
+        },
+        "allocation_usd": 72
+      }
+    ],
+    "unallocated_budget_usd": 73,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_919"
+        },
+        "spend_usd": 1344.72,
+        "qualifying_outcomes": 234,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.75,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 41,
+          "denominator": 738
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_920"
+        },
+        "spend_usd": 1344.72,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 6.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 52,
+          "denominator": 819
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_436",
+        "detail": "Objective cost_per_outcome on fulfilled_featured_multipack_order, budget $145, cutoff 2026-12-17, limit stock_related_cancellation_rate <= 8%."
+      },
+      {
+        "source_id": "scope_919",
+        "detail": "Eligible scope in Greater London (youtube_in_feed, Grocery shoppers who opened the retailer finder for a festive pack), cap $15."
+      },
+      {
+        "source_id": "scope_920",
+        "detail": "Eligible scope in West Midlands (youtube_in_feed, Grocery shoppers who opened the retailer finder for a festive pack)."
+      },
+      {
+        "source_id": "ad-limit_341",
+        "detail": "Updated operations approval for featured multipacks in the local fulfillment window. Availability is local and cannot be transferred."
+      },
+      {
+        "source_id": "delivery_1720",
+        "detail": "ad_67 in scope_919: $1344.72 spent, 137419 imps, 2402 clicks."
+      },
+      {
+        "source_id": "outcome-report_3615",
+        "detail": "ad_67 in scope_919 qualifying outcomes: 234 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1789",
+        "detail": "ad_67 in scope_919 stock_related_cancellation_rate: 41/738 (5.56%)."
+      },
+      {
+        "source_id": "ad-limit_343",
+        "detail": "Approved local backup capacity."
+      },
+      {
+        "source_id": "delivery_1721",
+        "detail": "ad_68 in scope_920: $1344.72 spent, 122242 imps, 4086 clicks."
+      },
+      {
+        "source_id": "outcome-report_3617",
+        "detail": "ad_68 in scope_920 qualifying outcomes: 156 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1790",
+        "detail": "ad_68 in scope_920 stock_related_cancellation_rate: 52/819 (6.35%)."
+      },
+      {
+        "source_id": "ad_68",
+        "detail": "Current primary metric (cost per outcome) is 8.62 with 156 outcomes; scope_920 has no cap and is the only eligible funding source."
+      }
+    ],
+    "rationale": "The remaining unallocated budget of USD 73 should be fully deployed to ad_68 in scope_920, as it is the only eligible placement with approved local backup capacity. ad_67 in scope_919 is ineligible for further funding due to a strict local fulfillment cap. No further testing is proposed as the primary objective is immediate fulfillment of existing demand within the remaining budget window."
+  }
+}

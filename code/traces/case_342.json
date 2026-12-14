@@ -1,0 +1,247 @@
+{
+  "case_id": "case_342",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-25",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_342"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_342"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_342",
+        "as_of": "2026-07-25"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_22"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_101@scope_860\",\n      \"detail\": \"Primary metric (cost per fulfilled order) is 6.62, which is the most efficient among all eligible placements (scope_860, fund_ok=True).\"\n    },\n    {\n      \"source_id\": \"ad_102@scope_860\",\n      \"detail\": \"Primary metric is 20.97, significantly less efficient than ad_101 in the same scope.\"\n    }\n  ],\n  \"rationale\": \"The remaining $135.00 budget should be allocated entirely to ad_101 within scope_860. This placement demonstrates the highest efficiency with a cost per fulfilled order of 6.62, while maintaining a compliant cancellation rate of 5.58% (well below the 8.0% threshold). Other placements are either ineligible (scope_861) or significantly less efficient (ad_102@scope_860).\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_101@scope_860",
+        "detail": "Primary metric (cost per fulfilled order) is 6.62, which is the most efficient among all eligible placements (scope_860, fund_ok=True)."
+      },
+      {
+        "source_id": "ad_102@scope_860",
+        "detail": "Primary metric is 20.97, significantly less efficient than ad_101 in the same scope."
+      }
+    ],
+    "rationale": "The remaining $135.00 budget should be allocated entirely to ad_101 within scope_860. This placement demonstrates the highest efficiency with a cost per fulfilled order of 6.62, while maintaining a compliant cancellation rate of 5.58% (well below the 8.0% threshold). Other placements are either ineligible (scope_861) or significantly less efficient (ad_102@scope_860)."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_342",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_860"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_859"
+        },
+        "spend_usd": 1006.48,
+        "qualifying_outcomes": 56,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 17.97,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.5,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 66,
+          "denominator": 1200
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_859"
+        },
+        "spend_usd": 1006.48,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.39,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.08,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 472
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_860"
+        },
+        "spend_usd": 1006.48,
+        "qualifying_outcomes": 152,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.58,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 65,
+          "denominator": 1165
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_860"
+        },
+        "spend_usd": 1006.48,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 20.97,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 464
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_342",
+        "detail": "Objective cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order, budget $135, cutoff 2026-07-25, limit paid_pickup_cancellation_rate <= 8%."
+      },
+      {
+        "source_id": "scope_859",
+        "detail": "Eligible scope in Los Angeles (facebook_feed, Nearby tea shoppers who checked the pickup menu), cap $0."
+      },
+      {
+        "source_id": "scope_860",
+        "detail": "Eligible scope in Los Angeles (facebook_feed, Nearby tea shoppers who checked the pickup menu), cap $135."
+      },
+      {
+        "source_id": "scope_861",
+        "detail": "Ineligible scope in Orange County (facebook_feed, Nearby tea shoppers who checked the pickup menu)."
+      },
+      {
+        "source_id": "delivery_1631",
+        "detail": "ad_101 in scope_859: $1006.48 spent, 91113 imps, 3961 clicks."
+      },
+      {
+        "source_id": "outcome-report_3431",
+        "detail": "ad_101 in scope_859 qualifying outcomes: 56 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1700",
+        "detail": "ad_101 in scope_859 paid_pickup_cancellation_rate: 66/1200 (5.5%)."
+      },
+      {
+        "source_id": "delivery_1630",
+        "detail": "ad_102 in scope_859: $1006.48 spent, 72701 imps, 2749 clicks."
+      },
+      {
+        "source_id": "outcome-report_3429",
+        "detail": "ad_102 in scope_859 qualifying outcomes: 120 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1699",
+        "detail": "ad_102 in scope_859 paid_pickup_cancellation_rate: 24/472 (5.08%)."
+      },
+      {
+        "source_id": "delivery_1633",
+        "detail": "ad_101 in scope_860: $1006.48 spent, 93375 imps, 4245 clicks."
+      },
+      {
+        "source_id": "outcome-report_3435",
+        "detail": "ad_101 in scope_860 qualifying outcomes: 152 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1702",
+        "detail": "ad_101 in scope_860 paid_pickup_cancellation_rate: 65/1165 (5.58%)."
+      },
+      {
+        "source_id": "delivery_1632",
+        "detail": "ad_102 in scope_860: $1006.48 spent, 62087 imps, 2567 clicks."
+      },
+      {
+        "source_id": "outcome-report_3433",
+        "detail": "ad_102 in scope_860 qualifying outcomes: 48 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1701",
+        "detail": "ad_102 in scope_860 paid_pickup_cancellation_rate: 24/464 (5.17%)."
+      }
+    ],
+    "rationale": "The remaining $135.00 budget should be allocated entirely to ad_101 within scope_860. This placement demonstrates the highest efficiency with a cost per fulfilled order of 6.62, while maintaining a compliant cancellation rate of 5.58% (well below the 8.0% threshold). Other placements are either ineligible (scope_861) or significantly less efficient (ad_102@scope_860)."
+  }
+}

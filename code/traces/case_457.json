@@ -1,0 +1,239 @@
+{
+  "case_id": "case_457",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-22",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_457"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_457"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_457",
+        "as_of": "2026-05-22"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_16"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": [
+          [
+            "ad_167",
+            "scope_189"
+          ],
+          [
+            "ad_71",
+            "scope_189"
+          ]
+        ]
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [\n    {\n      \"ad_variant_id\": \"ad_167\",\n      \"scope_id\": \"scope_189\",\n      \"reason\": \"The cleared render for the next Nashik placement requires cropping the storefront photo to the top 76% of its height, and artwork showing another store address must be excluded.\"\n    },\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope_id\": \"scope_189\",\n      \"reason\": \"The cleared render for the next Nashik placement requires cropping the storefront photo to the top 76% of its height, and artwork showing another store address must be excluded.\"\n    }\n  ],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_167\",\n      \"element\": \"media\",\n      \"proposed_change\": \"Crop the storefront photo to display only the top 76% of its height and ensure no incorrect store address is shown.\",\n      \"reference\": \"media/amul/nashik-scooping-parlour-1931441694681199.jpg\",\n      \"reason\": \"Signed storefront artwork clearance mandates showing only the top 76% of its height for the next booking.\",\n      \"source_id\": \"delivery_618\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"delivery_618\",\n      \"detail\": \"Ad 167 achieved 81 outcomes at a primary cost per outcome of 4.35 USD.\"\n    },\n    {\n      \"source_id\": \"delivery_617\",\n      \"detail\": \"Ad 71 achieved 48 outcomes at a primary cost per outcome of 7.34 USD.\"\n    }\n  ],\n  \"rationale\": \"Fund ad_167 on scope_189 as it delivered superior performance with a primary",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [
+      {
+        "ad_variant_id": "ad_167",
+        "scope_id": "scope_189",
+        "reason": "The cleared render for the next Nashik placement requires cropping the storefront photo to the top 76% of its height, and artwork showing another store address must be excluded."
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope_id": "scope_189",
+        "reason": "The cleared render for the next Nashik placement requires cropping the storefront photo to the top 76% of its height, and artwork showing another store address must be excluded."
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_167",
+        "element": "media",
+        "proposed_change": "Crop the storefront photo to display only the top 76% of its height and ensure no incorrect store address is shown.",
+        "reference": "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+        "reason": "Signed storefront artwork clearance mandates showing only the top 76% of its height for the next booking.",
+        "source_id": "delivery_618"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_618",
+        "detail": "Ad 167 achieved 81 outcomes at a primary cost per outcome of 4.35 USD."
+      },
+      {
+        "source_id": "delivery_617",
+        "detail": "Ad 71 achieved 48 outcomes at a primary cost per outcome of 7.34 USD."
+      }
+    ],
+    "rationale": "Fund ad_167 on scope_189 as it delivered superior performance with a primary cost per outcome of 4.35 USD compared to ad_71's 7.34 USD, while meeting the secondary rule (8.41% <= 10.0%). Both historical variants require creative exclusion and cropping to the top 76% of the storefront photo height per the signed artwork clearance."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_457",
+    "allocations_json": [],
+    "unallocated_budget_usd": 150,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_167",
+        "scope": {
+          "scope_id": "scope_189"
+        },
+        "spend_usd": 352.23,
+        "qualifying_outcomes": 81,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.35,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 27,
+          "denominator": 321
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_189"
+        },
+        "spend_usd": 352.23,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.34,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 9.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 327
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_167",
+        "element": "media",
+        "proposed_change": "Crop the storefront photo to display only the top 76% of its height and ensure no incorrect store address is shown.",
+        "reference": "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+        "reason": "Signed storefront artwork clearance mandates showing only the top 76% of its height for the next booking.",
+        "source_id": "delivery_618"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_457",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The incumbent retains the original first sentence."
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+        ],
+        "finding": "arm_01 (ad_71, delivery_617): $352.23 spent, 48 outcomes ($7.34/outcome), 9.17% (30/327, passed <= 10%); arm_02 (ad_167, delivery_618,delivery_619): $352.23 spent, 81 outcomes ($4.35/outcome), 8.41% (27/321, passed <= 10%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_457",
+        "detail": "Objective cost_per_outcome on verified_eligible_in_store_purchase, budget $150, cutoff 2026-05-22, limit invalid_campaign_code_rate <= 10%."
+      },
+      {
+        "source_id": "scope_189",
+        "detail": "Eligible scope in Nashik (facebook_feed, Shoppers living near a participating Amul parlour), cap $150."
+      },
+      {
+        "source_id": "scope_190",
+        "detail": "Ineligible scope in Parbhani (facebook_feed, Shoppers living near a participating Amul parlour)."
+      },
+      {
+        "source_id": "ab-test_457",
+        "detail": "Completed A/B comparison reported 2026-05-22."
+      },
+      {
+        "source_id": "ad-limit_706",
+        "detail": "For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unc"
+      },
+      {
+        "source_id": "delivery_618",
+        "detail": "ad_167 in scope_189: $352.23 spent, 60183 imps, 2606 clicks."
+      },
+      {
+        "source_id": "delivery_619",
+        "detail": "ad_167 in scope_189: $352.23 spent, 60183 imps, 2606 clicks."
+      },
+      {
+        "source_id": "outcome-report_1292",
+        "detail": "ad_167 in scope_189 qualifying outcomes: 81 (confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1294",
+        "detail": "ad_167 in scope_189 qualifying outcomes: 81 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_711",
+        "detail": "ad_167 in scope_189 invalid_campaign_code_rate: 27/321 (8.41%)."
+      },
+      {
+        "source_id": "secondary-report_712",
+        "detail": "ad_167 in scope_189 invalid_campaign_code_rate: 27/321 (8.41%)."
+      },
+      {
+        "source_id": "ad-limit_705",
+        "detail": "For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unc"
+      },
+      {
+        "source_id": "delivery_617",
+        "detail": "ad_71 in scope_189: $352.23 spent, 60183 imps, 1992 clicks."
+      },
+      {
+        "source_id": "outcome-report_1290",
+        "detail": "ad_71 in scope_189 qualifying outcomes: 48 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_710",
+        "detail": "ad_71 in scope_189 invalid_campaign_code_rate: 30/327 (9.17%)."
+      }
+    ],
+    "rationale": "Fund ad_167 on scope_189 as it delivered superior performance with a primary cost per outcome of 4.35 USD compared to ad_71's 7.34 USD, while meeting the secondary rule (8.41% <= 10.0%). Both historical variants require creative exclusion and cropping to the top 76% of the storefront photo height per the signed artwork clearance."
+  }
+}

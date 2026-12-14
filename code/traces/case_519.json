@@ -1,0 +1,214 @@
+{
+  "case_id": "case_519",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-21",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_519"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_519"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_519",
+        "as_of": "2026-02-21"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_05"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_24@scope_984\",\n      \"detail\": \"Primary metric (Cost per unique confirmed guide download) is $2.73, the lowest among eligible, fundable placements.\"\n    },\n    {\n      \"source_id\": \"ad_25@scope_986\",\n      \"detail\": \"Primary metric is $3.49, which is less efficient than the US-based ad_24@scope_984.\"\n    }\n  ],\n  \"rationale\": \"The next $140.0 budget allocation should be directed to ad_24@scope_984, as it demonstrates the most efficient cost per unique confirmed guide download at $2.73. Other placements are either ineligible (scope_987), have zero funding capacity (scope_985), or exhibit higher costs per outcome (ad_25@scope_986 at $3.49). All eligible placements currently meet the secondary rule of a failed guide delivery rate <= 8.0%.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_24@scope_984",
+        "detail": "Primary metric (Cost per unique confirmed guide download) is $2.73, the lowest among eligible, fundable placements."
+      },
+      {
+        "source_id": "ad_25@scope_986",
+        "detail": "Primary metric is $3.49, which is less efficient than the US-based ad_24@scope_984."
+      }
+    ],
+    "rationale": "The next $140.0 budget allocation should be directed to ad_24@scope_984, as it demonstrates the most efficient cost per unique confirmed guide download at $2.73. Other placements are either ineligible (scope_987), have zero funding capacity (scope_985), or exhibit higher costs per outcome (ad_25@scope_986 at $3.49). All eligible placements currently meet the secondary rule of a failed guide delivery rate <= 8.0%."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_519",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_984"
+        },
+        "allocation_usd": 140
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_984"
+        },
+        "spend_usd": 376.56,
+        "qualifying_outcomes": 138,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.73,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 6.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 189
+        }
+      },
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_985"
+        },
+        "spend_usd": 376.56,
+        "qualifying_outcomes": 90,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 19,
+          "denominator": 342
+        }
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_986"
+        },
+        "spend_usd": 376.56,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.49,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.77,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 312
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_519",
+        "detail": "Objective cost_per_outcome on unique_confirmed_intended_guide_download, budget $140, cutoff 2026-02-21, limit failed_guide_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_984",
+        "detail": "Eligible scope in United States (facebook_feed, Platform leads building a shortlist for their API catalog), cap $140."
+      },
+      {
+        "source_id": "scope_985",
+        "detail": "Eligible scope in United States (facebook_feed, Platform leads building a shortlist for their API catalog), cap $0."
+      },
+      {
+        "source_id": "scope_986",
+        "detail": "Eligible scope in Canada (facebook_feed, Platform leads building a shortlist for their API catalog), cap $140."
+      },
+      {
+        "source_id": "scope_987",
+        "detail": "Ineligible scope in Canada (facebook_feed, Platform leads building a shortlist for their API catalog)."
+      },
+      {
+        "source_id": "delivery_1814",
+        "detail": "ad_24 in scope_984: $376.56 spent, 21384 imps, 678 clicks."
+      },
+      {
+        "source_id": "outcome-report_3811",
+        "detail": "ad_24 in scope_984 qualifying outcomes: 138 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1883",
+        "detail": "ad_24 in scope_984 failed_guide_delivery_rate: 12/189 (6.35%)."
+      },
+      {
+        "source_id": "delivery_1815",
+        "detail": "ad_24 in scope_985: $376.56 spent, 27275 imps, 1129 clicks."
+      },
+      {
+        "source_id": "outcome-report_3813",
+        "detail": "ad_24 in scope_985 qualifying outcomes: 90 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1884",
+        "detail": "ad_24 in scope_985 failed_guide_delivery_rate: 19/342 (5.56%)."
+      },
+      {
+        "source_id": "delivery_1816",
+        "detail": "ad_25 in scope_986: $376.56 spent, 35636 imps, 1060 clicks."
+      },
+      {
+        "source_id": "outcome-report_3815",
+        "detail": "ad_25 in scope_986 qualifying outcomes: 108 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1885",
+        "detail": "ad_25 in scope_986 failed_guide_delivery_rate: 18/312 (5.77%)."
+      }
+    ],
+    "rationale": "The next $140.0 budget allocation should be directed to ad_24@scope_984, as it demonstrates the most efficient cost per unique confirmed guide download at $2.73. Other placements are either ineligible (scope_987), have zero funding capacity (scope_985), or exhibit higher costs per outcome (ad_25@scope_986 at $3.49). All eligible placements currently meet the secondary rule of a failed guide delivery rate <= 8.0%."
+  }
+}

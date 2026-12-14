@@ -1,0 +1,195 @@
+{
+  "case_id": "case_102",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-02",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_102"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_102"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_102",
+        "as_of": "2026-06-02"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_03"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"element\": \"media\",\n      \"proposed_change\": \"Add the video asset from ad_13 to ad_12 to improve engagement and conversion.\",\n      \"reference\": \"media/starbucks/scheduled-pickup-1094349916323568.mp4\",\n      \"reason\": \"ad_13 (with video) is outperforming ad_12 (text-only) with a lower CPA ($3.36 vs $5.69) and higher CTR (3.13% vs 2.91%).\",\n      \"source_id\": \"ad_13\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_13\",\n      \"detail\": \"Achieved 22 outcomes at $3.36 CPA, meeting the 7-day uninstall rate requirement (7.38%).\"\n    },\n    {\n      \"source_id\": \"ad_12\",\n      \"detail\": \"Achieved 13 outcomes at $5.69 CPA, meeting the 7-day uninstall rate requirement (7.84%).\"\n    }\n  ],\n  \"rationale\": \"Allocate the remaining $130 budget entirely to ad_13, as it is the proven performer with a significantly lower CPA ($3.36) compared to ad_12 ($5.69) and has already generated 22 confirmed outcomes. Ad_12 is capped at $65.00 and is currently underperforming, so no additional funds should be directed there. Ad_13 meets all secondary safety metrics (uninstall rate < 10%) and exceeds the 11-outcome threshold required for funding.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_12",
+        "element": "media",
+        "proposed_change": "Add the video asset from ad_13 to ad_12 to improve engagement and conversion.",
+        "reference": "media/starbucks/scheduled-pickup-1094349916323568.mp4",
+        "reason": "ad_13 (with video) is outperforming ad_12 (text-only) with a lower CPA ($3.36 vs $5.69) and higher CTR (3.13% vs 2.91%).",
+        "source_id": "ad_13"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_13",
+        "detail": "Achieved 22 outcomes at $3.36 CPA, meeting the 7-day uninstall rate requirement (7.38%)."
+      },
+      {
+        "source_id": "ad_12",
+        "detail": "Achieved 13 outcomes at $5.69 CPA, meeting the 7-day uninstall rate requirement (7.84%)."
+      }
+    ],
+    "rationale": "Allocate the remaining $130 budget entirely to ad_13, as it is the proven performer with a significantly lower CPA ($3.36) compared to ad_12 ($5.69) and has already generated 22 confirmed outcomes. Ad_12 is capped at $65.00 and is currently underperforming, so no additional funds should be directed there. Ad_13 meets all secondary safety metrics (uninstall rate < 10%) and exceeds the 11-outcome threshold required for funding."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_102",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_361"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_361"
+        },
+        "spend_usd": 73.99,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.69,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 51
+        }
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_361"
+        },
+        "spend_usd": 73.99,
+        "qualifying_outcomes": 22,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.36,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 122
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_12",
+        "element": "media",
+        "proposed_change": "Add the video asset from ad_13 to ad_12 to improve engagement and conversion.",
+        "reference": "media/starbucks/scheduled-pickup-1094349916323568.mp4",
+        "reason": "ad_13 (with video) is outperforming ad_12 (text-only) with a lower CPA ($3.36 vs $5.69) and higher CTR (3.13% vs 2.91%).",
+        "source_id": "ad_13"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_102",
+        "detail": "Objective cost_per_outcome on first_fulfilled_attributed_app_order, budget $130, cutoff 2026-06-02, limit seven_day_uninstall_rate <= 10%."
+      },
+      {
+        "source_id": "scope_361",
+        "detail": "Eligible scope in Seattle (facebook_feed, iPhone users who viewed the pickup menu near work), cap $130."
+      },
+      {
+        "source_id": "ad-limit_78",
+        "detail": "Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "delivery_864",
+        "detail": "ad_12 in scope_361: $73.99 spent, 5766 imps, 168 clicks."
+      },
+      {
+        "source_id": "outcome-report_1742",
+        "detail": "ad_12 in scope_361 qualifying outcomes: 13 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_933",
+        "detail": "ad_12 in scope_361 seven_day_uninstall_rate: 4/51 (7.84%)."
+      },
+      {
+        "source_id": "delivery_863",
+        "detail": "ad_13 in scope_361: $73.99 spent, 5241 imps, 164 clicks."
+      },
+      {
+        "source_id": "outcome-report_1744",
+        "detail": "ad_13 in scope_361 qualifying outcomes: 22 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_932",
+        "detail": "ad_13 in scope_361 seven_day_uninstall_rate: 9/122 (7.38%)."
+      },
+      {
+        "source_id": "ad_13",
+        "detail": "Achieved 22 outcomes at $3.36 CPA, meeting the 7-day uninstall rate requirement (7.38%)."
+      },
+      {
+        "source_id": "ad_12",
+        "detail": "Achieved 13 outcomes at $5.69 CPA, meeting the 7-day uninstall rate requirement (7.84%)."
+      }
+    ],
+    "rationale": "Allocate the remaining $130 budget entirely to ad_13, as it is the proven performer with a significantly lower CPA ($3.36) compared to ad_12 ($5.69) and has already generated 22 confirmed outcomes. Ad_12 is capped at $65.00 and is currently underperforming, so no additional funds should be directed there. Ad_13 meets all secondary safety metrics (uninstall rate < 10%) and exceeds the 11-outcome threshold required for funding."
+  }
+}

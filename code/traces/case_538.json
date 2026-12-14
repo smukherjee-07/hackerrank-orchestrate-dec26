@@ -1,0 +1,265 @@
+{
+  "case_id": "case_538",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-12",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_538"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_538"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_538",
+        "as_of": "2026-12-12"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_04"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"element\": \"media\",\n      \"proposed_change\": \"Maintain current shushing-santa creative\",\n      \"reference\": \"media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4\",\n      \"reason\": \"ad_23 is significantly outperforming ad_21 in the eligible scope_999 (3.18 vs 8.34 cost per claim) and maintains a healthy secondary metric (3.51% rejection rate).\",\n      \"source_id\": \"ad_23\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_23@scope_999\",\n      \"detail\": \"Primary metric (cost per confirmed claim) is 3.18, the lowest among all eligible placements.\"\n    },\n    {\n      \"source_id\": \"ad_21@scope_999\",\n      \"detail\": \"Primary metric is 8.34, significantly higher than ad_23 in the same scope.\"\n    }\n  ],\n  \"rationale\": \"Allocate the remaining $135.0 budget to ad_23 within scope_999 (Greater London). This placement demonstrates the highest efficiency with a cost per confirmed free-gift claim of 3.18, significantly outperforming ad_21 (8.34) in the same scope. Both ads in scope_999 meet the secondary rule requirement (rejected_eligible_area_claim_rate <= 8.0%), but ad_23 is the clear performance leader.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_23",
+        "element": "media",
+        "proposed_change": "Maintain current shushing-santa creative",
+        "reference": "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4",
+        "reason": "ad_23 is significantly outperforming ad_21 in the eligible scope_999 (3.18 vs 8.34 cost per claim) and maintains a healthy secondary metric (3.51% rejection rate).",
+        "source_id": "ad_23"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_23@scope_999",
+        "detail": "Primary metric (cost per confirmed claim) is 3.18, the lowest among all eligible placements."
+      },
+      {
+        "source_id": "ad_21@scope_999",
+        "detail": "Primary metric is 8.34, significantly higher than ad_23 in the same scope."
+      }
+    ],
+    "rationale": "Allocate the remaining $135.0 budget to ad_23 within scope_999 (Greater London). This placement demonstrates the highest efficiency with a cost per confirmed free-gift claim of 3.18, significantly outperforming ad_21 (8.34) in the same scope. Both ads in scope_999 meet the secondary rule requirement (rejected_eligible_area_claim_rate <= 8.0%), but ad_23 is the clear performance leader."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_538",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_999"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_998"
+        },
+        "spend_usd": 533.84,
+        "qualifying_outcomes": 136,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.93,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 4.92,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 27,
+          "denominator": 549
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_998"
+        },
+        "spend_usd": 533.84,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.41,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 3.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 8,
+          "denominator": 232
+        }
+      },
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_999"
+        },
+        "spend_usd": 533.84,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.34,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 5.62,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 712
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_999"
+        },
+        "spend_usd": 533.84,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 3.51,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 456
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_23",
+        "element": "media",
+        "proposed_change": "Maintain current shushing-santa creative",
+        "reference": "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4",
+        "reason": "ad_23 is significantly outperforming ad_21 in the eligible scope_999 (3.18 vs 8.34 cost per claim) and maintains a healthy secondary metric (3.51% rejection rate).",
+        "source_id": "ad_23"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_538",
+        "detail": "Objective cost_per_outcome on confirmed_eligible_gift_claim, budget $135, cutoff 2026-12-12, limit rejected_eligible_area_claim_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1000",
+        "detail": "Ineligible scope in West Midlands (facebook_feed, Gift shoppers who opened the Secret Santa poster map)."
+      },
+      {
+        "source_id": "scope_998",
+        "detail": "Eligible scope in Greater London (facebook_feed, Gift shoppers who opened the Secret Santa poster map), cap $0."
+      },
+      {
+        "source_id": "scope_999",
+        "detail": "Eligible scope in Greater London (facebook_feed, Gift shoppers who opened the Secret Santa poster map), cap $135."
+      },
+      {
+        "source_id": "delivery_1832",
+        "detail": "ad_21 in scope_998: $533.84 spent, 48968 imps, 983 clicks."
+      },
+      {
+        "source_id": "outcome-report_3851",
+        "detail": "ad_21 in scope_998 qualifying outcomes: 136 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1901",
+        "detail": "ad_21 in scope_998 rejected_eligible_area_claim_rate: 27/549 (4.92%)."
+      },
+      {
+        "source_id": "delivery_1833",
+        "detail": "ad_23 in scope_998: $533.84 spent, 39486 imps, 870 clicks."
+      },
+      {
+        "source_id": "outcome-report_3853",
+        "detail": "ad_23 in scope_998 qualifying outcomes: 72 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1902",
+        "detail": "ad_23 in scope_998 rejected_eligible_area_claim_rate: 8/232 (3.45%)."
+      },
+      {
+        "source_id": "delivery_1834",
+        "detail": "ad_21 in scope_999: $533.84 spent, 42585 imps, 1143 clicks."
+      },
+      {
+        "source_id": "outcome-report_3855",
+        "detail": "ad_21 in scope_999 qualifying outcomes: 64 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1903",
+        "detail": "ad_21 in scope_999 rejected_eligible_area_claim_rate: 40/712 (5.62%)."
+      },
+      {
+        "source_id": "delivery_1835",
+        "detail": "ad_23 in scope_999: $533.84 spent, 35730 imps, 1239 clicks."
+      },
+      {
+        "source_id": "outcome-report_3857",
+        "detail": "ad_23 in scope_999 qualifying outcomes: 168 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1904",
+        "detail": "ad_23 in scope_999 rejected_eligible_area_claim_rate: 16/456 (3.51%)."
+      }
+    ],
+    "rationale": "Allocate the remaining $135.0 budget to ad_23 within scope_999 (Greater London). This placement demonstrates the highest efficiency with a cost per confirmed free-gift claim of 3.18, significantly outperforming ad_21 (8.34) in the same scope. Both ads in scope_999 meet the secondary rule requirement (rejected_eligible_area_claim_rate <= 8.0%), but ad_23 is the clear performance leader."
+  }
+}

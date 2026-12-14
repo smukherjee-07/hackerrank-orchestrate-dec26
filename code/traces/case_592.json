@@ -1,0 +1,286 @@
+{
+  "case_id": "case_592",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-22",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_592"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_592"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_592",
+        "as_of": "2026-04-22"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_17"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"CTA\",\n      \"proposed_change\": \"Change CTA from 'Learn More' to 'Book Test Drive Now' to align with the direct booking intent of the test.\",\n      \"reference\": \"ad_75 copy\",\n      \"reason\": \"The current 'Learn More' CTA is too passive for a conversion-focused test drive campaign; a direct action cue is required for the proposed A/B test.\",\n      \"source_id\": \"ad_75\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Control (Current 'Book Now' CTA)\",\n        \"Arm B: Variant ('Book Test Drive Now' CTA)\"\n      ],\n      \"varied\": [\n        \"CTA text\"\n      ],\n      \"held_fixed\": [\n        \"Creative visual\",\n        \"Audience targeting\",\n        \"Placement (Greater London)\"\n      ],\n      \"decision_rule\": \"Switch if Arm B achieves a lower cost per attended test drive with a dealer no-show rate <= 18.0%.\",\n      \"test_arm_cost_usd\": 28.0,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": \"2026-04-26\"\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_75\",\n      \"detail\": \"Confirmed primary metric of 4.52 and secondary metric of 16.0% no-show rate.\"\n    },\n    {\n      \"source_id\": \"ad_76\",\n      \"detail\": \"Confirmed primary metric of 6.5 and secondary metric of 15.22% no-show rate in West Midlands.\"\n    }\n  ],\n  \"rationale",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "CTA",
+        "proposed_change": "Change CTA from 'Learn More' to 'Book Test Drive Now' to align with the direct booking intent of the test.",
+        "reference": "ad_75 copy",
+        "reason": "The current 'Learn More' CTA is too passive for a conversion-focused test drive campaign; a direct action cue is required for the proposed A/B test.",
+        "source_id": "ad_75"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Control (Current 'Book Now' CTA)",
+          "Arm B: Variant ('Book Test Drive Now' CTA)"
+        ],
+        "varied": [
+          "CTA text"
+        ],
+        "held_fixed": [
+          "Creative visual",
+          "Audience targeting",
+          "Placement (Greater London)"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per attended test drive with a dealer no-show rate <= 18.0%.",
+        "test_arm_cost_usd": 28.0,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": "2026-04-26"
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_75",
+        "detail": "Confirmed primary metric of 4.52 and secondary metric of 16.0% no-show rate."
+      },
+      {
+        "source_id": "ad_76",
+        "detail": "Confirmed primary metric of 6.5 and secondary metric of 15.22% no-show rate in West Midlands."
+      }
+    ],
+    "rationale": "Fund the rollout of ad_75 in Greater London ($34 remaining capacity) and ad_76 in West Midlands ($0 remaining capacity) as they meet the 18% no-show threshold. The remaining $57 unallocated budget is sufficient to fund the proposed A/B test in Greater London (2 arms at $28 each = $56). The test is viable given the deadline of 2026-04-26 and the requirement for a clearer booking cue."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_592",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_315"
+        },
+        "allocation_usd": 69
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_316"
+        },
+        "allocation_usd": 78
+      }
+    ],
+    "unallocated_budget_usd": 57,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_315"
+        },
+        "spend_usd": 104.0,
+        "qualifying_outcomes": 23,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.52,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 16.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18,
+          "meets_limit": true,
+          "numerator": 8,
+          "denominator": 50
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_315"
+        },
+        "spend_usd": 104.0,
+        "qualifying_outcomes": 30,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 20.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18,
+          "meets_limit": false,
+          "numerator": 12,
+          "denominator": 58
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_316"
+        },
+        "spend_usd": 104.0,
+        "qualifying_outcomes": 16,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.22,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18,
+          "meets_limit": true,
+          "numerator": 7,
+          "denominator": 46
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "CTA",
+        "proposed_change": "Change CTA from 'Learn More' to 'Book Test Drive Now' to align with the direct booking intent of the test.",
+        "reference": "ad_75 copy",
+        "reason": "The current 'Learn More' CTA is too passive for a conversion-focused test drive campaign; a direct action cue is required for the proposed A/B test.",
+        "source_id": "ad_75"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Control (Current 'Book Now' CTA)",
+          "Arm B: Variant ('Book Test Drive Now' CTA)"
+        ],
+        "varied": [
+          "CTA text"
+        ],
+        "held_fixed": [
+          "Creative visual",
+          "Audience targeting",
+          "Placement (Greater London)"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per attended test drive with a dealer no-show rate <= 18.0%.",
+        "estimated_cost_usd": 56,
+        "available_for_test_usd": 57,
+        "fits_budget": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_592",
+        "detail": "Objective cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive, budget $204, cutoff 2026-04-22, limit dealer_no_show_rate <= 18%."
+      },
+      {
+        "source_id": "scope_315",
+        "detail": "Eligible scope in Greater London (facebook_feed, eligible owner-operators and small fleets), cap $103."
+      },
+      {
+        "source_id": "scope_316",
+        "detail": "Eligible scope in West Midlands (facebook_feed, eligible owner-operators and small fleets), cap $78."
+      },
+      {
+        "source_id": "ad-limit_52",
+        "detail": "Signed placement clearance for the current rollout."
+      },
+      {
+        "source_id": "delivery_792",
+        "detail": "ad_75 in scope_315: $104.0 spent, 8805 imps, 238 clicks."
+      },
+      {
+        "source_id": "outcome-report_1583",
+        "detail": "ad_75 in scope_315 qualifying outcomes: 23 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_861",
+        "detail": "ad_75 in scope_315 dealer_no_show_rate: 8/50 (16.0%)."
+      },
+      {
+        "source_id": "delivery_794",
+        "detail": "ad_76 in scope_315: $104.0 spent, 9625 imps, 316 clicks."
+      },
+      {
+        "source_id": "outcome-report_1587",
+        "detail": "ad_76 in scope_315 qualifying outcomes: 30 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_863",
+        "detail": "ad_76 in scope_315 dealer_no_show_rate: 12/58 (20.69%)."
+      },
+      {
+        "source_id": "delivery_793",
+        "detail": "ad_76 in scope_316: $104.0 spent, 9215 imps, 277 clicks."
+      },
+      {
+        "source_id": "outcome-report_1585",
+        "detail": "ad_76 in scope_316 qualifying outcomes: 16 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_862",
+        "detail": "ad_76 in scope_316 dealer_no_show_rate: 7/46 (15.22%)."
+      },
+      {
+        "source_id": "ad_75",
+        "detail": "Confirmed primary metric of 4.52 and secondary metric of 16.0% no-show rate."
+      },
+      {
+        "source_id": "ad_76",
+        "detail": "Confirmed primary metric of 6.5 and secondary metric of 15.22% no-show rate in West Midlands."
+      }
+    ],
+    "rationale": "Fund the rollout of ad_75 in Greater London ($34 remaining capacity) and ad_76 in West Midlands ($0 remaining capacity) as they meet the 18% no-show threshold. The remaining $57 unallocated budget is sufficient to fund the proposed A/B test in Greater London (2 arms at $28 each = $56). The test is viable given the deadline of 2026-04-26 and the requirement for a clearer booking cue."
+  }
+}

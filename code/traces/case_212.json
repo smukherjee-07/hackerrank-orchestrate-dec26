@@ -1,0 +1,247 @@
+{
+  "case_id": "case_212",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-18",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_212"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_212"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_212",
+        "as_of": "2026-06-18"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_26"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Remove redundant 'Limited-edition Coastal Collection' phrase.\",\n      \"reference\": \"Copy line: 'QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection'\",\n      \"reason\": \"The copy contains a repetitive error that likely impacts brand perception and CTR; cleaning this up is recommended for future scaling.\",\n      \"source_id\": \"ad_124\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_123\",\n      \"detail\": \"Primary net contribution of $6158.24 with a return rate of 6.25% (meets <8.0% rule).\"\n    },\n    {\n      \"source_id\": \"ad_124\",\n      \"detail\": \"Combined net contribution across scopes is $5309.37 ($3386.24 + $1923.13).\"\n    }\n  ],\n  \"rationale\": \"Fund ad_123 in scope_772 with the full $155.00 budget, as it delivers the highest net contribution ($6158.24) and maintains a compliant return rate of 6.25%. Ad_124 is excluded from additional funding due to lower net performance across both scopes. No further testing is required as the performance delta is clear.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_124",
+        "element": "copy",
+        "proposed_change": "Remove redundant 'Limited-edition Coastal Collection' phrase.",
+        "reference": "Copy line: 'QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection'",
+        "reason": "The copy contains a repetitive error that likely impacts brand perception and CTR; cleaning this up is recommended for future scaling.",
+        "source_id": "ad_124"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_123",
+        "detail": "Primary net contribution of $6158.24 with a return rate of 6.25% (meets <8.0% rule)."
+      },
+      {
+        "source_id": "ad_124",
+        "detail": "Combined net contribution across scopes is $5309.37 ($3386.24 + $1923.13)."
+      }
+    ],
+    "rationale": "Fund ad_123 in scope_772 with the full $155.00 budget, as it delivers the highest net contribution ($6158.24) and maintains a compliant return rate of 6.25%. Ad_124 is excluded from additional funding due to lower net performance across both scopes. No further testing is required as the performance delta is clear."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_212",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_772"
+        },
+        "allocation_usd": 77
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_773"
+        },
+        "allocation_usd": 35
+      }
+    ],
+    "unallocated_budget_usd": 43,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_772"
+        },
+        "spend_usd": 1233.76,
+        "qualifying_outcomes": 176,
+        "primary": {
+          "name": "net_value",
+          "value": 6158.24,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 66,
+          "denominator": 1056
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_772"
+        },
+        "spend_usd": 1233.76,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "net_value",
+          "value": 3386.24,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 756
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_773"
+        },
+        "spend_usd": 1310.87,
+        "qualifying_outcomes": 77,
+        "primary": {
+          "name": "net_value",
+          "value": 1923.13,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 4.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 33,
+          "denominator": 726
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_124",
+        "element": "copy",
+        "proposed_change": "Remove redundant 'Limited-edition Coastal Collection' phrase.",
+        "reference": "Copy line: 'QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection'",
+        "reason": "The copy contains a repetitive error that likely impacts brand perception and CTR; cleaning this up is recommended for future scaling.",
+        "source_id": "ad_124"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_212",
+        "detail": "Objective net_value on retained_eligible_coastal_collection_order, budget $155, cutoff 2026-06-18, limit coastal_collection_return_rate <= 8%."
+      },
+      {
+        "source_id": "scope_772",
+        "detail": "Eligible scope in New York (facebook_feed, Bose shoppers who saved a Coastal Collection color), cap $77."
+      },
+      {
+        "source_id": "scope_773",
+        "detail": "Eligible scope in Massachusetts (facebook_feed, Bose shoppers who saved a Coastal Collection color), cap $35."
+      },
+      {
+        "source_id": "ad-limit_217",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1497",
+        "detail": "ad_123 in scope_772: $1233.76 spent, 85315 imps, 3800 clicks."
+      },
+      {
+        "source_id": "outcome-report_3149",
+        "detail": "ad_123 in scope_772 qualifying outcomes: 176 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1566",
+        "detail": "ad_123 in scope_772 coastal_collection_return_rate: 66/1056 (6.25%)."
+      },
+      {
+        "source_id": "ad-limit_216",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1496",
+        "detail": "ad_124 in scope_772: $1233.76 spent, 102856 imps, 2714 clicks."
+      },
+      {
+        "source_id": "outcome-report_3147",
+        "detail": "ad_124 in scope_772 qualifying outcomes: 110 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1565",
+        "detail": "ad_124 in scope_772 coastal_collection_return_rate: 42/756 (5.56%)."
+      },
+      {
+        "source_id": "delivery_1498",
+        "detail": "ad_124 in scope_773: $1310.87 spent, 96425 imps, 2931 clicks."
+      },
+      {
+        "source_id": "outcome-report_3151",
+        "detail": "ad_124 in scope_773 qualifying outcomes: 77 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1567",
+        "detail": "ad_124 in scope_773 coastal_collection_return_rate: 33/726 (4.55%)."
+      },
+      {
+        "source_id": "ad_123",
+        "detail": "Primary net contribution of $6158.24 with a return rate of 6.25% (meets <8.0% rule)."
+      },
+      {
+        "source_id": "ad_124",
+        "detail": "Combined net contribution across scopes is $5309.37 ($3386.24 + $1923.13)."
+      }
+    ],
+    "rationale": "Fund ad_123 in scope_772 with the full $155.00 budget, as it delivers the highest net contribution ($6158.24) and maintains a compliant return rate of 6.25%. Ad_124 is excluded from additional funding due to lower net performance across both scopes. No further testing is required as the performance delta is clear."
+  }
+}

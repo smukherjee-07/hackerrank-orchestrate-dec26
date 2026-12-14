@@ -1,0 +1,195 @@
+{
+  "case_id": "case_222",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-19",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_222"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_222"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_222",
+        "as_of": "2026-12-19"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_11"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"delivery_590\", \"detail\": \"Arm A delivery data for ad_50 in Northeast confirming secondary limit met at 7.14%.\"},\n    {\"source_id\": \"delivery_591\", \"detail\": \"Arm B delivery data for ad_159 in Northeast with pending secondary status settling on 2026-12-23.\"}\n  ],\n  \"rationale\": \"The team cannot apply the proposed creative edit in Northeast before the next flight because ad_159's secondary delivery rate is pending and does not settle until 2026-12-23, missing the 2026-12-22 deadline. Baseline allocation is funded for ad_50 in scope_171 with confirmed secondary compliance at 7.14%. Ad_159 is excluded from deployment until secondary settlement confirms compliance with the <= 8.0% late gift delivery rate rule.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_590",
+        "detail": "Arm A delivery data for ad_50 in Northeast confirming secondary limit met at 7.14%."
+      },
+      {
+        "source_id": "delivery_591",
+        "detail": "Arm B delivery data for ad_159 in Northeast with pending secondary status settling on 2026-12-23."
+      }
+    ],
+    "rationale": "The team cannot apply the proposed creative edit in Northeast before the next flight because ad_159's secondary delivery rate is pending and does not settle until 2026-12-23, missing the 2026-12-22 deadline. Baseline allocation is funded for ad_50 in scope_171 with confirmed secondary compliance at 7.14%. Ad_159 is excluded from deployment until secondary settlement confirms compliance with the <= 8.0% late gift delivery rate rule."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_222",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_171"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_159",
+        "scope": {
+          "scope_id": "scope_171"
+        },
+        "spend_usd": 742.62,
+        "qualifying_outcomes": 138,
+        "primary": {
+          "name": "net_value",
+          "value": 2845.38,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_171"
+        },
+        "spend_usd": 742.62,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "net_value",
+          "value": 1441.38,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 252
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_222",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "arm_01 (ad_50, delivery_590): $742.62 spent, 84 outcomes ($1441.38 net), 7.14% (18/252, passed <= 8%); arm_02 (ad_159, delivery_591): $742.62 spent, 138 outcomes ($2845.38 net), secondary pending."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_222",
+        "detail": "Objective net_value on retained_eligible_playset_order, budget $125, cutoff 2026-12-19, limit late_gift_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_171",
+        "detail": "Eligible scope in Northeast (instagram_feed, Gift shoppers browsing the Calico Critters playsets), cap $125."
+      },
+      {
+        "source_id": "scope_172",
+        "detail": "Ineligible scope in Midwest (instagram_feed, Gift shoppers browsing the Calico Critters playsets)."
+      },
+      {
+        "source_id": "ab-test_222",
+        "detail": "Completed A/B comparison reported 2026-12-17."
+      },
+      {
+        "source_id": "delivery_591",
+        "detail": "ad_159 in scope_171: $742.62 spent, 41467 imps, 1615 clicks."
+      },
+      {
+        "source_id": "outcome-report_1238",
+        "detail": "ad_159 in scope_171 qualifying outcomes: 138 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_682",
+        "detail": "ad_159 in scope_171 late_gift_delivery_rate: pending (settles 2026-12-23)."
+      },
+      {
+        "source_id": "delivery_590",
+        "detail": "ad_50 in scope_171: $742.62 spent, 41467 imps, 1472 clicks."
+      },
+      {
+        "source_id": "outcome-report_1236",
+        "detail": "ad_50 in scope_171 qualifying outcomes: 84 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_681",
+        "detail": "ad_50 in scope_171 late_gift_delivery_rate: 18/252 (7.14%)."
+      }
+    ],
+    "rationale": "The team cannot apply the proposed creative edit in Northeast before the next flight because ad_159's secondary delivery rate is pending and does not settle until 2026-12-23, missing the 2026-12-22 deadline. Baseline allocation is funded for ad_50 in scope_171 with confirmed secondary compliance at 7.14%. Ad_159 is excluded from deployment until secondary settlement confirms compliance with the <= 8.0% late gift delivery rate rule."
+  }
+}

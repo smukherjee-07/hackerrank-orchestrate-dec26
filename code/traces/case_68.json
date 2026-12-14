@@ -1,0 +1,227 @@
+{
+  "case_id": "case_68",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-27",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_68"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_68"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_68",
+        "as_of": "2026-09-27"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_20"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Creative Concept\",\n      \"proposed_change\": \"Adopt a 'Holiday/Seasonal Offer' visual structure similar to the New Balance peer ad, focusing on clear, minimalist product presentation with a specific, time-bound incentive.\",\n      \"reference\": \"image detail: Three shopping bags of varying sizes and colors (white, red, and grey) filled with white tissue paper, minimalist product shot\",\n      \"reason\": \"The peer ad (ad_95) achieved high engagement (1,269 interactions in delivery_1977) by using a clean, holiday-themed aesthetic that clearly communicates value, which can be adapted to the Air Monarch IV campaign to improve CTR.\",\n      \"source_id\": \"ad_95\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Current Control (ad_93)\",\n        \"Arm B: New Creative (Holiday/Minimalist Concept)\"\n      ],\n      \"varied\": [\n        \"Visual style (Minimalist/Holiday vs. Action-oriented)\"\n      ],\n      \"held_fixed\": [\n        \"Audience (Air Monarch IV shoppers)\",\n        \"Placement (Facebook Feed)\",\n        \"CTA (See available sizes)\"\n      ],\n      \"decision_rule\": \"Switch if Arm B achieves a lower cost per retained order than Arm A's current performance of $6.19.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\"",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Creative Concept",
+        "proposed_change": "Adopt a 'Holiday/Seasonal Offer' visual structure similar to the New Balance peer ad, focusing on clear, minimalist product presentation with a specific, time-bound incentive.",
+        "reference": "image detail: Three shopping bags of varying sizes and colors (white, red, and grey) filled with white tissue paper, minimalist product shot",
+        "reason": "The peer ad (ad_95) achieved high engagement (1,269 interactions in delivery_1977) by using a clean, holiday-themed aesthetic that clearly communicates value, which can be adapted to the Air Monarch IV campaign to improve CTR.",
+        "source_id": "ad_95"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Current Control (ad_93)",
+          "Arm B: New Creative (Holiday/Minimalist Concept)"
+        ],
+        "varied": [
+          "Visual style (Minimalist/Holiday vs. Action-oriented)"
+        ],
+        "held_fixed": [
+          "Audience (Air Monarch IV shoppers)",
+          "Placement (Facebook Feed)",
+          "CTA (See available sizes)"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per retained order than Arm A's current performance of $6.19.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_1977",
+        "detail": "Peer ad_95 generated 1,269 interactions with 972 clicks, establishing a strong engagement benchmark for the target audience."
+      }
+    ],
+    "rationale": "Ad_93 is the top performer with a cost per retained order of $6.19, significantly outperforming ad_92 ($4.54, but lower volume/efficiency). We should fund ad_93 within the $125 allocation for California, as it meets the return rate requirement (7.35% <= 10%). The engagement target for the next test should be set at a 2.78% CTR, matching ad_93's current performance, while testing a minimalist, holiday-themed creative inspired by the visual structure of ad_95."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_68",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_1092"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_1092"
+        },
+        "spend_usd": 885.82,
+        "qualifying_outcomes": 195,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.54,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 26,
+          "denominator": 416
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_1092"
+        },
+        "spend_usd": 885.82,
+        "qualifying_outcomes": 143,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 816
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Creative Concept",
+        "proposed_change": "Adopt a 'Holiday/Seasonal Offer' visual structure similar to the New Balance peer ad, focusing on clear, minimalist product presentation with a specific, time-bound incentive.",
+        "reference": "image detail: Three shopping bags of varying sizes and colors (white, red, and grey) filled with white tissue paper, minimalist product shot",
+        "reason": "The peer ad (ad_95) achieved high engagement (1,269 interactions in delivery_1977) by using a clean, holiday-themed aesthetic that clearly communicates value, which can be adapted to the Air Monarch IV campaign to improve CTR.",
+        "source_id": "ad_95"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Current Control (ad_93)",
+          "Arm B: New Creative (Holiday/Minimalist Concept)"
+        ],
+        "varied": [
+          "Visual style (Minimalist/Holiday vs. Action-oriented)"
+        ],
+        "held_fixed": [
+          "Audience (Air Monarch IV shoppers)",
+          "Placement (Facebook Feed)",
+          "CTA (See available sizes)"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per retained order than Arm A's current performance of $6.19."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_68",
+        "detail": "Objective cost_per_outcome on retained_eligible_air_monarch_iv_order, budget $125, cutoff 2026-09-27, limit eligible_air_monarch_iv_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1092",
+        "detail": "Eligible scope in California (facebook_feed, Air Monarch IV shoppers checking size availability), cap $125."
+      },
+      {
+        "source_id": "scope_1093",
+        "detail": "Ineligible scope in New York (facebook_feed, Air Monarch IV shoppers checking size availability)."
+      },
+      {
+        "source_id": "delivery_1974",
+        "detail": "ad_92 in scope_1092: $885.82 spent, 63440 imps, 1235 clicks."
+      },
+      {
+        "source_id": "outcome-report_4148",
+        "detail": "ad_92 in scope_1092 qualifying outcomes: 195 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2041",
+        "detail": "ad_92 in scope_1092 eligible_air_monarch_iv_return_rate: 26/416 (6.25%)."
+      },
+      {
+        "source_id": "delivery_1975",
+        "detail": "ad_93 in scope_1092: $885.82 spent, 65515 imps, 1821 clicks."
+      },
+      {
+        "source_id": "outcome-report_4150",
+        "detail": "ad_93 in scope_1092 qualifying outcomes: 143 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2042",
+        "detail": "ad_93 in scope_1092 eligible_air_monarch_iv_return_rate: 60/816 (7.35%)."
+      },
+      {
+        "source_id": "delivery_1977",
+        "detail": "Peer ad_95 generated 1,269 interactions with 972 clicks, establishing a strong engagement benchmark for the target audience."
+      }
+    ],
+    "rationale": "Ad_93 is the top performer with a cost per retained order of $6.19, significantly outperforming ad_92 ($4.54, but lower volume/efficiency). We should fund ad_93 within the $125 allocation for California, as it meets the return rate requirement (7.35% <= 10%). The engagement target for the next test should be set at a 2.78% CTR, matching ad_93's current performance, while testing a minimalist, holiday-themed creative inspired by the visual structure of ad_95."
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "case_id": "case_132",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-18",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_132"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_132"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_132",
+        "as_of": "2026-12-18"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_02"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": [
+          [
+            "ad_11",
+            "scope_1127"
+          ]
+        ]
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"scope_id\": \"scope_1127\",\n      \"reason\": \"Placement approval requires the shipped creative to use Apple Watch close-up; ad_11 features AirPods Max.\"\n    }\n  ],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Lead with holiday pickup availability for this Apple Watch before you order.\",\n      \"reference\": \"ad_145 copy line\",\n      \"reason\": \"Answers the request to lead the ad with holiday pickup availability while meeting the Apple Watch close-up media requirement.\",\n      \"source_id\": \"ad_145\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_09\",\n      \"detail\": \"Eligible ad on scope_1127 meeting secondary rule with 4.17% late gift fulfillment rate and utilizing Apple Watch media.\"\n    },\n    {\n      \"source_id\": \"ad_11\",\n      \"detail\": \"Ineligible due to lacking the required Apple Watch close-up media.\"\n    },\n    {\n      \"source_id\": \"ad_145\",\n      \"detail\": \"Ineligible scope (scope_1128 elig=0), but provides the copy reference for holiday pickup availability.\"\n    }\n  ],\n  \"rationale\": \"Fund existing ad_09 on scope_1127 with the $125.0 budget allocation as it meets eligibility and the secondary late gift fulfillment rate rule of 4.17%. Exclude ad_11 because it features AirPods Max instead of the required Apple Watch close-up. Update ad_09's copy to lead with holiday pickup",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [
+      {
+        "ad_variant_id": "ad_11",
+        "scope_id": "scope_1127",
+        "reason": "Placement approval requires the shipped creative to use Apple Watch close-up; ad_11 features AirPods Max."
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "element": "copy",
+        "proposed_change": "Lead with holiday pickup availability for this Apple Watch before you order.",
+        "reference": "ad_145 copy line",
+        "reason": "Answers the request to lead the ad with holiday pickup availability while meeting the Apple Watch close-up media requirement.",
+        "source_id": "ad_145"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_09",
+        "detail": "Eligible ad on scope_1127 meeting secondary rule with 4.17% late gift fulfillment rate and utilizing Apple Watch media."
+      },
+      {
+        "source_id": "ad_11",
+        "detail": "Ineligible due to lacking the required Apple Watch close-up media."
+      },
+      {
+        "source_id": "ad_145",
+        "detail": "Ineligible scope (scope_1128 elig=0), but provides the copy reference for holiday pickup availability."
+      }
+    ],
+    "rationale": "Fund existing ad_09 on scope_1127 with the $125.0 budget allocation as it meets eligibility and the secondary late gift fulfillment rate rule of 4.17%. Exclude ad_11 because it features AirPods Max instead of the required Apple Watch close-up. Update ad_09's copy to lead with holiday pickup availability as requested."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_132",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1127"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1127"
+        },
+        "spend_usd": 790.8,
+        "qualifying_outcomes": 170,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 170.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 4.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 480
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_1127"
+        },
+        "spend_usd": 790.8,
+        "qualifying_outcomes": 170,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 170.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 2.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6,
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 306
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "element": "copy",
+        "proposed_change": "Lead with holiday pickup availability for this Apple Watch before you order.",
+        "reference": "ad_145 copy line",
+        "reason": "Answers the request to lead the ad with holiday pickup availability while meeting the Apple Watch close-up media requirement.",
+        "source_id": "ad_145"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_132",
+        "detail": "Objective max_confirmed_outcomes on net_fulfilled_featured_apple_unit, budget $125, cutoff 2026-12-18, limit late_gift_fulfillment_rate <= 6%."
+      },
+      {
+        "source_id": "scope_1127",
+        "detail": "Eligible scope in Twin Cities (google_display, Shoppers comparing featured Apple gifts for December delivery), cap $125."
+      },
+      {
+        "source_id": "scope_1128",
+        "detail": "Ineligible scope in Chicago (google_display, Shoppers comparing featured Apple gifts for December delivery)."
+      },
+      {
+        "source_id": "delivery_2025",
+        "detail": "ad_09 in scope_1127: $790.8 spent, 87969 imps, 1773 clicks."
+      },
+      {
+        "source_id": "outcome-report_4255",
+        "detail": "ad_09 in scope_1127 qualifying outcomes: 170 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2086",
+        "detail": "ad_09 in scope_1127 late_gift_fulfillment_rate: 20/480 (4.17%)."
+      },
+      {
+        "source_id": "delivery_2026",
+        "detail": "ad_11 in scope_1127: $790.8 spent, 59325 imps, 1068 clicks."
+      },
+      {
+        "source_id": "outcome-report_4257",
+        "detail": "ad_11 in scope_1127 qualifying outcomes: 170 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2087",
+        "detail": "ad_11 in scope_1127 late_gift_fulfillment_rate: 9/306 (2.94%)."
+      },
+      {
+        "source_id": "ad_09",
+        "detail": "Eligible ad on scope_1127 meeting secondary rule with 4.17% late gift fulfillment rate and utilizing Apple Watch media."
+      },
+      {
+        "source_id": "ad_11",
+        "detail": "Ineligible due to lacking the required Apple Watch close-up media."
+      },
+      {
+        "source_id": "ad_145",
+        "detail": "Ineligible scope (scope_1128 elig=0), but provides the copy reference for holiday pickup availability."
+      }
+    ],
+    "rationale": "Fund existing ad_09 on scope_1127 with the $125.0 budget allocation as it meets eligibility and the secondary late gift fulfillment rate rule of 4.17%. Exclude ad_11 because it features AirPods Max instead of the required Apple Watch close-up. Update ad_09's copy to lead with holiday pickup availability as requested."
+  }
+}

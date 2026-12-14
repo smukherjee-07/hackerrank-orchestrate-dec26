@@ -1,0 +1,177 @@
+{
+  "case_id": "case_622",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-15",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_622"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_622"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_622",
+        "as_of": "2026-10-15"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_21"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_97\",\n      \"detail\": \"Baseline allocation of $130.00 fully utilizes the $130.00 cap for scope_1070.\"\n    }\n  ],\n  \"rationale\": \"For case_622, the baseline allocation of $130.00 completely exhausts the effective spend cap for scope_1070 ($130.0). No additional spend can be allocated under the current scope cap and local availability rules. Therefore, remaining unallocated budget for this specific operating cutoff is $0.00.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_97",
+        "detail": "Baseline allocation of $130.00 fully utilizes the $130.00 cap for scope_1070."
+      }
+    ],
+    "rationale": "For case_622, the baseline allocation of $130.00 completely exhausts the effective spend cap for scope_1070 ($130.0). No additional spend can be allocated under the current scope cap and local availability rules. Therefore, remaining unallocated budget for this specific operating cutoff is $0.00."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_622",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1070"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1070"
+        },
+        "spend_usd": 1642.35,
+        "qualifying_outcomes": 315,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.21,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.12,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 45,
+          "denominator": 735
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_1071"
+        },
+        "spend_usd": 1642.35,
+        "qualifying_outcomes": 225,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.3,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 930
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_622",
+        "detail": "Objective cost_per_outcome on fulfilled_first_app_order_from_new_install, budget $130, cutoff 2026-10-15, limit seven_day_uninstall_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1070",
+        "detail": "Eligible scope in Colorado (google_display, New PUMA app users who saved an item from the drop), cap $130."
+      },
+      {
+        "source_id": "scope_1071",
+        "detail": "Eligible scope in Texas (google_display, New PUMA app users who saved an item from the drop), cap $115."
+      },
+      {
+        "source_id": "ad-limit_476",
+        "detail": "Updated operations approval for eligible first-order stock while drop is live. Availability is local and cannot be transferred."
+      },
+      {
+        "source_id": "delivery_1945",
+        "detail": "ad_97 in scope_1070: $1642.35 spent, 109174 imps, 3060 clicks."
+      },
+      {
+        "source_id": "outcome-report_4089",
+        "detail": "ad_97 in scope_1070 qualifying outcomes: 315 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2014",
+        "detail": "ad_97 in scope_1070 seven_day_uninstall_rate: 45/735 (6.12%)."
+      },
+      {
+        "source_id": "ad-limit_478",
+        "detail": "Approved local backup capacity."
+      },
+      {
+        "source_id": "delivery_1946",
+        "detail": "ad_98 in scope_1071: $1642.35 spent, 114271 imps, 3821 clicks."
+      },
+      {
+        "source_id": "outcome-report_4091",
+        "detail": "ad_98 in scope_1071 qualifying outcomes: 225 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2015",
+        "detail": "ad_98 in scope_1071 seven_day_uninstall_rate: 60/930 (6.45%)."
+      },
+      {
+        "source_id": "ad_97",
+        "detail": "Baseline allocation of $130.00 fully utilizes the $130.00 cap for scope_1070."
+      }
+    ],
+    "rationale": "For case_622, the baseline allocation of $130.00 completely exhausts the effective spend cap for scope_1070 ($130.0). No additional spend can be allocated under the current scope cap and local availability rules. Therefore, remaining unallocated budget for this specific operating cutoff is $0.00."
+  }
+}

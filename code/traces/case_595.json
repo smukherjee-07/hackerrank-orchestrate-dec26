@@ -1,0 +1,249 @@
+{
+  "case_id": "case_595",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-21",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_595"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_595"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_595",
+        "as_of": "2026-05-21"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_16"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": [
+          [
+            "ad_72",
+            "scope_1356"
+          ],
+          [
+            "ad_73",
+            "scope_1357"
+          ]
+        ]
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope_id\": \"scope_1356\",\n      \"reason\": \"Ad copy references Parbhani, violating the requirement for Panchvati, Nashik parlour wording.\"\n    },\n    {\n      \"ad_variant_id\": \"ad_73\",\n      \"scope_id\": \"scope_1357\",\n      \"reason\": \"Ad copy lacks specific Panchvati, Nashik parlour location details and scope is ineligible for funding.\"\n    }\n  ],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Move 'Panchvati, Nashik' to the very beginning of the ad copy.\",\n      \"reference\": \"In Panchvati, Nashik? Visit the Amul Scooping Parlour...\",\n      \"reason\": \"To reduce location errors and improve relevance for the target audience, ensuring immediate clarity on the specific parlour location.\",\n      \"source_id\": \"ad_71\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Current copy (Panchvati, Nashik at start)\",\n        \"Arm B: Copy with 'Panchvati, Nashik' moved to the very beginning\"\n      ],\n      \"varied\": [\n        \"copy_structure\"\n      ],\n      \"held_fixed\": [\n        \"media\",\n        \"cta\"\n      ],\n      \"decision_rule\": \"Switch if Arm B shows a statistically significant reduction in invalid_campaign_code_rate or improvement in cost_per_outcome.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n     ",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope_id": "scope_1356",
+        "reason": "Ad copy references Parbhani, violating the requirement for Panchvati, Nashik parlour wording."
+      },
+      {
+        "ad_variant_id": "ad_73",
+        "scope_id": "scope_1357",
+        "reason": "Ad copy lacks specific Panchvati, Nashik parlour location details and scope is ineligible for funding."
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_71",
+        "element": "copy",
+        "proposed_change": "Move 'Panchvati, Nashik' to the very beginning of the ad copy.",
+        "reference": "In Panchvati, Nashik? Visit the Amul Scooping Parlour...",
+        "reason": "To reduce location errors and improve relevance for the target audience, ensuring immediate clarity on the specific parlour location.",
+        "source_id": "ad_71"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Current copy (Panchvati, Nashik at start)",
+          "Arm B: Copy with 'Panchvati, Nashik' moved to the very beginning"
+        ],
+        "varied": [
+          "copy_structure"
+        ],
+        "held_fixed": [
+          "media",
+          "cta"
+        ],
+        "decision_rule": "Switch if Arm B shows a statistically significant reduction in invalid_campaign_code_rate or improvement in cost_per_outcome.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_71",
+        "detail": "Currently meets placement requirements with Panchvati, Nashik wording and storefront creative."
+      }
+    ],
+    "rationale": "Fund ad_71 as it is the only creative meeting the mandatory Panchvati, Nashik parlour wording and storefront creative requirements. Ad_72 and ad_73 are excluded due to incorrect location references or lack of specific parlour details. Moving the location name to the front of the copy is recommended to mitigate location errors, which will be validated via the proposed A/B test."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_595",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1355"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1355"
+        },
+        "spend_usd": 249.36,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 156
+        }
+      },
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1356"
+        },
+        "spend_usd": 249.36,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 150
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_71",
+        "element": "copy",
+        "proposed_change": "Move 'Panchvati, Nashik' to the very beginning of the ad copy.",
+        "reference": "In Panchvati, Nashik? Visit the Amul Scooping Parlour...",
+        "reason": "To reduce location errors and improve relevance for the target audience, ensuring immediate clarity on the specific parlour location.",
+        "source_id": "ad_71"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Current copy (Panchvati, Nashik at start)",
+          "Arm B: Copy with 'Panchvati, Nashik' moved to the very beginning"
+        ],
+        "varied": [
+          "copy_structure"
+        ],
+        "held_fixed": [
+          "media",
+          "cta"
+        ],
+        "decision_rule": "Switch if Arm B shows a statistically significant reduction in invalid_campaign_code_rate or improvement in cost_per_outcome."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_595",
+        "detail": "Objective cost_per_outcome on verified_eligible_in_store_purchase, budget $150, cutoff 2026-05-21, limit invalid_campaign_code_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1355",
+        "detail": "Eligible scope in Nashik (facebook_feed, Nearby shoppers looking at the parlour flavours), cap $150."
+      },
+      {
+        "source_id": "scope_1356",
+        "detail": "Eligible scope in Parbhani (facebook_feed, Nearby shoppers looking at the parlour flavours), cap $150."
+      },
+      {
+        "source_id": "scope_1357",
+        "detail": "Ineligible scope in Nashik (facebook_feed, Nearby shoppers looking at the parlour flavours)."
+      },
+      {
+        "source_id": "delivery_2339",
+        "detail": "ad_71 in scope_1355: $249.36 spent, 48086 imps, 838 clicks."
+      },
+      {
+        "source_id": "outcome-report_4912",
+        "detail": "ad_71 in scope_1355 qualifying outcomes: 48 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2353",
+        "detail": "ad_71 in scope_1355 invalid_campaign_code_rate: 12/156 (7.69%)."
+      },
+      {
+        "source_id": "delivery_2340",
+        "detail": "ad_72 in scope_1356: $249.36 spent, 44407 imps, 559 clicks."
+      },
+      {
+        "source_id": "outcome-report_4914",
+        "detail": "ad_72 in scope_1356 qualifying outcomes: 48 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2354",
+        "detail": "ad_72 in scope_1356 invalid_campaign_code_rate: 12/150 (8.0%)."
+      },
+      {
+        "source_id": "ad_71",
+        "detail": "Currently meets placement requirements with Panchvati, Nashik wording and storefront creative."
+      }
+    ],
+    "rationale": "Fund ad_71 as it is the only creative meeting the mandatory Panchvati, Nashik parlour wording and storefront creative requirements. Ad_72 and ad_73 are excluded due to incorrect location references or lack of specific parlour details. Moving the location name to the front of the copy is recommended to mitigate location errors, which will be validated via the proposed A/B test."
+  }
+}

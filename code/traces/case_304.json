@@ -1,0 +1,187 @@
+{
+  "case_id": "case_304",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-19",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_304"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_304"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_304",
+        "as_of": "2026-06-19"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_26"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"hook_sequence\",\n      \"proposed_change\": \"Put actual SKU availability before the collection message in the video/creative sequence.\",\n      \"reference\": \"exact MM:SS-MM:SS\",\n      \"reason\": \"Placing SKU availability upfront helps address customer delivery inquiries and aligns with the placement review and audience intent.\",\n      \"source_id\": \"ad_124\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_123\",\n      \"detail\": \"Funded under scope_1227 with a baseline allocation of USD 155.0, meeting secondary return rate and primary net value requirements.\"\n    }\n  ],\n  \"rationale\": \"Fund ad_123 under scope_1227 with the USD 155.0 budget allocation as it meets all eligibility, return rate, and net value requirements. Ad_126 is excluded due to ineligible scope placement. Putting actual SKU availability before the collection message is recommended to improve performance.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "hook_sequence",
+        "proposed_change": "Put actual SKU availability before the collection message in the video/creative sequence.",
+        "reference": "exact MM:SS-MM:SS",
+        "reason": "Placing SKU availability upfront helps address customer delivery inquiries and aligns with the placement review and audience intent.",
+        "source_id": "ad_124"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_123",
+        "detail": "Funded under scope_1227 with a baseline allocation of USD 155.0, meeting secondary return rate and primary net value requirements."
+      }
+    ],
+    "rationale": "Fund ad_123 under scope_1227 with the USD 155.0 budget allocation as it meets all eligibility, return rate, and net value requirements. Ad_126 is excluded due to ineligible scope placement. Putting actual SKU availability before the collection message is recommended to improve performance."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_304",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1227"
+        },
+        "allocation_usd": 155
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1227"
+        },
+        "spend_usd": 395.22,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "net_value",
+          "value": 3132.78,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 360
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_1227"
+        },
+        "spend_usd": 395.22,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "net_value",
+          "value": 3132.78,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 4.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 15,
+          "denominator": 310
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "hook_sequence",
+        "proposed_change": "Put actual SKU availability before the collection message in the video/creative sequence.",
+        "reference": "exact MM:SS-MM:SS",
+        "reason": "Placing SKU availability upfront helps address customer delivery inquiries and aligns with the placement review and audience intent.",
+        "source_id": "ad_124"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_304",
+        "detail": "Objective net_value on retained_eligible_coastal_collection_order, budget $155, cutoff 2026-06-19, limit coastal_collection_return_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1227",
+        "detail": "Eligible scope in New York (facebook_feed, People checking delivery for limited-edition Bose headphones and earbuds), cap $155."
+      },
+      {
+        "source_id": "scope_1228",
+        "detail": "Ineligible scope in Massachusetts (facebook_feed, People checking delivery for limited-edition Bose headphones and earbuds)."
+      },
+      {
+        "source_id": "delivery_2163",
+        "detail": "ad_123 in scope_1227: $395.22 spent, 30776 imps, 1570 clicks."
+      },
+      {
+        "source_id": "outcome-report_4544",
+        "detail": "ad_123 in scope_1227 qualifying outcomes: 84 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2203",
+        "detail": "ad_123 in scope_1227 coastal_collection_return_rate: 18/360 (5.0%)."
+      },
+      {
+        "source_id": "delivery_2164",
+        "detail": "ad_124 in scope_1227: $395.22 spent, 35884 imps, 1036 clicks."
+      },
+      {
+        "source_id": "outcome-report_4546",
+        "detail": "ad_124 in scope_1227 qualifying outcomes: 84 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2204",
+        "detail": "ad_124 in scope_1227 coastal_collection_return_rate: 15/310 (4.84%)."
+      },
+      {
+        "source_id": "ad_123",
+        "detail": "Funded under scope_1227 with a baseline allocation of USD 155.0, meeting secondary return rate and primary net value requirements."
+      }
+    ],
+    "rationale": "Fund ad_123 under scope_1227 with the USD 155.0 budget allocation as it meets all eligibility, return rate, and net value requirements. Ad_126 is excluded due to ineligible scope placement. Putting actual SKU availability before the collection message is recommended to improve performance."
+  }
+}

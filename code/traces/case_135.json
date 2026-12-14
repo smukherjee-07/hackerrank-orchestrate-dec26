@@ -1,0 +1,187 @@
+{
+  "case_id": "case_135",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-09",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_135"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_135"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_135",
+        "as_of": "2026-04-09"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_13"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Retain the 'Scheduling checklist' line as it correlates with higher conversion efficiency.\",\n      \"reference\": \"Scheduling checklist\",\n      \"reason\": \"ad_61 outperforms ad_58 in cost-per-outcome (5.72 vs 7.48) and CTR (3.44% vs 3.18%), suggesting the checklist copy provides better user guidance for the two-channel requirement.\",\n      \"source_id\": \"ad_61\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_61\",\n      \"detail\": \"Primary metric (cost per outcome) is 5.72, significantly lower than ad_58's 7.48.\"\n    }\n  ],\n  \"rationale\": \"Allocate the remaining $135 to ad_61 within scope_384, as it demonstrates superior efficiency with a cost-per-outcome of 5.72 compared to ad_58's 7.48. Scope_385 is ineligible for funding. The performance gap is driven by the 'Scheduling checklist' copy in ad_61, which better aligns with the two-channel confirmation requirement.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_61",
+        "element": "copy",
+        "proposed_change": "Retain the 'Scheduling checklist' line as it correlates with higher conversion efficiency.",
+        "reference": "Scheduling checklist",
+        "reason": "ad_61 outperforms ad_58 in cost-per-outcome (5.72 vs 7.48) and CTR (3.44% vs 3.18%), suggesting the checklist copy provides better user guidance for the two-channel requirement.",
+        "source_id": "ad_61"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_61",
+        "detail": "Primary metric (cost per outcome) is 5.72, significantly lower than ad_58's 7.48."
+      }
+    ],
+    "rationale": "Allocate the remaining $135 to ad_61 within scope_384, as it demonstrates superior efficiency with a cost-per-outcome of 5.72 compared to ad_58's 7.48. Scope_385 is ineligible for funding. The performance gap is driven by the 'Scheduling checklist' copy in ad_61, which better aligns with the two-channel confirmation requirement."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_135",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_384"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_384"
+        },
+        "spend_usd": 388.88,
+        "qualifying_outcomes": 52,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 384
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_384"
+        },
+        "spend_usd": 388.88,
+        "qualifying_outcomes": 68,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.3,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 344
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_61",
+        "element": "copy",
+        "proposed_change": "Retain the 'Scheduling checklist' line as it correlates with higher conversion efficiency.",
+        "reference": "Scheduling checklist",
+        "reason": "ad_61 outperforms ad_58 in cost-per-outcome (5.72 vs 7.48) and CTR (3.44% vs 3.18%), suggesting the checklist copy provides better user guidance for the two-channel requirement.",
+        "source_id": "ad_61"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_135",
+        "detail": "Objective cost_per_outcome on first_confirmed_two_channel_cross_post, budget $135, cutoff 2026-04-09, limit two_channel_publication_failure_rate <= 12%."
+      },
+      {
+        "source_id": "scope_384",
+        "detail": "Eligible scope in US Eastern (composer_setup_prompt, New workspaces preparing a first announcement for two channels), cap $135."
+      },
+      {
+        "source_id": "scope_385",
+        "detail": "Ineligible scope in Sydney (composer_setup_prompt, New workspaces preparing a first announcement for two channels)."
+      },
+      {
+        "source_id": "delivery_898",
+        "detail": "ad_58 in scope_384: $388.88 spent, 42903 imps, 1363 clicks."
+      },
+      {
+        "source_id": "outcome-report_1826",
+        "detail": "ad_58 in scope_384 qualifying outcomes: 52 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_967",
+        "detail": "ad_58 in scope_384 two_channel_publication_failure_rate: 36/384 (9.38%)."
+      },
+      {
+        "source_id": "delivery_899",
+        "detail": "ad_61 in scope_384: $388.88 spent, 41322 imps, 1423 clicks."
+      },
+      {
+        "source_id": "outcome-report_1825",
+        "detail": "ad_61 in scope_384 qualifying outcomes: 68 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_968",
+        "detail": "ad_61 in scope_384 two_channel_publication_failure_rate: 32/344 (9.3%)."
+      },
+      {
+        "source_id": "ad_61",
+        "detail": "Primary metric (cost per outcome) is 5.72, significantly lower than ad_58's 7.48."
+      }
+    ],
+    "rationale": "Allocate the remaining $135 to ad_61 within scope_384, as it demonstrates superior efficiency with a cost-per-outcome of 5.72 compared to ad_58's 7.48. Scope_385 is ineligible for funding. The performance gap is driven by the 'Scheduling checklist' copy in ad_61, which better aligns with the two-channel confirmation requirement."
+  }
+}

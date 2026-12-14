@@ -1,0 +1,247 @@
+{
+  "case_id": "case_297",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-08",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_297"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_297"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_297",
+        "as_of": "2026-05-08"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_27"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"ad_127\", \"detail\": \"ad_127 achieved primary efficiency of 6.28 USD per retained order in scope_831.\"}\n  ],\n  \"rationale\": \"Fund ad_127 in scope_831 up to the 160.0 USD spend cap as it delivers the most efficient qualified outcome at 6.28 USD per retained order containing a featured Creme Bar, meeting the secondary substitution rate rule of 8.21%. Scope_832 has a cap of 0.0 USD and scope_833 is ineligible (elig=0), making scope_831 the only qualified delivery breakdown.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_127",
+        "detail": "ad_127 achieved primary efficiency of 6.28 USD per retained order in scope_831."
+      }
+    ],
+    "rationale": "Fund ad_127 in scope_831 up to the 160.0 USD spend cap as it delivers the most efficient qualified outcome at 6.28 USD per retained order containing a featured Creme Bar, meeting the secondary substitution rate rule of 8.21%. Scope_832 has a cap of 0.0 USD and scope_833 is ineligible (elig=0), making scope_831 the only qualified delivery breakdown."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_297",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_831"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_831"
+        },
+        "spend_usd": 1494.22,
+        "qualifying_outcomes": 238,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 8.21,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 154,
+          "denominator": 1876
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_831"
+        },
+        "spend_usd": 1494.22,
+        "qualifying_outcomes": 126,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.86,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 84,
+          "denominator": 1176
+        }
+      },
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_832"
+        },
+        "spend_usd": 1494.22,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 13.34,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 6.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 70,
+          "denominator": 1008
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_832"
+        },
+        "spend_usd": 1494.22,
+        "qualifying_outcomes": 294,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.08,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 98,
+          "denominator": 1176
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_297",
+        "detail": "Objective cost_per_outcome on retained_order_with_featured_creme_bar, budget $160, cutoff 2026-05-08, limit featured_bar_substitution_rate <= 10%."
+      },
+      {
+        "source_id": "scope_831",
+        "detail": "Eligible scope in Northeast (facebook_feed, Chocolate shoppers who used the Creme Bars store finder), cap $160."
+      },
+      {
+        "source_id": "scope_832",
+        "detail": "Eligible scope in Northeast (facebook_feed, Chocolate shoppers who used the Creme Bars store finder), cap $0."
+      },
+      {
+        "source_id": "scope_833",
+        "detail": "Ineligible scope in Midwest (facebook_feed, Chocolate shoppers who used the Creme Bars store finder)."
+      },
+      {
+        "source_id": "delivery_1592",
+        "detail": "ad_127 in scope_831: $1494.22 spent, 97849 imps, 6299 clicks."
+      },
+      {
+        "source_id": "outcome-report_3349",
+        "detail": "ad_127 in scope_831 qualifying outcomes: 238 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1661",
+        "detail": "ad_127 in scope_831 featured_bar_substitution_rate: 154/1876 (8.21%)."
+      },
+      {
+        "source_id": "delivery_1593",
+        "detail": "ad_128 in scope_831: $1494.22 spent, 122010 imps, 4919 clicks."
+      },
+      {
+        "source_id": "outcome-report_3351",
+        "detail": "ad_128 in scope_831 qualifying outcomes: 126 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1662",
+        "detail": "ad_128 in scope_831 featured_bar_substitution_rate: 84/1176 (7.14%)."
+      },
+      {
+        "source_id": "delivery_1594",
+        "detail": "ad_127 in scope_832: $1494.22 spent, 101839 imps, 3963 clicks."
+      },
+      {
+        "source_id": "outcome-report_3353",
+        "detail": "ad_127 in scope_832 qualifying outcomes: 112 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1663",
+        "detail": "ad_127 in scope_832 featured_bar_substitution_rate: 70/1008 (6.94%)."
+      },
+      {
+        "source_id": "delivery_1595",
+        "detail": "ad_128 in scope_832: $1494.22 spent, 107635 imps, 5283 clicks."
+      },
+      {
+        "source_id": "outcome-report_3355",
+        "detail": "ad_128 in scope_832 qualifying outcomes: 294 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1664",
+        "detail": "ad_128 in scope_832 featured_bar_substitution_rate: 98/1176 (8.33%)."
+      },
+      {
+        "source_id": "ad_127",
+        "detail": "ad_127 achieved primary efficiency of 6.28 USD per retained order in scope_831."
+      }
+    ],
+    "rationale": "Fund ad_127 in scope_831 up to the 160.0 USD spend cap as it delivers the most efficient qualified outcome at 6.28 USD per retained order containing a featured Creme Bar, meeting the secondary substitution rate rule of 8.21%. Scope_832 has a cap of 0.0 USD and scope_833 is ineligible (elig=0), making scope_831 the only qualified delivery breakdown."
+  }
+}

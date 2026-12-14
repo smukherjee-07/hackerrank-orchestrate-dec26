@@ -1,0 +1,188 @@
+{
+  "case_id": "case_162",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-24",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_162"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_162"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_162",
+        "as_of": "2026-04-24"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_17"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": [
+          [
+            "ad_76",
+            "scope_1146"
+          ]
+        ]
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [\n    {\n      \"ad_variant_id\": \"ad_76\",\n      \"scope_id\": \"scope_1146\",\n      \"reason\": \"The consideration page requires CTA 'Learn More' and the caption to ask how the exact electric trim fits a route; ad_76 uses CTA 'Book Now' and a different copy.\"\n    }\n  ],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_75\",\n      \"detail\": \"Meets destination conditions with Learn More CTA and correct caption asking how the electric trim fits a route, achieving 72 outcomes under scope_1146.\"\n    }\n  ],\n  \"rationale\": \"Reserved ad_75 for Greater London (scope_1146) up to its USD 155.0 cap as it meets all destination conditions including the 'Learn More' CTA and route-fit caption. Ad_76 is excluded due to an incompatible CTA ('Book Now') and copy, while ad_169 is ineligible due to operating in West Midlands (scope_1147). No additional tests were requested.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [
+      {
+        "ad_variant_id": "ad_76",
+        "scope_id": "scope_1146",
+        "reason": "The consideration page requires CTA 'Learn More' and the caption to ask how the exact electric trim fits a route; ad_76 uses CTA 'Book Now' and a different copy."
+      }
+    ],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_75",
+        "detail": "Meets destination conditions with Learn More CTA and correct caption asking how the electric trim fits a route, achieving 72 outcomes under scope_1146."
+      }
+    ],
+    "rationale": "Reserved ad_75 for Greater London (scope_1146) up to its USD 155.0 cap as it meets all destination conditions including the 'Learn More' CTA and route-fit caption. Ad_76 is excluded due to an incompatible CTA ('Book Now') and copy, while ad_169 is ineligible due to operating in West Midlands (scope_1147). No additional tests were requested."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_162",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_1146"
+        },
+        "allocation_usd": 155
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_1146"
+        },
+        "spend_usd": 455.64,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 14.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18,
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 300
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_1146"
+        },
+        "spend_usd": 455.64,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 14.29,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18,
+          "meets_limit": true,
+          "numerator": 39,
+          "denominator": 273
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_162",
+        "detail": "Objective cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive, budget $155, cutoff 2026-04-24, limit dealer_no_show_rate <= 18%."
+      },
+      {
+        "source_id": "scope_1146",
+        "detail": "Eligible scope in Greater London (google_display, Local tradespeople weighing an electric van test drive), cap $155."
+      },
+      {
+        "source_id": "scope_1147",
+        "detail": "Ineligible scope in West Midlands (google_display, Local tradespeople weighing an electric van test drive)."
+      },
+      {
+        "source_id": "ad-limit_686",
+        "detail": "The consideration page uses Learn More and needs the caption to ask how the exact electric trim fits a route. The picture may carry the generic Kangoo Van title"
+      },
+      {
+        "source_id": "delivery_2051",
+        "detail": "ad_75 in scope_1146: $455.64 spent, 62786 imps, 1353 clicks."
+      },
+      {
+        "source_id": "outcome-report_4310",
+        "detail": "ad_75 in scope_1146 qualifying outcomes: 72 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2107",
+        "detail": "ad_75 in scope_1146 dealer_no_show_rate: 42/300 (14.0%)."
+      },
+      {
+        "source_id": "ad-limit_689",
+        "detail": "Cross-check this unit against the same placement sign-off. The consideration page uses Learn More and needs the caption to ask how the exact electric trim fits"
+      },
+      {
+        "source_id": "delivery_2052",
+        "detail": "ad_76 in scope_1146: $455.64 spent, 57433 imps, 1071 clicks."
+      },
+      {
+        "source_id": "outcome-report_4312",
+        "detail": "ad_76 in scope_1146 qualifying outcomes: 72 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2108",
+        "detail": "ad_76 in scope_1146 dealer_no_show_rate: 39/273 (14.29%)."
+      },
+      {
+        "source_id": "ad_75",
+        "detail": "Meets destination conditions with Learn More CTA and correct caption asking how the electric trim fits a route, achieving 72 outcomes under scope_1146."
+      }
+    ],
+    "rationale": "Reserved ad_75 for Greater London (scope_1146) up to its USD 155.0 cap as it meets all destination conditions including the 'Learn More' CTA and route-fit caption. Ad_76 is excluded due to an incompatible CTA ('Book Now') and copy, while ad_169 is ineligible due to operating in West Midlands (scope_1147). No additional tests were requested."
+  }
+}

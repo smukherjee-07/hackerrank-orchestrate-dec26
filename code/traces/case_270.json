@@ -1,0 +1,247 @@
+{
+  "case_id": "case_270",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-25",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_270"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_270"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_270",
+        "as_of": "2026-07-25"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_22"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"ad_102\", \"detail\": \"ad_102@scope_812 achieved primary metric pri=8.92 with spend=$936.88 and 105 outcomes, meeting secondary cancellation rate rule at 5.08%.\"}\n  ],\n  \"rationale\": \"Funding should be backed by ad_102 within scope_812, which achieved the most efficient qualified delivery for fulfilled paid featured-drink orders with a primary cost per outcome of 8.92 USD while satisfying the secondary cancellation rate rule of 5.08% (<= 8.0%). Other scopes and variants are either ineligible (scope_814), unfunded (scope_813 cap=0.0), or less efficient (ad_101 pri=19.12).\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_102",
+        "detail": "ad_102@scope_812 achieved primary metric pri=8.92 with spend=$936.88 and 105 outcomes, meeting secondary cancellation rate rule at 5.08%."
+      }
+    ],
+    "rationale": "Funding should be backed by ad_102 within scope_812, which achieved the most efficient qualified delivery for fulfilled paid featured-drink orders with a primary cost per outcome of 8.92 USD while satisfying the secondary cancellation rate rule of 5.08% (<= 8.0%). Other scopes and variants are either ineligible (scope_814), unfunded (scope_813 cap=0.0), or less efficient (ad_101 pri=19.12)."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_270",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_812"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_812"
+        },
+        "spend_usd": 936.88,
+        "qualifying_outcomes": 49,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 19.12,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.5,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 77,
+          "denominator": 1400
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_812"
+        },
+        "spend_usd": 936.88,
+        "qualifying_outcomes": 105,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.08,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 413
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_813"
+        },
+        "spend_usd": 936.88,
+        "qualifying_outcomes": 133,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.58,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 91,
+          "denominator": 1631
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_813"
+        },
+        "spend_usd": 936.88,
+        "qualifying_outcomes": 42,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 22.31,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 406
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_270",
+        "detail": "Objective cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order, budget $135, cutoff 2026-07-25, limit paid_pickup_cancellation_rate <= 8%."
+      },
+      {
+        "source_id": "scope_812",
+        "detail": "Eligible scope in Los Angeles (facebook_feed, Nearby tea shoppers who checked the pickup menu), cap $135."
+      },
+      {
+        "source_id": "scope_813",
+        "detail": "Eligible scope in Los Angeles (facebook_feed, Nearby tea shoppers who checked the pickup menu), cap $0."
+      },
+      {
+        "source_id": "scope_814",
+        "detail": "Ineligible scope in Orange County (facebook_feed, Nearby tea shoppers who checked the pickup menu)."
+      },
+      {
+        "source_id": "delivery_1564",
+        "detail": "ad_101 in scope_812: $936.88 spent, 82941 imps, 3441 clicks."
+      },
+      {
+        "source_id": "outcome-report_3292",
+        "detail": "ad_101 in scope_812 qualifying outcomes: 49 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1633",
+        "detail": "ad_101 in scope_812 paid_pickup_cancellation_rate: 77/1400 (5.5%)."
+      },
+      {
+        "source_id": "delivery_1563",
+        "detail": "ad_102 in scope_812: $936.88 spent, 57283 imps, 2286 clicks."
+      },
+      {
+        "source_id": "outcome-report_3290",
+        "detail": "ad_102 in scope_812 qualifying outcomes: 105 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1632",
+        "detail": "ad_102 in scope_812 paid_pickup_cancellation_rate: 21/413 (5.08%)."
+      },
+      {
+        "source_id": "delivery_1566",
+        "detail": "ad_101 in scope_813: $936.88 spent, 84599 imps, 3664 clicks."
+      },
+      {
+        "source_id": "outcome-report_3296",
+        "detail": "ad_101 in scope_813 qualifying outcomes: 133 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1635",
+        "detail": "ad_101 in scope_813 paid_pickup_cancellation_rate: 91/1631 (5.58%)."
+      },
+      {
+        "source_id": "delivery_1565",
+        "detail": "ad_102 in scope_813: $936.88 spent, 50019 imps, 2140 clicks."
+      },
+      {
+        "source_id": "outcome-report_3294",
+        "detail": "ad_102 in scope_813 qualifying outcomes: 42 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1634",
+        "detail": "ad_102 in scope_813 paid_pickup_cancellation_rate: 21/406 (5.17%)."
+      },
+      {
+        "source_id": "ad_102",
+        "detail": "ad_102@scope_812 achieved primary metric pri=8.92 with spend=$936.88 and 105 outcomes, meeting secondary cancellation rate rule at 5.08%."
+      }
+    ],
+    "rationale": "Funding should be backed by ad_102 within scope_812, which achieved the most efficient qualified delivery for fulfilled paid featured-drink orders with a primary cost per outcome of 8.92 USD while satisfying the secondary cancellation rate rule of 5.08% (<= 8.0%). Other scopes and variants are either ineligible (scope_814), unfunded (scope_813 cap=0.0), or less efficient (ad_101 pri=19.12)."
+  }
+}

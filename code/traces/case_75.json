@@ -1,0 +1,206 @@
+{
+  "case_id": "case_75",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-15",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_75"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_75"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_75",
+        "as_of": "2026-01-15"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_12"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": [
+          [
+            "ad_55",
+            "scope_1102"
+          ]
+        ]
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"scope_id\": \"scope_1102\",\n      \"reason\": \"Placement note requires 'Learn More' CTA; ad_55 uses 'Request a demo' CTA.\"\n    }\n  ],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"element\": \"CTA\",\n      \"proposed_change\": \"Maintain 'Learn More' CTA as per placement guidelines.\",\n      \"reference\": \"ad_54 copy\",\n      \"reason\": \"Ad_54 aligns with the placement requirement for a low-commitment 'Learn More' action, whereas ad_55 violates this with a 'Request a demo' CTA.\",\n      \"source_id\": \"ad_54\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_54\",\n      \"detail\": \"Visual cue 'See spend by team, project or key' satisfies the placement requirement for team/project/key-level ownership breakdown.\"\n    }\n  ],\n  \"rationale\": \"Ad_54 is the correct unit for the Northeast Ramp placement (scope_1102) because it adheres to the mandatory 'Learn More' CTA and features the required team/project/key-level ownership breakdown in its artwork. Ad_55 is excluded due to its 'Request a demo' CTA, which violates the placement guidelines. Ad_161 is ineligible as it is restricted to scope_1103.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [
+      {
+        "ad_variant_id": "ad_55",
+        "scope_id": "scope_1102",
+        "reason": "Placement note requires 'Learn More' CTA; ad_55 uses 'Request a demo' CTA."
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "element": "CTA",
+        "proposed_change": "Maintain 'Learn More' CTA as per placement guidelines.",
+        "reference": "ad_54 copy",
+        "reason": "Ad_54 aligns with the placement requirement for a low-commitment 'Learn More' action, whereas ad_55 violates this with a 'Request a demo' CTA.",
+        "source_id": "ad_54"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_54",
+        "detail": "Visual cue 'See spend by team, project or key' satisfies the placement requirement for team/project/key-level ownership breakdown."
+      }
+    ],
+    "rationale": "Ad_54 is the correct unit for the Northeast Ramp placement (scope_1102) because it adheres to the mandatory 'Learn More' CTA and features the required team/project/key-level ownership breakdown in its artwork. Ad_55 is excluded due to its 'Request a demo' CTA, which violates the placement guidelines. Ad_161 is ineligible as it is restricted to scope_1103."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_75",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1102"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1102"
+        },
+        "spend_usd": 503.2,
+        "qualifying_outcomes": 40,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 12.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 17.74,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20,
+          "meets_limit": true,
+          "numerator": 22,
+          "denominator": 124
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_1102"
+        },
+        "spend_usd": 503.2,
+        "qualifying_outcomes": 40,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 12.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 16.98,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20,
+          "meets_limit": true,
+          "numerator": 27,
+          "denominator": 159
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "element": "CTA",
+        "proposed_change": "Maintain 'Learn More' CTA as per placement guidelines.",
+        "reference": "ad_54 copy",
+        "reason": "Ad_54 aligns with the placement requirement for a low-commitment 'Learn More' action, whereas ad_55 violates this with a 'Request a demo' CTA.",
+        "source_id": "ad_54"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_75",
+        "detail": "Objective cost_per_outcome on attended_qualified_token_spend_demo, budget $130, cutoff 2026-01-15, limit qualified_demo_no_show_rate <= 20%."
+      },
+      {
+        "source_id": "scope_1102",
+        "detail": "Eligible scope in Northeast (linkedin_feed, Finance teams looking for a demo before their next spend review), cap $130."
+      },
+      {
+        "source_id": "scope_1103",
+        "detail": "Ineligible scope in West Coast (linkedin_feed, Finance teams looking for a demo before their next spend review)."
+      },
+      {
+        "source_id": "ad-limit_638",
+        "detail": "This awareness placement is for cost ownership. Artwork must show a team, project or key-level ownership breakdown. Keep the low-commitment Learn More action."
+      },
+      {
+        "source_id": "delivery_1989",
+        "detail": "ad_54 in scope_1102: $503.2 spent, 32179 imps, 625 clicks."
+      },
+      {
+        "source_id": "outcome-report_4180",
+        "detail": "ad_54 in scope_1102 qualifying outcomes: 40 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2053",
+        "detail": "ad_54 in scope_1102 qualified_demo_no_show_rate: 22/124 (17.74%)."
+      },
+      {
+        "source_id": "ad-limit_641",
+        "detail": "Cross-check this unit against the same placement sign-off. This awareness placement is for cost ownership. Artwork must show a team, project or key-level owners"
+      },
+      {
+        "source_id": "delivery_1990",
+        "detail": "ad_55 in scope_1102: $503.2 spent, 34720 imps, 924 clicks."
+      },
+      {
+        "source_id": "outcome-report_4182",
+        "detail": "ad_55 in scope_1102 qualifying outcomes: 40 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2054",
+        "detail": "ad_55 in scope_1102 qualified_demo_no_show_rate: 27/159 (16.98%)."
+      },
+      {
+        "source_id": "ad_54",
+        "detail": "Visual cue 'See spend by team, project or key' satisfies the placement requirement for team/project/key-level ownership breakdown."
+      }
+    ],
+    "rationale": "Ad_54 is the correct unit for the Northeast Ramp placement (scope_1102) because it adheres to the mandatory 'Learn More' CTA and features the required team/project/key-level ownership breakdown in its artwork. Ad_55 is excluded due to its 'Request a demo' CTA, which violates the placement guidelines. Ad_161 is ineligible as it is restricted to scope_1103."
+  }
+}

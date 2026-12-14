@@ -1,0 +1,169 @@
+{
+  "case_id": "case_327",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-17",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_327"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_327"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_327",
+        "as_of": "2026-11-17"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_19"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_86\",\n      \"detail\": \"Confirmed 13 outcomes with primary metric 6.33 and secondary delivery failure rate 8.22% meeting the <= 10.0% threshold.\"\n    }\n  ],\n  \"rationale\": \"We can commit the remaining $60 to ad_86 under scope_492, which has already proven 13 confirmed outcomes (exceeding the requirement of 11) and meets the secondary delivery failure rate threshold at 8.22%. Ad_85 remains pending/unproven with no confirmed outcomes and is ineligible for additional funding at this time.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_86",
+        "detail": "Confirmed 13 outcomes with primary metric 6.33 and secondary delivery failure rate 8.22% meeting the <= 10.0% threshold."
+      }
+    ],
+    "rationale": "We can commit the remaining $60 to ad_86 under scope_492, which has already proven 13 confirmed outcomes (exceeding the requirement of 11) and meets the secondary delivery failure rate threshold at 8.22%. Ad_85 remains pending/unproven with no confirmed outcomes and is ineligible for additional funding at this time."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_327",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_492"
+        },
+        "allocation_usd": 60
+      }
+    ],
+    "unallocated_budget_usd": 60,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_492"
+        },
+        "spend_usd": 82.23,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.08,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 8,
+          "denominator": 113
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_492"
+        },
+        "spend_usd": 82.23,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 8.22,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 6,
+          "denominator": 73
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_327",
+        "detail": "Objective cost_per_outcome on first_paid_delivered_eligible_app_order, budget $120, cutoff 2026-11-17, limit first_order_delivery_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_492",
+        "detail": "Eligible scope in Hyderabad (facebook_feed, New app shoppers who saved an eligible clothing item), cap $120."
+      },
+      {
+        "source_id": "delivery_1064",
+        "detail": "ad_85 in scope_492: $82.23 spent, 14999 imps, 406 clicks."
+      },
+      {
+        "source_id": "outcome-report_2206",
+        "detail": "ad_85 in scope_492 qualifying outcomes: None (pending)."
+      },
+      {
+        "source_id": "secondary-report_1133",
+        "detail": "ad_85 in scope_492 first_order_delivery_failure_rate: 8/113 (7.08%)."
+      },
+      {
+        "source_id": "ad-limit_104",
+        "detail": "Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "delivery_1065",
+        "detail": "ad_86 in scope_492: $82.23 spent, 12154 imps, 363 clicks."
+      },
+      {
+        "source_id": "outcome-report_2205",
+        "detail": "ad_86 in scope_492 qualifying outcomes: 13 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1134",
+        "detail": "ad_86 in scope_492 first_order_delivery_failure_rate: 6/73 (8.22%)."
+      },
+      {
+        "source_id": "ad_86",
+        "detail": "Confirmed 13 outcomes with primary metric 6.33 and secondary delivery failure rate 8.22% meeting the <= 10.0% threshold."
+      }
+    ],
+    "rationale": "We can commit the remaining $60 to ad_86 under scope_492, which has already proven 13 confirmed outcomes (exceeding the requirement of 11) and meets the secondary delivery failure rate threshold at 8.22%. Ad_85 remains pending/unproven with no confirmed outcomes and is ineligible for additional funding at this time."
+  }
+}

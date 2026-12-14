@@ -1,0 +1,185 @@
+{
+  "case_id": "case_346",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-25",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_346"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_346"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_346",
+        "as_of": "2026-09-25"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_20"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_92\",\n      \"detail\": \"Projected outcomes: ($125 / $899.19) * 207 = 28.78 -> 28 units. Net contribution: (28 * $17.80) - $125 = $373.40.\"\n    },\n    {\n      \"source_id\": \"ad_93\",\n      \"detail\": \"Projected outcomes: ($125 / $899.19) * 153 = 21.27 -> 21 units. Net contribution: (21 * $27.85) - $125 = $459.85.\"\n    }\n  ],\n  \"rationale\": \"Ad 93 is the optimal choice, yielding a projected net contribution of $459.85 compared to $373.40 for Ad 92. Both ads meet the secondary return rate eligibility requirement of <= 10.0%. The full $125 budget is allocated to Ad 93 to maximize contribution.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_92",
+        "detail": "Projected outcomes: ($125 / $899.19) * 207 = 28.78 -> 28 units. Net contribution: (28 * $17.80) - $125 = $373.40."
+      },
+      {
+        "source_id": "ad_93",
+        "detail": "Projected outcomes: ($125 / $899.19) * 153 = 21.27 -> 21 units. Net contribution: (21 * $27.85) - $125 = $459.85."
+      }
+    ],
+    "rationale": "Ad 93 is the optimal choice, yielding a projected net contribution of $459.85 compared to $373.40 for Ad 92. Both ads meet the secondary return rate eligibility requirement of <= 10.0%. The full $125 budget is allocated to Ad 93 to maximize contribution."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_346",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_504"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_504"
+        },
+        "spend_usd": 899.19,
+        "qualifying_outcomes": 207,
+        "primary": {
+          "name": "net_value",
+          "value": 289.4,
+          "unit": "USD",
+          "status": "projected"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 26,
+          "denominator": 364
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_504"
+        },
+        "spend_usd": 899.19,
+        "qualifying_outcomes": 153,
+        "primary": {
+          "name": "net_value",
+          "value": 396.85,
+          "unit": "USD",
+          "status": "projected"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 14,
+          "denominator": 200
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_346",
+        "detail": "Objective net_value on retained_eligible_air_monarch_iv_order, budget $125, cutoff 2026-09-25, limit eligible_air_monarch_iv_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_504",
+        "detail": "Eligible scope in California (google_display, Shoppers comparing everyday trainers for long shifts), cap $125."
+      },
+      {
+        "source_id": "scope_505",
+        "detail": "Ineligible scope in São Paulo (google_display, Shoppers comparing everyday trainers for long shifts)."
+      },
+      {
+        "source_id": "ad-limit_752",
+        "detail": "Signed account finance terms for this full $125 booking. Contribution is $17.80 per qualifying order, after merchandise and fulfillment costs and before the per"
+      },
+      {
+        "source_id": "delivery_1081",
+        "detail": "ad_92 in scope_504: $899.19 spent, 75353 imps, 1753 clicks."
+      },
+      {
+        "source_id": "outcome-report_2244",
+        "detail": "ad_92 in scope_504 qualifying outcomes: 207 (projected)."
+      },
+      {
+        "source_id": "secondary-report_1150",
+        "detail": "ad_92 in scope_504 eligible_air_monarch_iv_return_rate: 26/364 (7.14%)."
+      },
+      {
+        "source_id": "ad-limit_754",
+        "detail": "Signed account finance terms for this full $125 booking. Contribution is $27.85 per qualifying order, after merchandise and fulfillment costs and before the per"
+      },
+      {
+        "source_id": "delivery_1082",
+        "detail": "ad_93 in scope_504: $899.19 spent, 55528 imps, 1233 clicks."
+      },
+      {
+        "source_id": "outcome-report_2246",
+        "detail": "ad_93 in scope_504 qualifying outcomes: 153 (projected)."
+      },
+      {
+        "source_id": "secondary-report_1151",
+        "detail": "ad_93 in scope_504 eligible_air_monarch_iv_return_rate: 14/200 (7.0%)."
+      },
+      {
+        "source_id": "ad_92",
+        "detail": "Projected outcomes: ($125 / $899.19) * 207 = 28.78 -> 28 units. Net contribution: (28 * $17.80) - $125 = $373.40."
+      },
+      {
+        "source_id": "ad_93",
+        "detail": "Projected outcomes: ($125 / $899.19) * 153 = 21.27 -> 21 units. Net contribution: (21 * $27.85) - $125 = $459.85."
+      }
+    ],
+    "rationale": "Ad 93 is the optimal choice, yielding a projected net contribution of $459.85 compared to $373.40 for Ad 92. Both ads meet the secondary return rate eligibility requirement of <= 10.0%. The full $125 budget is allocated to Ad 93 to maximize contribution."
+  }
+}

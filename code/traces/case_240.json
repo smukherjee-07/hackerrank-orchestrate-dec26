@@ -1,0 +1,239 @@
+{
+  "case_id": "case_240",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-10",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_240"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_240"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_240",
+        "as_of": "2026-10-10"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_29"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"element\": \"CTA\",\n      \"proposed_change\": \"Update CTA to 'Sign Up' to match the higher-performing conversion flow of ad_136.\",\n      \"reference\": \"ad_136 CTA: 'Sign Up'\",\n      \"reason\": \"ad_136 demonstrates higher conversion efficiency in the target scope (scope_1184) despite ad_135 having a higher CTR; aligning the CTA may improve conversion rate.\",\n      \"source_id\": \"ad_136\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: ad_135 with original CTA\",\n        \"Arm B: ad_135 with 'Sign Up' CTA\"\n      ],\n      \"varied\": [\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"Copy\",\n        \"Media\",\n        \"Audience (scope_1184)\"\n      ],\n      \"decision_rule\": \"Switch if Arm B achieves a lower cost per first verified agent-change review while maintaining a failure rate <= 12.0%.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_135\",\n      \"detail\": \"ad_135@scope_1184 achieved a cost per outcome of 5.6 with a 10.0% failure rate, meeting the 12.0% security rule.\"\n    },\n    {\n      \"source_id\": \"ad_136\",\n      \"detail\": \"ad_136@scope_1184 achieved a cost per outcome of 7.09 with a 9.8% failure rate.\"\n    }\n  ],\n  \"rationale\": \"Alloc",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "element": "CTA",
+        "proposed_change": "Update CTA to 'Sign Up' to match the higher-performing conversion flow of ad_136.",
+        "reference": "ad_136 CTA: 'Sign Up'",
+        "reason": "ad_136 demonstrates higher conversion efficiency in the target scope (scope_1184) despite ad_135 having a higher CTR; aligning the CTA may improve conversion rate.",
+        "source_id": "ad_136"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: ad_135 with original CTA",
+          "Arm B: ad_135 with 'Sign Up' CTA"
+        ],
+        "varied": [
+          "CTA"
+        ],
+        "held_fixed": [
+          "Copy",
+          "Media",
+          "Audience (scope_1184)"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per first verified agent-change review while maintaining a failure rate <= 12.0%.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_135",
+        "detail": "ad_135@scope_1184 achieved a cost per outcome of 5.6 with a 10.0% failure rate, meeting the 12.0% security rule."
+      },
+      {
+        "source_id": "ad_136",
+        "detail": "ad_136@scope_1184 achieved a cost per outcome of 7.09 with a 9.8% failure rate."
+      }
+    ],
+    "rationale": "Allocate the remaining budget to ad_135 in scope_1184, as it currently yields a superior cost per outcome (5.6 vs 7.09) while remaining compliant with the 12.0% failure rate threshold. ad_136 is excluded from further funding in this scope due to higher costs. A/B testing the CTA on ad_135 is recommended to determine if the 'Sign Up' CTA used in ad_136 can further optimize conversion efficiency."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_240",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1184"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1184"
+        },
+        "spend_usd": 425.6,
+        "qualifying_outcomes": 76,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.6,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 160
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_1184"
+        },
+        "spend_usd": 425.6,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.09,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 9.8,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 204
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "element": "CTA",
+        "proposed_change": "Update CTA to 'Sign Up' to match the higher-performing conversion flow of ad_136.",
+        "reference": "ad_136 CTA: 'Sign Up'",
+        "reason": "ad_136 demonstrates higher conversion efficiency in the target scope (scope_1184) despite ad_135 having a higher CTR; aligning the CTA may improve conversion rate.",
+        "source_id": "ad_136"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_135 with original CTA",
+          "Arm B: ad_135 with 'Sign Up' CTA"
+        ],
+        "varied": [
+          "CTA"
+        ],
+        "held_fixed": [
+          "Copy",
+          "Media",
+          "Audience (scope_1184)"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per first verified agent-change review while maintaining a failure rate <= 12.0%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_240",
+        "detail": "Objective cost_per_outcome on first_submitted_review_of_passing_agent_change, budget $125, cutoff 2026-10-10, limit first_exercise_test_failure_rate <= 12%."
+      },
+      {
+        "source_id": "scope_1183",
+        "detail": "Ineligible scope in Northeast (facebook_feed, Developers preparing their first tested agent change)."
+      },
+      {
+        "source_id": "scope_1184",
+        "detail": "Eligible scope in Northeast (facebook_feed, Developers preparing their first tested agent change), cap $125."
+      },
+      {
+        "source_id": "scope_1185",
+        "detail": "Ineligible scope in West Coast (facebook_feed, Developers preparing their first tested agent change)."
+      },
+      {
+        "source_id": "delivery_2103",
+        "detail": "ad_135 in scope_1184: $425.6 spent, 29760 imps, 744 clicks."
+      },
+      {
+        "source_id": "outcome-report_4418",
+        "detail": "ad_135 in scope_1184 qualifying outcomes: 76 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2152",
+        "detail": "ad_135 in scope_1184 first_exercise_test_failure_rate: 16/160 (10.0%)."
+      },
+      {
+        "source_id": "delivery_2104",
+        "detail": "ad_136 in scope_1184: $425.6 spent, 29291 imps, 641 clicks."
+      },
+      {
+        "source_id": "outcome-report_4420",
+        "detail": "ad_136 in scope_1184 qualifying outcomes: 60 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2153",
+        "detail": "ad_136 in scope_1184 first_exercise_test_failure_rate: 20/204 (9.8%)."
+      },
+      {
+        "source_id": "ad_135",
+        "detail": "ad_135@scope_1184 achieved a cost per outcome of 5.6 with a 10.0% failure rate, meeting the 12.0% security rule."
+      },
+      {
+        "source_id": "ad_136",
+        "detail": "ad_136@scope_1184 achieved a cost per outcome of 7.09 with a 9.8% failure rate."
+      }
+    ],
+    "rationale": "Allocate the remaining budget to ad_135 in scope_1184, as it currently yields a superior cost per outcome (5.6 vs 7.09) while remaining compliant with the 12.0% failure rate threshold. ad_136 is excluded from further funding in this scope due to higher costs. A/B testing the CTA on ad_135 is recommended to determine if the 'Sign Up' CTA used in ad_136 can further optimize conversion efficiency."
+  }
+}

@@ -1,0 +1,255 @@
+{
+  "case_id": "case_340",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-07",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_340"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_340"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_340",
+        "as_of": "2026-02-07"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_24"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"ad_113\", \"detail\": \"ad_113 at scope_854 achieved primary efficiency of 5.94 per verified first published project.\"},\n    {\"source_id\": \"ad_114\", \"detail\": \"ad_114 at scope_854 achieved primary efficiency of 10.26 per verified first published project.\"}\n  ],\n  \"rationale\": \"Next spend should be backed by ad_113 at scope_854, which yielded the most efficient qualified primary metric of 5.94 per verified first published project compared to ad_114 at 10.26. The ad variant breakdown matters most since ad_113 significantly outperforms ad_114 within the eligible Northeast facebook_feed scope_854 up to its cap of 145.0.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_113",
+        "detail": "ad_113 at scope_854 achieved primary efficiency of 5.94 per verified first published project."
+      },
+      {
+        "source_id": "ad_114",
+        "detail": "ad_114 at scope_854 achieved primary efficiency of 10.26 per verified first published project."
+      }
+    ],
+    "rationale": "Next spend should be backed by ad_113 at scope_854, which yielded the most efficient qualified primary metric of 5.94 per verified first published project compared to ad_114 at 10.26. The ad variant breakdown matters most since ad_113 significantly outperforms ad_114 within the eligible Northeast facebook_feed scope_854 up to its cap of 145.0."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_340",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_854"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_854"
+        },
+        "spend_usd": 902.96,
+        "qualifying_outcomes": 152,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.94,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 496
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_854"
+        },
+        "spend_usd": 902.96,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.26,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.62,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 64,
+          "denominator": 840
+        }
+      },
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_855"
+        },
+        "spend_usd": 902.96,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.29,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.87,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 56,
+          "denominator": 712
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_855"
+        },
+        "spend_usd": 902.96,
+        "qualifying_outcomes": 184,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.91,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 360
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_340",
+        "detail": "Objective cost_per_outcome on verified_first_published_working_project, budget $145, cutoff 2026-02-07, limit post_publish_verification_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_854",
+        "detail": "Eligible scope in Northeast (facebook_feed, First-time Lovable users checking whether their starter project works), cap $145."
+      },
+      {
+        "source_id": "scope_855",
+        "detail": "Eligible scope in Northeast (facebook_feed, First-time Lovable users checking whether their starter project works), cap $0."
+      },
+      {
+        "source_id": "scope_856",
+        "detail": "Ineligible scope in West Coast (facebook_feed, First-time Lovable users checking whether their starter project works)."
+      },
+      {
+        "source_id": "delivery_1621",
+        "detail": "ad_113 in scope_854: $902.96 spent, 68738 imps, 1480 clicks."
+      },
+      {
+        "source_id": "outcome-report_3410",
+        "detail": "ad_113 in scope_854 qualifying outcomes: 152 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1690",
+        "detail": "ad_113 in scope_854 post_publish_verification_failure_rate: 32/496 (6.45%)."
+      },
+      {
+        "source_id": "delivery_1622",
+        "detail": "ad_114 in scope_854: $902.96 spent, 61212 imps, 1960 clicks."
+      },
+      {
+        "source_id": "outcome-report_3412",
+        "detail": "ad_114 in scope_854 qualifying outcomes: 88 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1691",
+        "detail": "ad_114 in scope_854 post_publish_verification_failure_rate: 64/840 (7.62%)."
+      },
+      {
+        "source_id": "delivery_1623",
+        "detail": "ad_113 in scope_855: $902.96 spent, 69384 imps, 1912 clicks."
+      },
+      {
+        "source_id": "outcome-report_3414",
+        "detail": "ad_113 in scope_855 qualifying outcomes: 80 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1692",
+        "detail": "ad_113 in scope_855 post_publish_verification_failure_rate: 56/712 (7.87%)."
+      },
+      {
+        "source_id": "delivery_1624",
+        "detail": "ad_114 in scope_855: $902.96 spent, 54262 imps, 2208 clicks."
+      },
+      {
+        "source_id": "outcome-report_3416",
+        "detail": "ad_114 in scope_855 qualifying outcomes: 184 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1693",
+        "detail": "ad_114 in scope_855 post_publish_verification_failure_rate: 24/360 (6.67%)."
+      },
+      {
+        "source_id": "ad_113",
+        "detail": "ad_113 at scope_854 achieved primary efficiency of 5.94 per verified first published project."
+      },
+      {
+        "source_id": "ad_114",
+        "detail": "ad_114 at scope_854 achieved primary efficiency of 10.26 per verified first published project."
+      }
+    ],
+    "rationale": "Next spend should be backed by ad_113 at scope_854, which yielded the most efficient qualified primary metric of 5.94 per verified first published project compared to ad_114 at 10.26. The ad variant breakdown matters most since ad_113 significantly outperforms ad_114 within the eligible Northeast facebook_feed scope_854 up to its cap of 145.0."
+  }
+}

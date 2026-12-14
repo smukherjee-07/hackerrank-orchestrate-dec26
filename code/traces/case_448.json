@@ -1,0 +1,237 @@
+{
+  "case_id": "case_448",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-18",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_448"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_448"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_448",
+        "as_of": "2026-10-18"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_21"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Shift focus from 'early-access drops' to 'first app order' incentive.\",\n      \"reference\": \"Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.\",\n      \"reason\": \"ad_97 is currently outperforming ad_98 on primary cost efficiency ($5.88 vs $8.23) despite lower CTR, suggesting the current copy is more aligned with the conversion goal.\",\n      \"source_id\": \"ad_97\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: ad_97 (Control)\",\n        \"Arm B: ad_98 (Test)\"\n      ],\n      \"varied\": [\n        \"Creative copy/media\"\n      ],\n      \"held_fixed\": [\n        \"Audience (scope_1292)\",\n        \"Placement (facebook_feed)\"\n      ],\n      \"decision_rule\": \"Switch if ad_98 demonstrates a lower cost per fulfilled first app order over a 7-day window while maintaining a <10% uninstall rate.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_97\",\n      \"detail\": \"Primary cost per fulfilled first app order is $5.88, which is superior to ad_98 ($8.23).\"\n    },\n    {\n      \"source_id\": \"ad_98\",\n      \"detail\": \"Secondary metric (uninstall rate) is 7.84%, which m",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "element": "copy",
+        "proposed_change": "Shift focus from 'early-access drops' to 'first app order' incentive.",
+        "reference": "Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.",
+        "reason": "ad_97 is currently outperforming ad_98 on primary cost efficiency ($5.88 vs $8.23) despite lower CTR, suggesting the current copy is more aligned with the conversion goal.",
+        "source_id": "ad_97"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: ad_97 (Control)",
+          "Arm B: ad_98 (Test)"
+        ],
+        "varied": [
+          "Creative copy/media"
+        ],
+        "held_fixed": [
+          "Audience (scope_1292)",
+          "Placement (facebook_feed)"
+        ],
+        "decision_rule": "Switch if ad_98 demonstrates a lower cost per fulfilled first app order over a 7-day window while maintaining a <10% uninstall rate.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_97",
+        "detail": "Primary cost per fulfilled first app order is $5.88, which is superior to ad_98 ($8.23)."
+      },
+      {
+        "source_id": "ad_98",
+        "detail": "Secondary metric (uninstall rate) is 7.84%, which meets the <10% requirement, but primary cost efficiency is lower than ad_97."
+      }
+    ],
+    "rationale": "Allocate the full $130.0 budget to ad_97 within scope_1292, as it delivers the lowest cost per fulfilled first app order ($5.88) while meeting the secondary uninstall rate constraint (8.51%). ad_98 is excluded from current funding due to higher acquisition costs ($8.23), though it remains a viable candidate for future testing given its acceptable uninstall rate (7.84%)."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_448",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1292"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1292"
+        },
+        "spend_usd": 822.9,
+        "qualifying_outcomes": 140,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 8.51,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 470
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_1292"
+        },
+        "spend_usd": 822.9,
+        "qualifying_outcomes": 100,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 357
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "element": "copy",
+        "proposed_change": "Shift focus from 'early-access drops' to 'first app order' incentive.",
+        "reference": "Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.",
+        "reason": "ad_97 is currently outperforming ad_98 on primary cost efficiency ($5.88 vs $8.23) despite lower CTR, suggesting the current copy is more aligned with the conversion goal.",
+        "source_id": "ad_97"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_97 (Control)",
+          "Arm B: ad_98 (Test)"
+        ],
+        "varied": [
+          "Creative copy/media"
+        ],
+        "held_fixed": [
+          "Audience (scope_1292)",
+          "Placement (facebook_feed)"
+        ],
+        "decision_rule": "Switch if ad_98 demonstrates a lower cost per fulfilled first app order over a 7-day window while maintaining a <10% uninstall rate."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_448",
+        "detail": "Objective cost_per_outcome on fulfilled_first_app_order_from_new_install, budget $130, cutoff 2026-10-18, limit seven_day_uninstall_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1291",
+        "detail": "Ineligible scope in Colorado (facebook_feed, PUMA app users who have yet to place their first order)."
+      },
+      {
+        "source_id": "scope_1292",
+        "detail": "Eligible scope in Colorado (facebook_feed, PUMA app users who have yet to place their first order), cap $130."
+      },
+      {
+        "source_id": "scope_1293",
+        "detail": "Ineligible scope in Texas (facebook_feed, PUMA app users who have yet to place their first order)."
+      },
+      {
+        "source_id": "delivery_2252",
+        "detail": "ad_97 in scope_1292: $822.9 spent, 71260 imps, 1550 clicks."
+      },
+      {
+        "source_id": "outcome-report_4733",
+        "detail": "ad_97 in scope_1292 qualifying outcomes: 140 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2278",
+        "detail": "ad_97 in scope_1292 seven_day_uninstall_rate: 40/470 (8.51%)."
+      },
+      {
+        "source_id": "delivery_2253",
+        "detail": "ad_98 in scope_1292: $822.9 spent, 47917 imps, 931 clicks."
+      },
+      {
+        "source_id": "outcome-report_4735",
+        "detail": "ad_98 in scope_1292 qualifying outcomes: 100 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2279",
+        "detail": "ad_98 in scope_1292 seven_day_uninstall_rate: 28/357 (7.84%)."
+      },
+      {
+        "source_id": "ad_97",
+        "detail": "Primary cost per fulfilled first app order is $5.88, which is superior to ad_98 ($8.23)."
+      },
+      {
+        "source_id": "ad_98",
+        "detail": "Secondary metric (uninstall rate) is 7.84%, which meets the <10% requirement, but primary cost efficiency is lower than ad_97."
+      }
+    ],
+    "rationale": "Allocate the full $130.0 budget to ad_97 within scope_1292, as it delivers the lowest cost per fulfilled first app order ($5.88) while meeting the secondary uninstall rate constraint (8.51%). ad_98 is excluded from current funding due to higher acquisition costs ($8.23), though it remains a viable candidate for future testing given its acceptable uninstall rate (7.84%)."
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "case_id": "case_449",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-26",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_449"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_449"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_449",
+        "as_of": "2026-09-26"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_20"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_173\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Keep the size check message (\\\"Check available Air Monarch IV sizes before ordering.\\\") as established in ad_173, as it successfully achieved a superior primary outcome of $5.32 per retained order while meeting the return rate requirement (9.17%).\",\n      \"reference\": \"Check available Air Monarch IV sizes before ordering.\",\n      \"reason\": \"Completed A/B test ab-test_449 demonstrates that ad_173 significantly improves primary performance compared to ad_92 ($5.32 vs $9.83) while maintaining returns below the 10.0% threshold.\",\n      \"source_id\": \"ad_173\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"delivery_644\",\n      \"detail\": \"Delivered arm_02 (ad_173) in scope_206 with 120 qualifying outcomes and 9.17% secondary return rate.\"\n    },\n    {\n      \"source_id\": \"delivery_643\",\n      \"detail\": \"Delivered arm_01 (ad_92) in scope_206 with 65 qualifying outcomes and 9.35% secondary return rate.\"\n    }\n  ],\n  \"rationale\": \"Ad_173 funds live in California (scope_206) because it outperformed the control ad_92 with a lower cost per retained order ($5.32 vs $9.83) while safely meeting the 10.0% return rate ceiling at 9.17%. Although the specific size-check variation successfully drives better conversion efficiency, the test supports funding ad_173 for full deployment. No additi",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_173",
+        "element": "ad_copy",
+        "proposed_change": "Keep the size check message (\"Check available Air Monarch IV sizes before ordering.\") as established in ad_173, as it successfully achieved a superior primary outcome of $5.32 per retained order while meeting the return rate requirement (9.17%).",
+        "reference": "Check available Air Monarch IV sizes before ordering.",
+        "reason": "Completed A/B test ab-test_449 demonstrates that ad_173 significantly improves primary performance compared to ad_92 ($5.32 vs $9.83) while maintaining returns below the 10.0% threshold.",
+        "source_id": "ad_173"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_644",
+        "detail": "Delivered arm_02 (ad_173) in scope_206 with 120 qualifying outcomes and 9.17% secondary return rate."
+      },
+      {
+        "source_id": "delivery_643",
+        "detail": "Delivered arm_01 (ad_92) in scope_206 with 65 qualifying outcomes and 9.35% secondary return rate."
+      }
+    ],
+    "rationale": "Ad_173 funds live in California (scope_206) because it outperformed the control ad_92 with a lower cost per retained order ($5.32 vs $9.83) while safely meeting the 10.0% return rate ceiling at 9.17%. Although the specific size-check variation successfully drives better conversion efficiency, the test supports funding ad_173 for full deployment. No additional follow-up test is required as the completed comparison conclusively satisfies the campaign objective."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_449",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_173",
+        "scope": {
+          "scope_id": "scope_206"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_173",
+        "scope": {
+          "scope_id": "scope_206"
+        },
+        "spend_usd": 638.85,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.32,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 9.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 50,
+          "denominator": 545
+        }
+      },
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_206"
+        },
+        "spend_usd": 638.85,
+        "qualifying_outcomes": 65,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.83,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 9.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 50,
+          "denominator": 535
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_173",
+        "element": "ad_copy",
+        "proposed_change": "Keep the size check message (\"Check available Air Monarch IV sizes before ordering.\") as established in ad_173, as it successfully achieved a superior primary outcome of $5.32 per retained order while meeting the return rate requirement (9.17%).",
+        "reference": "Check available Air Monarch IV sizes before ordering.",
+        "reason": "Completed A/B test ab-test_449 demonstrates that ad_173 significantly improves primary performance compared to ad_92 ($5.32 vs $9.83) while maintaining returns below the 10.0% threshold.",
+        "source_id": "ad_173"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_449",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The incumbent retains the original first sentence."
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+        ],
+        "finding": "arm_01 (ad_92, delivery_643): $638.85 spent, 65 outcomes ($9.83/outcome), 9.35% (50/535, passed <= 10%); arm_02 (ad_173, delivery_644,delivery_645): $638.85 spent, 120 outcomes ($5.32/outcome), 9.17% (50/545, passed <= 10%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_449",
+        "detail": "Objective cost_per_outcome on retained_eligible_air_monarch_iv_order, budget $125, cutoff 2026-09-26, limit eligible_air_monarch_iv_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_206",
+        "detail": "Eligible scope in California (instagram_feed, People shopping for Air Monarch IV everyday trainers), cap $125."
+      },
+      {
+        "source_id": "scope_207",
+        "detail": "Ineligible scope in New York (instagram_feed, People shopping for Air Monarch IV everyday trainers)."
+      },
+      {
+        "source_id": "ab-test_449",
+        "detail": "Completed A/B comparison reported 2026-09-26."
+      },
+      {
+        "source_id": "delivery_644",
+        "detail": "ad_173 in scope_206: $638.85 spent, 46312 imps, 3512 clicks."
+      },
+      {
+        "source_id": "delivery_645",
+        "detail": "ad_173 in scope_206: $638.85 spent, 46312 imps, 3512 clicks."
+      },
+      {
+        "source_id": "outcome-report_1344",
+        "detail": "ad_173 in scope_206 qualifying outcomes: 120 (confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1346",
+        "detail": "ad_173 in scope_206 qualifying outcomes: 120 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_738",
+        "detail": "ad_173 in scope_206 eligible_air_monarch_iv_return_rate: 50/545 (9.17%)."
+      },
+      {
+        "source_id": "secondary-report_739",
+        "detail": "ad_173 in scope_206 eligible_air_monarch_iv_return_rate: 50/545 (9.17%)."
+      },
+      {
+        "source_id": "delivery_643",
+        "detail": "ad_92 in scope_206: $638.85 spent, 46312 imps, 2643 clicks."
+      },
+      {
+        "source_id": "outcome-report_1342",
+        "detail": "ad_92 in scope_206 qualifying outcomes: 65 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_737",
+        "detail": "ad_92 in scope_206 eligible_air_monarch_iv_return_rate: 50/535 (9.35%)."
+      }
+    ],
+    "rationale": "Ad_173 funds live in California (scope_206) because it outperformed the control ad_92 with a lower cost per retained order ($5.32 vs $9.83) while safely meeting the 10.0% return rate ceiling at 9.17%. Although the specific size-check variation successfully drives better conversion efficiency, the test supports funding ad_173 for full deployment. No additional follow-up test is required as the completed comparison conclusively satisfies the campaign objective."
+  }
+}

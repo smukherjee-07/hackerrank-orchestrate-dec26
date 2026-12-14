@@ -1,0 +1,206 @@
+{
+  "case_id": "case_101",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-24",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_101"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_101"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_101",
+        "as_of": "2026-07-24"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_22"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": [
+          [
+            "ad_102",
+            "scope_1113"
+          ]
+        ]
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"scope_id\": \"scope_1113\",\n      \"reason\": \"Ad copy mentions matcha, but the limit note restricts the placement to Da Hong Pao with Cap only and excludes any matcha hero.\"\n    }\n  ],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"element\": \"visual\",\n      \"proposed_change\": \"Carry over the single served cocoa-topped cup and ingredient inset for the refresh.\",\n      \"reference\": \"media/chagee/tiramisu-teas-1-1714832280077078-02.jpg\",\n      \"reason\": \"The limit note restricts participating shops to show Da Hong Pao with Cap only using a single served cocoa-topped cup.\",\n      \"source_id\": \"ad_101\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_101\",\n      \"detail\": \"Primary variant fundable for scope_1113 with primary metric 4.4 and secondary cancellation rate 5.17% meeting the <= 8.0% rule.\"\n    }\n  ],\n  \"rationale\": \"Fund ad_101 for scope_1113 with the baseline allocation of USD 135.0 as it meets the secondary cancellation rule (5.17% <= 8.0%). Ad_102 is excluded because its copy mentions matcha, violating the limit note restricting the placement to Da Hong Pao with Cap only. Retain the single served cocoa-topped cup visual element from ad_101 for any creative refresh.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope_id": "scope_1113",
+        "reason": "Ad copy mentions matcha, but the limit note restricts the placement to Da Hong Pao with Cap only and excludes any matcha hero."
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "element": "visual",
+        "proposed_change": "Carry over the single served cocoa-topped cup and ingredient inset for the refresh.",
+        "reference": "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg",
+        "reason": "The limit note restricts participating shops to show Da Hong Pao with Cap only using a single served cocoa-topped cup.",
+        "source_id": "ad_101"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_101",
+        "detail": "Primary variant fundable for scope_1113 with primary metric 4.4 and secondary cancellation rate 5.17% meeting the <= 8.0% rule."
+      }
+    ],
+    "rationale": "Fund ad_101 for scope_1113 with the baseline allocation of USD 135.0 as it meets the secondary cancellation rule (5.17% <= 8.0%). Ad_102 is excluded because its copy mentions matcha, violating the limit note restricting the placement to Da Hong Pao with Cap only. Retain the single served cocoa-topped cup visual element from ad_101 for any creative refresh."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_101",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_1113"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_1113"
+        },
+        "spend_usd": 709.17,
+        "qualifying_outcomes": 161,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 406
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_1113"
+        },
+        "spend_usd": 709.17,
+        "qualifying_outcomes": 161,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 357
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "element": "visual",
+        "proposed_change": "Carry over the single served cocoa-topped cup and ingredient inset for the refresh.",
+        "reference": "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg",
+        "reason": "The limit note restricts participating shops to show Da Hong Pao with Cap only using a single served cocoa-topped cup.",
+        "source_id": "ad_101"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_101",
+        "detail": "Objective cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order, budget $135, cutoff 2026-07-24, limit paid_pickup_cancellation_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1113",
+        "detail": "Eligible scope in Los Angeles (facebook_feed, Local tea shoppers checking what they can order for pickup), cap $135."
+      },
+      {
+        "source_id": "scope_1114",
+        "detail": "Ineligible scope in Orange County (facebook_feed, Local tea shoppers checking what they can order for pickup)."
+      },
+      {
+        "source_id": "ad-limit_653",
+        "detail": "Cross-check this unit against the same placement sign-off. The participating shops can safely show the Da Hong Pao with Cap only. Use a single served cocoa-topp"
+      },
+      {
+        "source_id": "delivery_2006",
+        "detail": "ad_101 in scope_1113: $709.17 spent, 59630 imps, 1969 clicks."
+      },
+      {
+        "source_id": "outcome-report_4215",
+        "detail": "ad_101 in scope_1113 qualifying outcomes: 161 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2069",
+        "detail": "ad_101 in scope_1113 paid_pickup_cancellation_rate: 21/406 (5.17%)."
+      },
+      {
+        "source_id": "ad-limit_650",
+        "detail": "The participating shops can safely show the Da Hong Pao with Cap only. Use a single served cocoa-topped cup. An ingredient inset is fine. Two served drinks or a"
+      },
+      {
+        "source_id": "delivery_2005",
+        "detail": "ad_102 in scope_1113: $709.17 spent, 62210 imps, 1928 clicks."
+      },
+      {
+        "source_id": "outcome-report_4213",
+        "detail": "ad_102 in scope_1113 qualifying outcomes: 161 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2068",
+        "detail": "ad_102 in scope_1113 paid_pickup_cancellation_rate: 21/357 (5.88%)."
+      },
+      {
+        "source_id": "ad_101",
+        "detail": "Primary variant fundable for scope_1113 with primary metric 4.4 and secondary cancellation rate 5.17% meeting the <= 8.0% rule."
+      }
+    ],
+    "rationale": "Fund ad_101 for scope_1113 with the baseline allocation of USD 135.0 as it meets the secondary cancellation rule (5.17% <= 8.0%). Ad_102 is excluded because its copy mentions matcha, violating the limit note restricting the placement to Da Hong Pao with Cap only. Retain the single served cocoa-topped cup visual element from ad_101 for any creative refresh."
+  }
+}

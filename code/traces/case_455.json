@@ -1,0 +1,253 @@
+{
+  "case_id": "case_455",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-19",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_455"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_455"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_455",
+        "as_of": "2026-11-19"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_19"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": [
+          [
+            "ad_216",
+            "scope_1301"
+          ]
+        ]
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [\n    {\n      \"ad_variant_id\": \"ad_216\",\n      \"scope_id\": \"scope_1301\",\n      \"reason\": \"The Hyderabad inventory requires the offer explanation in Telugu body copy, but ad_216 uses English copy ('New to Flipkart?...'), violating the regional language requirement.\"\n    }\n  ],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Telugu caption with standard Nike polo media (ad_217)\",\n        \"Arm B: Localized regional variant testing alternative visual framing within Telugu copy\"\n      ],\n      \"varied\": [\n        \"Visual framing / model presentation\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Placement\",\n        \"Telugu copy\",\n        \"Offer\",\n        \"Destination\",\n        \"CTA\"\n      ],\n      \"decision_rule\": \"Switch if lower cost per outcome and higher efficiency are confirmed while meeting the first-order delivery failure rate limit.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2265\",\n      \"detail\": \"Delivered payload for ad_216 in scope_1301.\"\n    },\n    {\n      \"source_id\": \"delivery_2266\",\n      \"detail\": \"Delivered payload for ad_217 in scope_1301.\"\n    }\n  ],\n  \"rationale\": \"Ad 217 is funded and goes live today because it complies with the Hyderabad invento",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [
+      {
+        "ad_variant_id": "ad_216",
+        "scope_id": "scope_1301",
+        "reason": "The Hyderabad inventory requires the offer explanation in Telugu body copy, but ad_216 uses English copy ('New to Flipkart?...'), violating the regional language requirement."
+      }
+    ],
+    "creative_recommendations_json": [],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Telugu caption with standard Nike polo media (ad_217)",
+          "Arm B: Localized regional variant testing alternative visual framing within Telugu copy"
+        ],
+        "varied": [
+          "Visual framing / model presentation"
+        ],
+        "held_fixed": [
+          "Audience",
+          "Placement",
+          "Telugu copy",
+          "Offer",
+          "Destination",
+          "CTA"
+        ],
+        "decision_rule": "Switch if lower cost per outcome and higher efficiency are confirmed while meeting the first-order delivery failure rate limit.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_2265",
+        "detail": "Delivered payload for ad_216 in scope_1301."
+      },
+      {
+        "source_id": "delivery_2266",
+        "detail": "Delivered payload for ad_217 in scope_1301."
+      }
+    ],
+    "rationale": "Ad 217 is funded and goes live today because it complies with the Hyderabad inventory requirement for Telugu body copy, achieving a cost per outcome of 7.38 with a confirmed secondary failure rate of 7.81%. Ad 216 is excluded due to its English copy violating the regional language rule despite higher outcome counts. A follow-up A/B test is proposed to further optimize the rollout-ready creative while keeping the audience, placement, and Telugu copy fixed."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_455",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_217",
+        "scope": {
+          "scope_id": "scope_1301"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_216",
+        "scope": {
+          "scope_id": "scope_1301"
+        },
+        "spend_usd": 509.04,
+        "qualifying_outcomes": 93,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.46,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 469
+        }
+      },
+      {
+        "ad_variant_id": "ad_217",
+        "scope": {
+          "scope_id": "scope_1301"
+        },
+        "spend_usd": 509.04,
+        "qualifying_outcomes": 69,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.38,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.81,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 448
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_455",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. The two captions are written in different languages. Use the served ad catalog and export to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "arm_01 (ad_216, delivery_2265): $509.04 spent, 93 outcomes ($5.47/outcome), 7.46% (35/469, passed <= 10%); arm_02 (ad_217, delivery_2266): $509.04 spent, 69 outcomes ($7.38/outcome), 7.81% (35/448, passed <= 10%)."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Telugu caption with standard Nike polo media (ad_217)",
+          "Arm B: Localized regional variant testing alternative visual framing within Telugu copy"
+        ],
+        "varied": [
+          "Visual framing / model presentation"
+        ],
+        "held_fixed": [
+          "Audience",
+          "Placement",
+          "Telugu copy",
+          "Offer",
+          "Destination",
+          "CTA"
+        ],
+        "decision_rule": "Switch if lower cost per outcome and higher efficiency are confirmed while meeting the first-order delivery failure rate limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_455",
+        "detail": "Objective cost_per_outcome on first_paid_delivered_eligible_app_order, budget $120, cutoff 2026-11-19, limit first_order_delivery_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1301",
+        "detail": "Eligible scope in Hyderabad (facebook_feed, Shoppers comparing styles eligible for their first Flipkart order), cap $120."
+      },
+      {
+        "source_id": "scope_1302",
+        "detail": "Ineligible scope in Pune (facebook_feed, Shoppers comparing styles eligible for their first Flipkart order)."
+      },
+      {
+        "source_id": "ab-test_455",
+        "detail": "Completed A/B comparison reported 2026-11-18."
+      },
+      {
+        "source_id": "ad-limit_921",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shar"
+      },
+      {
+        "source_id": "delivery_2265",
+        "detail": "ad_216 in scope_1301: $509.04 spent, 83940 imps, 1897 clicks."
+      },
+      {
+        "source_id": "outcome-report_5268",
+        "detail": "ad_216 in scope_1301 qualifying outcomes: 93 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2290",
+        "detail": "ad_216 in scope_1301 first_order_delivery_failure_rate: 35/469 (7.46%)."
+      },
+      {
+        "source_id": "ad-limit_922",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shar"
+      },
+      {
+        "source_id": "delivery_2266",
+        "detail": "ad_217 in scope_1301: $509.04 spent, 65278 imps, 2090 clicks."
+      },
+      {
+        "source_id": "outcome-report_5269",
+        "detail": "ad_217 in scope_1301 qualifying outcomes: 69 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2291",
+        "detail": "ad_217 in scope_1301 first_order_delivery_failure_rate: 35/448 (7.81%)."
+      }
+    ],
+    "rationale": "Ad 217 is funded and goes live today because it complies with the Hyderabad inventory requirement for Telugu body copy, achieving a cost per outcome of 7.38 with a confirmed secondary failure rate of 7.81%. Ad 216 is excluded due to its English copy violating the regional language rule despite higher outcome counts. A follow-up A/B test is proposed to further optimize the rollout-ready creative while keeping the audience, placement, and Telugu copy fixed."
+  }
+}

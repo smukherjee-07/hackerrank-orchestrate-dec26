@@ -1,0 +1,238 @@
+{
+  "case_id": "case_87",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-02",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_87"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_87"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_87",
+        "as_of": "2026-06-02"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_03"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"element\": \"media\",\n      \"proposed_change\": \"Incorporate the 'pickup menu' visual context from the audience targeting scope into the video creative.\",\n      \"reference\": \"media/starbucks/scheduled-pickup-1094349916323568.mp4\",\n      \"reason\": \"ad_13 has a higher CTR (4.85%) than ad_12 (4.56%) but lacks the visual context of the pickup menu which is central to the target audience's intent.\",\n      \"source_id\": \"ad_13\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: ad_12 (Static/Copy focus)\",\n        \"Arm B: ad_13 (Video/Media focus)\"\n      ],\n      \"varied\": [\n        \"Creative format (Static vs Video)\"\n      ],\n      \"held_fixed\": [\n        \"Audience (scope_360)\",\n        \"Copy\",\n        \"CTA\"\n      ],\n      \"decision_rule\": \"Switch if Arm B achieves >= 11 confirmed outcomes with a secondary uninstall rate <= 10.0%.\",\n      \"test_arm_cost_usd\": 65,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": \"2026-06-04\"\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_12\",\n      \"detail\": \"Confirmed 13 outcomes at 5.99 CPA, meeting the >11 outcome threshold for proven performance.\"\n    },\n    {\n      \"source_id\": \"ad_13\",\n      \"detail\": \"Pending outcomes; requires testing to validate if the higher CTR (4.85%) converts to fulfil",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "element": "media",
+        "proposed_change": "Incorporate the 'pickup menu' visual context from the audience targeting scope into the video creative.",
+        "reference": "media/starbucks/scheduled-pickup-1094349916323568.mp4",
+        "reason": "ad_13 has a higher CTR (4.85%) than ad_12 (4.56%) but lacks the visual context of the pickup menu which is central to the target audience's intent.",
+        "source_id": "ad_13"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: ad_12 (Static/Copy focus)",
+          "Arm B: ad_13 (Video/Media focus)"
+        ],
+        "varied": [
+          "Creative format (Static vs Video)"
+        ],
+        "held_fixed": [
+          "Audience (scope_360)",
+          "Copy",
+          "CTA"
+        ],
+        "decision_rule": "Switch if Arm B achieves >= 11 confirmed outcomes with a secondary uninstall rate <= 10.0%.",
+        "test_arm_cost_usd": 65,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": "2026-06-04"
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_12",
+        "detail": "Confirmed 13 outcomes at 5.99 CPA, meeting the >11 outcome threshold for proven performance."
+      },
+      {
+        "source_id": "ad_13",
+        "detail": "Pending outcomes; requires testing to validate if the higher CTR (4.85%) converts to fulfilled orders."
+      }
+    ],
+    "rationale": "Fund ad_12 with the remaining $65 as it is the only proven option with 13 confirmed outcomes, satisfying the >11 outcome requirement. ad_13 is currently unproven with 0 outcomes, so it is ineligible for immediate full funding until the proposed A/B test validates its conversion potential against the established CPA of ad_12. The remaining $65 budget should be allocated to the test arms to determine if the video creative in ad_13 can outperform the static ad_12."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_87",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_360"
+        },
+        "allocation_usd": 65
+      }
+    ],
+    "unallocated_budget_usd": 65,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_360"
+        },
+        "spend_usd": 77.87,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.99,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 8,
+          "denominator": 102
+        }
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_360"
+        },
+        "spend_usd": 77.87,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 122
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "element": "media",
+        "proposed_change": "Incorporate the 'pickup menu' visual context from the audience targeting scope into the video creative.",
+        "reference": "media/starbucks/scheduled-pickup-1094349916323568.mp4",
+        "reason": "ad_13 has a higher CTR (4.85%) than ad_12 (4.56%) but lacks the visual context of the pickup menu which is central to the target audience's intent.",
+        "source_id": "ad_13"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_12 (Static/Copy focus)",
+          "Arm B: ad_13 (Video/Media focus)"
+        ],
+        "varied": [
+          "Creative format (Static vs Video)"
+        ],
+        "held_fixed": [
+          "Audience (scope_360)",
+          "Copy",
+          "CTA"
+        ],
+        "decision_rule": "Switch if Arm B achieves >= 11 confirmed outcomes with a secondary uninstall rate <= 10.0%.",
+        "estimated_cost_usd": 130,
+        "available_for_test_usd": 65,
+        "fits_budget": false
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_87",
+        "detail": "Objective cost_per_outcome on first_fulfilled_attributed_app_order, budget $130, cutoff 2026-06-02, limit seven_day_uninstall_rate <= 10%."
+      },
+      {
+        "source_id": "scope_360",
+        "detail": "Eligible scope in Seattle (facebook_feed, iPhone users who viewed the pickup menu near work), cap $130."
+      },
+      {
+        "source_id": "ad-limit_77",
+        "detail": "Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "delivery_862",
+        "detail": "ad_12 in scope_360: $77.87 spent, 6585 imps, 300 clicks."
+      },
+      {
+        "source_id": "outcome-report_1737",
+        "detail": "ad_12 in scope_360 qualifying outcomes: 13 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_931",
+        "detail": "ad_12 in scope_360 seven_day_uninstall_rate: 8/102 (7.84%)."
+      },
+      {
+        "source_id": "delivery_861",
+        "detail": "ad_13 in scope_360: $77.87 spent, 5365 imps, 260 clicks."
+      },
+      {
+        "source_id": "outcome-report_1738",
+        "detail": "ad_13 in scope_360 qualifying outcomes: None (pending)."
+      },
+      {
+        "source_id": "secondary-report_930",
+        "detail": "ad_13 in scope_360 seven_day_uninstall_rate: 9/122 (7.38%)."
+      },
+      {
+        "source_id": "ad_12",
+        "detail": "Confirmed 13 outcomes at 5.99 CPA, meeting the >11 outcome threshold for proven performance."
+      },
+      {
+        "source_id": "ad_13",
+        "detail": "Pending outcomes; requires testing to validate if the higher CTR (4.85%) converts to fulfilled orders."
+      }
+    ],
+    "rationale": "Fund ad_12 with the remaining $65 as it is the only proven option with 13 confirmed outcomes, satisfying the >11 outcome requirement. ad_13 is currently unproven with 0 outcomes, so it is ineligible for immediate full funding until the proposed A/B test validates its conversion potential against the established CPA of ad_12. The remaining $65 budget should be allocated to the test arms to determine if the video creative in ad_13 can outperform the static ad_12."
+  }
+}

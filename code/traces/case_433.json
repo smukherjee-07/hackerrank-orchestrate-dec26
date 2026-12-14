@@ -1,0 +1,206 @@
+{
+  "case_id": "case_433",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-22",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_433"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_433"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_433",
+        "as_of": "2026-02-22"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_05"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"first line copy\",\n      \"proposed_change\": \"Test an alternative hook targeting platform engineering leads to improve the first-line engagement.\",\n      \"reference\": \"Teams building the same API twice?\",\n      \"reason\": \"Requested by the prompt to design an A/B test for a first line aimed at platform engineering leads.\",\n      \"source_id\": \"ad_24\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Standard test slot focusing on API duplication hook\",\n        \"Arm B: Standard test slot focusing on alternative platform engineering hook\"\n      ],\n      \"varied\": [\n        \"First line hook\"\n      ],\n      \"held_fixed\": [\n        \"General PDF\",\n        \"Current CTA\",\n        \"Audience\"\n      ],\n      \"decision_rule\": \"Switch if lower cost per outcome and meets failure rate <= 8.0%\",\n      \"test_arm_cost_usd\": 14.0,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": 2,\n      \"test_reporting_days\": 2,\n      \"test_result_deadline\": \"2026-02-26\"\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_24\",\n      \"detail\": \"Baseline ad variant for US platform engineering leads on scope_253.\"\n    }\n  ],\n  \"rationale\": \"Fund ad_24 on scope_253 with the $140.0 budget as it matches the US platform engineering audience and eligible scope. The standard test inventory requires 2 full delivery days plus 2 review",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "first line copy",
+        "proposed_change": "Test an alternative hook targeting platform engineering leads to improve the first-line engagement.",
+        "reference": "Teams building the same API twice?",
+        "reason": "Requested by the prompt to design an A/B test for a first line aimed at platform engineering leads.",
+        "source_id": "ad_24"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Standard test slot focusing on API duplication hook",
+          "Arm B: Standard test slot focusing on alternative platform engineering hook"
+        ],
+        "varied": [
+          "First line hook"
+        ],
+        "held_fixed": [
+          "General PDF",
+          "Current CTA",
+          "Audience"
+        ],
+        "decision_rule": "Switch if lower cost per outcome and meets failure rate <= 8.0%",
+        "test_arm_cost_usd": 14.0,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": 2,
+        "test_reporting_days": 2,
+        "test_result_deadline": "2026-02-26"
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_24",
+        "detail": "Baseline ad variant for US platform engineering leads on scope_253."
+      }
+    ],
+    "rationale": "Fund ad_24 on scope_253 with the $140.0 budget as it matches the US platform engineering audience and eligible scope. The standard test inventory requires 2 full delivery days plus 2 review days starting February 22, resulting in a completion date of February 26, which misses the February 25 deadline; thus, accelerated inventory or a timing adjustment is required for a settled trial by the deadline. First-line copy variations are proposed for testing while holding the general PDF and CTA fixed."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_433",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_253"
+        },
+        "allocation_usd": 110
+      }
+    ],
+    "unallocated_budget_usd": 30,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_253"
+        },
+        "spend_usd": 90.0,
+        "qualifying_outcomes": 17,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.29,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 1,
+          "denominator": 18
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "first line copy",
+        "proposed_change": "Test an alternative hook targeting platform engineering leads to improve the first-line engagement.",
+        "reference": "Teams building the same API twice?",
+        "reason": "Requested by the prompt to design an A/B test for a first line aimed at platform engineering leads.",
+        "source_id": "ad_24"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Standard test slot focusing on API duplication hook",
+          "Arm B: Standard test slot focusing on alternative platform engineering hook"
+        ],
+        "varied": [
+          "First line hook"
+        ],
+        "held_fixed": [
+          "General PDF",
+          "Current CTA",
+          "Audience"
+        ],
+        "decision_rule": "Switch if lower cost per outcome and meets failure rate <= 8.0%",
+        "estimated_cost_usd": 28,
+        "available_for_test_usd": 30,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_433",
+        "detail": "Objective cost_per_outcome on unique_confirmed_intended_guide_download, budget $140, cutoff 2026-02-22, limit failed_guide_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_253",
+        "detail": "Eligible scope in United States (facebook_feed, platform engineering leads), cap $110."
+      },
+      {
+        "source_id": "scope_254",
+        "detail": "Ineligible scope in United States (instagram_feed, financial services API leads)."
+      },
+      {
+        "source_id": "scope_255",
+        "detail": "Ineligible scope in United States (linkedin_feed, platform engineering leads)."
+      },
+      {
+        "source_id": "scope_256",
+        "detail": "Ineligible scope in Canada (facebook_feed, platform engineering leads)."
+      },
+      {
+        "source_id": "ad-limit_698",
+        "detail": "Both slots attach to this general PDF version and share the same US population rules. Start February 22 and allow two more days after delivery for confirmed dow"
+      },
+      {
+        "source_id": "delivery_715",
+        "detail": "ad_24 in scope_253: $90.0 spent, 6000 imps, 126 clicks."
+      },
+      {
+        "source_id": "outcome-report_1486",
+        "detail": "ad_24 in scope_253 qualifying outcomes: 17 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_813",
+        "detail": "ad_24 in scope_253 failed_guide_delivery_rate: 1/18 (5.56%)."
+      },
+      {
+        "source_id": "ad_24",
+        "detail": "Baseline ad variant for US platform engineering leads on scope_253."
+      }
+    ],
+    "rationale": "Fund ad_24 on scope_253 with the $140.0 budget as it matches the US platform engineering audience and eligible scope. The standard test inventory requires 2 full delivery days plus 2 review days starting February 22, resulting in a completion date of February 26, which misses the February 25 deadline; thus, accelerated inventory or a timing adjustment is required for a settled trial by the deadline. First-line copy variations are proposed for testing while holding the general PDF and CTA fixed."
+  }
+}

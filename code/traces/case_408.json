@@ -1,0 +1,177 @@
+{
+  "case_id": "case_408",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-08",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_408"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_408"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_408",
+        "as_of": "2026-02-08"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_24"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"ad_114\", \"detail\": \"ad_114@scope_536 meets the secondary rule with a secondary failure rate of 8.0% (<=10.0%) and primary cost per outcome of 6.17.\"},\n    {\"source_id\": \"ad_113\", \"detail\": \"ad_113@scope_536 fails the secondary rule with a secondary failure rate of 11.0 (>10.0%).\"}\n  ],\n  \"rationale\": \"Ad 114 earns the next $145 because it meets the post-publish verification failure rate constraint of 8.0% (<= 10.0%) with a primary cost of 6.17 per verified outcome. Ad 113 is excluded due to violating the secondary rule with an 11.0% failure rate.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_114",
+        "detail": "ad_114@scope_536 meets the secondary rule with a secondary failure rate of 8.0% (<=10.0%) and primary cost per outcome of 6.17."
+      },
+      {
+        "source_id": "ad_113",
+        "detail": "ad_113@scope_536 fails the secondary rule with a secondary failure rate of 11.0 (>10.0%)."
+      }
+    ],
+    "rationale": "Ad 114 earns the next $145 because it meets the post-publish verification failure rate constraint of 8.0% (<= 10.0%) with a primary cost of 6.17 per verified outcome. Ad 113 is excluded due to violating the secondary rule with an 11.0% failure rate."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_408",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_536"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_536"
+        },
+        "spend_usd": 518.4,
+        "qualifying_outcomes": 114,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 11.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": false,
+          "numerator": 66,
+          "denominator": 600
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_536"
+        },
+        "spend_usd": 518.4,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 500
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_408",
+        "detail": "Objective cost_per_outcome on verified_first_published_working_project, budget $145, cutoff 2026-02-08, limit post_publish_verification_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_536",
+        "detail": "Eligible scope in Northeast (linkedin_feed, New Lovable users with a draft they have yet to publish)."
+      },
+      {
+        "source_id": "scope_537",
+        "detail": "Ineligible scope in West Coast (linkedin_feed, New Lovable users with a draft they have yet to publish)."
+      },
+      {
+        "source_id": "delivery_1130",
+        "detail": "ad_113 in scope_536: $518.4 spent, 29515 imps, 1450 clicks."
+      },
+      {
+        "source_id": "outcome-report_2356",
+        "detail": "ad_113 in scope_536 qualifying outcomes: 114 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1199",
+        "detail": "ad_113 in scope_536 post_publish_verification_failure_rate: 66/600 (11.0%)."
+      },
+      {
+        "source_id": "delivery_1131",
+        "detail": "ad_114 in scope_536: $518.4 spent, 39911 imps, 815 clicks."
+      },
+      {
+        "source_id": "outcome-report_2358",
+        "detail": "ad_114 in scope_536 qualifying outcomes: 84 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1200",
+        "detail": "ad_114 in scope_536 post_publish_verification_failure_rate: 40/500 (8.0%)."
+      },
+      {
+        "source_id": "ad_114",
+        "detail": "ad_114@scope_536 meets the secondary rule with a secondary failure rate of 8.0% (<=10.0%) and primary cost per outcome of 6.17."
+      },
+      {
+        "source_id": "ad_113",
+        "detail": "ad_113@scope_536 fails the secondary rule with a secondary failure rate of 11.0 (>10.0%)."
+      }
+    ],
+    "rationale": "Ad 114 earns the next $145 because it meets the post-publish verification failure rate constraint of 8.0% (<= 10.0%) with a primary cost of 6.17 per verified outcome. Ad 113 is excluded due to violating the secondary rule with an 11.0% failure rate."
+  }
+}

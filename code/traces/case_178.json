@@ -1,0 +1,255 @@
+{
+  "case_id": "case_178",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-22",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_178"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_178"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_178",
+        "as_of": "2026-08-22"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_10"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_47\",\n      \"detail\": \"ad_47@scope_745 shows the lowest primary cost per outcome ($3.81) and meets the secondary delivery rate rule (6.29% < 8.0%).\"\n    },\n    {\n      \"source_id\": \"ad_46\",\n      \"detail\": \"ad_46@scope_744 is the only currently eligible and fundable placement, but performs significantly worse ($4.71 primary cost) than ad_47@scope_745.\"\n    }\n  ],\n  \"rationale\": \"The most efficient qualified delivery is ad_47@scope_745, which achieves a primary cost of $3.81 per confirmed download while maintaining a compliant 6.29% failed delivery rate. However, scope_745 currently has a $0.0 cap, making it ineligible for immediate funding. Therefore, the $120.0 budget should be reallocated to enable ad_47 within scope_745, as it outperforms the current active ad_46@scope_744 ($4.71 primary cost) in both efficiency and secondary delivery compliance.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_47",
+        "detail": "ad_47@scope_745 shows the lowest primary cost per outcome ($3.81) and meets the secondary delivery rate rule (6.29% < 8.0%)."
+      },
+      {
+        "source_id": "ad_46",
+        "detail": "ad_46@scope_744 is the only currently eligible and fundable placement, but performs significantly worse ($4.71 primary cost) than ad_47@scope_745."
+      }
+    ],
+    "rationale": "The most efficient qualified delivery is ad_47@scope_745, which achieves a primary cost of $3.81 per confirmed download while maintaining a compliant 6.29% failed delivery rate. However, scope_745 currently has a $0.0 cap, making it ineligible for immediate funding. Therefore, the $120.0 budget should be reallocated to enable ad_47 within scope_745, as it outperforms the current active ad_46@scope_744 ($4.71 primary cost) in both efficiency and secondary delivery compliance."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_178",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_744"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_744"
+        },
+        "spend_usd": 320.44,
+        "qualifying_outcomes": 68,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.71,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 4.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 252
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_744"
+        },
+        "spend_usd": 320.44,
+        "qualifying_outcomes": 36,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.9,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 192
+        }
+      },
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_745"
+        },
+        "spend_usd": 320.44,
+        "qualifying_outcomes": 32,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.01,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.63,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 568
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_745"
+        },
+        "spend_usd": 320.44,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.81,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 6.29,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 27,
+          "denominator": 429
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_178",
+        "detail": "Objective cost_per_outcome on unique_confirmed_ai_factory_guide_download, budget $120, cutoff 2026-08-22, limit failed_guide_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_744",
+        "detail": "Eligible scope in Northeast (facebook_feed, Infrastructure teams pricing their first DGX deployment), cap $120."
+      },
+      {
+        "source_id": "scope_745",
+        "detail": "Eligible scope in Northeast (facebook_feed, Infrastructure teams pricing their first DGX deployment), cap $0."
+      },
+      {
+        "source_id": "scope_746",
+        "detail": "Ineligible scope in West Coast (facebook_feed, Infrastructure teams pricing their first DGX deployment)."
+      },
+      {
+        "source_id": "delivery_1452",
+        "detail": "ad_46 in scope_744: $320.44 spent, 36153 imps, 909 clicks."
+      },
+      {
+        "source_id": "outcome-report_3055",
+        "detail": "ad_46 in scope_744 qualifying outcomes: 68 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1521",
+        "detail": "ad_46 in scope_744 failed_guide_delivery_rate: 12/252 (4.76%)."
+      },
+      {
+        "source_id": "delivery_1453",
+        "detail": "ad_47 in scope_744: $320.44 spent, 23635 imps, 733 clicks."
+      },
+      {
+        "source_id": "outcome-report_3057",
+        "detail": "ad_47 in scope_744 qualifying outcomes: 36 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1522",
+        "detail": "ad_47 in scope_744 failed_guide_delivery_rate: 12/192 (6.25%)."
+      },
+      {
+        "source_id": "delivery_1454",
+        "detail": "ad_46 in scope_745: $320.44 spent, 33062 imps, 1882 clicks."
+      },
+      {
+        "source_id": "outcome-report_3059",
+        "detail": "ad_46 in scope_745 qualifying outcomes: 32 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1523",
+        "detail": "ad_46 in scope_745 failed_guide_delivery_rate: 32/568 (5.63%)."
+      },
+      {
+        "source_id": "delivery_1455",
+        "detail": "ad_47 in scope_745: $320.44 spent, 28656 imps, 1333 clicks."
+      },
+      {
+        "source_id": "outcome-report_3061",
+        "detail": "ad_47 in scope_745 qualifying outcomes: 84 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1524",
+        "detail": "ad_47 in scope_745 failed_guide_delivery_rate: 27/429 (6.29%)."
+      },
+      {
+        "source_id": "ad_47",
+        "detail": "ad_47@scope_745 shows the lowest primary cost per outcome ($3.81) and meets the secondary delivery rate rule (6.29% < 8.0%)."
+      },
+      {
+        "source_id": "ad_46",
+        "detail": "ad_46@scope_744 is the only currently eligible and fundable placement, but performs significantly worse ($4.71 primary cost) than ad_47@scope_745."
+      }
+    ],
+    "rationale": "The most efficient qualified delivery is ad_47@scope_745, which achieves a primary cost of $3.81 per confirmed download while maintaining a compliant 6.29% failed delivery rate. However, scope_745 currently has a $0.0 cap, making it ineligible for immediate funding. Therefore, the $120.0 budget should be reallocated to enable ad_47 within scope_745, as it outperforms the current active ad_46@scope_744 ($4.71 primary cost) in both efficiency and secondary delivery compliance."
+  }
+}

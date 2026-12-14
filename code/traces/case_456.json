@@ -1,0 +1,282 @@
+{
+  "case_id": "case_456",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-26",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_456"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_456"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_456",
+        "as_of": "2026-03-26"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_09"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 6
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Video Pacing / Hook\",\n      \"proposed_change\": \"Move the Quick Share demonstration (00:08-00:11) to the 00:01.67 mark.\",\n      \"reference\": \"video-segment_529 (delivery_2268) shows higher CTA engagement (78 clicks) compared to the initial hook.\",\n      \"reason\": \"The current hook (00:00-00:01.67) has lower engagement; moving the product demonstration earlier capitalizes on the higher-performing segment identified in delivery_2268.\",\n      \"source_id\": \"video-segment_529\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Original edit (ad_195)\",\n        \"Arm B: Edit with reordered Quick Share demonstration (00:01.67)\"\n      ],\n      \"varied\": [\n        \"Video segment order\"\n      ],\n      \"held_fixed\": [\n        \"Audience (California switchers)\",\n        \"Placement (Facebook Feed)\",\n        \"Offer\",\n        \"Destination\",\n        \"CTA\"\n      ],\n      \"decision_rule\": \"Switch if Arm B demonstrates a lower cost per retained order while maintaining return rate <= 10.0%.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2268\",\n      \"detail\": \"ad_195 outperformed ad_194 with a primary value of 8.34 vs 11.24.\"\n    },\n    {\n   ",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Video Pacing / Hook",
+        "proposed_change": "Move the Quick Share demonstration (00:08-00:11) to the 00:01.67 mark.",
+        "reference": "video-segment_529 (delivery_2268) shows higher CTA engagement (78 clicks) compared to the initial hook.",
+        "reason": "The current hook (00:00-00:01.67) has lower engagement; moving the product demonstration earlier capitalizes on the higher-performing segment identified in delivery_2268.",
+        "source_id": "video-segment_529"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Original edit (ad_195)",
+          "Arm B: Edit with reordered Quick Share demonstration (00:01.67)"
+        ],
+        "varied": [
+          "Video segment order"
+        ],
+        "held_fixed": [
+          "Audience (California switchers)",
+          "Placement (Facebook Feed)",
+          "Offer",
+          "Destination",
+          "CTA"
+        ],
+        "decision_rule": "Switch if Arm B demonstrates a lower cost per retained order while maintaining return rate <= 10.0%.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_2268",
+        "detail": "ad_195 outperformed ad_194 with a primary value of 8.34 vs 11.24."
+      },
+      {
+        "source_id": "video-segment_529",
+        "detail": "Highest CTA engagement (78 clicks) observed in the 00:01.67–00:03.70 window."
+      }
+    ],
+    "rationale": "Ad_195 is the clear winner with a primary value of 8.34 (vs 11.24 for ad_194) and a compliant return rate of 6.56%. We will fund ad_195 for the California rollout. The proposed test isolates the video hook by moving the high-performing Quick Share demonstration segment (video-segment_529) to the front to improve initial engagement."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_456",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_195",
+        "scope": {
+          "scope_id": "scope_1303"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_194",
+        "scope": {
+          "scope_id": "scope_1303"
+        },
+        "spend_usd": 775.44,
+        "qualifying_outcomes": 69,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.24,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.46,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 536
+        }
+      },
+      {
+        "ad_variant_id": "ad_195",
+        "scope": {
+          "scope_id": "scope_1303"
+        },
+        "spend_usd": 775.44,
+        "qualifying_outcomes": 93,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.34,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 6.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 427
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Video Pacing / Hook",
+        "proposed_change": "Move the Quick Share demonstration (00:08-00:11) to the 00:01.67 mark.",
+        "reference": "video-segment_529 (delivery_2268) shows higher CTA engagement (78 clicks) compared to the initial hook.",
+        "reason": "The current hook (00:00-00:01.67) has lower engagement; moving the product demonstration earlier capitalizes on the higher-performing segment identified in delivery_2268.",
+        "source_id": "video-segment_529"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_456",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "arm_01 (ad_194, delivery_2269): $775.44 spent, 69 outcomes ($11.24/outcome), 7.46% (40/536, passed <= 10%); arm_02 (ad_195, delivery_2268): $775.44 spent, 93 outcomes ($8.34/outcome), 6.56% (28/427, passed <= 10%)."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Original edit (ad_195)",
+          "Arm B: Edit with reordered Quick Share demonstration (00:01.67)"
+        ],
+        "varied": [
+          "Video segment order"
+        ],
+        "held_fixed": [
+          "Audience (California switchers)",
+          "Placement (Facebook Feed)",
+          "Offer",
+          "Destination",
+          "CTA"
+        ],
+        "decision_rule": "Switch if Arm B demonstrates a lower cost per retained order while maintaining return rate <= 10.0%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_456",
+        "detail": "Objective cost_per_outcome on retained_eligible_fold8_switcher_order, budget $160, cutoff 2026-03-26, limit eligible_fold8_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1303",
+        "detail": "Eligible scope in California (facebook_feed, Phone switchers comparing the Fold8 with their current model), cap $160."
+      },
+      {
+        "source_id": "scope_1304",
+        "detail": "Ineligible scope in Texas (facebook_feed, Phone switchers comparing the Fold8 with their current model)."
+      },
+      {
+        "source_id": "ab-test_456",
+        "detail": "Completed A/B comparison reported 2026-03-25."
+      },
+      {
+        "source_id": "ad-limit_790",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. Product support cleared the how-it-works placement only if viewers can see a Fold8 screen"
+      },
+      {
+        "source_id": "delivery_2269",
+        "detail": "ad_194 in scope_1303: $775.44 spent, 64860 imps, 1832 clicks."
+      },
+      {
+        "source_id": "outcome-report_5225",
+        "detail": "ad_194 in scope_1303 qualifying outcomes: 69 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2294",
+        "detail": "ad_194 in scope_1303 eligible_fold8_return_rate: 40/536 (7.46%)."
+      },
+      {
+        "source_id": "ad-limit_789",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. Product support cleared the how-it-works placement only if viewers can see a Fold8 screen"
+      },
+      {
+        "source_id": "delivery_2268",
+        "detail": "ad_195 in scope_1303: $775.44 spent, 51646 imps, 1574 clicks."
+      },
+      {
+        "source_id": "outcome-report_5224",
+        "detail": "ad_195 in scope_1303 qualifying outcomes: 93 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2293",
+        "detail": "ad_195 in scope_1303 eligible_fold8_return_rate: 28/427 (6.56%)."
+      },
+      {
+        "source_id": "video-segment_528",
+        "detail": "Video segment 00:00–00:01.67 on delivery_2268: 11879->9384 playbacks, 47 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_529",
+        "detail": "Video segment 00:01.67–00:03.70 on delivery_2268: 9384->7364 playbacks, 78 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_530",
+        "detail": "Video segment 00:03.70–00:05.20 on delivery_2268: 7364->6533 playbacks, 62 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_525",
+        "detail": "Video segment 00:07.80–00:09.15 on delivery_2269: 14918->11785 playbacks, 54 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_526",
+        "detail": "Video segment 00:09.15–00:10.79 on delivery_2269: 11785->9249 playbacks, 91 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_527",
+        "detail": "Video segment 00:10.79–00:12 on delivery_2269: 9249->8204 playbacks, 73 CTA clicks."
+      }
+    ],
+    "rationale": "Ad_195 is the clear winner with a primary value of 8.34 (vs 11.24 for ad_194) and a compliant return rate of 6.56%. We will fund ad_195 for the California rollout. The proposed test isolates the video hook by moving the high-performing Quick Share demonstration segment (video-segment_529) to the front to improve initial engagement."
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "case_id": "case_488",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-23",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_488"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_488"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_488",
+        "as_of": "2026-04-23"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_17"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_75\",\n      \"detail\": \"ad_75@scope_961 effective cap is USD 155.0, with baseline allocation fully utilizing this cap.\"\n    },\n    {\n      \"source_id\": \"ad_76\",\n      \"detail\": \"ad_76@scope_962 has local backup capacity but cannot be funded due to local transfer restrictions and zero additional budget available.\"\n    }\n  ],\n  \"rationale\": \"No additional spend can be used because baseline allocation for ad_75 at scope_961 already fully exhausts the USD 155.0 budget and effective cap. Ad_76 at scope_962 features an effective cap of USD 77.0 with local availability constraints preventing fund transfers. Thus, additional spend is USD 0.0.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_75",
+        "detail": "ad_75@scope_961 effective cap is USD 155.0, with baseline allocation fully utilizing this cap."
+      },
+      {
+        "source_id": "ad_76",
+        "detail": "ad_76@scope_962 has local backup capacity but cannot be funded due to local transfer restrictions and zero additional budget available."
+      }
+    ],
+    "rationale": "No additional spend can be used because baseline allocation for ad_75 at scope_961 already fully exhausts the USD 155.0 budget and effective cap. Ad_76 at scope_962 features an effective cap of USD 77.0 with local availability constraints preventing fund transfers. Thus, additional spend is USD 0.0."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_488",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_961"
+        },
+        "allocation_usd": 155
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_961"
+        },
+        "spend_usd": 283.92,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.62,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18,
+          "meets_limit": true,
+          "numerator": 55,
+          "denominator": 352
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_962"
+        },
+        "spend_usd": 283.92,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.44,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.07,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18,
+          "meets_limit": true,
+          "numerator": 44,
+          "denominator": 292
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_488",
+        "detail": "Objective cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive, budget $155, cutoff 2026-04-23, limit dealer_no_show_rate <= 18%."
+      },
+      {
+        "source_id": "scope_961",
+        "detail": "Eligible scope in Greater London (instagram_stories, Owner-operators looking up a participating Renault dealer), cap $155."
+      },
+      {
+        "source_id": "scope_962",
+        "detail": "Eligible scope in West Midlands (instagram_stories, Owner-operators looking up a participating Renault dealer), cap $130."
+      },
+      {
+        "source_id": "ad-limit_383",
+        "detail": "Updated operations approval for eligible dealer appointments by trim and market. Availability is local and cannot be transferred."
+      },
+      {
+        "source_id": "delivery_1779",
+        "detail": "ad_75 in scope_961: $283.92 spent, 37628 imps, 1040 clicks."
+      },
+      {
+        "source_id": "outcome-report_3738",
+        "detail": "ad_75 in scope_961 qualifying outcomes: 88 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1848",
+        "detail": "ad_75 in scope_961 dealer_no_show_rate: 55/352 (15.62%)."
+      },
+      {
+        "source_id": "ad-limit_385",
+        "detail": "Approved local backup capacity."
+      },
+      {
+        "source_id": "delivery_1780",
+        "detail": "ad_76 in scope_962: $283.92 spent, 28714 imps, 942 clicks."
+      },
+      {
+        "source_id": "outcome-report_3740",
+        "detail": "ad_76 in scope_962 qualifying outcomes: 64 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1849",
+        "detail": "ad_76 in scope_962 dealer_no_show_rate: 44/292 (15.07%)."
+      },
+      {
+        "source_id": "ad_75",
+        "detail": "ad_75@scope_961 effective cap is USD 155.0, with baseline allocation fully utilizing this cap."
+      },
+      {
+        "source_id": "ad_76",
+        "detail": "ad_76@scope_962 has local backup capacity but cannot be funded due to local transfer restrictions and zero additional budget available."
+      }
+    ],
+    "rationale": "No additional spend can be used because baseline allocation for ad_75 at scope_961 already fully exhausts the USD 155.0 budget and effective cap. Ad_76 at scope_962 features an effective cap of USD 77.0 with local availability constraints preventing fund transfers. Thus, additional spend is USD 0.0."
+  }
+}

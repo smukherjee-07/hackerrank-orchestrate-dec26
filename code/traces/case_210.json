@@ -1,0 +1,231 @@
+{
+  "case_id": "case_210",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-06",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_210"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_210"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_210",
+        "as_of": "2026-10-06"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_29"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Shift focus from 'Review demos, not diffs' to 'Verify agent-change tests in seconds'.\",\n      \"reference\": \"Copy line: 'Review your agent’s work, faster. Review demos, not diffs.'\",\n      \"reason\": \"The current copy fails to drive the primary outcome (first submitted review) despite meeting secondary exercise test failure rate requirements; the value proposition needs to align more closely with the specific 'passing agent change' workflow.\",\n      \"source_id\": \"ad_135\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Control (Current ad_135 copy)\",\n        \"Arm B: Test (Revised copy focusing on 'Verify agent-change tests in seconds')\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"media\",\n        \"cta\",\n        \"audience\"\n      ],\n      \"decision_rule\": \"Switch if Arm B achieves a statistically significant increase in 'first submitted review of passing agent change' conversion rate compared to Arm A.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_135\",\n      \"detail\": \"ad_135@scope_427 has a settled count of zero for the primary outcome (out=None), mee",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "element": "copy",
+        "proposed_change": "Shift focus from 'Review demos, not diffs' to 'Verify agent-change tests in seconds'.",
+        "reference": "Copy line: 'Review your agent’s work, faster. Review demos, not diffs.'",
+        "reason": "The current copy fails to drive the primary outcome (first submitted review) despite meeting secondary exercise test failure rate requirements; the value proposition needs to align more closely with the specific 'passing agent change' workflow.",
+        "source_id": "ad_135"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Control (Current ad_135 copy)",
+          "Arm B: Test (Revised copy focusing on 'Verify agent-change tests in seconds')"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "media",
+          "cta",
+          "audience"
+        ],
+        "decision_rule": "Switch if Arm B achieves a statistically significant increase in 'first submitted review of passing agent change' conversion rate compared to Arm A.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_135",
+        "detail": "ad_135@scope_427 has a settled count of zero for the primary outcome (out=None), meeting the criteria for a follow-up creative test."
+      }
+    ],
+    "rationale": "We should fund a creative test for ad_135 because it currently has zero settled outcomes for the primary metric, despite meeting secondary exercise test failure rate requirements. ad_136 is excluded from further testing as it has reached its approved delivery ceiling. The proposed test will isolate the copy's impact on driving the 'first submitted review' outcome."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_210",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_427"
+        },
+        "allocation_usd": 62
+      }
+    ],
+    "unallocated_budget_usd": 63,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_427"
+        },
+        "spend_usd": 587.85,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.16,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 65,
+          "denominator": 640
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_427"
+        },
+        "spend_usd": 698.05,
+        "qualifying_outcomes": 55,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 12.69,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.47,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 45,
+          "denominator": 430
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "element": "copy",
+        "proposed_change": "Shift focus from 'Review demos, not diffs' to 'Verify agent-change tests in seconds'.",
+        "reference": "Copy line: 'Review your agent’s work, faster. Review demos, not diffs.'",
+        "reason": "The current copy fails to drive the primary outcome (first submitted review) despite meeting secondary exercise test failure rate requirements; the value proposition needs to align more closely with the specific 'passing agent change' workflow.",
+        "source_id": "ad_135"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Control (Current ad_135 copy)",
+          "Arm B: Test (Revised copy focusing on 'Verify agent-change tests in seconds')"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "media",
+          "cta",
+          "audience"
+        ],
+        "decision_rule": "Switch if Arm B achieves a statistically significant increase in 'first submitted review of passing agent change' conversion rate compared to Arm A."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_210",
+        "detail": "Objective cost_per_outcome on first_submitted_review_of_passing_agent_change, budget $125, cutoff 2026-10-06, limit first_exercise_test_failure_rate <= 12%."
+      },
+      {
+        "source_id": "scope_427",
+        "detail": "Eligible scope in Northeast (youtube_in_feed, Developers who cloned the starter repo and opened setup)."
+      },
+      {
+        "source_id": "scope_428",
+        "detail": "Ineligible scope in West Coast (youtube_in_feed, Developers who cloned the starter repo and opened setup)."
+      },
+      {
+        "source_id": "delivery_964",
+        "detail": "ad_135 in scope_427: $587.85 spent, 43184 imps, 1337 clicks."
+      },
+      {
+        "source_id": "outcome-report_1975",
+        "detail": "ad_135 in scope_427 qualifying outcomes: None (pending)."
+      },
+      {
+        "source_id": "secondary-report_1033",
+        "detail": "ad_135 in scope_427 first_exercise_test_failure_rate: 65/640 (10.16%)."
+      },
+      {
+        "source_id": "ad-limit_90",
+        "detail": "Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "delivery_965",
+        "detail": "ad_136 in scope_427: $698.05 spent, 41566 imps, 1361 clicks."
+      },
+      {
+        "source_id": "outcome-report_1974",
+        "detail": "ad_136 in scope_427 qualifying outcomes: 55 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1034",
+        "detail": "ad_136 in scope_427 first_exercise_test_failure_rate: 45/430 (10.47%)."
+      },
+      {
+        "source_id": "ad_135",
+        "detail": "ad_135@scope_427 has a settled count of zero for the primary outcome (out=None), meeting the criteria for a follow-up creative test."
+      }
+    ],
+    "rationale": "We should fund a creative test for ad_135 because it currently has zero settled outcomes for the primary metric, despite meeting secondary exercise test failure rate requirements. ad_136 is excluded from further testing as it has reached its approved delivery ceiling. The proposed test will isolate the copy's impact on driving the 'first submitted review' outcome."
+  }
+}

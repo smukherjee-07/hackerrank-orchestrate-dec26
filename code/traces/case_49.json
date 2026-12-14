@@ -1,0 +1,185 @@
+{
+  "case_id": "case_49",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-22",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_49"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_49"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_49",
+        "as_of": "2026-05-22"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_16"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"delivery_72\", \"detail\": \"ad_72@scope_666 pri=5.98\"},\n    {\"source_id\": \"delivery_71\", \"detail\": \"ad_71@scope_668 pri=8.7\"}\n  ],\n  \"rationale\": \"Fund ad_72 at scope_666 (Parbhani) as it yields the most efficient qualified delivery with a primary cost per outcome of 5.98 USD, compared to ad_71 at scope_668 (Nashik) which has a primary cost of 8.70 USD. Scopes 667 and 669 are excluded due to eligibility status 0. Secondary rule check on invalid campaign code rate is met across eligible placements (7.59% and 6.76%, both <= 10.0%).\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_72",
+        "detail": "ad_72@scope_666 pri=5.98"
+      },
+      {
+        "source_id": "delivery_71",
+        "detail": "ad_71@scope_668 pri=8.7"
+      }
+    ],
+    "rationale": "Fund ad_72 at scope_666 (Parbhani) as it yields the most efficient qualified delivery with a primary cost per outcome of 5.98 USD, compared to ad_71 at scope_668 (Nashik) which has a primary cost of 8.70 USD. Scopes 667 and 669 are excluded due to eligibility status 0. Secondary rule check on invalid campaign code rate is met across eligible placements (7.59% and 6.76%, both <= 10.0%)."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_49",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_666"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_666"
+        },
+        "spend_usd": 382.88,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.98,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.59,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 316
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_668"
+        },
+        "spend_usd": 382.88,
+        "qualifying_outcomes": 44,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.7,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 6.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 296
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_49",
+        "detail": "Objective cost_per_outcome on verified_eligible_in_store_purchase, budget $150, cutoff 2026-05-22, limit invalid_campaign_code_rate <= 10%."
+      },
+      {
+        "source_id": "scope_666",
+        "detail": "Eligible scope in Parbhani (facebook_feed, Nearby customers who opened the Amul parlour menu), cap $150."
+      },
+      {
+        "source_id": "scope_667",
+        "detail": "Ineligible scope in Parbhani (facebook_feed, Nearby customers who opened the Amul parlour menu)."
+      },
+      {
+        "source_id": "scope_668",
+        "detail": "Eligible scope in Nashik (facebook_feed, Nearby customers who opened the Amul parlour menu), cap $150."
+      },
+      {
+        "source_id": "scope_669",
+        "detail": "Ineligible scope in Nashik (facebook_feed, Nearby customers who opened the Amul parlour menu)."
+      },
+      {
+        "source_id": "delivery_1335",
+        "detail": "ad_72 in scope_666: $382.88 spent, 58029 imps, 2052 clicks."
+      },
+      {
+        "source_id": "outcome-report_2811",
+        "detail": "ad_72 in scope_666 qualifying outcomes: 64 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1404",
+        "detail": "ad_72 in scope_666 invalid_campaign_code_rate: 24/316 (7.59%)."
+      },
+      {
+        "source_id": "delivery_1337",
+        "detail": "ad_71 in scope_668: $382.88 spent, 57507 imps, 1164 clicks."
+      },
+      {
+        "source_id": "outcome-report_2815",
+        "detail": "ad_71 in scope_668 qualifying outcomes: 44 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1406",
+        "detail": "ad_71 in scope_668 invalid_campaign_code_rate: 20/296 (6.76%)."
+      },
+      {
+        "source_id": "delivery_72",
+        "detail": "ad_72@scope_666 pri=5.98"
+      },
+      {
+        "source_id": "delivery_71",
+        "detail": "ad_71@scope_668 pri=8.7"
+      }
+    ],
+    "rationale": "Fund ad_72 at scope_666 (Parbhani) as it yields the most efficient qualified delivery with a primary cost per outcome of 5.98 USD, compared to ad_71 at scope_668 (Nashik) which has a primary cost of 8.70 USD. Scopes 667 and 669 are excluded due to eligibility status 0. Secondary rule check on invalid campaign code rate is met across eligible placements (7.59% and 6.76%, both <= 10.0%)."
+  }
+}

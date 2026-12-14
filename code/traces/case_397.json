@@ -1,0 +1,301 @@
+{
+  "case_id": "case_397",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-07",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_397"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_397"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_397",
+        "as_of": "2026-05-07"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_27"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 6
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": [
+          [
+            "ad_208",
+            "scope_1277"
+          ]
+        ]
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [\n    {\n      \"ad_variant_id\": \"ad_208\",\n      \"scope_id\": \"scope_1277\",\n      \"reason\": \"The opening second (00:00-00:02) features a woman biting a bar, but lacks the required legible Salted Caramel Creme wrapper shot mandated by the retailer's flavor-first placement requirement.\"\n    }\n  ],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_209\",\n      \"element\": \"Opening Sequence\",\n      \"proposed_change\": \"Retain the 00:00-00:02 product-first opening.\",\n      \"reference\": \"00:00-00:02: Close-up shot of Salted Caramel Creme and Affogato wrappers.\",\n      \"reason\": \"This creative meets the retailer's requirement for a legible wrapper in the opening second, unlike ad_208, and demonstrates superior CTR (3.02% vs 2.41%).\",\n      \"source_id\": \"ad_209\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Current 00:00-00:02 product-first opening (Control)\",\n        \"Arm B: Edit to isolate Salted Caramel Creme wrapper only in the opening second\"\n      ],\n      \"varied\": [\n        \"Opening product shot composition\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Placement\",\n        \"Offer\",\n        \"Destination\",\n        \"CTA\"\n      ],\n      \"decision_rule\": \"Switch if Arm B reduces cost per retained order while maintaining substitution rate <= 10.0%.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": n",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [
+      {
+        "ad_variant_id": "ad_208",
+        "scope_id": "scope_1277",
+        "reason": "The opening second (00:00-00:02) features a woman biting a bar, but lacks the required legible Salted Caramel Creme wrapper shot mandated by the retailer's flavor-first placement requirement."
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_209",
+        "element": "Opening Sequence",
+        "proposed_change": "Retain the 00:00-00:02 product-first opening.",
+        "reference": "00:00-00:02: Close-up shot of Salted Caramel Creme and Affogato wrappers.",
+        "reason": "This creative meets the retailer's requirement for a legible wrapper in the opening second, unlike ad_208, and demonstrates superior CTR (3.02% vs 2.41%).",
+        "source_id": "ad_209"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Current 00:00-00:02 product-first opening (Control)",
+          "Arm B: Edit to isolate Salted Caramel Creme wrapper only in the opening second"
+        ],
+        "varied": [
+          "Opening product shot composition"
+        ],
+        "held_fixed": [
+          "Audience",
+          "Placement",
+          "Offer",
+          "Destination",
+          "CTA"
+        ],
+        "decision_rule": "Switch if Arm B reduces cost per retained order while maintaining substitution rate <= 10.0%.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_209",
+        "detail": "Achieved primary value of 10.55 (cost per outcome) and secondary substitution rate of 7.41%, meeting the <10% requirement."
+      },
+      {
+        "source_id": "ad_208",
+        "detail": "Achieved primary value of 7.84, but failed the creative requirement for a legible wrapper in the opening second."
+      }
+    ],
+    "rationale": "Ad_209 is the only eligible creative for the Northeast retailer because it features a legible Salted Caramel Creme wrapper in the opening second, satisfying the flavor-first requirement. While ad_208 had a lower cost per outcome (7.84 vs 10.55), it is excluded due to the creative constraint violation. Ad_209 is approved for rollout as it meets the substitution rate limit (7.41% <= 10%). The proposed test aims to optimize the opening shot to potentially improve the cost per outcome while maintaining the required wrapper visibility."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_397",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_209",
+        "scope": {
+          "scope_id": "scope_1277"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_208",
+        "scope": {
+          "scope_id": "scope_1277"
+        },
+        "spend_usd": 791.44,
+        "qualifying_outcomes": 101,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.84,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 6.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 368
+        }
+      },
+      {
+        "ad_variant_id": "ad_209",
+        "scope": {
+          "scope_id": "scope_1277"
+        },
+        "spend_usd": 791.44,
+        "qualifying_outcomes": 75,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 432
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_209",
+        "element": "Opening Sequence",
+        "proposed_change": "Retain the 00:00-00:02 product-first opening.",
+        "reference": "00:00-00:02: Close-up shot of Salted Caramel Creme and Affogato wrappers.",
+        "reason": "This creative meets the retailer's requirement for a legible wrapper in the opening second, unlike ad_208, and demonstrates superior CTR (3.02% vs 2.41%).",
+        "source_id": "ad_209"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_397",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "arm_01 (ad_208, delivery_2232): $791.44 spent, 101 outcomes ($7.84/outcome), 6.52% (24/368, passed <= 10%); arm_02 (ad_209, delivery_2233): $791.44 spent, 75 outcomes ($10.55/outcome), 7.41% (32/432, passed <= 10%)."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Current 00:00-00:02 product-first opening (Control)",
+          "Arm B: Edit to isolate Salted Caramel Creme wrapper only in the opening second"
+        ],
+        "varied": [
+          "Opening product shot composition"
+        ],
+        "held_fixed": [
+          "Audience",
+          "Placement",
+          "Offer",
+          "Destination",
+          "CTA"
+        ],
+        "decision_rule": "Switch if Arm B reduces cost per retained order while maintaining substitution rate <= 10.0%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_397",
+        "detail": "Objective cost_per_outcome on retained_order_with_featured_creme_bar, budget $160, cutoff 2026-05-07, limit featured_bar_substitution_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1277",
+        "detail": "Eligible scope in Northeast (youtube_in_feed, Adults checking which featured Creme Bars are in stock nearby), cap $160."
+      },
+      {
+        "source_id": "scope_1278",
+        "detail": "Ineligible scope in Midwest (youtube_in_feed, Adults checking which featured Creme Bars are in stock nearby)."
+      },
+      {
+        "source_id": "ab-test_397",
+        "detail": "Completed A/B comparison reported 2026-05-06."
+      },
+      {
+        "source_id": "ad-limit_873",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The flavor-first retailer placement requires a legible Salted Caramel Creme wrapper in the"
+      },
+      {
+        "source_id": "delivery_2232",
+        "detail": "ad_208 in scope_1277: $791.44 spent, 65523 imps, 1581 clicks."
+      },
+      {
+        "source_id": "outcome-report_5252",
+        "detail": "ad_208 in scope_1277 qualifying outcomes: 101 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2260",
+        "detail": "ad_208 in scope_1277 featured_bar_substitution_rate: 24/368 (6.52%)."
+      },
+      {
+        "source_id": "ad-limit_874",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The flavor-first retailer placement requires a legible Salted Caramel Creme wrapper in the"
+      },
+      {
+        "source_id": "delivery_2233",
+        "detail": "ad_209 in scope_1277: $791.44 spent, 68196 imps, 2059 clicks."
+      },
+      {
+        "source_id": "outcome-report_5253",
+        "detail": "ad_209 in scope_1277 qualifying outcomes: 75 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2261",
+        "detail": "ad_209 in scope_1277 featured_bar_substitution_rate: 32/432 (7.41%)."
+      },
+      {
+        "source_id": "video-segment_609",
+        "detail": "Video segment 00:00–00:01 on delivery_2232: 15070->11905 playbacks, 47 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_610",
+        "detail": "Video segment 00:01–00:02.22 on delivery_2232: 11905->9343 playbacks, 79 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_611",
+        "detail": "Video segment 00:02.22–00:03.10 on delivery_2232: 9343->8288 playbacks, 63 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_612",
+        "detail": "Video segment 00:00–00:01 on delivery_2233: 15685->12391 playbacks, 61 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_613",
+        "detail": "Video segment 00:01–00:02.22 on delivery_2233: 12391->9724 playbacks, 102 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_614",
+        "detail": "Video segment 00:02.22–00:03.10 on delivery_2233: 9724->8626 playbacks, 82 CTA clicks."
+      },
+      {
+        "source_id": "ad_209",
+        "detail": "Achieved primary value of 10.55 (cost per outcome) and secondary substitution rate of 7.41%, meeting the <10% requirement."
+      },
+      {
+        "source_id": "ad_208",
+        "detail": "Achieved primary value of 7.84, but failed the creative requirement for a legible wrapper in the opening second."
+      }
+    ],
+    "rationale": "Ad_209 is the only eligible creative for the Northeast retailer because it features a legible Salted Caramel Creme wrapper in the opening second, satisfying the flavor-first requirement. While ad_208 had a lower cost per outcome (7.84 vs 10.55), it is excluded due to the creative constraint violation. Ad_209 is approved for rollout as it meets the substitution rate limit (7.41% <= 10%). The proposed test aims to optimize the opening shot to potentially improve the cost per outcome while maintaining the required wrapper visibility."
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "case_id": "case_116",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-23",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_116"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_116"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_116",
+        "as_of": "2026-05-23"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_16"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_72\",\n      \"detail\": \"ad_72@scope_373 achieved a cost per outcome of $6.52 with an invalid campaign-code rate of 10.0%, meeting the strict threshold.\"\n    },\n    {\n      \"source_id\": \"ad_71\",\n      \"detail\": \"ad_71@scope_374 achieved a cost per outcome of $9.78 with an invalid campaign-code rate of 8.0%, also meeting the threshold.\"\n    }\n  ],\n  \"rationale\": \"Allocate the next $150 to ad_72@scope_373 because it demonstrates superior efficiency with a cost per outcome of $6.52 compared to ad_71's $9.78. Both ads currently satisfy the secondary constraint of an invalid campaign-code rate <= 10.0%. ad_72 is the optimal choice for maximizing verified in-store purchases within the budget.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_72",
+        "detail": "ad_72@scope_373 achieved a cost per outcome of $6.52 with an invalid campaign-code rate of 10.0%, meeting the strict threshold."
+      },
+      {
+        "source_id": "ad_71",
+        "detail": "ad_71@scope_374 achieved a cost per outcome of $9.78 with an invalid campaign-code rate of 8.0%, also meeting the threshold."
+      }
+    ],
+    "rationale": "Allocate the next $150 to ad_72@scope_373 because it demonstrates superior efficiency with a cost per outcome of $6.52 compared to ad_71's $9.78. Both ads currently satisfy the secondary constraint of an invalid campaign-code rate <= 10.0%. ad_72 is the optimal choice for maximizing verified in-store purchases within the budget."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_116",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_373"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_373"
+        },
+        "spend_usd": 586.98,
+        "qualifying_outcomes": 90,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.52,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 600
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_374"
+        },
+        "spend_usd": 586.98,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.78,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 600
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_116",
+        "detail": "Objective cost_per_outcome on verified_eligible_in_store_purchase, budget $150, cutoff 2026-05-23, limit invalid_campaign_code_rate <= 10%."
+      },
+      {
+        "source_id": "scope_373",
+        "detail": "Eligible scope in Parbhani (facebook_feed, People searching for directions to a participating parlour)."
+      },
+      {
+        "source_id": "scope_374",
+        "detail": "Eligible scope in Nashik (facebook_feed, People searching for directions to a participating parlour), cap $150."
+      },
+      {
+        "source_id": "scope_375",
+        "detail": "Ineligible scope in Nashik (facebook_feed, People searching for directions to a participating parlour)."
+      },
+      {
+        "source_id": "delivery_882",
+        "detail": "ad_72 in scope_373: $586.98 spent, 101469 imps, 3393 clicks."
+      },
+      {
+        "source_id": "outcome-report_1785",
+        "detail": "ad_72 in scope_373 qualifying outcomes: 90 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_951",
+        "detail": "ad_72 in scope_373 invalid_campaign_code_rate: 60/600 (10.0%)."
+      },
+      {
+        "source_id": "delivery_883",
+        "detail": "ad_71 in scope_374: $586.98 spent, 140353 imps, 2627 clicks."
+      },
+      {
+        "source_id": "outcome-report_1787",
+        "detail": "ad_71 in scope_374 qualifying outcomes: 60 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_952",
+        "detail": "ad_71 in scope_374 invalid_campaign_code_rate: 48/600 (8.0%)."
+      },
+      {
+        "source_id": "ad_72",
+        "detail": "ad_72@scope_373 achieved a cost per outcome of $6.52 with an invalid campaign-code rate of 10.0%, meeting the strict threshold."
+      },
+      {
+        "source_id": "ad_71",
+        "detail": "ad_71@scope_374 achieved a cost per outcome of $9.78 with an invalid campaign-code rate of 8.0%, also meeting the threshold."
+      }
+    ],
+    "rationale": "Allocate the next $150 to ad_72@scope_373 because it demonstrates superior efficiency with a cost per outcome of $6.52 compared to ad_71's $9.78. Both ads currently satisfy the secondary constraint of an invalid campaign-code rate <= 10.0%. ad_72 is the optimal choice for maximizing verified in-store purchases within the budget."
+  }
+}

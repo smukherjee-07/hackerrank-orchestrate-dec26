@@ -1,0 +1,197 @@
+{
+  "case_id": "case_196",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-04",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_196"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_196"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_196",
+        "as_of": "2026-07-04"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_18"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"delivery_632\",\n      \"detail\": \"Arm B (ad_170) achieved a primary value of 5.1 USD per fulfilled first grocery order with a secondary substitution rate of 9.09%, meeting the 10.0% limit in Atlanta.\"\n    },\n    {\n      \"source_id\": \"delivery_631\",\n      \"detail\": \"Arm A (ad_81) achieved a primary value of 8.63 USD per fulfilled first grocery order with a secondary substitution rate of 8.85% in Atlanta.\"\n    }\n  ],\n  \"rationale\": \"The team can apply the proposed creative edit in Atlanta (ad_170) before the next flight because completed A/B test ab-test_196 demonstrates that Arm B (ad_170) successfully lowered the cost per fulfilled first grocery order to 5.1 USD compared to Arm A's 8.63 USD while keeping the substitution rate at 9.09%, which meets the <= 10.0% secondary rule.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_632",
+        "detail": "Arm B (ad_170) achieved a primary value of 5.1 USD per fulfilled first grocery order with a secondary substitution rate of 9.09%, meeting the 10.0% limit in Atlanta."
+      },
+      {
+        "source_id": "delivery_631",
+        "detail": "Arm A (ad_81) achieved a primary value of 8.63 USD per fulfilled first grocery order with a secondary substitution rate of 8.85% in Atlanta."
+      }
+    ],
+    "rationale": "The team can apply the proposed creative edit in Atlanta (ad_170) before the next flight because completed A/B test ab-test_196 demonstrates that Arm B (ad_170) successfully lowered the cost per fulfilled first grocery order to 5.1 USD compared to Arm A's 8.63 USD while keeping the substitution rate at 9.09%, which meets the <= 10.0% secondary rule."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_196",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_170",
+        "scope": {
+          "scope_id": "scope_198"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_170",
+        "scope": {
+          "scope_id": "scope_198"
+        },
+        "spend_usd": 673.5,
+        "qualifying_outcomes": 132,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 528
+        }
+      },
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_198"
+        },
+        "spend_usd": 673.5,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.63,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 8.85,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 678
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_196",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "arm_01 (ad_81, delivery_631): $673.5 spent, 78 outcomes ($8.63/outcome), 8.85% (60/678, passed <= 10%); arm_02 (ad_170, delivery_632): $673.5 spent, 132 outcomes ($5.1/outcome), 9.09% (48/528, passed <= 10%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_196",
+        "detail": "Objective cost_per_outcome on fulfilled_eligible_first_grocery_order, budget $160, cutoff 2026-07-04, limit substitution_rate <= 10%."
+      },
+      {
+        "source_id": "scope_198",
+        "detail": "Eligible scope in Atlanta (instagram_feed, New Amazon Grocery customers checking ZIP-code delivery), cap $160."
+      },
+      {
+        "source_id": "scope_199",
+        "detail": "Ineligible scope in Chicago (instagram_feed, New Amazon Grocery customers checking ZIP-code delivery)."
+      },
+      {
+        "source_id": "ab-test_196",
+        "detail": "Completed A/B comparison reported 2026-06-28."
+      },
+      {
+        "source_id": "delivery_632",
+        "detail": "ad_170 in scope_198: $673.5 spent, 45088 imps, 1769 clicks."
+      },
+      {
+        "source_id": "outcome-report_1320",
+        "detail": "ad_170 in scope_198 qualifying outcomes: 132 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_725",
+        "detail": "ad_170 in scope_198 substitution_rate: 48/528 (9.09%)."
+      },
+      {
+        "source_id": "delivery_631",
+        "detail": "ad_81 in scope_198: $673.5 spent, 45088 imps, 1713 clicks."
+      },
+      {
+        "source_id": "outcome-report_1318",
+        "detail": "ad_81 in scope_198 qualifying outcomes: 78 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_724",
+        "detail": "ad_81 in scope_198 substitution_rate: 60/678 (8.85%)."
+      }
+    ],
+    "rationale": "The team can apply the proposed creative edit in Atlanta (ad_170) before the next flight because completed A/B test ab-test_196 demonstrates that Arm B (ad_170) successfully lowered the cost per fulfilled first grocery order to 5.1 USD compared to Arm A's 8.63 USD while keeping the substitution rate at 9.09%, which meets the <= 10.0% secondary rule."
+  }
+}

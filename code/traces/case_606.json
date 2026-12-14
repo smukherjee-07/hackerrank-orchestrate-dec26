@@ -1,0 +1,173 @@
+{
+  "case_id": "case_606",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-20",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_606"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_606"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_606",
+        "as_of": "2026-12-20"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_11"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"delivery_2352\", \"detail\": \"Reference extract used for review.\"}\n  ],\n  \"rationale\": \"Fund scope_1364 with ad_50 using the allocated budget of $125.0 since it is eligible and meets the secondary rule requirement of late gift delivery rate <= 8.0% at 4.44%. Other scopes are ineligible (elig=0). No creative recommendations or tests are required based on the provided request parameters.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_2352",
+        "detail": "Reference extract used for review."
+      }
+    ],
+    "rationale": "Fund scope_1364 with ad_50 using the allocated budget of $125.0 since it is eligible and meets the secondary rule requirement of late gift delivery rate <= 8.0% at 4.44%. Other scopes are ineligible (elig=0). No creative recommendations or tests are required based on the provided request parameters."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_606",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_1364"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_1364"
+        },
+        "spend_usd": 1320.5,
+        "qualifying_outcomes": 180,
+        "primary": {
+          "name": "net_value",
+          "value": 3359.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 4.44,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 270
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_1364"
+        },
+        "spend_usd": 1320.5,
+        "qualifying_outcomes": 140,
+        "primary": {
+          "name": "net_value",
+          "value": 2319.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 6.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 27,
+          "denominator": 414
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_606",
+        "detail": "Objective net_value on retained_eligible_playset_order, budget $125, cutoff 2026-12-20, limit late_gift_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1363",
+        "detail": "Ineligible scope in Northeast (facebook_feed, Playset shoppers checking delivery before the holiday)."
+      },
+      {
+        "source_id": "scope_1364",
+        "detail": "Eligible scope in Northeast (facebook_feed, Playset shoppers checking delivery before the holiday), cap $125."
+      },
+      {
+        "source_id": "scope_1365",
+        "detail": "Ineligible scope in Midwest (facebook_feed, Playset shoppers checking delivery before the holiday)."
+      },
+      {
+        "source_id": "delivery_2349",
+        "detail": "ad_50 in scope_1364: $1320.5 spent, 82030 imps, 1300 clicks."
+      },
+      {
+        "source_id": "outcome-report_4933",
+        "detail": "ad_50 in scope_1364 qualifying outcomes: 180 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2362",
+        "detail": "ad_50 in scope_1364 late_gift_delivery_rate: 12/270 (4.44%)."
+      },
+      {
+        "source_id": "delivery_2350",
+        "detail": "ad_51 in scope_1364: $1320.5 spent, 98877 imps, 1879 clicks."
+      },
+      {
+        "source_id": "outcome-report_4935",
+        "detail": "ad_51 in scope_1364 qualifying outcomes: 140 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2363",
+        "detail": "ad_51 in scope_1364 late_gift_delivery_rate: 27/414 (6.52%)."
+      },
+      {
+        "source_id": "delivery_2352",
+        "detail": "Reference extract used for review."
+      }
+    ],
+    "rationale": "Fund scope_1364 with ad_50 using the allocated budget of $125.0 since it is eligible and meets the secondary rule requirement of late gift delivery rate <= 8.0% at 4.44%. Other scopes are ineligible (elig=0). No creative recommendations or tests are required based on the provided request parameters."
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "case_id": "case_74",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-05",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_74"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_74"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_74",
+        "as_of": "2026-05-05"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_27"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"ad_127\", \"detail\": \"Primary option with spend $77.56, 22 outcomes, and primary metric 3.53 meeting the >= 11 confirmed outcomes threshold.\"},\n    {\"source_id\": \"ad_128\", \"detail\": \"Secondary option with spend $77.56, 13 outcomes, and primary metric 5.97 meeting the >= 11 confirmed outcomes threshold.\"}\n  ],\n  \"rationale\": \"Funding can be committed for the last $160 today across eligible proven options since both ad_127 and ad_128 exceed the required 11 confirmed outcomes threshold (ad_127 delivers 22 outcomes at CPO 3.53 and ad_128 delivers 13 outcomes at CPO 5.97). No exclusions or new tests are required as both options meet compliance and performance rules.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_127",
+        "detail": "Primary option with spend $77.56, 22 outcomes, and primary metric 3.53 meeting the >= 11 confirmed outcomes threshold."
+      },
+      {
+        "source_id": "ad_128",
+        "detail": "Secondary option with spend $77.56, 13 outcomes, and primary metric 5.97 meeting the >= 11 confirmed outcomes threshold."
+      }
+    ],
+    "rationale": "Funding can be committed for the last $160 today across eligible proven options since both ad_127 and ad_128 exceed the required 11 confirmed outcomes threshold (ad_127 delivers 22 outcomes at CPO 3.53 and ad_128 delivers 13 outcomes at CPO 5.97). No exclusions or new tests are required as both options meet compliance and performance rules."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_74",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_352"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_352"
+        },
+        "spend_usd": 77.56,
+        "qualifying_outcomes": 22,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.53,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.27,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 55
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_352"
+        },
+        "spend_usd": 77.56,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.97,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 8.11,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 6,
+          "denominator": 74
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_74",
+        "detail": "Objective cost_per_outcome on retained_order_with_featured_creme_bar, budget $160, cutoff 2026-05-05, limit featured_bar_substitution_rate <= 10%."
+      },
+      {
+        "source_id": "scope_352",
+        "detail": "Eligible scope in Northeast (instagram_feed, Chocolate shoppers who used the Creme Bars store finder)."
+      },
+      {
+        "source_id": "delivery_848",
+        "detail": "ad_127 in scope_352: $77.56 spent, 4281 imps, 144 clicks."
+      },
+      {
+        "source_id": "outcome-report_1708",
+        "detail": "ad_127 in scope_352 qualifying outcomes: 22 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_917",
+        "detail": "ad_127 in scope_352 featured_bar_substitution_rate: 4/55 (7.27%)."
+      },
+      {
+        "source_id": "ad-limit_74",
+        "detail": "Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "delivery_849",
+        "detail": "ad_128 in scope_352: $77.56 spent, 6441 imps, 194 clicks."
+      },
+      {
+        "source_id": "outcome-report_1706",
+        "detail": "ad_128 in scope_352 qualifying outcomes: 13 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_918",
+        "detail": "ad_128 in scope_352 featured_bar_substitution_rate: 6/74 (8.11%)."
+      },
+      {
+        "source_id": "ad_127",
+        "detail": "Primary option with spend $77.56, 22 outcomes, and primary metric 3.53 meeting the >= 11 confirmed outcomes threshold."
+      },
+      {
+        "source_id": "ad_128",
+        "detail": "Secondary option with spend $77.56, 13 outcomes, and primary metric 5.97 meeting the >= 11 confirmed outcomes threshold."
+      }
+    ],
+    "rationale": "Funding can be committed for the last $160 today across eligible proven options since both ad_127 and ad_128 exceed the required 11 confirmed outcomes threshold (ad_127 delivers 22 outcomes at CPO 3.53 and ad_128 delivers 13 outcomes at CPO 5.97). No exclusions or new tests are required as both options meet compliance and performance rules."
+  }
+}

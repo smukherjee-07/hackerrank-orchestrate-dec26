@@ -1,0 +1,229 @@
+{
+  "case_id": "case_605",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-17",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_605"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_605"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_605",
+        "as_of": "2026-12-17"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_15"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_68\",\n      \"detail\": \"ad_68@scope_1053 achieved a primary metric (cost per outcome) of 4.73, significantly outperforming ad_67@scope_1053 (7.57).\"\n    },\n    {\n      \"source_id\": \"delivery_1054\",\n      \"detail\": \"ad_68@scope_1054 shows a primary metric of 11.5, which is less efficient than the 4.73 achieved in scope_1053.\"\n    }\n  ],\n  \"rationale\": \"Fund ad_68 exclusively, as it demonstrates superior efficiency (4.73 cost per outcome) compared to ad_67 (7.57) in the Greater London market. Allocate the remaining USD 145.0 budget to ad_68@scope_1053, as it is the only segment meeting the secondary stock cancellation rule (5.45% <= 8.0%) while maintaining the highest performance. Exclude ad_68@scope_1054 due to significantly higher cost per outcome (11.5) and ad_67 due to poor relative performance.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_68",
+        "detail": "ad_68@scope_1053 achieved a primary metric (cost per outcome) of 4.73, significantly outperforming ad_67@scope_1053 (7.57)."
+      },
+      {
+        "source_id": "delivery_1054",
+        "detail": "ad_68@scope_1054 shows a primary metric of 11.5, which is less efficient than the 4.73 achieved in scope_1053."
+      }
+    ],
+    "rationale": "Fund ad_68 exclusively, as it demonstrates superior efficiency (4.73 cost per outcome) compared to ad_67 (7.57) in the Greater London market. Allocate the remaining USD 145.0 budget to ad_68@scope_1053, as it is the only segment meeting the secondary stock cancellation rule (5.45% <= 8.0%) while maintaining the highest performance. Exclude ad_68@scope_1054 due to significantly higher cost per outcome (11.5) and ad_67 due to poor relative performance."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_605",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_1053"
+        },
+        "allocation_usd": 72
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_1054"
+        },
+        "allocation_usd": 35
+      }
+    ],
+    "unallocated_budget_usd": 38,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1053"
+        },
+        "spend_usd": 1060.36,
+        "qualifying_outcomes": 140,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 4.65,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 602
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_1053"
+        },
+        "spend_usd": 1060.36,
+        "qualifying_outcomes": 224,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.73,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 770
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_1054"
+        },
+        "spend_usd": 1126.58,
+        "qualifying_outcomes": 98,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 56,
+          "denominator": 952
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_605",
+        "detail": "Objective cost_per_outcome on fulfilled_featured_multipack_order, budget $145, cutoff 2026-12-17, limit stock_related_cancellation_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1053",
+        "detail": "Eligible scope in Greater London (facebook_stories, Holiday hosts checking Red Bull multipack availability), cap $72."
+      },
+      {
+        "source_id": "scope_1054",
+        "detail": "Eligible scope in West Midlands (facebook_stories, Holiday hosts checking Red Bull multipack availability), cap $35."
+      },
+      {
+        "source_id": "ad-limit_466",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1917",
+        "detail": "ad_67 in scope_1053: $1060.36 spent, 92185 imps, 3713 clicks."
+      },
+      {
+        "source_id": "outcome-report_4030",
+        "detail": "ad_67 in scope_1053 qualifying outcomes: 140 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1986",
+        "detail": "ad_67 in scope_1053 stock_related_cancellation_rate: 28/602 (4.65%)."
+      },
+      {
+        "source_id": "ad-limit_467",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1918",
+        "detail": "ad_68 in scope_1053: $1060.36 spent, 127522 imps, 3141 clicks."
+      },
+      {
+        "source_id": "outcome-report_4032",
+        "detail": "ad_68 in scope_1053 qualifying outcomes: 224 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1987",
+        "detail": "ad_68 in scope_1053 stock_related_cancellation_rate: 42/770 (5.45%)."
+      },
+      {
+        "source_id": "delivery_1919",
+        "detail": "ad_68 in scope_1054: $1126.58 spent, 98528 imps, 3719 clicks."
+      },
+      {
+        "source_id": "outcome-report_4034",
+        "detail": "ad_68 in scope_1054 qualifying outcomes: 98 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1988",
+        "detail": "ad_68 in scope_1054 stock_related_cancellation_rate: 56/952 (5.88%)."
+      },
+      {
+        "source_id": "ad_68",
+        "detail": "ad_68@scope_1053 achieved a primary metric (cost per outcome) of 4.73, significantly outperforming ad_67@scope_1053 (7.57)."
+      },
+      {
+        "source_id": "delivery_1054",
+        "detail": "ad_68@scope_1054 shows a primary metric of 11.5, which is less efficient than the 4.73 achieved in scope_1053."
+      }
+    ],
+    "rationale": "Fund ad_68 exclusively, as it demonstrates superior efficiency (4.73 cost per outcome) compared to ad_67 (7.57) in the Greater London market. Allocate the remaining USD 145.0 budget to ad_68@scope_1053, as it is the only segment meeting the secondary stock cancellation rule (5.45% <= 8.0%) while maintaining the highest performance. Exclude ad_68@scope_1054 due to significantly higher cost per outcome (11.5) and ad_67 due to poor relative performance."
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "case_id": "case_491",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-28",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_491"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_491"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_491",
+        "as_of": "2026-08-28"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_28"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"ad_131\", \"detail\": \"ad_131@scope_964 achieved priority metric of 7.13\"},\n    {\"source_id\": \"ad_132\", \"detail\": \"ad_132@scope_964 achieved priority metric of 3.56\"}\n  ],\n  \"rationale\": \"Next spend should be backed by ad_131 in scope_964 as it yields the most efficient qualified delivery with a priority metric of 7.13 compared to ad_132's 3.56. Only scope_964 is eligible for funding within the cap of USD 120.0. Ad variant ad_132 is excluded from further unallocated backing due to its inferior efficiency in this scope.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_131",
+        "detail": "ad_131@scope_964 achieved priority metric of 7.13"
+      },
+      {
+        "source_id": "ad_132",
+        "detail": "ad_132@scope_964 achieved priority metric of 3.56"
+      }
+    ],
+    "rationale": "Next spend should be backed by ad_131 in scope_964 as it yields the most efficient qualified delivery with a priority metric of 7.13 compared to ad_132's 3.56. Only scope_964 is eligible for funding within the cap of USD 120.0. Ad variant ad_132 is excluded from further unallocated backing due to its inferior efficiency in this scope."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_491",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_964"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_964"
+        },
+        "spend_usd": 648.76,
+        "qualifying_outcomes": 91,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.13,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.85,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 105,
+          "denominator": 1337
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_964"
+        },
+        "spend_usd": 648.76,
+        "qualifying_outcomes": 182,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.56,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 14,
+          "denominator": 196
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_491",
+        "detail": "Objective cost_per_outcome on verified_first_sandbox_campaign_published, budget $120, cutoff 2026-08-28, limit first_sandbox_publish_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_963",
+        "detail": "Ineligible scope in Texas (facebook_feed, Marketing leads who have yet to publish their first sandbox ad)."
+      },
+      {
+        "source_id": "scope_964",
+        "detail": "Eligible scope in Texas (facebook_feed, Marketing leads who have yet to publish their first sandbox ad), cap $120."
+      },
+      {
+        "source_id": "scope_965",
+        "detail": "Ineligible scope in New York (facebook_feed, Marketing leads who have yet to publish their first sandbox ad)."
+      },
+      {
+        "source_id": "delivery_1783",
+        "detail": "ad_131 in scope_964: $648.76 spent, 50917 imps, 2951 clicks."
+      },
+      {
+        "source_id": "outcome-report_3746",
+        "detail": "ad_131 in scope_964 qualifying outcomes: 91 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1852",
+        "detail": "ad_131 in scope_964 first_sandbox_publish_failure_rate: 105/1337 (7.85%)."
+      },
+      {
+        "source_id": "delivery_1784",
+        "detail": "ad_132 in scope_964: $648.76 spent, 41366 imps, 765 clicks."
+      },
+      {
+        "source_id": "outcome-report_3748",
+        "detail": "ad_132 in scope_964 qualifying outcomes: 182 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1853",
+        "detail": "ad_132 in scope_964 first_sandbox_publish_failure_rate: 14/196 (7.14%)."
+      },
+      {
+        "source_id": "ad_131",
+        "detail": "ad_131@scope_964 achieved priority metric of 7.13"
+      },
+      {
+        "source_id": "ad_132",
+        "detail": "ad_132@scope_964 achieved priority metric of 3.56"
+      }
+    ],
+    "rationale": "Next spend should be backed by ad_131 in scope_964 as it yields the most efficient qualified delivery with a priority metric of 7.13 compared to ad_132's 3.56. Only scope_964 is eligible for funding within the cap of USD 120.0. Ad variant ad_132 is excluded from further unallocated backing due to its inferior efficiency in this scope."
+  }
+}

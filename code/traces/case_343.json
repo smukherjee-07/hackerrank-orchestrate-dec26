@@ -1,0 +1,173 @@
+{
+  "case_id": "case_343",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-03",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_343"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_343"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_343",
+        "as_of": "2026-07-03"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_18"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [{\"source_id\": \"delivery_82@scope_500\", \"detail\": \"Used reservation price and historical outcomes for ad_82.\"}],\n  \"rationale\": \"Ad 82 yields positive net value ($89.40) under the specified reservation terms and meets the secondary substitution rate rule (7.23% <= 10%). Ad 81 yields lower net value ($57.30). Therefore, the $160 budget is allocated entirely to ad_82 at scope_500.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_82@scope_500",
+        "detail": "Used reservation price and historical outcomes for ad_82."
+      }
+    ],
+    "rationale": "Ad 82 yields positive net value ($89.40) under the specified reservation terms and meets the secondary substitution rate rule (7.23% <= 10%). Ad 81 yields lower net value ($57.30). Therefore, the $160 budget is allocated entirely to ad_82 at scope_500."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_343",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_500"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_500"
+        },
+        "spend_usd": 683.04,
+        "qualifying_outcomes": 176,
+        "primary": {
+          "name": "net_value",
+          "value": 57.3,
+          "unit": "USD",
+          "status": "projected"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 52,
+          "denominator": 650
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_500"
+        },
+        "spend_usd": 683.04,
+        "qualifying_outcomes": 128,
+        "primary": {
+          "name": "net_value",
+          "value": 89.4,
+          "unit": "USD",
+          "status": "projected"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.23,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 664
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_343",
+        "detail": "Objective net_value on fulfilled_eligible_first_grocery_order, budget $160, cutoff 2026-07-03, limit substitution_rate <= 10%."
+      },
+      {
+        "source_id": "scope_500",
+        "detail": "Eligible scope in Atlanta (facebook_feed, First-time shoppers pricing their weekly grocery basket), cap $160."
+      },
+      {
+        "source_id": "scope_501",
+        "detail": "Ineligible scope in Monterrey (facebook_feed, First-time shoppers pricing their weekly grocery basket)."
+      },
+      {
+        "source_id": "ad-limit_755",
+        "detail": "Signed account finance terms for this full $160 booking. Contribution is $6.10 per qualifying order, after merchandise and fulfillment costs and before the per-"
+      },
+      {
+        "source_id": "delivery_1075",
+        "detail": "ad_81 in scope_500: $683.04 spent, 44410 imps, 1324 clicks."
+      },
+      {
+        "source_id": "outcome-report_2230",
+        "detail": "ad_81 in scope_500 qualifying outcomes: 176 (projected)."
+      },
+      {
+        "source_id": "secondary-report_1144",
+        "detail": "ad_81 in scope_500 substitution_rate: 52/650 (8.0%)."
+      },
+      {
+        "source_id": "ad-limit_757",
+        "detail": "Signed account finance terms for this full $160 booking. Contribution is $9.40 per qualifying order, after merchandise and fulfillment costs and before the per-"
+      },
+      {
+        "source_id": "delivery_1076",
+        "detail": "ad_82 in scope_500: $683.04 spent, 41741 imps, 1628 clicks."
+      },
+      {
+        "source_id": "outcome-report_2232",
+        "detail": "ad_82 in scope_500 qualifying outcomes: 128 (projected)."
+      },
+      {
+        "source_id": "secondary-report_1145",
+        "detail": "ad_82 in scope_500 substitution_rate: 48/664 (7.23%)."
+      }
+    ],
+    "rationale": "Ad 82 yields positive net value ($89.40) under the specified reservation terms and meets the secondary substitution rate rule (7.23% <= 10%). Ad 81 yields lower net value ($57.30). Therefore, the $160 budget is allocated entirely to ad_82 at scope_500."
+  }
+}

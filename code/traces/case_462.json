@@ -1,0 +1,185 @@
+{
+  "case_id": "case_462",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-17",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_462"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_462"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_462",
+        "as_of": "2026-12-17"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_02"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_11\",\n      \"detail\": \"Performance shows 110 confirmed units with a 2.53% late fulfillment rate, well within the 6.0% threshold, confirming eligibility for additional spend.\"\n    },\n    {\n      \"source_id\": \"delivery_01\",\n      \"detail\": \"Scope 939 (Chicago) has no spend cap, allowing full utilization of the remaining $63 unallocated budget.\"\n    }\n  ],\n  \"rationale\": \"We can fully utilize the remaining $63 unallocated budget on ad_11 (Chicago) because it maintains a 2.53% late fulfillment rate, well below the 6.0% limit, and has no spend cap. Ad_09 is excluded from additional funding due to a $0 effective cap in the Twin Cities scope. No further creative testing is required as the current allocation is optimized for the remaining budget window.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_11",
+        "detail": "Performance shows 110 confirmed units with a 2.53% late fulfillment rate, well within the 6.0% threshold, confirming eligibility for additional spend."
+      },
+      {
+        "source_id": "delivery_01",
+        "detail": "Scope 939 (Chicago) has no spend cap, allowing full utilization of the remaining $63 unallocated budget."
+      }
+    ],
+    "rationale": "We can fully utilize the remaining $63 unallocated budget on ad_11 (Chicago) because it maintains a 2.53% late fulfillment rate, well below the 6.0% limit, and has no spend cap. Ad_09 is excluded from additional funding due to a $0 effective cap in the Twin Cities scope. No further creative testing is required as the current allocation is optimized for the remaining budget window."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_462",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_939"
+        },
+        "allocation_usd": 62
+      }
+    ],
+    "unallocated_budget_usd": 63,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_938"
+        },
+        "spend_usd": 994.18,
+        "qualifying_outcomes": 176,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 176.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 1.96,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6,
+          "meets_limit": true,
+          "numerator": 11,
+          "denominator": 561
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_939"
+        },
+        "spend_usd": 994.18,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 110.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 2.53,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 711
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_462",
+        "detail": "Objective max_confirmed_outcomes on net_fulfilled_featured_apple_unit, budget $125, cutoff 2026-12-17, limit late_gift_fulfillment_rate <= 6%."
+      },
+      {
+        "source_id": "scope_938",
+        "detail": "Eligible scope in Twin Cities (instagram_feed, Gift buyers checking local pickup dates for Apple products), cap $10."
+      },
+      {
+        "source_id": "scope_939",
+        "detail": "Eligible scope in Chicago (instagram_feed, Gift buyers checking local pickup dates for Apple products)."
+      },
+      {
+        "source_id": "ad-limit_355",
+        "detail": "Updated operations approval for eligible SKU units with a holiday pickup promise. Availability is local and cannot be transferred."
+      },
+      {
+        "source_id": "delivery_1751",
+        "detail": "ad_09 in scope_938: $994.18 spent, 54838 imps, 2427 clicks."
+      },
+      {
+        "source_id": "outcome-report_3680",
+        "detail": "ad_09 in scope_938 qualifying outcomes: 176 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1820",
+        "detail": "ad_09 in scope_938 late_gift_fulfillment_rate: 11/561 (1.96%)."
+      },
+      {
+        "source_id": "ad-limit_357",
+        "detail": "Approved local backup capacity."
+      },
+      {
+        "source_id": "delivery_1752",
+        "detail": "ad_11 in scope_939: $994.18 spent, 96388 imps, 2143 clicks."
+      },
+      {
+        "source_id": "outcome-report_3682",
+        "detail": "ad_11 in scope_939 qualifying outcomes: 110 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1821",
+        "detail": "ad_11 in scope_939 late_gift_fulfillment_rate: 18/711 (2.53%)."
+      },
+      {
+        "source_id": "ad_11",
+        "detail": "Performance shows 110 confirmed units with a 2.53% late fulfillment rate, well within the 6.0% threshold, confirming eligibility for additional spend."
+      },
+      {
+        "source_id": "delivery_01",
+        "detail": "Scope 939 (Chicago) has no spend cap, allowing full utilization of the remaining $63 unallocated budget."
+      }
+    ],
+    "rationale": "We can fully utilize the remaining $63 unallocated budget on ad_11 (Chicago) because it maintains a 2.53% late fulfillment rate, well below the 6.0% limit, and has no spend cap. Ad_09 is excluded from additional funding due to a $0 effective cap in the Twin Cities scope. No further creative testing is required as the current allocation is optimized for the remaining budget window."
+  }
+}

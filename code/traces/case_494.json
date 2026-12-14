@@ -1,0 +1,169 @@
+{
+  "case_id": "case_494",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-20",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_494"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_494"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_494",
+        "as_of": "2026-12-20"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_02"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2290\",\n      \"detail\": \"Spent $908.16 with 3,072 interactions and 108 fulfilled units matching the target audience in Twin Cities.\"\n    }\n  ],\n  \"rationale\": \"We fund scope_1318 with $125.00 allocated to ad_09. Delivery_2290 serves as the reference extract showing 3,072 interactions and 108 fulfilled units, setting an engagement target. The peer creative inspiration comes from ad_10, which effectively highlights health and wellness tracking features with a clear value proposition.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_2290",
+        "detail": "Spent $908.16 with 3,072 interactions and 108 fulfilled units matching the target audience in Twin Cities."
+      }
+    ],
+    "rationale": "We fund scope_1318 with $125.00 allocated to ad_09. Delivery_2290 serves as the reference extract showing 3,072 interactions and 108 fulfilled units, setting an engagement target. The peer creative inspiration comes from ad_10, which effectively highlights health and wellness tracking features with a clear value proposition."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_494",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1318"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1318"
+        },
+        "spend_usd": 1195.36,
+        "qualifying_outcomes": 320,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 320.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 2.7,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 592
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_1318"
+        },
+        "spend_usd": 1195.36,
+        "qualifying_outcomes": 256,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 256.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 4.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 800
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_494",
+        "detail": "Objective max_confirmed_outcomes on net_fulfilled_featured_apple_unit, budget $125, cutoff 2026-12-20, limit late_gift_fulfillment_rate <= 6%."
+      },
+      {
+        "source_id": "scope_1318",
+        "detail": "Eligible scope in Twin Cities (facebook_feed, Gift buyers checking local pickup dates for Apple products), cap $125."
+      },
+      {
+        "source_id": "scope_1319",
+        "detail": "Ineligible scope in Chicago (facebook_feed, Gift buyers checking local pickup dates for Apple products)."
+      },
+      {
+        "source_id": "delivery_2287",
+        "detail": "ad_09 in scope_1318: $1195.36 spent, 106192 imps, 2992 clicks."
+      },
+      {
+        "source_id": "outcome-report_4803",
+        "detail": "ad_09 in scope_1318 qualifying outcomes: 320 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2308",
+        "detail": "ad_09 in scope_1318 late_gift_fulfillment_rate: 16/592 (2.7%)."
+      },
+      {
+        "source_id": "delivery_2288",
+        "detail": "ad_11 in scope_1318: $1195.36 spent, 100119 imps, 3117 clicks."
+      },
+      {
+        "source_id": "outcome-report_4805",
+        "detail": "ad_11 in scope_1318 qualifying outcomes: 256 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2309",
+        "detail": "ad_11 in scope_1318 late_gift_fulfillment_rate: 32/800 (4.0%)."
+      },
+      {
+        "source_id": "delivery_2290",
+        "detail": "Spent $908.16 with 3,072 interactions and 108 fulfilled units matching the target audience in Twin Cities."
+      }
+    ],
+    "rationale": "We fund scope_1318 with $125.00 allocated to ad_09. Delivery_2290 serves as the reference extract showing 3,072 interactions and 108 fulfilled units, setting an engagement target. The peer creative inspiration comes from ad_10, which effectively highlights health and wellness tracking features with a clear value proposition."
+  }
+}

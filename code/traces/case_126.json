@@ -1,0 +1,284 @@
+{
+  "case_id": "case_126",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-06",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_126"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_126"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_126",
+        "as_of": "2026-02-06"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_24"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 6
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_199\",\n      \"element\": \"Video Pacing\",\n      \"proposed_change\": \"Move the high-performing dashboard transformation segment (00:01.66–00:03.69) earlier in the sequence.\",\n      \"reference\": \"00:01.66-00:03.69\",\n      \"reason\": \"This segment generated the highest CTA clicks (66) relative to play drop-off in the winning variant, indicating it is the strongest hook for conversion.\",\n      \"source_id\": \"video-segment_547\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Original ad_199 sequence\",\n        \"Arm B: ad_199 with dashboard transformation (00:01.66–00:03.69) moved to 00:00 start\"\n      ],\n      \"varied\": [\n        \"Video segment order\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Placement\",\n        \"Offer\",\n        \"Destination\",\n        \"CTA\",\n        \"Copy\"\n      ],\n      \"decision_rule\": \"Switch if Arm B achieves a lower CPA than Arm A's $15.13 baseline.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2015\",\n      \"detail\": \"Winning delivery for ad_199 with 53 outcomes and $15.13 CPA.\"\n    },\n    {\n      \"source_id\": \"video-segment_547\",\n      \"detail\": \"Highest performing segment in ad_199 with 66 CTA clicks.\"\n  ",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_199",
+        "element": "Video Pacing",
+        "proposed_change": "Move the high-performing dashboard transformation segment (00:01.66–00:03.69) earlier in the sequence.",
+        "reference": "00:01.66-00:03.69",
+        "reason": "This segment generated the highest CTA clicks (66) relative to play drop-off in the winning variant, indicating it is the strongest hook for conversion.",
+        "source_id": "video-segment_547"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Original ad_199 sequence",
+          "Arm B: ad_199 with dashboard transformation (00:01.66–00:03.69) moved to 00:00 start"
+        ],
+        "varied": [
+          "Video segment order"
+        ],
+        "held_fixed": [
+          "Audience",
+          "Placement",
+          "Offer",
+          "Destination",
+          "CTA",
+          "Copy"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower CPA than Arm A's $15.13 baseline.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_2015",
+        "detail": "Winning delivery for ad_199 with 53 outcomes and $15.13 CPA."
+      },
+      {
+        "source_id": "video-segment_547",
+        "detail": "Highest performing segment in ad_199 with 66 CTA clicks."
+      }
+    ],
+    "rationale": "Ad_199 is the clear winner with a $15.13 CPA compared to ad_198's $20.56, and it meets the secondary verification requirement. Ad_198 is excluded due to higher cost per outcome. The proposed test focuses on optimizing the video structure of ad_199 by front-loading the high-engagement dashboard transformation segment identified in video-segment_547."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_126",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_199",
+        "scope": {
+          "scope_id": "scope_1120"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_198",
+        "scope": {
+          "scope_id": "scope_1120"
+        },
+        "spend_usd": 801.9,
+        "qualifying_outcomes": 39,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 20.56,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 45,
+          "denominator": 612
+        }
+      },
+      {
+        "ad_variant_id": "ad_199",
+        "scope": {
+          "scope_id": "scope_1120"
+        },
+        "spend_usd": 801.9,
+        "qualifying_outcomes": 53,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 15.13,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 558
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_199",
+        "element": "Video Pacing",
+        "proposed_change": "Move the high-performing dashboard transformation segment (00:01.66–00:03.69) earlier in the sequence.",
+        "reference": "00:01.66-00:03.69",
+        "reason": "This segment generated the highest CTA clicks (66) relative to play drop-off in the winning variant, indicating it is the strongest hook for conversion.",
+        "source_id": "video-segment_547"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_126",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "arm_01 (ad_198, delivery_2016): $801.9 spent, 39 outcomes ($20.56/outcome), 7.35% (45/612, passed <= 10%); arm_02 (ad_199, delivery_2015): $801.9 spent, 53 outcomes ($15.13/outcome), 6.45% (36/558, passed <= 10%)."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Original ad_199 sequence",
+          "Arm B: ad_199 with dashboard transformation (00:01.66–00:03.69) moved to 00:00 start"
+        ],
+        "varied": [
+          "Video segment order"
+        ],
+        "held_fixed": [
+          "Audience",
+          "Placement",
+          "Offer",
+          "Destination",
+          "CTA",
+          "Copy"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower CPA than Arm A's $15.13 baseline."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_126",
+        "detail": "Objective cost_per_outcome on verified_first_published_working_project, budget $145, cutoff 2026-02-06, limit post_publish_verification_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1120",
+        "detail": "Eligible scope in Northeast (facebook_feed, First-time Lovable users checking whether their starter project works), cap $145."
+      },
+      {
+        "source_id": "scope_1121",
+        "detail": "Ineligible scope in West Coast (facebook_feed, First-time Lovable users checking whether their starter project works)."
+      },
+      {
+        "source_id": "ab-test_126",
+        "detail": "Completed A/B comparison reported 2026-02-05."
+      },
+      {
+        "source_id": "ad-limit_808",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The awareness slot requires the original group-chat problem to be visible before introduci"
+      },
+      {
+        "source_id": "delivery_2016",
+        "detail": "ad_198 in scope_1120: $801.9 spent, 75214 imps, 2256 clicks."
+      },
+      {
+        "source_id": "outcome-report_5231",
+        "detail": "ad_198 in scope_1120 qualifying outcomes: 39 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2078",
+        "detail": "ad_198 in scope_1120 post_publish_verification_failure_rate: 45/612 (7.35%)."
+      },
+      {
+        "source_id": "ad-limit_807",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The awareness slot requires the original group-chat problem to be visible before introduci"
+      },
+      {
+        "source_id": "delivery_2015",
+        "detail": "ad_199 in scope_1120: $801.9 spent, 56951 imps, 1323 clicks."
+      },
+      {
+        "source_id": "outcome-report_5230",
+        "detail": "ad_199 in scope_1120 qualifying outcomes: 53 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2077",
+        "detail": "ad_199 in scope_1120 post_publish_verification_failure_rate: 36/558 (6.45%)."
+      },
+      {
+        "source_id": "video-segment_546",
+        "detail": "Video segment 00:00–00:01.66 on delivery_2015: 13099->10348 playbacks, 39 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_547",
+        "detail": "Video segment 00:01.66–00:03.69 on delivery_2015: 10348->8121 playbacks, 66 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_548",
+        "detail": "Video segment 00:03.69–00:05.20 on delivery_2015: 8121->7204 playbacks, 52 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_543",
+        "detail": "Video segment 00:06.30–00:07.96 on delivery_2016: 17299->13666 playbacks, 67 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_544",
+        "detail": "Video segment 00:07.96–00:09.99 on delivery_2016: 13666->10725 playbacks, 112 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_545",
+        "detail": "Video segment 00:09.99–00:11.50 on delivery_2016: 10725->9514 playbacks, 90 CTA clicks."
+      }
+    ],
+    "rationale": "Ad_199 is the clear winner with a $15.13 CPA compared to ad_198's $20.56, and it meets the secondary verification requirement. Ad_198 is excluded due to higher cost per outcome. The proposed test focuses on optimizing the video structure of ad_199 by front-loading the high-engagement dashboard transformation segment identified in video-segment_547."
+  }
+}

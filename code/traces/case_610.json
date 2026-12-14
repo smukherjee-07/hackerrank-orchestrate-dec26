@@ -1,0 +1,187 @@
+{
+  "case_id": "case_610",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-19",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_610"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_610"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_610",
+        "as_of": "2026-06-19"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_26"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Put actual SKU availability before the collection message\",\n      \"reference\": \"Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.\",\n      \"reason\": \"Aligns with placement review questions to test if leading with SKU availability improves net value.\",\n      \"source_id\": \"ad_123\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_123\",\n      \"detail\": \"Fund ad_123 under scope_1369 with baseline allocation of $155.0 meeting return rate rule of 5.0% <= 8.0%.\"\n    }\n  ],\n  \"rationale\": \"Fund existing ad ad_123 under scope_1369 with the $155.0 budget allocation as it meets placement approval and the secondary return rate rule of 5.0% (<= 8.0%). Ad ad_123 features the eligible Coastal Collection open-ear earbuds. Creative recommendation suggests testing SKU availability before the collection message.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "element": "copy",
+        "proposed_change": "Put actual SKU availability before the collection message",
+        "reference": "Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.",
+        "reason": "Aligns with placement review questions to test if leading with SKU availability improves net value.",
+        "source_id": "ad_123"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_123",
+        "detail": "Fund ad_123 under scope_1369 with baseline allocation of $155.0 meeting return rate rule of 5.0% <= 8.0%."
+      }
+    ],
+    "rationale": "Fund existing ad ad_123 under scope_1369 with the $155.0 budget allocation as it meets placement approval and the secondary return rate rule of 5.0% (<= 8.0%). Ad ad_123 features the eligible Coastal Collection open-ear earbuds. Creative recommendation suggests testing SKU availability before the collection message."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_610",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1369"
+        },
+        "allocation_usd": 155
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1369"
+        },
+        "spend_usd": 518.72,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "net_value",
+          "value": 4185.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 360
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_1369"
+        },
+        "spend_usd": 518.72,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "net_value",
+          "value": 4185.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 4.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 248
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "element": "copy",
+        "proposed_change": "Put actual SKU availability before the collection message",
+        "reference": "Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.",
+        "reason": "Aligns with placement review questions to test if leading with SKU availability improves net value.",
+        "source_id": "ad_123"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_610",
+        "detail": "Objective net_value on retained_eligible_coastal_collection_order, budget $155, cutoff 2026-06-19, limit coastal_collection_return_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1369",
+        "detail": "Eligible scope in New York (facebook_feed, People checking delivery for limited-edition Bose headphones and earbuds), cap $155."
+      },
+      {
+        "source_id": "scope_1370",
+        "detail": "Ineligible scope in Massachusetts (facebook_feed, People checking delivery for limited-edition Bose headphones and earbuds)."
+      },
+      {
+        "source_id": "delivery_2357",
+        "detail": "ad_123 in scope_1369: $518.72 spent, 49398 imps, 1629 clicks."
+      },
+      {
+        "source_id": "outcome-report_4950",
+        "detail": "ad_123 in scope_1369 qualifying outcomes: 112 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2368",
+        "detail": "ad_123 in scope_1369 coastal_collection_return_rate: 18/360 (5.0%)."
+      },
+      {
+        "source_id": "delivery_2358",
+        "detail": "ad_124 in scope_1369: $518.72 spent, 39644 imps, 1166 clicks."
+      },
+      {
+        "source_id": "outcome-report_4952",
+        "detail": "ad_124 in scope_1369 qualifying outcomes: 112 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2369",
+        "detail": "ad_124 in scope_1369 coastal_collection_return_rate: 12/248 (4.84%)."
+      },
+      {
+        "source_id": "ad_123",
+        "detail": "Fund ad_123 under scope_1369 with baseline allocation of $155.0 meeting return rate rule of 5.0% <= 8.0%."
+      }
+    ],
+    "rationale": "Fund existing ad ad_123 under scope_1369 with the $155.0 budget allocation as it meets placement approval and the secondary return rate rule of 5.0% (<= 8.0%). Ad ad_123 features the eligible Coastal Collection open-ear earbuds. Creative recommendation suggests testing SKU availability before the collection message."
+  }
+}

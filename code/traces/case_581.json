@@ -1,0 +1,207 @@
+{
+  "case_id": "case_581",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-18",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_581"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_581"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_581",
+        "as_of": "2026-12-18"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_15"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": [
+          [
+            "ad_68",
+            "scope_1344"
+          ],
+          [
+            "ad_70",
+            "scope_1345"
+          ]
+        ]
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"scope_id\": \"scope_1344\",\n      \"reason\": \"Ad copy focuses on general weekend drinks rather than the required festive get-together multipack messaging.\"\n    },\n    {\n      \"ad_variant_id\": \"ad_70\",\n      \"scope_id\": \"scope_1345\",\n      \"reason\": \"Scope is ineligible for funding (elig=0) and ad copy lacks the required retailer availability call-to-action.\"\n    }\n  ],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"element\": \"Video Sequence\",\n      \"proposed_change\": \"Move retailer availability information to the beginning of the video, preceding the festive montage.\",\n      \"reference\": \"00:00-00:05\",\n      \"reason\": \"The placement review requires explicit retailer availability messaging; prioritizing this information ensures compliance and clarity for the target audience.\",\n      \"source_id\": \"ad_67\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_67\",\n      \"detail\": \"Confirmed primary metric (cost per outcome) of 4.48 and secondary metric (stock cancellation rate) of 5.0%, which is well within the 8.0% limit.\"\n    }\n  ],\n  \"rationale\": \"Fund ad_67 as it is the only eligible creative meeting the placement requirements with a compliant stock cancellation rate of 5.0%. Ad_68 is excluded due to irrelevant copy, and ad_70 is ineligible due to scope restrictions. The video sequence should be reordered to prioritize retailer ",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [
+      {
+        "ad_variant_id": "ad_68",
+        "scope_id": "scope_1344",
+        "reason": "Ad copy focuses on general weekend drinks rather than the required festive get-together multipack messaging."
+      },
+      {
+        "ad_variant_id": "ad_70",
+        "scope_id": "scope_1345",
+        "reason": "Scope is ineligible for funding (elig=0) and ad copy lacks the required retailer availability call-to-action."
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "element": "Video Sequence",
+        "proposed_change": "Move retailer availability information to the beginning of the video, preceding the festive montage.",
+        "reference": "00:00-00:05",
+        "reason": "The placement review requires explicit retailer availability messaging; prioritizing this information ensures compliance and clarity for the target audience.",
+        "source_id": "ad_67"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_67",
+        "detail": "Confirmed primary metric (cost per outcome) of 4.48 and secondary metric (stock cancellation rate) of 5.0%, which is well within the 8.0% limit."
+      }
+    ],
+    "rationale": "Fund ad_67 as it is the only eligible creative meeting the placement requirements with a compliant stock cancellation rate of 5.0%. Ad_68 is excluded due to irrelevant copy, and ad_70 is ineligible due to scope restrictions. The video sequence should be reordered to prioritize retailer availability at the start to satisfy the placement review mandate."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_581",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1344"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1344"
+        },
+        "spend_usd": 609.76,
+        "qualifying_outcomes": 136,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 480
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_1344"
+        },
+        "spend_usd": 609.76,
+        "qualifying_outcomes": 136,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 400
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "element": "Video Sequence",
+        "proposed_change": "Move retailer availability information to the beginning of the video, preceding the festive montage.",
+        "reference": "00:00-00:05",
+        "reason": "The placement review requires explicit retailer availability messaging; prioritizing this information ensures compliance and clarity for the target audience.",
+        "source_id": "ad_67"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_581",
+        "detail": "Objective cost_per_outcome on fulfilled_featured_multipack_order, budget $145, cutoff 2026-12-18, limit stock_related_cancellation_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1344",
+        "detail": "Eligible scope in Greater London (facebook_feed, Adults planning drinks for a holiday gathering), cap $145."
+      },
+      {
+        "source_id": "scope_1345",
+        "detail": "Ineligible scope in West Midlands (facebook_feed, Adults planning drinks for a holiday gathering)."
+      },
+      {
+        "source_id": "delivery_2325",
+        "detail": "ad_67 in scope_1344: $609.76 spent, 49563 imps, 1556 clicks."
+      },
+      {
+        "source_id": "outcome-report_4883",
+        "detail": "ad_67 in scope_1344 qualifying outcomes: 136 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2341",
+        "detail": "ad_67 in scope_1344 stock_related_cancellation_rate: 24/480 (5.0%)."
+      },
+      {
+        "source_id": "delivery_2326",
+        "detail": "ad_68 in scope_1344: $609.76 spent, 61406 imps, 1305 clicks."
+      },
+      {
+        "source_id": "outcome-report_4885",
+        "detail": "ad_68 in scope_1344 qualifying outcomes: 136 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2342",
+        "detail": "ad_68 in scope_1344 stock_related_cancellation_rate: 24/400 (6.0%)."
+      },
+      {
+        "source_id": "ad_67",
+        "detail": "Confirmed primary metric (cost per outcome) of 4.48 and secondary metric (stock cancellation rate) of 5.0%, which is well within the 8.0% limit."
+      }
+    ],
+    "rationale": "Fund ad_67 as it is the only eligible creative meeting the placement requirements with a compliant stock cancellation rate of 5.0%. Ad_68 is excluded due to irrelevant copy, and ad_70 is ineligible due to scope restrictions. The video sequence should be reordered to prioritize retailer availability at the start to satisfy the placement review mandate."
+  }
+}

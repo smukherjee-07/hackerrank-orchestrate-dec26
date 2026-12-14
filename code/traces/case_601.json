@@ -1,0 +1,227 @@
+{
+  "case_id": "case_601",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-06",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_601"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_601"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_601",
+        "as_of": "2026-06-06"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_03"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Visual/Creative Concept\",\n      \"proposed_change\": \"Incorporate a clear, value-driven 'bundle' or 'deal' visual element similar to the Dunkin' peer creative.\",\n      \"reference\": \"image detail: A young man holding a breakfast sandwich and iced coffee, with 'trying Dunkin's $6 Meal Deal' text overlay.\",\n      \"reason\": \"The Dunkin' peer creative (delivery_2348) achieved 1,134 clicks with a clear value proposition; adopting a similar 'deal-focused' visual structure can improve engagement for Starbucks.\",\n      \"source_id\": \"ad_17\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Current Starbucks 'Scheduled Pickup' messaging (ad_13)\",\n        \"Arm B: New 'Value/Deal' focused messaging (inspired by ad_17)\"\n      ],\n      \"varied\": [\n        \"Value proposition/Offer clarity\"\n      ],\n      \"held_fixed\": [\n        \"Audience (New iPhone customers)\",\n        \"Placement (Facebook Feed)\",\n        \"Region (Seattle)\"\n      ],\n      \"decision_rule\": \"Switch if Arm B achieves a lower Cost Per First Fulfilled Order than Arm A's baseline of $4.58.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2348\",\n      \"detail\": \"Dunkin' peer a",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Visual/Creative Concept",
+        "proposed_change": "Incorporate a clear, value-driven 'bundle' or 'deal' visual element similar to the Dunkin' peer creative.",
+        "reference": "image detail: A young man holding a breakfast sandwich and iced coffee, with 'trying Dunkin's $6 Meal Deal' text overlay.",
+        "reason": "The Dunkin' peer creative (delivery_2348) achieved 1,134 clicks with a clear value proposition; adopting a similar 'deal-focused' visual structure can improve engagement for Starbucks.",
+        "source_id": "ad_17"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Current Starbucks 'Scheduled Pickup' messaging (ad_13)",
+          "Arm B: New 'Value/Deal' focused messaging (inspired by ad_17)"
+        ],
+        "varied": [
+          "Value proposition/Offer clarity"
+        ],
+        "held_fixed": [
+          "Audience (New iPhone customers)",
+          "Placement (Facebook Feed)",
+          "Region (Seattle)"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower Cost Per First Fulfilled Order than Arm A's baseline of $4.58.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_2348",
+        "detail": "Dunkin' peer ad achieved 1,134 clicks and 70 first fulfilled orders, establishing a benchmark engagement rate of ~3.5% (1134/32242) for the target audience."
+      }
+    ],
+    "rationale": "Dunkin' peer data (delivery_2348) provides a strong engagement benchmark of 1,134 clicks, which should serve as the target for the next creative test. Ad_13 is the preferred allocation for first fulfilled orders, as it currently outperforms ad_12 with a lower cost per outcome ($4.58 vs $5.72). The proposed test will evaluate whether shifting to a value-driven creative, inspired by the Dunkin' meal deal visual, can improve upon these baseline metrics."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_601",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_1361"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_1361"
+        },
+        "spend_usd": 732.72,
+        "qualifying_outcomes": 128,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 31,
+          "denominator": 403
+        }
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_1361"
+        },
+        "spend_usd": 732.72,
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 368
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Visual/Creative Concept",
+        "proposed_change": "Incorporate a clear, value-driven 'bundle' or 'deal' visual element similar to the Dunkin' peer creative.",
+        "reference": "image detail: A young man holding a breakfast sandwich and iced coffee, with 'trying Dunkin's $6 Meal Deal' text overlay.",
+        "reason": "The Dunkin' peer creative (delivery_2348) achieved 1,134 clicks with a clear value proposition; adopting a similar 'deal-focused' visual structure can improve engagement for Starbucks.",
+        "source_id": "ad_17"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Current Starbucks 'Scheduled Pickup' messaging (ad_13)",
+          "Arm B: New 'Value/Deal' focused messaging (inspired by ad_17)"
+        ],
+        "varied": [
+          "Value proposition/Offer clarity"
+        ],
+        "held_fixed": [
+          "Audience (New iPhone customers)",
+          "Placement (Facebook Feed)",
+          "Region (Seattle)"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower Cost Per First Fulfilled Order than Arm A's baseline of $4.58."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_601",
+        "detail": "Objective cost_per_outcome on first_fulfilled_attributed_app_order, budget $130, cutoff 2026-06-06, limit seven_day_uninstall_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1361",
+        "detail": "Eligible scope in Seattle (facebook_feed, New iPhone customers checking the Starbucks Rewards offer), cap $130."
+      },
+      {
+        "source_id": "scope_1362",
+        "detail": "Ineligible scope in Boston (facebook_feed, New iPhone customers checking the Starbucks Rewards offer)."
+      },
+      {
+        "source_id": "delivery_2346",
+        "detail": "ad_12 in scope_1361: $732.72 spent, 42928 imps, 1038 clicks."
+      },
+      {
+        "source_id": "outcome-report_4926",
+        "detail": "ad_12 in scope_1361 qualifying outcomes: 128 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2360",
+        "detail": "ad_12 in scope_1361 seven_day_uninstall_rate: 31/403 (7.69%)."
+      },
+      {
+        "source_id": "delivery_2345",
+        "detail": "ad_13 in scope_1361: $732.72 spent, 57496 imps, 944 clicks."
+      },
+      {
+        "source_id": "outcome-report_4924",
+        "detail": "ad_13 in scope_1361 qualifying outcomes: 160 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2359",
+        "detail": "ad_13 in scope_1361 seven_day_uninstall_rate: 24/368 (6.52%)."
+      },
+      {
+        "source_id": "delivery_2348",
+        "detail": "Dunkin' peer ad achieved 1,134 clicks and 70 first fulfilled orders, establishing a benchmark engagement rate of ~3.5% (1134/32242) for the target audience."
+      }
+    ],
+    "rationale": "Dunkin' peer data (delivery_2348) provides a strong engagement benchmark of 1,134 clicks, which should serve as the target for the next creative test. Ad_13 is the preferred allocation for first fulfilled orders, as it currently outperforms ad_12 with a lower cost per outcome ($4.58 vs $5.72). The proposed test will evaluate whether shifting to a value-driven creative, inspired by the Dunkin' meal deal visual, can improve upon these baseline metrics."
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "case_id": "case_296",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-17",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_296"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_296"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_296",
+        "as_of": "2026-06-17"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_26"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Remove redundant 'Limited-edition Coastal Collection' phrase to improve clarity and reduce character count.\",\n      \"reference\": \"Copy line: 'QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection'\",\n      \"reason\": \"The current copy contains a repetitive error that may negatively impact CTR; cleaning this up will likely improve performance for the higher-value unit.\",\n      \"source_id\": \"ad_124\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_123\",\n      \"detail\": \"240 orders * $18 contribution = $4,320 total contribution.\"\n    },\n    {\n      \"source_id\": \"ad_124\",\n      \"detail\": \"192 orders * $25 contribution = $4,800 total contribution.\"\n    }\n  ],\n  \"rationale\": \"Allocate the remaining $155 budget to ad_124. While ad_123 has a higher order volume (240 vs 192), ad_124 yields a higher total contribution ($4,800 vs $4,320) due to the $25 per unit value compared to $18 for ad_123. Both ads meet the return rate service limit requirement (5.13% and 4.17% respectively, both <= 8.0%).\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_124",
+        "element": "copy",
+        "proposed_change": "Remove redundant 'Limited-edition Coastal Collection' phrase to improve clarity and reduce character count.",
+        "reference": "Copy line: 'QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection'",
+        "reason": "The current copy contains a repetitive error that may negatively impact CTR; cleaning this up will likely improve performance for the higher-value unit.",
+        "source_id": "ad_124"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_123",
+        "detail": "240 orders * $18 contribution = $4,320 total contribution."
+      },
+      {
+        "source_id": "ad_124",
+        "detail": "192 orders * $25 contribution = $4,800 total contribution."
+      }
+    ],
+    "rationale": "Allocate the remaining $155 budget to ad_124. While ad_123 has a higher order volume (240 vs 192), ad_124 yields a higher total contribution ($4,800 vs $4,320) due to the $25 per unit value compared to $18 for ad_123. Both ads meet the return rate service limit requirement (5.13% and 4.17% respectively, both <= 8.0%)."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_296",
+    "allocations_json": [],
+    "unallocated_budget_usd": 155,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1402"
+        },
+        "spend_usd": 1090.08,
+        "qualifying_outcomes": 240,
+        "primary": {
+          "name": "net_value",
+          "value": null,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.13,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 936
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_1402"
+        },
+        "spend_usd": 1090.08,
+        "qualifying_outcomes": 192,
+        "primary": {
+          "name": "net_value",
+          "value": null,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 4.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 672
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_124",
+        "element": "copy",
+        "proposed_change": "Remove redundant 'Limited-edition Coastal Collection' phrase to improve clarity and reduce character count.",
+        "reference": "Copy line: 'QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection'",
+        "reason": "The current copy contains a repetitive error that may negatively impact CTR; cleaning this up will likely improve performance for the higher-value unit.",
+        "source_id": "ad_124"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_296",
+        "detail": "Objective net_value on retained_eligible_coastal_collection_order, budget $155, cutoff 2026-06-17, limit coastal_collection_return_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1402",
+        "detail": "Eligible scope in New York (instagram_stories, Audio shoppers checking whether the Coastal finish can ship locally), cap $155."
+      },
+      {
+        "source_id": "delivery_2402",
+        "detail": "ad_123 in scope_1402: $1090.08 spent, 96056 imps, 2967 clicks."
+      },
+      {
+        "source_id": "outcome-report_5040",
+        "detail": "ad_123 in scope_1402 qualifying outcomes: 240 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2413",
+        "detail": "ad_123 in scope_1402 coastal_collection_return_rate: 48/936 (5.13%)."
+      },
+      {
+        "source_id": "delivery_2403",
+        "detail": "ad_124 in scope_1402: $1090.08 spent, 71044 imps, 2003 clicks."
+      },
+      {
+        "source_id": "outcome-report_5042",
+        "detail": "ad_124 in scope_1402 qualifying outcomes: 192 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2414",
+        "detail": "ad_124 in scope_1402 coastal_collection_return_rate: 28/672 (4.17%)."
+      },
+      {
+        "source_id": "ad_123",
+        "detail": "240 orders * $18 contribution = $4,320 total contribution."
+      },
+      {
+        "source_id": "ad_124",
+        "detail": "192 orders * $25 contribution = $4,800 total contribution."
+      }
+    ],
+    "rationale": "Allocate the remaining $155 budget to ad_124. While ad_123 has a higher order volume (240 vs 192), ad_124 yields a higher total contribution ($4,800 vs $4,320) due to the $25 per unit value compared to $18 for ad_123. Both ads meet the return rate service limit requirement (5.13% and 4.17% respectively, both <= 8.0%)."
+  }
+}

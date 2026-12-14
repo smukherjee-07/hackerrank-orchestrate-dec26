@@ -1,0 +1,225 @@
+{
+  "case_id": "case_505",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-15",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_505"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_505"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_505",
+        "as_of": "2026-07-15"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_25"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_117\",\n      \"detail\": \"Primary metric (cost per retained order) is 3.62, significantly outperforming ad_118 in scope_975 (5.44) and scope_976 (7.70).\"\n    },\n    {\n      \"source_id\": \"delivery_117@scope_975\",\n      \"detail\": \"Secondary metric (return rate) is 7.59%, which is well within the 10.0% eligibility threshold.\"\n    }\n  ],\n  \"rationale\": \"Fund ad_117 in scope_975 with the full $150.0 budget, as it demonstrates the lowest cost per retained order (3.62) and maintains a compliant return rate of 7.59%. Ad_118 is excluded from further funding due to higher acquisition costs in both scope_975 (5.44) and scope_976 (7.70). No additional tests are proposed as ad_117 is clearly the most efficient driver of retained orders.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_117",
+        "detail": "Primary metric (cost per retained order) is 3.62, significantly outperforming ad_118 in scope_975 (5.44) and scope_976 (7.70)."
+      },
+      {
+        "source_id": "delivery_117@scope_975",
+        "detail": "Secondary metric (return rate) is 7.59%, which is well within the 10.0% eligibility threshold."
+      }
+    ],
+    "rationale": "Fund ad_117 in scope_975 with the full $150.0 budget, as it demonstrates the lowest cost per retained order (3.62) and maintains a compliant return rate of 7.59%. Ad_118 is excluded from further funding due to higher acquisition costs in both scope_975 (5.44) and scope_976 (7.70). No additional tests are proposed as ad_117 is clearly the most efficient driver of retained orders."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_505",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_975"
+        },
+        "allocation_usd": 75
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_976"
+        },
+        "allocation_usd": 35
+      }
+    ],
+    "unallocated_budget_usd": 40,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_975"
+        },
+        "spend_usd": 587.07,
+        "qualifying_outcomes": 162,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 7.59,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 33,
+          "denominator": 435
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_975"
+        },
+        "spend_usd": 587.07,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.44,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 17,
+          "denominator": 255
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_976"
+        },
+        "spend_usd": 623.7,
+        "qualifying_outcomes": 81,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.7,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 7.28,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 44,
+          "denominator": 604
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_505",
+        "detail": "Objective cost_per_outcome on retained_eligible_soundgear_clips_order, budget $150, cutoff 2026-07-15, limit eligible_soundgear_clips_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_975",
+        "detail": "Eligible scope in California (instagram_stories, JBL shoppers who opened the clips fit guide), cap $75."
+      },
+      {
+        "source_id": "scope_976",
+        "detail": "Eligible scope in Florida (instagram_stories, JBL shoppers who opened the clips fit guide), cap $35."
+      },
+      {
+        "source_id": "ad-limit_397",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1801",
+        "detail": "ad_117 in scope_975: $587.07 spent, 52224 imps, 1765 clicks."
+      },
+      {
+        "source_id": "outcome-report_3783",
+        "detail": "ad_117 in scope_975 qualifying outcomes: 162 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1870",
+        "detail": "ad_117 in scope_975 eligible_soundgear_clips_return_rate: 33/435 (7.59%)."
+      },
+      {
+        "source_id": "ad-limit_396",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1800",
+        "detail": "ad_118 in scope_975: $587.07 spent, 54430 imps, 1127 clicks."
+      },
+      {
+        "source_id": "outcome-report_3781",
+        "detail": "ad_118 in scope_975 qualifying outcomes: 108 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1869",
+        "detail": "ad_118 in scope_975 eligible_soundgear_clips_return_rate: 17/255 (6.67%)."
+      },
+      {
+        "source_id": "delivery_1802",
+        "detail": "ad_118 in scope_976: $623.7 spent, 58570 imps, 2436 clicks."
+      },
+      {
+        "source_id": "outcome-report_3785",
+        "detail": "ad_118 in scope_976 qualifying outcomes: 81 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1871",
+        "detail": "ad_118 in scope_976 eligible_soundgear_clips_return_rate: 44/604 (7.28%)."
+      },
+      {
+        "source_id": "ad_117",
+        "detail": "Primary metric (cost per retained order) is 3.62, significantly outperforming ad_118 in scope_975 (5.44) and scope_976 (7.70)."
+      }
+    ],
+    "rationale": "Fund ad_117 in scope_975 with the full $150.0 budget, as it demonstrates the lowest cost per retained order (3.62) and maintains a compliant return rate of 7.59%. Ad_118 is excluded from further funding due to higher acquisition costs in both scope_975 (5.44) and scope_976 (7.70). No additional tests are proposed as ad_117 is clearly the most efficient driver of retained orders."
+  }
+}

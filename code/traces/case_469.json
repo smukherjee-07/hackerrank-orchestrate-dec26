@@ -1,0 +1,181 @@
+{
+  "case_id": "case_469",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-08",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_469"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_469"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_469",
+        "as_of": "2026-11-08"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_08"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_37\",\n      \"detail\": \"ad_37@scope_1309 achieved 150 outcomes with pri=5.31 and sec=5.41.\"\n    },\n    {\n      \"source_id\": \"ad_38\",\n      \"detail\": \"ad_38@scope_1309 achieved 110 outcomes with pri=7.24 and sec=5.88.\"\n    }\n  ],\n  \"rationale\": \"Fund ad_37 at scope_1309 up to its $155.0 cap as it delivers a stronger primary cost per outcome (pri=5.31) compared to ad_38 (pri=7.24). Other scopes (scope_1308, scope_1310) are ineligible (elig=0). No tests or creative edits were requested.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_37",
+        "detail": "ad_37@scope_1309 achieved 150 outcomes with pri=5.31 and sec=5.41."
+      },
+      {
+        "source_id": "ad_38",
+        "detail": "ad_38@scope_1309 achieved 110 outcomes with pri=7.24 and sec=5.88."
+      }
+    ],
+    "rationale": "Fund ad_37 at scope_1309 up to its $155.0 cap as it delivers a stronger primary cost per outcome (pri=5.31) compared to ad_38 (pri=7.24). Other scopes (scope_1308, scope_1310) are ineligible (elig=0). No tests or creative edits were requested."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_469",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_1309"
+        },
+        "allocation_usd": 155
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_1309"
+        },
+        "spend_usd": 796.6,
+        "qualifying_outcomes": 150,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.31,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 5.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 370
+        }
+      },
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_1309"
+        },
+        "spend_usd": 796.6,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.24,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 476
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_469",
+        "detail": "Objective cost_per_outcome on first_completed_eligible_trade_in_estimate, budget $155, cutoff 2026-11-08, limit invalid_estimate_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1308",
+        "detail": "Ineligible scope in California (facebook_feed, iPhone shoppers comparing trade-in values for an upgrade)."
+      },
+      {
+        "source_id": "scope_1309",
+        "detail": "Eligible scope in California (facebook_feed, iPhone shoppers comparing trade-in values for an upgrade), cap $155."
+      },
+      {
+        "source_id": "scope_1310",
+        "detail": "Ineligible scope in New York (facebook_feed, iPhone shoppers comparing trade-in values for an upgrade)."
+      },
+      {
+        "source_id": "delivery_2275",
+        "detail": "ad_37 in scope_1309: $796.6 spent, 64950 imps, 1570 clicks."
+      },
+      {
+        "source_id": "outcome-report_4779",
+        "detail": "ad_37 in scope_1309 qualifying outcomes: 150 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2299",
+        "detail": "ad_37 in scope_1309 invalid_estimate_rate: 20/370 (5.41%)."
+      },
+      {
+        "source_id": "delivery_2276",
+        "detail": "ad_38 in scope_1309: $796.6 spent, 65357 imps, 1726 clicks."
+      },
+      {
+        "source_id": "outcome-report_4781",
+        "detail": "ad_38 in scope_1309 qualifying outcomes: 110 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2300",
+        "detail": "ad_38 in scope_1309 invalid_estimate_rate: 28/476 (5.88%)."
+      },
+      {
+        "source_id": "ad_37",
+        "detail": "ad_37@scope_1309 achieved 150 outcomes with pri=5.31 and sec=5.41."
+      },
+      {
+        "source_id": "ad_38",
+        "detail": "ad_38@scope_1309 achieved 110 outcomes with pri=7.24 and sec=5.88."
+      }
+    ],
+    "rationale": "Fund ad_37 at scope_1309 up to its $155.0 cap as it delivers a stronger primary cost per outcome (pri=5.31) compared to ad_38 (pri=7.24). Other scopes (scope_1308, scope_1310) are ineligible (elig=0). No tests or creative edits were requested."
+  }
+}

@@ -1,0 +1,229 @@
+{
+  "case_id": "case_444",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-18",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_444"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_444"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_444",
+        "as_of": "2026-11-18"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_19"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"ad_85\", \"detail\": \"Primary variant for scope_925 with a primary metric of 3.83 and secondary failure rate of 7.65%.\"},\n    {\"source_id\": \"ad_86\", \"detail\": \"Variant funded in scope_926 with eff_cap of 35.0 and primary metric of 7.12.\"}\n  ],\n  \"rationale\": \"Fund ad_85 in scope_925 using the available unallocated budget and remaining room up to the 60.0 cap, as it achieves a stronger primary metric (3.83) compared to ad_86 in the same scope (5.36). Allocate remaining funds to ad_86 in scope_926 up to its 35.0 cap. Both variants meet the secondary failure rate threshold of <= 10.0%.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_85",
+        "detail": "Primary variant for scope_925 with a primary metric of 3.83 and secondary failure rate of 7.65%."
+      },
+      {
+        "source_id": "ad_86",
+        "detail": "Variant funded in scope_926 with eff_cap of 35.0 and primary metric of 7.12."
+      }
+    ],
+    "rationale": "Fund ad_85 in scope_925 using the available unallocated budget and remaining room up to the 60.0 cap, as it achieves a stronger primary metric (3.83) compared to ad_86 in the same scope (5.36). Allocate remaining funds to ad_86 in scope_926 up to its 35.0 cap. Both variants meet the secondary failure rate threshold of <= 10.0%."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_444",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_925"
+        },
+        "allocation_usd": 60
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_926"
+        },
+        "allocation_usd": 35
+      }
+    ],
+    "unallocated_budget_usd": 25,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_925"
+        },
+        "spend_usd": 562.73,
+        "qualifying_outcomes": 147,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.83,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.65,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 91,
+          "denominator": 1190
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_925"
+        },
+        "spend_usd": 562.73,
+        "qualifying_outcomes": 105,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.36,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 54,
+          "denominator": 756
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_926"
+        },
+        "spend_usd": 597.94,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.12,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 567
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_444",
+        "detail": "Objective cost_per_outcome on first_paid_delivered_eligible_app_order, budget $120, cutoff 2026-11-18, limit first_order_delivery_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_925",
+        "detail": "Eligible scope in Hyderabad (instagram_feed, New app shoppers who saved an eligible clothing item), cap $60."
+      },
+      {
+        "source_id": "scope_926",
+        "detail": "Eligible scope in Pune (instagram_feed, New app shoppers who saved an eligible clothing item), cap $35."
+      },
+      {
+        "source_id": "ad-limit_351",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1728",
+        "detail": "ad_85 in scope_925: $562.73 spent, 136308 imps, 4408 clicks."
+      },
+      {
+        "source_id": "outcome-report_3632",
+        "detail": "ad_85 in scope_925 qualifying outcomes: 147 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1797",
+        "detail": "ad_85 in scope_925 first_order_delivery_failure_rate: 91/1190 (7.65%)."
+      },
+      {
+        "source_id": "ad-limit_350",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1727",
+        "detail": "ad_86 in scope_925: $562.73 spent, 87493 imps, 2167 clicks."
+      },
+      {
+        "source_id": "outcome-report_3630",
+        "detail": "ad_86 in scope_925 qualifying outcomes: 105 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1796",
+        "detail": "ad_86 in scope_925 first_order_delivery_failure_rate: 54/756 (7.14%)."
+      },
+      {
+        "source_id": "delivery_1729",
+        "detail": "ad_86 in scope_926: $597.94 spent, 139144 imps, 4192 clicks."
+      },
+      {
+        "source_id": "outcome-report_3634",
+        "detail": "ad_86 in scope_926 qualifying outcomes: 84 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1798",
+        "detail": "ad_86 in scope_926 first_order_delivery_failure_rate: 42/567 (7.41%)."
+      },
+      {
+        "source_id": "ad_85",
+        "detail": "Primary variant for scope_925 with a primary metric of 3.83 and secondary failure rate of 7.65%."
+      },
+      {
+        "source_id": "ad_86",
+        "detail": "Variant funded in scope_926 with eff_cap of 35.0 and primary metric of 7.12."
+      }
+    ],
+    "rationale": "Fund ad_85 in scope_925 using the available unallocated budget and remaining room up to the 60.0 cap, as it achieves a stronger primary metric (3.83) compared to ad_86 in the same scope (5.36). Allocate remaining funds to ad_86 in scope_926 up to its 35.0 cap. Both variants meet the secondary failure rate threshold of <= 10.0%."
+  }
+}

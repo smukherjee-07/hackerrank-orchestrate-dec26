@@ -1,0 +1,251 @@
+{
+  "case_id": "case_638",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-22",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_638"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_638"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_638",
+        "as_of": "2026-05-22"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_16"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": [
+          [
+            "ad_71",
+            "scope_1453"
+          ],
+          [
+            "ad_72",
+            "scope_1454"
+          ]
+        ]
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope_id\": \"scope_1453\",\n      \"reason\": \"Ad copy is in English, violating the Marathi language preference for scope_1453.\"\n    },\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"scope_id\": \"scope_1454\",\n      \"reason\": \"Scope is ineligible (elig=0) and location is Parbhani, not Panchvati, Nashik.\"\n    }\n  ],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_188\",\n      \"element\": \"media\",\n      \"proposed_change\": \"Crop to display only the top 76% of the image.\",\n      \"reference\": \"media/amul/nashik-scooping-parlour-1931441694681199.jpg\",\n      \"reason\": \"Required to ensure the creative shows the correct location or displays no other store address per production rules.\",\n      \"source_id\": \"ad_188\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_188\",\n      \"detail\": \"Achieved a superior primary metric of 4.28 cost per outcome compared to 7.23 for ad_71.\"\n    },\n    {\n      \"source_id\": \"delivery_2469\",\n      \"detail\": \"Confirmed secondary metric (invalid campaign code rate) of 8.41%, meeting the <= 10.0% requirement.\"\n    }\n  ],\n  \"rationale\": \"Authorize the rollout of ad_188 for scope_1453, as it outperformed the English-language control (ad_71) with a cost per outcome of 4.28 and met the secondary invalid campaign code limit. Ad_71 is excluded due to language mismatch, and ad_72 is excluded due to scope ineligibility. The creative t",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope_id": "scope_1453",
+        "reason": "Ad copy is in English, violating the Marathi language preference for scope_1453."
+      },
+      {
+        "ad_variant_id": "ad_72",
+        "scope_id": "scope_1454",
+        "reason": "Scope is ineligible (elig=0) and location is Parbhani, not Panchvati, Nashik."
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_188",
+        "element": "media",
+        "proposed_change": "Crop to display only the top 76% of the image.",
+        "reference": "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+        "reason": "Required to ensure the creative shows the correct location or displays no other store address per production rules.",
+        "source_id": "ad_188"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_188",
+        "detail": "Achieved a superior primary metric of 4.28 cost per outcome compared to 7.23 for ad_71."
+      },
+      {
+        "source_id": "delivery_2469",
+        "detail": "Confirmed secondary metric (invalid campaign code rate) of 8.41%, meeting the <= 10.0% requirement."
+      }
+    ],
+    "rationale": "Authorize the rollout of ad_188 for scope_1453, as it outperformed the English-language control (ad_71) with a cost per outcome of 4.28 and met the secondary invalid campaign code limit. Ad_71 is excluded due to language mismatch, and ad_72 is excluded due to scope ineligibility. The creative team must apply the 76% top-crop to the media asset for ad_188 before launch to comply with location display rules."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_638",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_188",
+        "scope": {
+          "scope_id": "scope_1453"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_188",
+        "scope": {
+          "scope_id": "scope_1453"
+        },
+        "spend_usd": 115.62,
+        "qualifying_outcomes": 27,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 107
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1453"
+        },
+        "spend_usd": 115.62,
+        "qualifying_outcomes": 16,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 9.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 10,
+          "denominator": 109
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_188",
+        "element": "media",
+        "proposed_change": "Crop to display only the top 76% of the image.",
+        "reference": "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+        "reason": "Required to ensure the creative shows the correct location or displays no other store address per production rules.",
+        "source_id": "ad_188"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_638",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Primary ad copy language from English to Marathi"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "destination",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "arm_01 (ad_71, delivery_2468): $115.62 spent, 16 outcomes ($7.23/outcome), 9.17% (10/109, passed <= 10%); arm_02 (ad_188, delivery_2469,delivery_2470): $115.62 spent, 27 outcomes ($4.28/outcome), 8.41% (9/107, passed <= 10%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_638",
+        "detail": "Objective cost_per_outcome on verified_eligible_in_store_purchase, budget $150, cutoff 2026-05-22, limit invalid_campaign_code_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1453",
+        "detail": "Eligible scope in Nashik (facebook_feed, shoppers near participating parlours. Preferred language: Marathi), cap $150."
+      },
+      {
+        "source_id": "scope_1454",
+        "detail": "Ineligible scope in Parbhani (facebook_feed, shoppers near participating parlours)."
+      },
+      {
+        "source_id": "ab-test_638",
+        "detail": "Completed A/B comparison reported 2026-05-20."
+      },
+      {
+        "source_id": "delivery_2469",
+        "detail": "ad_188 in scope_1453: $115.62 spent, 14790 imps, 895 clicks."
+      },
+      {
+        "source_id": "delivery_2470",
+        "detail": "ad_188 in scope_1453: $115.62 spent, 14790 imps, 895 clicks."
+      },
+      {
+        "source_id": "outcome-report_5174",
+        "detail": "ad_188 in scope_1453 qualifying outcomes: 27 (confirmed)."
+      },
+      {
+        "source_id": "outcome-report_5176",
+        "detail": "ad_188 in scope_1453 qualifying outcomes: 27 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2480",
+        "detail": "ad_188 in scope_1453 invalid_campaign_code_rate: 9/107 (8.41%)."
+      },
+      {
+        "source_id": "secondary-report_2481",
+        "detail": "ad_188 in scope_1453 invalid_campaign_code_rate: 9/107 (8.41%)."
+      },
+      {
+        "source_id": "delivery_2468",
+        "detail": "ad_71 in scope_1453: $115.62 spent, 14790 imps, 689 clicks."
+      },
+      {
+        "source_id": "outcome-report_5172",
+        "detail": "ad_71 in scope_1453 qualifying outcomes: 16 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2479",
+        "detail": "ad_71 in scope_1453 invalid_campaign_code_rate: 10/109 (9.17%)."
+      },
+      {
+        "source_id": "ad_188",
+        "detail": "Achieved a superior primary metric of 4.28 cost per outcome compared to 7.23 for ad_71."
+      }
+    ],
+    "rationale": "Authorize the rollout of ad_188 for scope_1453, as it outperformed the English-language control (ad_71) with a cost per outcome of 4.28 and met the secondary invalid campaign code limit. Ad_71 is excluded due to language mismatch, and ad_72 is excluded due to scope ineligibility. The creative team must apply the 76% top-crop to the media asset for ad_188 before launch to comply with location display rules."
+  }
+}

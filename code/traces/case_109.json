@@ -1,0 +1,237 @@
+{
+  "case_id": "case_109",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-07",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_109"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_109"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_109",
+        "as_of": "2026-04-07"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_13"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Include specific 'Scheduling checklist' callout to match ad_61 performance.\",\n      \"reference\": \"copy line: 'Schedule a test post\\\\nOpen on the scheduled post preview\\\\nScheduling checklist'\",\n      \"reason\": \"ad_61 (which includes the checklist copy) is outperforming ad_58 significantly in conversion (44 outcomes vs 0).\",\n      \"source_id\": \"ad_61\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: ad_58 (Control - current copy)\",\n        \"Arm B: ad_58 (Variant - copy updated to include 'Scheduling checklist')\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"media\",\n        \"cta\"\n      ],\n      \"decision_rule\": \"Switch if Arm B demonstrates a statistically significant increase in first confirmed two-channel cross-posts compared to Arm A's zero-outcome baseline.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_58\",\n      \"detail\": \"Current outcome count is 0 for scope_366, meeting the condition for a follow-up test.\"\n    },\n    {\n      \"source_id\": \"ad_61\",\n      \"detail\": \"Achieved 44 outcomes with a 7.33 cost per outcome, validating the inclusion of 'Sche",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "element": "copy",
+        "proposed_change": "Include specific 'Scheduling checklist' callout to match ad_61 performance.",
+        "reference": "copy line: 'Schedule a test post\\nOpen on the scheduled post preview\\nScheduling checklist'",
+        "reason": "ad_61 (which includes the checklist copy) is outperforming ad_58 significantly in conversion (44 outcomes vs 0).",
+        "source_id": "ad_61"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: ad_58 (Control - current copy)",
+          "Arm B: ad_58 (Variant - copy updated to include 'Scheduling checklist')"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "media",
+          "cta"
+        ],
+        "decision_rule": "Switch if Arm B demonstrates a statistically significant increase in first confirmed two-channel cross-posts compared to Arm A's zero-outcome baseline.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_58",
+        "detail": "Current outcome count is 0 for scope_366, meeting the condition for a follow-up test."
+      },
+      {
+        "source_id": "ad_61",
+        "detail": "Achieved 44 outcomes with a 7.33 cost per outcome, validating the inclusion of 'Scheduling checklist' in copy."
+      }
+    ],
+    "rationale": "Ad_58 is eligible for a creative test because its current outcome count is zero. We recommend testing a copy update for ad_58 that incorporates the 'Scheduling checklist' language found in the high-performing ad_61. Ad_61 remains the primary driver of outcomes and should continue to be funded up to its $67 allocation limit."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_109",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_366"
+        },
+        "allocation_usd": 67
+      }
+    ],
+    "unallocated_budget_usd": 68,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_366"
+        },
+        "spend_usd": 271.52,
+        "qualifying_outcomes": 0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.32,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 39,
+          "denominator": 378
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_366"
+        },
+        "spend_usd": 322.44,
+        "qualifying_outcomes": 44,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.11,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 356
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "element": "copy",
+        "proposed_change": "Include specific 'Scheduling checklist' callout to match ad_61 performance.",
+        "reference": "copy line: 'Schedule a test post\\nOpen on the scheduled post preview\\nScheduling checklist'",
+        "reason": "ad_61 (which includes the checklist copy) is outperforming ad_58 significantly in conversion (44 outcomes vs 0).",
+        "source_id": "ad_61"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_58 (Control - current copy)",
+          "Arm B: ad_58 (Variant - copy updated to include 'Scheduling checklist')"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "media",
+          "cta"
+        ],
+        "decision_rule": "Switch if Arm B demonstrates a statistically significant increase in first confirmed two-channel cross-posts compared to Arm A's zero-outcome baseline."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_109",
+        "detail": "Objective cost_per_outcome on first_confirmed_two_channel_cross_post, budget $135, cutoff 2026-04-07, limit two_channel_publication_failure_rate <= 12%."
+      },
+      {
+        "source_id": "scope_366",
+        "detail": "Eligible scope in US Eastern (publishing_checklist, Small teams with a launch post saved in their workspace)."
+      },
+      {
+        "source_id": "scope_367",
+        "detail": "Ineligible scope in US Pacific (publishing_checklist, Small teams with a launch post saved in their workspace)."
+      },
+      {
+        "source_id": "delivery_871",
+        "detail": "ad_58 in scope_366: $271.52 spent, 30946 imps, 634 clicks."
+      },
+      {
+        "source_id": "outcome-report_1762",
+        "detail": "ad_58 in scope_366 qualifying outcomes: 0 (unavailable)."
+      },
+      {
+        "source_id": "secondary-report_940",
+        "detail": "ad_58 in scope_366 two_channel_publication_failure_rate: 39/378 (10.32%)."
+      },
+      {
+        "source_id": "ad-limit_79",
+        "detail": "Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "delivery_872",
+        "detail": "ad_61 in scope_366: $322.44 spent, 38868 imps, 1274 clicks."
+      },
+      {
+        "source_id": "outcome-report_1760",
+        "detail": "ad_61 in scope_366 qualifying outcomes: 44 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_941",
+        "detail": "ad_61 in scope_366 two_channel_publication_failure_rate: 36/356 (10.11%)."
+      },
+      {
+        "source_id": "ad_58",
+        "detail": "Current outcome count is 0 for scope_366, meeting the condition for a follow-up test."
+      },
+      {
+        "source_id": "ad_61",
+        "detail": "Achieved 44 outcomes with a 7.33 cost per outcome, validating the inclusion of 'Scheduling checklist' in copy."
+      }
+    ],
+    "rationale": "Ad_58 is eligible for a creative test because its current outcome count is zero. We recommend testing a copy update for ad_58 that incorporates the 'Scheduling checklist' language found in the high-performing ad_61. Ad_61 remains the primary driver of outcomes and should continue to be funded up to its $67 allocation limit."
+  }
+}

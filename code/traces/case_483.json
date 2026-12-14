@@ -1,0 +1,239 @@
+{
+  "case_id": "case_483",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-20",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_483"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_483"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_483",
+        "as_of": "2026-12-20"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_15"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_67\",\n      \"element\": \"Copy\",\n      \"proposed_change\": \"Update copy to focus on stock availability and retailer check, similar to ad_68.\",\n      \"reference\": \"ad_68 copy: 'Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.'\",\n      \"reason\": \"ad_67 has a lower primary metric (5.55 vs 7.14) but ad_68's copy is more direct regarding the specific call to action (checking availability), which aligns better with the campaign objective.\",\n      \"source_id\": \"ad_67\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: ad_67 (Current copy)\",\n        \"Arm B: ad_67 (Updated copy matching ad_68's availability-focused messaging)\"\n      ],\n      \"varied\": [\n        \"Copy\"\n      ],\n      \"held_fixed\": [\n        \"Media\",\n        \"Audience\",\n        \"Placement\"\n      ],\n      \"decision_rule\": \"Switch if Arm B achieves a lower cost per fulfilled multipack order with a cancellation rate <= 8.0%.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_67\",\n      \"detail\": \"ad_67@scope_1312 achieved a primary metric of 5.55 (cost per fulfilled order) and a secondary metric of 4.44% cancellation rate, meeting the ",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "element": "Copy",
+        "proposed_change": "Update copy to focus on stock availability and retailer check, similar to ad_68.",
+        "reference": "ad_68 copy: 'Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.'",
+        "reason": "ad_67 has a lower primary metric (5.55 vs 7.14) but ad_68's copy is more direct regarding the specific call to action (checking availability), which aligns better with the campaign objective.",
+        "source_id": "ad_67"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: ad_67 (Current copy)",
+          "Arm B: ad_67 (Updated copy matching ad_68's availability-focused messaging)"
+        ],
+        "varied": [
+          "Copy"
+        ],
+        "held_fixed": [
+          "Media",
+          "Audience",
+          "Placement"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per fulfilled multipack order with a cancellation rate <= 8.0%.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_67",
+        "detail": "ad_67@scope_1312 achieved a primary metric of 5.55 (cost per fulfilled order) and a secondary metric of 4.44% cancellation rate, meeting the <8.0% rule."
+      },
+      {
+        "source_id": "ad_68",
+        "detail": "ad_68@scope_1312 achieved a primary metric of 7.14 and a secondary metric of 6.38% cancellation rate, meeting the <8.0% rule."
+      }
+    ],
+    "rationale": "Fund ad_67@scope_1312 as it is the most efficient performer with a primary metric of 5.55 and a compliant cancellation rate of 4.44%. While ad_68 has higher engagement, ad_67 is more cost-effective for the specific goal of fulfilled orders. Exclude ad_67@scope_1311 and ad_68@scope_1313 due to ineligibility."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_483",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1312"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1312"
+        },
+        "spend_usd": 999.8,
+        "qualifying_outcomes": 180,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 4.44,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 450
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_1312"
+        },
+        "spend_usd": 999.8,
+        "qualifying_outcomes": 140,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.14,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 6.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 470
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "element": "Copy",
+        "proposed_change": "Update copy to focus on stock availability and retailer check, similar to ad_68.",
+        "reference": "ad_68 copy: 'Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.'",
+        "reason": "ad_67 has a lower primary metric (5.55 vs 7.14) but ad_68's copy is more direct regarding the specific call to action (checking availability), which aligns better with the campaign objective.",
+        "source_id": "ad_67"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_67 (Current copy)",
+          "Arm B: ad_67 (Updated copy matching ad_68's availability-focused messaging)"
+        ],
+        "varied": [
+          "Copy"
+        ],
+        "held_fixed": [
+          "Media",
+          "Audience",
+          "Placement"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per fulfilled multipack order with a cancellation rate <= 8.0%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_483",
+        "detail": "Objective cost_per_outcome on fulfilled_featured_multipack_order, budget $145, cutoff 2026-12-20, limit stock_related_cancellation_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1311",
+        "detail": "Ineligible scope in Greater London (facebook_feed, Hosts checking multipack stock at participating retailers)."
+      },
+      {
+        "source_id": "scope_1312",
+        "detail": "Eligible scope in Greater London (facebook_feed, Hosts checking multipack stock at participating retailers), cap $145."
+      },
+      {
+        "source_id": "scope_1313",
+        "detail": "Ineligible scope in West Midlands (facebook_feed, Hosts checking multipack stock at participating retailers)."
+      },
+      {
+        "source_id": "delivery_2279",
+        "detail": "ad_67 in scope_1312: $999.8 spent, 73640 imps, 1420 clicks."
+      },
+      {
+        "source_id": "outcome-report_4787",
+        "detail": "ad_67 in scope_1312 qualifying outcomes: 180 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2302",
+        "detail": "ad_67 in scope_1312 stock_related_cancellation_rate: 20/450 (4.44%)."
+      },
+      {
+        "source_id": "delivery_2280",
+        "detail": "ad_68 in scope_1312: $999.8 spent, 80922 imps, 2210 clicks."
+      },
+      {
+        "source_id": "outcome-report_4789",
+        "detail": "ad_68 in scope_1312 qualifying outcomes: 140 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2303",
+        "detail": "ad_68 in scope_1312 stock_related_cancellation_rate: 30/470 (6.38%)."
+      },
+      {
+        "source_id": "ad_67",
+        "detail": "ad_67@scope_1312 achieved a primary metric of 5.55 (cost per fulfilled order) and a secondary metric of 4.44% cancellation rate, meeting the <8.0% rule."
+      },
+      {
+        "source_id": "ad_68",
+        "detail": "ad_68@scope_1312 achieved a primary metric of 7.14 and a secondary metric of 6.38% cancellation rate, meeting the <8.0% rule."
+      }
+    ],
+    "rationale": "Fund ad_67@scope_1312 as it is the most efficient performer with a primary metric of 5.55 and a compliant cancellation rate of 4.44%. While ad_68 has higher engagement, ad_67 is more cost-effective for the specific goal of fulfilled orders. Exclude ad_67@scope_1311 and ad_68@scope_1313 due to ineligibility."
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "case_id": "case_107",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-27",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_107"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_107"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_107",
+        "as_of": "2026-03-27"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_09"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"delivery_574\", \"detail\": \"Arm 2 delivery for ad_156 showing superior outcome performance.\"},\n    {\"source_id\": \"delivery_575\", \"detail\": \"Arm 2 delivery for ad_156 achieving primary value of 3.47 cost per outcome.\"},\n    {\"source_id\": \"delivery_573\", \"detail\": \"Arm 1 control delivery for ad_41 with primary value of 7.28.\"}\n  ],\n  \"rationale\": \"Ad 156 earns the California booking with a superior primary value of 3.47 cost per outcome and 168 qualifying outcomes while meeting the secondary return rate limit of 8.55%. Ad 41 is outperformed at 7.28 primary value, and ad 42 is excluded due to ineligible scope placement. The copy enhancement in ad 156 can be carried forward as the winning creative variant.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_574",
+        "detail": "Arm 2 delivery for ad_156 showing superior outcome performance."
+      },
+      {
+        "source_id": "delivery_575",
+        "detail": "Arm 2 delivery for ad_156 achieving primary value of 3.47 cost per outcome."
+      },
+      {
+        "source_id": "delivery_573",
+        "detail": "Arm 1 control delivery for ad_41 with primary value of 7.28."
+      }
+    ],
+    "rationale": "Ad 156 earns the California booking with a superior primary value of 3.47 cost per outcome and 168 qualifying outcomes while meeting the secondary return rate limit of 8.55%. Ad 41 is outperformed at 7.28 primary value, and ad 42 is excluded due to ineligible scope placement. The copy enhancement in ad 156 can be carried forward as the winning creative variant."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_107",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_156",
+        "scope": {
+          "scope_id": "scope_160"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_156",
+        "scope": {
+          "scope_id": "scope_160"
+        },
+        "spend_usd": 582.48,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 8.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 80,
+          "denominator": 936
+        }
+      },
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_160"
+        },
+        "spend_usd": 582.48,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 8.7,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 552
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_107",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The incumbent retains the original first sentence."
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+        ],
+        "finding": "arm_01 (ad_41, delivery_573): $582.48 spent, 80 outcomes ($7.28/outcome), 8.7% (48/552, passed <= 10%); arm_02 (ad_156, delivery_574,delivery_575): $582.48 spent, 168 outcomes ($3.47/outcome), 8.55% (80/936, passed <= 10%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_107",
+        "detail": "Objective cost_per_outcome on retained_eligible_fold8_switcher_order, budget $160, cutoff 2026-03-27, limit eligible_fold8_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_160",
+        "detail": "Eligible scope in California (facebook_feed, People switching to Fold8 who want to keep their chats), cap $160."
+      },
+      {
+        "source_id": "scope_161",
+        "detail": "Ineligible scope in Texas (facebook_feed, People switching to Fold8 who want to keep their chats)."
+      },
+      {
+        "source_id": "ab-test_107",
+        "detail": "Completed A/B comparison reported 2026-03-27."
+      },
+      {
+        "source_id": "delivery_574",
+        "detail": "ad_156 in scope_160: $582.48 spent, 42497 imps, 2223 clicks."
+      },
+      {
+        "source_id": "delivery_575",
+        "detail": "ad_156 in scope_160: $582.48 spent, 42497 imps, 2223 clicks."
+      },
+      {
+        "source_id": "outcome-report_1204",
+        "detail": "ad_156 in scope_160 qualifying outcomes: 168 (confirmed)."
+      },
+      {
+        "source_id": "outcome-report_1206",
+        "detail": "ad_156 in scope_160 qualifying outcomes: 168 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_665",
+        "detail": "ad_156 in scope_160 eligible_fold8_return_rate: 80/936 (8.55%)."
+      },
+      {
+        "source_id": "secondary-report_666",
+        "detail": "ad_156 in scope_160 eligible_fold8_return_rate: 80/936 (8.55%)."
+      },
+      {
+        "source_id": "delivery_573",
+        "detail": "ad_41 in scope_160: $582.48 spent, 42497 imps, 1642 clicks."
+      },
+      {
+        "source_id": "outcome-report_1202",
+        "detail": "ad_41 in scope_160 qualifying outcomes: 80 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_664",
+        "detail": "ad_41 in scope_160 eligible_fold8_return_rate: 48/552 (8.7%)."
+      }
+    ],
+    "rationale": "Ad 156 earns the California booking with a superior primary value of 3.47 cost per outcome and 168 qualifying outcomes while meeting the secondary return rate limit of 8.55%. Ad 41 is outperformed at 7.28 primary value, and ad 42 is excluded due to ineligible scope placement. The copy enhancement in ad 156 can be carried forward as the winning creative variant."
+  }
+}

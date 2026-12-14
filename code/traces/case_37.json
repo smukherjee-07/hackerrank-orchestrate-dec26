@@ -1,0 +1,221 @@
+{
+  "case_id": "case_37",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-15",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_37"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_37"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_37",
+        "as_of": "2026-10-15"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_21"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"ad_98\", \"detail\": \"Outperformed ad_97 with 154 outcomes at scope_655 and 55 outcomes at scope_656, meeting secondary security rules.\"}\n  ],\n  \"rationale\": \"Fund ad_98 across the approved scopes up to their exact spend caps: USD 65.0 for scope_655 and USD 35.0 for scope_656, leaving the remaining USD 30.0 unallocated. Ad_98 achieved superior primary metrics (cost per outcome of 6.79 and 20.19) while satisfying the secondary 7-day uninstall rate rule under or equal to 10.0%.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_98",
+        "detail": "Outperformed ad_97 with 154 outcomes at scope_655 and 55 outcomes at scope_656, meeting secondary security rules."
+      }
+    ],
+    "rationale": "Fund ad_98 across the approved scopes up to their exact spend caps: USD 65.0 for scope_655 and USD 35.0 for scope_656, leaving the remaining USD 30.0 unallocated. Ad_98 achieved superior primary metrics (cost per outcome of 6.79 and 20.19) while satisfying the secondary 7-day uninstall rate rule under or equal to 10.0%."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_37",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_655"
+        },
+        "allocation_usd": 65
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_656"
+        },
+        "allocation_usd": 35
+      }
+    ],
+    "unallocated_budget_usd": 30,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_655"
+        },
+        "spend_usd": 1045.0,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 33,
+          "denominator": 561
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_655"
+        },
+        "spend_usd": 1045.0,
+        "qualifying_outcomes": 154,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.91,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 88,
+          "denominator": 1112
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_656"
+        },
+        "spend_usd": 1110.34,
+        "qualifying_outcomes": 55,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 20.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 22,
+          "denominator": 352
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_37",
+        "detail": "Objective cost_per_outcome on fulfilled_first_app_order_from_new_install, budget $130, cutoff 2026-10-15, limit seven_day_uninstall_rate <= 10%."
+      },
+      {
+        "source_id": "scope_655",
+        "detail": "Eligible scope in Colorado (facebook_feed, Early-access subscribers with no PUMA app purchase), cap $65."
+      },
+      {
+        "source_id": "scope_656",
+        "detail": "Eligible scope in Texas (facebook_feed, Early-access subscribers with no PUMA app purchase), cap $35."
+      },
+      {
+        "source_id": "ad-limit_132",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1315",
+        "detail": "ad_97 in scope_655: $1045.0 spent, 64213 imps, 2492 clicks."
+      },
+      {
+        "source_id": "outcome-report_2770",
+        "detail": "ad_97 in scope_655 qualifying outcomes: 88 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1384",
+        "detail": "ad_97 in scope_655 seven_day_uninstall_rate: 33/561 (5.88%)."
+      },
+      {
+        "source_id": "ad-limit_131",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1314",
+        "detail": "ad_98 in scope_655: $1045.0 spent, 82906 imps, 3179 clicks."
+      },
+      {
+        "source_id": "outcome-report_2768",
+        "detail": "ad_98 in scope_655 qualifying outcomes: 154 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1383",
+        "detail": "ad_98 in scope_655 seven_day_uninstall_rate: 88/1112 (7.91%)."
+      },
+      {
+        "source_id": "delivery_1316",
+        "detail": "ad_98 in scope_656: $1110.34 spent, 60837 imps, 1335 clicks."
+      },
+      {
+        "source_id": "outcome-report_2772",
+        "detail": "ad_98 in scope_656 qualifying outcomes: 55 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1385",
+        "detail": "ad_98 in scope_656 seven_day_uninstall_rate: 22/352 (6.25%)."
+      },
+      {
+        "source_id": "ad_98",
+        "detail": "Outperformed ad_97 with 154 outcomes at scope_655 and 55 outcomes at scope_656, meeting secondary security rules."
+      }
+    ],
+    "rationale": "Fund ad_98 across the approved scopes up to their exact spend caps: USD 65.0 for scope_655 and USD 35.0 for scope_656, leaving the remaining USD 30.0 unallocated. Ad_98 achieved superior primary metrics (cost per outcome of 6.79 and 20.19) while satisfying the secondary 7-day uninstall rate rule under or equal to 10.0%."
+  }
+}

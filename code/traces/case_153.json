@@ -1,0 +1,286 @@
+{
+  "case_id": "case_153",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-13",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_153"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_153"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_153",
+        "as_of": "2026-01-13"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_12"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Ad Copy\",\n      \"proposed_change\": \"Incorporate a specific cost-ownership example (e.g., 'Trace $50k in AI spend directly to the Marketing team's project ID') to replace the generic 'trace costs' phrasing.\",\n      \"reference\": \"Copy line: 'Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.'\",\n      \"reason\": \"The test aims to validate if concrete examples improve clarity and conversion for finance teams compared to the current abstract value proposition.\",\n      \"source_id\": \"ad_54\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Current ad_54 copy (abstract value prop)\",\n        \"Arm B: New copy with concrete cost-ownership example\"\n      ],\n      \"varied\": [\n        \"Ad copy (value proposition clarity)\"\n      ],\n      \"held_fixed\": [\n        \"Audience (Finance/Ops)\",\n        \"Placement (Northeast)\",\n        \"Media asset\"\n      ],\n      \"decision_rule\": \"Switch if Arm B achieves a lower Cost per Attended Qualified Demo (CPA) with a no-show rate <= 20.0%.\",\n      \"test_arm_cost_usd\": 24.0,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 12.0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": \"2026-01-17\"\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_54\",\n      \"deta",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Ad Copy",
+        "proposed_change": "Incorporate a specific cost-ownership example (e.g., 'Trace $50k in AI spend directly to the Marketing team's project ID') to replace the generic 'trace costs' phrasing.",
+        "reference": "Copy line: 'Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.'",
+        "reason": "The test aims to validate if concrete examples improve clarity and conversion for finance teams compared to the current abstract value proposition.",
+        "source_id": "ad_54"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Current ad_54 copy (abstract value prop)",
+          "Arm B: New copy with concrete cost-ownership example"
+        ],
+        "varied": [
+          "Ad copy (value proposition clarity)"
+        ],
+        "held_fixed": [
+          "Audience (Finance/Ops)",
+          "Placement (Northeast)",
+          "Media asset"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower Cost per Attended Qualified Demo (CPA) with a no-show rate <= 20.0%.",
+        "test_arm_cost_usd": 24.0,
+        "num_arms": 2,
+        "one_time_fee_usd": 12.0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": "2026-01-17"
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_54",
+        "detail": "Current Northeast rollout placement (elig_scope=1, fund_ok=True, eff_cap=80.0)."
+      },
+      {
+        "source_id": "ad_55",
+        "detail": "Current West Coast rollout placement (elig_scope=1, fund_ok=True, eff_cap=73.0)."
+      }
+    ],
+    "rationale": "Fund ad_54 in Northeast ($80) and ad_55 in West Coast ($73) to meet rollout caps. The remaining $43 budget supports the proposed test in the Northeast, which requires $60 total ($24/arm + $12 fee), necessitating a slight budget adjustment or partial funding to proceed by the 2026-01-17 deadline. Ad_55 in Northeast is excluded due to failing the secondary metric (no-show rate 23.33% > 20.0%)."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_153",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_309"
+        },
+        "allocation_usd": 80
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_310"
+        },
+        "allocation_usd": 73
+      }
+    ],
+    "unallocated_budget_usd": 43,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_309"
+        },
+        "spend_usd": 102.0,
+        "qualifying_outcomes": 25,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.08,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 17.31,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20,
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 52
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_309"
+        },
+        "spend_usd": 102.0,
+        "qualifying_outcomes": 32,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 23.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20,
+          "meets_limit": false,
+          "numerator": 14,
+          "denominator": 60
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_310"
+        },
+        "spend_usd": 102.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 18.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20,
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 50
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Ad Copy",
+        "proposed_change": "Incorporate a specific cost-ownership example (e.g., 'Trace $50k in AI spend directly to the Marketing team's project ID') to replace the generic 'trace costs' phrasing.",
+        "reference": "Copy line: 'Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.'",
+        "reason": "The test aims to validate if concrete examples improve clarity and conversion for finance teams compared to the current abstract value proposition.",
+        "source_id": "ad_54"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Current ad_54 copy (abstract value prop)",
+          "Arm B: New copy with concrete cost-ownership example"
+        ],
+        "varied": [
+          "Ad copy (value proposition clarity)"
+        ],
+        "held_fixed": [
+          "Audience (Finance/Ops)",
+          "Placement (Northeast)",
+          "Media asset"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower Cost per Attended Qualified Demo (CPA) with a no-show rate <= 20.0%.",
+        "estimated_cost_usd": 60,
+        "available_for_test_usd": 43,
+        "fits_budget": false
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_153",
+        "detail": "Objective cost_per_outcome on attended_qualified_token_spend_demo, budget $196, cutoff 2026-01-13, limit qualified_demo_no_show_rate <= 20%."
+      },
+      {
+        "source_id": "scope_309",
+        "detail": "Eligible scope in Northeast (facebook_feed, qualified finance and operations teams), cap $98."
+      },
+      {
+        "source_id": "scope_310",
+        "detail": "Eligible scope in West Coast (facebook_feed, qualified finance and operations teams), cap $73."
+      },
+      {
+        "source_id": "ad-limit_43",
+        "detail": "Signed placement clearance for the current rollout."
+      },
+      {
+        "source_id": "delivery_783",
+        "detail": "ad_54 in scope_309: $102.0 spent, 7730 imps, 218 clicks."
+      },
+      {
+        "source_id": "outcome-report_1565",
+        "detail": "ad_54 in scope_309 qualifying outcomes: 25 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_852",
+        "detail": "ad_54 in scope_309 qualified_demo_no_show_rate: 9/52 (17.31%)."
+      },
+      {
+        "source_id": "delivery_785",
+        "detail": "ad_55 in scope_309: $102.0 spent, 8550 imps, 296 clicks."
+      },
+      {
+        "source_id": "outcome-report_1569",
+        "detail": "ad_55 in scope_309 qualifying outcomes: 32 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_854",
+        "detail": "ad_55 in scope_309 qualified_demo_no_show_rate: 14/60 (23.33%)."
+      },
+      {
+        "source_id": "delivery_784",
+        "detail": "ad_55 in scope_310: $102.0 spent, 8140 imps, 257 clicks."
+      },
+      {
+        "source_id": "outcome-report_1567",
+        "detail": "ad_55 in scope_310 qualifying outcomes: 20 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_853",
+        "detail": "ad_55 in scope_310 qualified_demo_no_show_rate: 9/50 (18.0%)."
+      },
+      {
+        "source_id": "ad_54",
+        "detail": "Current Northeast rollout placement (elig_scope=1, fund_ok=True, eff_cap=80.0)."
+      },
+      {
+        "source_id": "ad_55",
+        "detail": "Current West Coast rollout placement (elig_scope=1, fund_ok=True, eff_cap=73.0)."
+      }
+    ],
+    "rationale": "Fund ad_54 in Northeast ($80) and ad_55 in West Coast ($73) to meet rollout caps. The remaining $43 budget supports the proposed test in the Northeast, which requires $60 total ($24/arm + $12 fee), necessitating a slight budget adjustment or partial funding to proceed by the 2026-01-17 deadline. Ad_55 in Northeast is excluded due to failing the secondary metric (no-show rate 23.33% > 20.0%)."
+  }
+}

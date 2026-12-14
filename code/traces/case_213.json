@@ -1,0 +1,181 @@
+{
+  "case_id": "case_213",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-10",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_213"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_213"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_213",
+        "as_of": "2026-04-10"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_13"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"ad_58\", \"detail\": \"ad_58@scope_774 achieved primary efficiency of 3.67 USD per confirmed outcome with spend $209.01 and 57 outcomes.\"},\n    {\"source_id\": \"ad_61\", \"detail\": \"ad_61@scope_774 achieved primary efficiency of 6.33 USD per confirmed outcome with spend $209.01 and 33 outcomes.\"}\n  ],\n  \"rationale\": \"Funding should be backed by scope_774, where ad_58 delivers the most efficient qualified delivery with a primary cost per outcome of 3.67 USD compared to ad_61's 6.33 USD. The breakdown by scope and ad variant matters because eligibility and efficiency differ significantly across placements. ad_58 at scope_774 successfully meets the secondary failure rate rule at 9.71%.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_58",
+        "detail": "ad_58@scope_774 achieved primary efficiency of 3.67 USD per confirmed outcome with spend $209.01 and 57 outcomes."
+      },
+      {
+        "source_id": "ad_61",
+        "detail": "ad_61@scope_774 achieved primary efficiency of 6.33 USD per confirmed outcome with spend $209.01 and 33 outcomes."
+      }
+    ],
+    "rationale": "Funding should be backed by scope_774, where ad_58 delivers the most efficient qualified delivery with a primary cost per outcome of 3.67 USD compared to ad_61's 6.33 USD. The breakdown by scope and ad variant matters because eligibility and efficiency differ significantly across placements. ad_58 at scope_774 successfully meets the secondary failure rate rule at 9.71%."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_213",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_774"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_774"
+        },
+        "spend_usd": 209.01,
+        "qualifying_outcomes": 57,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.71,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 309
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_774"
+        },
+        "spend_usd": 209.01,
+        "qualifying_outcomes": 33,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.53,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 171
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_213",
+        "detail": "Objective cost_per_outcome on first_confirmed_two_channel_cross_post, budget $135, cutoff 2026-04-10, limit two_channel_publication_failure_rate <= 12%."
+      },
+      {
+        "source_id": "scope_774",
+        "detail": "Eligible scope in US Eastern (onboarding_after_channel_connection, Small teams with a launch post saved in their workspace), cap $135."
+      },
+      {
+        "source_id": "scope_775",
+        "detail": "Ineligible scope in US Eastern (dashboard_before_channel_connection, Small teams with a launch post saved in their workspace)."
+      },
+      {
+        "source_id": "scope_776",
+        "detail": "Ineligible scope in US Pacific (workspace_prompt, Small teams with a launch post saved in their workspace)."
+      },
+      {
+        "source_id": "delivery_1499",
+        "detail": "ad_58 in scope_774: $209.01 spent, 21020 imps, 756 clicks."
+      },
+      {
+        "source_id": "outcome-report_3154",
+        "detail": "ad_58 in scope_774 qualifying outcomes: 57 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1568",
+        "detail": "ad_58 in scope_774 two_channel_publication_failure_rate: 30/309 (9.71%)."
+      },
+      {
+        "source_id": "delivery_1500",
+        "detail": "ad_61 in scope_774: $209.01 spent, 22171 imps, 816 clicks."
+      },
+      {
+        "source_id": "outcome-report_3156",
+        "detail": "ad_61 in scope_774 qualifying outcomes: 33 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1569",
+        "detail": "ad_61 in scope_774 two_channel_publication_failure_rate: 18/171 (10.53%)."
+      },
+      {
+        "source_id": "ad_58",
+        "detail": "ad_58@scope_774 achieved primary efficiency of 3.67 USD per confirmed outcome with spend $209.01 and 57 outcomes."
+      },
+      {
+        "source_id": "ad_61",
+        "detail": "ad_61@scope_774 achieved primary efficiency of 6.33 USD per confirmed outcome with spend $209.01 and 33 outcomes."
+      }
+    ],
+    "rationale": "Funding should be backed by scope_774, where ad_58 delivers the most efficient qualified delivery with a primary cost per outcome of 3.67 USD compared to ad_61's 6.33 USD. The breakdown by scope and ad variant matters because eligibility and efficiency differ significantly across placements. ad_58 at scope_774 successfully meets the secondary failure rate rule at 9.71%."
+  }
+}

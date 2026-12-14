@@ -1,0 +1,169 @@
+{
+  "case_id": "case_76",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-11",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_76"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_76"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_76",
+        "as_of": "2026-12-11"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_04"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"ad_23\", \"detail\": \"ad_23@scope_353 meets secondary rule with 88.18% poster share of QR entries and primary cost per confirmed outcome of 6.43.\"}\n  ],\n  \"rationale\": \"Fund baseline allocation ad_23 at scope_353 with USD 135.0, as it meets the secondary poster share rule of 88.18% (>88.0%) with 192 confirmed outcomes. Ad_21 at scope_353 is excluded due to failing the secondary rule at 83.33%, and Dublin (scope_354) is ineligible.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_23",
+        "detail": "ad_23@scope_353 meets secondary rule with 88.18% poster share of QR entries and primary cost per confirmed outcome of 6.43."
+      }
+    ],
+    "rationale": "Fund baseline allocation ad_23 at scope_353 with USD 135.0, as it meets the secondary poster share rule of 88.18% (>88.0%) with 192 confirmed outcomes. Ad_21 at scope_353 is excluded due to failing the secondary rule at 83.33%, and Dublin (scope_354) is ineligible."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_76",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_353"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_353"
+        },
+        "spend_usd": 1234.08,
+        "qualifying_outcomes": 288,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.29,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "approved_poster_share_of_qr_entries",
+          "value": 83.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 88,
+          "meets_limit": false,
+          "numerator": 90,
+          "denominator": 108
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_353"
+        },
+        "spend_usd": 1234.08,
+        "qualifying_outcomes": 192,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.43,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "approved_poster_share_of_qr_entries",
+          "value": 88.18,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 88,
+          "meets_limit": true,
+          "numerator": 97,
+          "denominator": 110
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_76",
+        "detail": "Objective cost_per_outcome on confirmed_eligible_gift_claim, budget $135, cutoff 2026-12-11, limit approved_poster_share_of_qr_entries >= 88%."
+      },
+      {
+        "source_id": "scope_353",
+        "detail": "Eligible scope in Greater London (youtube_in_feed, Adults near a participating poster who viewed the claim instructions), cap $135."
+      },
+      {
+        "source_id": "scope_354",
+        "detail": "Ineligible scope in Dublin (youtube_in_feed, Adults near a participating poster who viewed the claim instructions)."
+      },
+      {
+        "source_id": "delivery_850",
+        "detail": "ad_21 in scope_353: $1234.08 spent, 112437 imps, 4762 clicks."
+      },
+      {
+        "source_id": "outcome-report_1710",
+        "detail": "ad_21 in scope_353 qualifying outcomes: 288 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2511",
+        "detail": "ad_21 in scope_353 approved_poster_share_of_qr_entries: 90/108 (83.33%)."
+      },
+      {
+        "source_id": "delivery_851",
+        "detail": "ad_23 in scope_353: $1234.08 spent, 106987 imps, 5492 clicks."
+      },
+      {
+        "source_id": "outcome-report_1712",
+        "detail": "ad_23 in scope_353 qualifying outcomes: 192 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2512",
+        "detail": "ad_23 in scope_353 approved_poster_share_of_qr_entries: 97/110 (88.18%)."
+      },
+      {
+        "source_id": "ad_23",
+        "detail": "ad_23@scope_353 meets secondary rule with 88.18% poster share of QR entries and primary cost per confirmed outcome of 6.43."
+      }
+    ],
+    "rationale": "Fund baseline allocation ad_23 at scope_353 with USD 135.0, as it meets the secondary poster share rule of 88.18% (>88.0%) with 192 confirmed outcomes. Ad_21 at scope_353 is excluded due to failing the secondary rule at 83.33%, and Dublin (scope_354) is ineligible."
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "case_id": "case_609",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-11",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_609"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_609"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_609",
+        "as_of": "2026-11-11"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_30"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_140\",\n      \"element\": \"media\",\n      \"proposed_change\": \"Retain current video asset 'one-patch-every-repo-1029248403561261.mp4' as it is currently driving confirmed outcomes.\",\n      \"reference\": \"media/github/one-patch-every-repo-1029248403561261.mp4\",\n      \"reason\": \"ad_140 is the only variant meeting the primary success metric (12 outcomes, $8.84 CPA) and secondary verification rule (9.82% failure rate).\",\n      \"source_id\": \"ad_140\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_140\",\n      \"detail\": \"Confirmed 12 outcomes at $8.84 CPA with a 9.82% verification failure rate, meeting the <12% threshold.\"\n    },\n    {\n      \"source_id\": \"ad_139\",\n      \"detail\": \"Zero confirmed outcomes; ineligible for additional funding per the requirement of 10 confirmed outcomes before scaling unproven options.\"\n    }\n  ],\n  \"rationale\": \"Allocate the remaining $130 budget exclusively to ad_140, as it is the only variant that has surpassed the 10-outcome threshold (12 outcomes) and satisfies the secondary verification failure rate rule (9.82% <= 12%). ad_139 is excluded from further funding due to zero confirmed outcomes. No new tests are proposed as the current focus is maximizing the proven performer within the remaining budget.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_140",
+        "element": "media",
+        "proposed_change": "Retain current video asset 'one-patch-every-repo-1029248403561261.mp4' as it is currently driving confirmed outcomes.",
+        "reference": "media/github/one-patch-every-repo-1029248403561261.mp4",
+        "reason": "ad_140 is the only variant meeting the primary success metric (12 outcomes, $8.84 CPA) and secondary verification rule (9.82% failure rate).",
+        "source_id": "ad_140"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_140",
+        "detail": "Confirmed 12 outcomes at $8.84 CPA with a 9.82% verification failure rate, meeting the <12% threshold."
+      },
+      {
+        "source_id": "ad_139",
+        "detail": "Zero confirmed outcomes; ineligible for additional funding per the requirement of 10 confirmed outcomes before scaling unproven options."
+      }
+    ],
+    "rationale": "Allocate the remaining $130 budget exclusively to ad_140, as it is the only variant that has surpassed the 10-outcome threshold (12 outcomes) and satisfies the secondary verification failure rate rule (9.82% <= 12%). ad_139 is excluded from further funding due to zero confirmed outcomes. No new tests are proposed as the current focus is maximizing the proven performer within the remaining budget."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_609",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_646"
+        },
+        "allocation_usd": 65
+      }
+    ],
+    "unallocated_budget_usd": 65,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_646"
+        },
+        "spend_usd": 106.09,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 10.53,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 10,
+          "denominator": 95
+        }
+      },
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_646"
+        },
+        "spend_usd": 106.09,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.84,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 9.82,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 11,
+          "denominator": 112
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_140",
+        "element": "media",
+        "proposed_change": "Retain current video asset 'one-patch-every-repo-1029248403561261.mp4' as it is currently driving confirmed outcomes.",
+        "reference": "media/github/one-patch-every-repo-1029248403561261.mp4",
+        "reason": "ad_140 is the only variant meeting the primary success metric (12 outcomes, $8.84 CPA) and secondary verification rule (9.82% failure rate).",
+        "source_id": "ad_140"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_609",
+        "detail": "Objective cost_per_outcome on first_verified_assigned_workflow_after_install, budget $130, cutoff 2026-11-11, limit workflow_verification_failure_rate <= 12%."
+      },
+      {
+        "source_id": "scope_646",
+        "detail": "Eligible scope in Northeast (linkedin_feed, New Copilot app users checking their first workflow result), cap $130."
+      },
+      {
+        "source_id": "delivery_1298",
+        "detail": "ad_139 in scope_646: $106.09 spent, 7287 imps, 220 clicks."
+      },
+      {
+        "source_id": "outcome-report_2732",
+        "detail": "ad_139 in scope_646 qualifying outcomes: None (pending)."
+      },
+      {
+        "source_id": "secondary-report_1367",
+        "detail": "ad_139 in scope_646 workflow_verification_failure_rate: 10/95 (10.53%)."
+      },
+      {
+        "source_id": "ad-limit_126",
+        "detail": "Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "delivery_1299",
+        "detail": "ad_140 in scope_646: $106.09 spent, 6135 imps, 137 clicks."
+      },
+      {
+        "source_id": "outcome-report_2731",
+        "detail": "ad_140 in scope_646 qualifying outcomes: 12 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1368",
+        "detail": "ad_140 in scope_646 workflow_verification_failure_rate: 11/112 (9.82%)."
+      },
+      {
+        "source_id": "ad_140",
+        "detail": "Confirmed 12 outcomes at $8.84 CPA with a 9.82% verification failure rate, meeting the <12% threshold."
+      },
+      {
+        "source_id": "ad_139",
+        "detail": "Zero confirmed outcomes; ineligible for additional funding per the requirement of 10 confirmed outcomes before scaling unproven options."
+      }
+    ],
+    "rationale": "Allocate the remaining $130 budget exclusively to ad_140, as it is the only variant that has surpassed the 10-outcome threshold (12 outcomes) and satisfies the secondary verification failure rate rule (9.82% <= 12%). ad_139 is excluded from further funding due to zero confirmed outcomes. No new tests are proposed as the current focus is maximizing the proven performer within the remaining budget."
+  }
+}

@@ -1,0 +1,295 @@
+{
+  "case_id": "case_631",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-14",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_631"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_631"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_631",
+        "as_of": "2026-10-14"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_21"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"First-order cue placement\",\n      \"proposed_change\": \"Move the 'first-order' incentive/cue to the first 3 seconds of the video/ad sequence.\",\n      \"reference\": \"Current copy: 'Check what’s available in the PUMA app before placing your first order.'\",\n      \"reason\": \"The proposed test aims to reduce low-intent installs; moving the conversion cue earlier filters for users specifically interested in the transaction, potentially lowering the CPO.\",\n      \"source_id\": \"ad_97\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Control (Current copy/cue placement)\",\n        \"Arm B: Test (First-order cue moved to front)\"\n      ],\n      \"varied\": [\n        \"Cue placement timing\"\n      ],\n      \"held_fixed\": [\n        \"Targeting\",\n        \"CTA\",\n        \"Media asset\"\n      ],\n      \"decision_rule\": \"Switch if Arm B demonstrates a lower cost per fulfilled first app order while maintaining a <10% uninstall rate.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_97\",\n      \"detail\": \"Performance: $5.36 CPO, 7.69% uninstall rate (meets criteria).\"\n    },\n    {\n      \"source_id\": \"ad_98\",\n      \"detail\": \"Performance: $8.24 CPO, 6.76% unins",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "First-order cue placement",
+        "proposed_change": "Move the 'first-order' incentive/cue to the first 3 seconds of the video/ad sequence.",
+        "reference": "Current copy: 'Check what’s available in the PUMA app before placing your first order.'",
+        "reason": "The proposed test aims to reduce low-intent installs; moving the conversion cue earlier filters for users specifically interested in the transaction, potentially lowering the CPO.",
+        "source_id": "ad_97"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Control (Current copy/cue placement)",
+          "Arm B: Test (First-order cue moved to front)"
+        ],
+        "varied": [
+          "Cue placement timing"
+        ],
+        "held_fixed": [
+          "Targeting",
+          "CTA",
+          "Media asset"
+        ],
+        "decision_rule": "Switch if Arm B demonstrates a lower cost per fulfilled first app order while maintaining a <10% uninstall rate.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_97",
+        "detail": "Performance: $5.36 CPO, 7.69% uninstall rate (meets criteria)."
+      },
+      {
+        "source_id": "ad_98",
+        "detail": "Performance: $8.24 CPO, 6.76% uninstall rate (meets criteria)."
+      },
+      {
+        "source_id": "ad_99",
+        "detail": "Excluded: 15.0% uninstall rate exceeds the 10.0% safety rule."
+      }
+    ],
+    "rationale": "Allocate the full $130 to ad_97 (Colorado) because it significantly outperforms ad_98 in cost-per-outcome ($5.36 vs $8.24) while remaining under the 10% uninstall threshold. Ad_99 is ineligible due to a 15% uninstall rate. The proposed creative test should not affect today's spend as it is currently awaiting approval; proceed with the high-performing control until the test is validated."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_631",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1451"
+        },
+        "allocation_usd": 80
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_1452"
+        },
+        "allocation_usd": 50
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1451"
+        },
+        "spend_usd": 642.6,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.36,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 234
+        }
+      },
+      {
+        "ad_variant_id": "ad_99",
+        "scope": {
+          "scope_id": "scope_1451"
+        },
+        "spend_usd": 642.6,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.83,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 15.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": false,
+          "numerator": 60,
+          "denominator": 400
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_1452"
+        },
+        "spend_usd": 642.6,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.24,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 444
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "First-order cue placement",
+        "proposed_change": "Move the 'first-order' incentive/cue to the first 3 seconds of the video/ad sequence.",
+        "reference": "Current copy: 'Check what’s available in the PUMA app before placing your first order.'",
+        "reason": "The proposed test aims to reduce low-intent installs; moving the conversion cue earlier filters for users specifically interested in the transaction, potentially lowering the CPO.",
+        "source_id": "ad_97"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Control (Current copy/cue placement)",
+          "Arm B: Test (First-order cue moved to front)"
+        ],
+        "varied": [
+          "Cue placement timing"
+        ],
+        "held_fixed": [
+          "Targeting",
+          "CTA",
+          "Media asset"
+        ],
+        "decision_rule": "Switch if Arm B demonstrates a lower cost per fulfilled first app order while maintaining a <10% uninstall rate."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_631",
+        "detail": "Objective cost_per_outcome on fulfilled_first_app_order_from_new_install, budget $130, cutoff 2026-10-14, limit seven_day_uninstall_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1451",
+        "detail": "Eligible scope in Colorado (instagram_feed, Mobile shoppers checking early access in the PUMA app)."
+      },
+      {
+        "source_id": "scope_1452",
+        "detail": "Eligible scope in Texas (instagram_feed, Mobile shoppers checking early access in the PUMA app), cap $110."
+      },
+      {
+        "source_id": "ad-limit_622",
+        "detail": "Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "delivery_2465",
+        "detail": "ad_97 in scope_1451: $642.6 spent, 45585 imps, 863 clicks."
+      },
+      {
+        "source_id": "outcome-report_5166",
+        "detail": "ad_97 in scope_1451 qualifying outcomes: 120 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2476",
+        "detail": "ad_97 in scope_1451 seven_day_uninstall_rate: 18/234 (7.69%)."
+      },
+      {
+        "source_id": "delivery_2467",
+        "detail": "ad_99 in scope_1451: $642.6 spent, 42065 imps, 1102 clicks."
+      },
+      {
+        "source_id": "outcome-report_5170",
+        "detail": "ad_99 in scope_1451 qualifying outcomes: 168 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2478",
+        "detail": "ad_99 in scope_1451 seven_day_uninstall_rate: 60/400 (15.0%)."
+      },
+      {
+        "source_id": "ad-limit_623",
+        "detail": "Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "delivery_2466",
+        "detail": "ad_98 in scope_1452: $642.6 spent, 37600 imps, 1456 clicks."
+      },
+      {
+        "source_id": "outcome-report_5168",
+        "detail": "ad_98 in scope_1452 qualifying outcomes: 78 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2477",
+        "detail": "ad_98 in scope_1452 seven_day_uninstall_rate: 30/444 (6.76%)."
+      },
+      {
+        "source_id": "ad_97",
+        "detail": "Performance: $5.36 CPO, 7.69% uninstall rate (meets criteria)."
+      },
+      {
+        "source_id": "ad_98",
+        "detail": "Performance: $8.24 CPO, 6.76% uninstall rate (meets criteria)."
+      },
+      {
+        "source_id": "ad_99",
+        "detail": "Excluded: 15.0% uninstall rate exceeds the 10.0% safety rule."
+      }
+    ],
+    "rationale": "Allocate the full $130 to ad_97 (Colorado) because it significantly outperforms ad_98 in cost-per-outcome ($5.36 vs $8.24) while remaining under the 10% uninstall threshold. Ad_99 is ineligible due to a 15% uninstall rate. The proposed creative test should not affect today's spend as it is currently awaiting approval; proceed with the high-performing control until the test is validated."
+  }
+}

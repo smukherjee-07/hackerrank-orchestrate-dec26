@@ -1,0 +1,177 @@
+{
+  "case_id": "case_461",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-18",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_461"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_461"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_461",
+        "as_of": "2026-10-18"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_21"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"ad_97\", \"detail\": \"Achieved primary metric cost per outcome of $3.69 with a 10.0% seven-day uninstall rate in scope_560.\"},\n    {\"source_id\": \"ad_98\", \"detail\": \"Achieved primary metric cost per outcome of $4.85 with an 8.0% seven-day uninstall rate in scope_560.\"}\n  ],\n  \"rationale\": \"Ad 97 earns the next $130 in scope_560 as it meets the seven-day uninstall rate cap of <= 10.0% and delivers a superior primary cost per outcome of $3.69 compared to Ad 98's $4.85. Ad 97@scope_561 is ineligible due to scope restrictions. No further tests are requested.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_97",
+        "detail": "Achieved primary metric cost per outcome of $3.69 with a 10.0% seven-day uninstall rate in scope_560."
+      },
+      {
+        "source_id": "ad_98",
+        "detail": "Achieved primary metric cost per outcome of $4.85 with an 8.0% seven-day uninstall rate in scope_560."
+      }
+    ],
+    "rationale": "Ad 97 earns the next $130 in scope_560 as it meets the seven-day uninstall rate cap of <= 10.0% and delivers a superior primary cost per outcome of $3.69 compared to Ad 98's $4.85. Ad 97@scope_561 is ineligible due to scope restrictions. No further tests are requested."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_461",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_560"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_560"
+        },
+        "spend_usd": 775.4,
+        "qualifying_outcomes": 210,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.69,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 67,
+          "denominator": 670
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_560"
+        },
+        "spend_usd": 775.4,
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.85,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 500
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_461",
+        "detail": "Objective cost_per_outcome on fulfilled_first_app_order_from_new_install, budget $130, cutoff 2026-10-18, limit seven_day_uninstall_rate <= 10%."
+      },
+      {
+        "source_id": "scope_560",
+        "detail": "Eligible scope in Colorado (google_display, Mobile shoppers checking early access in the PUMA app)."
+      },
+      {
+        "source_id": "scope_561",
+        "detail": "Ineligible scope in Texas (google_display, Mobile shoppers checking early access in the PUMA app)."
+      },
+      {
+        "source_id": "delivery_1166",
+        "detail": "ad_97 in scope_560: $775.4 spent, 73501 imps, 2129 clicks."
+      },
+      {
+        "source_id": "outcome-report_2437",
+        "detail": "ad_97 in scope_560 qualifying outcomes: 210 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1235",
+        "detail": "ad_97 in scope_560 seven_day_uninstall_rate: 67/670 (10.0%)."
+      },
+      {
+        "source_id": "delivery_1167",
+        "detail": "ad_98 in scope_560: $775.4 spent, 60094 imps, 1593 clicks."
+      },
+      {
+        "source_id": "outcome-report_2439",
+        "detail": "ad_98 in scope_560 qualifying outcomes: 160 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1236",
+        "detail": "ad_98 in scope_560 seven_day_uninstall_rate: 40/500 (8.0%)."
+      },
+      {
+        "source_id": "ad_97",
+        "detail": "Achieved primary metric cost per outcome of $3.69 with a 10.0% seven-day uninstall rate in scope_560."
+      },
+      {
+        "source_id": "ad_98",
+        "detail": "Achieved primary metric cost per outcome of $4.85 with an 8.0% seven-day uninstall rate in scope_560."
+      }
+    ],
+    "rationale": "Ad 97 earns the next $130 in scope_560 as it meets the seven-day uninstall rate cap of <= 10.0% and delivers a superior primary cost per outcome of $3.69 compared to Ad 98's $4.85. Ad 97@scope_561 is ineligible due to scope restrictions. No further tests are requested."
+  }
+}

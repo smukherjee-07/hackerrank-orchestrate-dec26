@@ -1,0 +1,219 @@
+{
+  "case_id": "case_166",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-07",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_166"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_166"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_166",
+        "as_of": "2026-02-07"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_24"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Ad Copy\",\n      \"proposed_change\": \"Prepend the instructional hook: 'Run the required workflow before publishing your first project.'\",\n      \"reference\": \"ad_179 copy\",\n      \"reason\": \"This specific copy addition reduced the cost per verified first published project from 10.61 (ad_113) to 4.67 (ad_179), a 56% improvement in efficiency.\",\n      \"source_id\": \"ad_179\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_179\",\n      \"detail\": \"Achieved a primary metric of 4.67 cost per verified first published project, significantly outperforming ad_113 (10.61).\"\n    },\n    {\n      \"source_id\": \"ab-test_166\",\n      \"detail\": \"Confirmed that adding the instructional hook 'Run the required workflow before publishing your first project.' to the existing copy drove the performance lift.\"\n    }\n  ],\n  \"rationale\": \"The creative edit in ad_179, which prepended the instructional hook 'Run the required workflow before publishing your first project.', is directly responsible for the performance improvement, reducing the cost per verified first published project from 10.61 to 4.67. We recommend scaling this copy structure to other eligible scopes as it successfully meets the secondary verification limit of <= 10.0% failure rate (8.54%). No further testing is required as the causal link between the copy change and the effici",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Ad Copy",
+        "proposed_change": "Prepend the instructional hook: 'Run the required workflow before publishing your first project.'",
+        "reference": "ad_179 copy",
+        "reason": "This specific copy addition reduced the cost per verified first published project from 10.61 (ad_113) to 4.67 (ad_179), a 56% improvement in efficiency.",
+        "source_id": "ad_179"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_179",
+        "detail": "Achieved a primary metric of 4.67 cost per verified first published project, significantly outperforming ad_113 (10.61)."
+      },
+      {
+        "source_id": "ab-test_166",
+        "detail": "Confirmed that adding the instructional hook 'Run the required workflow before publishing your first project.' to the existing copy drove the performance lift."
+      }
+    ],
+    "rationale": "The creative edit in ad_179, which prepended the instructional hook 'Run the required workflow before publishing your first project.', is directly responsible for the performance improvement, reducing the cost per verified first published project from 10.61 to 4.67. We recommend scaling this copy structure to other eligible scopes as it successfully meets the secondary verification limit of <= 10.0% failure rate (8.54%). No further testing is required as the causal link between the copy change and the efficiency gain is confirmed by ab-test_166."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_166",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_179",
+        "scope": {
+          "scope_id": "scope_223"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_223"
+        },
+        "spend_usd": 1050.3,
+        "qualifying_outcomes": 99,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.61,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 8.8,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 99,
+          "denominator": 1125
+        }
+      },
+      {
+        "ad_variant_id": "ad_179",
+        "scope": {
+          "scope_id": "scope_223"
+        },
+        "spend_usd": 1050.3,
+        "qualifying_outcomes": 225,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 8.54,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 63,
+          "denominator": 738
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Ad Copy",
+        "proposed_change": "Prepend the instructional hook: 'Run the required workflow before publishing your first project.'",
+        "reference": "ad_179 copy",
+        "reason": "This specific copy addition reduced the cost per verified first published project from 10.61 (ad_113) to 4.67 (ad_179), a 56% improvement in efficiency.",
+        "source_id": "ad_179"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_166",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "arm_01 (ad_113, delivery_669): $1050.3 spent, 99 outcomes ($10.61/outcome), 8.8% (99/1125, passed <= 10%); arm_02 (ad_179, delivery_670): $1050.3 spent, 225 outcomes ($4.67/outcome), 8.54% (63/738, passed <= 10%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_166",
+        "detail": "Objective cost_per_outcome on verified_first_published_working_project, budget $145, cutoff 2026-02-07, limit post_publish_verification_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_223",
+        "detail": "Eligible scope in Northeast (youtube_in_feed, New builders working from the supplied Lovable brief), cap $145."
+      },
+      {
+        "source_id": "scope_224",
+        "detail": "Ineligible scope in West Coast (youtube_in_feed, New builders working from the supplied Lovable brief)."
+      },
+      {
+        "source_id": "ab-test_166",
+        "detail": "Completed A/B comparison reported 2025-12-12."
+      },
+      {
+        "source_id": "delivery_669",
+        "detail": "ad_113 in scope_223: $1050.3 spent, 97365 imps, 3743 clicks."
+      },
+      {
+        "source_id": "outcome-report_1394",
+        "detail": "ad_113 in scope_223 qualifying outcomes: 99 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_764",
+        "detail": "ad_113 in scope_223 post_publish_verification_failure_rate: 99/1125 (8.8%)."
+      },
+      {
+        "source_id": "delivery_670",
+        "detail": "ad_179 in scope_223: $1050.3 spent, 97365 imps, 4198 clicks."
+      },
+      {
+        "source_id": "outcome-report_1396",
+        "detail": "ad_179 in scope_223 qualifying outcomes: 225 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_765",
+        "detail": "ad_179 in scope_223 post_publish_verification_failure_rate: 63/738 (8.54%)."
+      },
+      {
+        "source_id": "ad_179",
+        "detail": "Achieved a primary metric of 4.67 cost per verified first published project, significantly outperforming ad_113 (10.61)."
+      }
+    ],
+    "rationale": "The creative edit in ad_179, which prepended the instructional hook 'Run the required workflow before publishing your first project.', is directly responsible for the performance improvement, reducing the cost per verified first published project from 10.61 to 4.67. We recommend scaling this copy structure to other eligible scopes as it successfully meets the secondary verification limit of <= 10.0% failure rate (8.54%). No further testing is required as the causal link between the copy change and the efficiency gain is confirmed by ab-test_166."
+  }
+}

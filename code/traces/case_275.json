@@ -1,0 +1,187 @@
+{
+  "case_id": "case_275",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-26",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_275"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_275"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_275",
+        "as_of": "2026-04-26"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_17"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Still-image visual and copy\",\n      \"proposed_change\": \"Show a small-fleet owner actively loading cargo or reviewing real-world electric range near a participating Renault dealer, paired with copy emphasizing a hassle-free Kangoo E-Tech test drive tailored for small fleets.\",\n      \"reference\": \"media/renault/kangoo-electric-test-drive-958576530566999.jpg\",\n      \"reason\": \"ad_76 successfully meets the secondary dealer no-show rule with a 13.64% rate and achieves 19 outcomes, outperforming ad_75 which fails the secondary rule at 33.33%.\",\n      \"source_id\": \"ad_76\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_76\",\n      \"detail\": \"Fund ad_76 in scope_257 with an allocation of $130.0 as it meets primary and secondary success criteria.\"\n    }\n  ],\n  \"rationale\": \"Fund ad_76 in scope_257 up to its $130.0 cap because it meets the secondary dealer no-show rate requirement of 13.64% and delivers 19 outcomes. Exclude ad_75 due to failing the secondary no-show rule (33.33%). The new still-image brief should incorporate elements from ad_76 showing practical fleet use to drive attended Kangoo E-Tech test drives.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Still-image visual and copy",
+        "proposed_change": "Show a small-fleet owner actively loading cargo or reviewing real-world electric range near a participating Renault dealer, paired with copy emphasizing a hassle-free Kangoo E-Tech test drive tailored for small fleets.",
+        "reference": "media/renault/kangoo-electric-test-drive-958576530566999.jpg",
+        "reason": "ad_76 successfully meets the secondary dealer no-show rule with a 13.64% rate and achieves 19 outcomes, outperforming ad_75 which fails the secondary rule at 33.33%.",
+        "source_id": "ad_76"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_76",
+        "detail": "Fund ad_76 in scope_257 with an allocation of $130.0 as it meets primary and secondary success criteria."
+      }
+    ],
+    "rationale": "Fund ad_76 in scope_257 up to its $130.0 cap because it meets the secondary dealer no-show rate requirement of 13.64% and delivers 19 outcomes. Exclude ad_75 due to failing the secondary no-show rule (33.33%). The new still-image brief should incorporate elements from ad_76 showing practical fleet use to drive attended Kangoo E-Tech test drives."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_275",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_257"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 25,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_257"
+        },
+        "spend_usd": 120.0,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 33.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18,
+          "meets_limit": false,
+          "numerator": 6,
+          "denominator": 18
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_257"
+        },
+        "spend_usd": 120.0,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.32,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 13.64,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18,
+          "meets_limit": true,
+          "numerator": 3,
+          "denominator": 22
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Still-image visual and copy",
+        "proposed_change": "Show a small-fleet owner actively loading cargo or reviewing real-world electric range near a participating Renault dealer, paired with copy emphasizing a hassle-free Kangoo E-Tech test drive tailored for small fleets.",
+        "reference": "media/renault/kangoo-electric-test-drive-958576530566999.jpg",
+        "reason": "ad_76 successfully meets the secondary dealer no-show rule with a 13.64% rate and achieves 19 outcomes, outperforming ad_75 which fails the secondary rule at 33.33%.",
+        "source_id": "ad_76"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_275",
+        "detail": "Objective cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive, budget $155, cutoff 2026-04-26, limit dealer_no_show_rate <= 18%."
+      },
+      {
+        "source_id": "scope_257",
+        "detail": "Eligible scope in Greater London (facebook_feed, eligible owner-operators and small fleets), cap $130."
+      },
+      {
+        "source_id": "scope_258",
+        "detail": "Ineligible scope in West Midlands (facebook_feed, eligible owner-operators and small fleets)."
+      },
+      {
+        "source_id": "delivery_719",
+        "detail": "ad_75 in scope_257: $120.0 spent, 9000 imps, 270 clicks."
+      },
+      {
+        "source_id": "outcome-report_1494",
+        "detail": "ad_75 in scope_257 qualifying outcomes: 12 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_816",
+        "detail": "ad_75 in scope_257 dealer_no_show_rate: 6/18 (33.33%)."
+      },
+      {
+        "source_id": "delivery_720",
+        "detail": "ad_76 in scope_257: $120.0 spent, 8400 imps, 168 clicks."
+      },
+      {
+        "source_id": "outcome-report_1496",
+        "detail": "ad_76 in scope_257 qualifying outcomes: 19 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_817",
+        "detail": "ad_76 in scope_257 dealer_no_show_rate: 3/22 (13.64%)."
+      },
+      {
+        "source_id": "ad_76",
+        "detail": "Fund ad_76 in scope_257 with an allocation of $130.0 as it meets primary and secondary success criteria."
+      }
+    ],
+    "rationale": "Fund ad_76 in scope_257 up to its $130.0 cap because it meets the secondary dealer no-show rate requirement of 13.64% and delivers 19 outcomes. Exclude ad_75 due to failing the secondary no-show rule (33.33%). The new still-image brief should incorporate elements from ad_76 showing practical fleet use to drive attended Kangoo E-Tech test drives."
+  }
+}

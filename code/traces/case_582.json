@@ -1,0 +1,177 @@
+{
+  "case_id": "case_582",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-23",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_582"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_582"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_582",
+        "as_of": "2026-05-23"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_16"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"delivery_2331\", \"detail\": \"Reference extract used for review.\"}\n  ],\n  \"rationale\": \"Fund scope_1347 with ad_72 ($150.0 allocation) as it is eligible with confirmed primary metric 5.63 and secondary compliance of 7.5%. Scope_1348 with ad_71 is also eligible but total budget is capped at $150.0 for this campaign. Scopes 1346 and 1349 are excluded due to eligibility 0.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_2331",
+        "detail": "Reference extract used for review."
+      }
+    ],
+    "rationale": "Fund scope_1347 with ad_72 ($150.0 allocation) as it is eligible with confirmed primary metric 5.63 and secondary compliance of 7.5%. Scope_1348 with ad_71 is also eligible but total budget is capped at $150.0 for this campaign. Scopes 1346 and 1349 are excluded due to eligibility 0."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_582",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1347"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1347"
+        },
+        "spend_usd": 337.76,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.63,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.5,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 160
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1348"
+        },
+        "spend_usd": 337.76,
+        "qualifying_outcomes": 44,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.68,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 260
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_582",
+        "detail": "Objective cost_per_outcome on verified_eligible_in_store_purchase, budget $150, cutoff 2026-05-23, limit invalid_campaign_code_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1346",
+        "detail": "Ineligible scope in Parbhani (facebook_feed, People checking directions to the local Amul parlour)."
+      },
+      {
+        "source_id": "scope_1347",
+        "detail": "Eligible scope in Parbhani (facebook_feed, People checking directions to the local Amul parlour), cap $150."
+      },
+      {
+        "source_id": "scope_1348",
+        "detail": "Eligible scope in Nashik (facebook_feed, People checking directions to the local Amul parlour), cap $150."
+      },
+      {
+        "source_id": "scope_1349",
+        "detail": "Ineligible scope in Nashik (facebook_feed, People checking directions to the local Amul parlour)."
+      },
+      {
+        "source_id": "delivery_2328",
+        "detail": "ad_72 in scope_1347: $337.76 spent, 48668 imps, 780 clicks."
+      },
+      {
+        "source_id": "outcome-report_4889",
+        "detail": "ad_72 in scope_1347 qualifying outcomes: 60 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2344",
+        "detail": "ad_72 in scope_1347 invalid_campaign_code_rate: 12/160 (7.5%)."
+      },
+      {
+        "source_id": "delivery_2329",
+        "detail": "ad_71 in scope_1348: $337.76 spent, 44587 imps, 745 clicks."
+      },
+      {
+        "source_id": "outcome-report_4891",
+        "detail": "ad_71 in scope_1348 qualifying outcomes: 44 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2345",
+        "detail": "ad_71 in scope_1348 invalid_campaign_code_rate: 20/260 (7.69%)."
+      },
+      {
+        "source_id": "delivery_2331",
+        "detail": "Reference extract used for review."
+      }
+    ],
+    "rationale": "Fund scope_1347 with ad_72 ($150.0 allocation) as it is eligible with confirmed primary metric 5.63 and secondary compliance of 7.5%. Scope_1348 with ad_71 is also eligible but total budget is capped at $150.0 for this campaign. Scopes 1346 and 1349 are excluded due to eligibility 0."
+  }
+}

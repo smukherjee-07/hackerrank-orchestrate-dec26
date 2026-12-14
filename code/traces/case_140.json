@@ -1,0 +1,173 @@
+{
+  "case_id": "case_140",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-08",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_140"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_140"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_140",
+        "as_of": "2026-02-08"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_24"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"delivery_2035\", \"detail\": \"Reference extract for the campaign review.\"}\n  ],\n  \"rationale\": \"Fund scope_1133 with ad_113 up to the USD 145.0 budget cap, as it demonstrated confirmed secondary compliance meeting the required threshold. Past campaign data from delivery_2035 provides reference metrics, but allocations remain strictly bound to eligible scope caps. Other scopes are ineligible due to eligibility constraints.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_2035",
+        "detail": "Reference extract for the campaign review."
+      }
+    ],
+    "rationale": "Fund scope_1133 with ad_113 up to the USD 145.0 budget cap, as it demonstrated confirmed secondary compliance meeting the required threshold. Past campaign data from delivery_2035 provides reference metrics, but allocations remain strictly bound to eligible scope caps. Other scopes are ineligible due to eligibility constraints."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_140",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_1133"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_1133"
+        },
+        "spend_usd": 460.86,
+        "qualifying_outcomes": 102,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.52,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.32,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 246
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_1133"
+        },
+        "spend_usd": 460.86,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.91,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 6.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 282
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_140",
+        "detail": "Objective cost_per_outcome on verified_first_published_working_project, budget $145, cutoff 2026-02-08, limit post_publish_verification_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1132",
+        "detail": "Ineligible scope in Northeast (facebook_feed, First-time builders getting a project ready to publish)."
+      },
+      {
+        "source_id": "scope_1133",
+        "detail": "Eligible scope in Northeast (facebook_feed, First-time builders getting a project ready to publish), cap $145."
+      },
+      {
+        "source_id": "scope_1134",
+        "detail": "Ineligible scope in West Coast (facebook_feed, First-time builders getting a project ready to publish)."
+      },
+      {
+        "source_id": "delivery_2032",
+        "detail": "ad_113 in scope_1133: $460.86 spent, 43908 imps, 876 clicks."
+      },
+      {
+        "source_id": "outcome-report_4270",
+        "detail": "ad_113 in scope_1133 qualifying outcomes: 102 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2092",
+        "detail": "ad_113 in scope_1133 post_publish_verification_failure_rate: 18/246 (7.32%)."
+      },
+      {
+        "source_id": "delivery_2033",
+        "detail": "ad_114 in scope_1133: $460.86 spent, 29900 imps, 1140 clicks."
+      },
+      {
+        "source_id": "outcome-report_4272",
+        "detail": "ad_114 in scope_1133 qualifying outcomes: 78 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2093",
+        "detail": "ad_114 in scope_1133 post_publish_verification_failure_rate: 18/282 (6.38%)."
+      },
+      {
+        "source_id": "delivery_2035",
+        "detail": "Reference extract for the campaign review."
+      }
+    ],
+    "rationale": "Fund scope_1133 with ad_113 up to the USD 145.0 budget cap, as it demonstrated confirmed secondary compliance meeting the required threshold. Past campaign data from delivery_2035 provides reference metrics, but allocations remain strictly bound to eligible scope caps. Other scopes are ineligible due to eligibility constraints."
+  }
+}

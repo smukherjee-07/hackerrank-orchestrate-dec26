@@ -1,0 +1,217 @@
+{
+  "case_id": "case_426",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-09",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_426"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_426"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_426",
+        "as_of": "2026-12-09"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_04"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"delivery_21\", \"detail\": \"ad_21@scope_297 spend $112.0, confirmed out 24, cost per outcome 4.67\"}\n  ],\n  \"rationale\": \"Reserving London and West Midlands placements uses baseline allocations of USD 58 and USD 77. Moving poster instructions earlier in the booth cut requires London talent clearance starting 2026-12-11, preventing completion by the December 13 Secret Santa review. Thus, Cadbury cannot put the poster instructions earlier and have a result by that review.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_21",
+        "detail": "ad_21@scope_297 spend $112.0, confirmed out 24, cost per outcome 4.67"
+      }
+    ],
+    "rationale": "Reserving London and West Midlands placements uses baseline allocations of USD 58 and USD 77. Moving poster instructions earlier in the booth cut requires London talent clearance starting 2026-12-11, preventing completion by the December 13 Secret Santa review. Thus, Cadbury cannot put the poster instructions earlier and have a result by that review."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_426",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_297"
+        },
+        "allocation_usd": 58
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_298"
+        },
+        "allocation_usd": 77
+      }
+    ],
+    "unallocated_budget_usd": 46,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_297"
+        },
+        "spend_usd": 112.0,
+        "qualifying_outcomes": 24,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 3,
+          "denominator": 51
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_297"
+        },
+        "spend_usd": 112.0,
+        "qualifying_outcomes": 31,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.61,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 10.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": false,
+          "numerator": 6,
+          "denominator": 59
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_298"
+        },
+        "spend_usd": 112.0,
+        "qualifying_outcomes": 18,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.22,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 3,
+          "denominator": 48
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_426",
+        "detail": "Objective cost_per_outcome on confirmed_eligible_gift_claim, budget $181, cutoff 2026-12-09, limit rejected_eligible_area_claim_rate <= 8%."
+      },
+      {
+        "source_id": "scope_297",
+        "detail": "Eligible scope in Greater London (facebook_feed, eligible Secret Santa participants), cap $76."
+      },
+      {
+        "source_id": "scope_298",
+        "detail": "Eligible scope in West Midlands (facebook_feed, eligible Secret Santa participants), cap $77."
+      },
+      {
+        "source_id": "ad-limit_25",
+        "detail": "Signed placement clearance for the current rollout. London talent clearance for the new overlay begins 2026-12-11. The existing booth cut remains approved for r"
+      },
+      {
+        "source_id": "delivery_765",
+        "detail": "ad_21 in scope_297: $112.0 spent, 6010 imps, 186 clicks."
+      },
+      {
+        "source_id": "outcome-report_1529",
+        "detail": "ad_21 in scope_297 qualifying outcomes: 24 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_834",
+        "detail": "ad_21 in scope_297 rejected_eligible_area_claim_rate: 3/51 (5.88%)."
+      },
+      {
+        "source_id": "delivery_767",
+        "detail": "ad_23 in scope_297: $112.0 spent, 6830 imps, 264 clicks."
+      },
+      {
+        "source_id": "outcome-report_1533",
+        "detail": "ad_23 in scope_297 qualifying outcomes: 31 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_836",
+        "detail": "ad_23 in scope_297 rejected_eligible_area_claim_rate: 6/59 (10.17%)."
+      },
+      {
+        "source_id": "delivery_766",
+        "detail": "ad_23 in scope_298: $112.0 spent, 6420 imps, 225 clicks."
+      },
+      {
+        "source_id": "outcome-report_1531",
+        "detail": "ad_23 in scope_298 qualifying outcomes: 18 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_835",
+        "detail": "ad_23 in scope_298 rejected_eligible_area_claim_rate: 3/48 (6.25%)."
+      },
+      {
+        "source_id": "delivery_21",
+        "detail": "ad_21@scope_297 spend $112.0, confirmed out 24, cost per outcome 4.67"
+      }
+    ],
+    "rationale": "Reserving London and West Midlands placements uses baseline allocations of USD 58 and USD 77. Moving poster instructions earlier in the booth cut requires London talent clearance starting 2026-12-11, preventing completion by the December 13 Secret Santa review. Thus, Cadbury cannot put the poster instructions earlier and have a result by that review."
+  }
+}

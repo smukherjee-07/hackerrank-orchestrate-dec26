@@ -1,0 +1,238 @@
+{
+  "case_id": "case_149",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-25",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_149"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_149"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_149",
+        "as_of": "2026-08-25"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_28"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Shift focus to the sandbox exercise benefit (similar to ad_131) while retaining the direct tone.\",\n      \"reference\": \"3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads\",\n      \"reason\": \"ad_132 has a higher cost per outcome ($11.05) compared to ad_131 ($5.82), despite higher engagement. Aligning copy with the proven conversion driver (sandbox exercise) may improve efficiency.\",\n      \"source_id\": \"ad_132\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: ad_131 (Proven performer, $5.82 CPA)\",\n        \"Arm B: ad_132 (Optimized copy variant)\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"media\",\n        \"cta\",\n        \"audience\"\n      ],\n      \"decision_rule\": \"Switch if Arm B CPA drops below $6.00 and maintains a secondary failure rate <= 10.0%.\",\n      \"test_arm_cost_usd\": 60.0,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": \"2026-08-28\"\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_131\",\n      \"detail\": \"Confirmed 19 outcomes at $5.82 CPA, meeting the >8 outcome threshold for proven performance.\"\n    },\n    {\n      \"source_id\": \"ad_132\",\n      \"detail\": \"Confirmed 10 outcomes at $11.05 CPA; currently capped at $6",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_132",
+        "element": "copy",
+        "proposed_change": "Shift focus to the sandbox exercise benefit (similar to ad_131) while retaining the direct tone.",
+        "reference": "3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads",
+        "reason": "ad_132 has a higher cost per outcome ($11.05) compared to ad_131 ($5.82), despite higher engagement. Aligning copy with the proven conversion driver (sandbox exercise) may improve efficiency.",
+        "source_id": "ad_132"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: ad_131 (Proven performer, $5.82 CPA)",
+          "Arm B: ad_132 (Optimized copy variant)"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "media",
+          "cta",
+          "audience"
+        ],
+        "decision_rule": "Switch if Arm B CPA drops below $6.00 and maintains a secondary failure rate <= 10.0%.",
+        "test_arm_cost_usd": 60.0,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": "2026-08-28"
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_131",
+        "detail": "Confirmed 19 outcomes at $5.82 CPA, meeting the >8 outcome threshold for proven performance."
+      },
+      {
+        "source_id": "ad_132",
+        "detail": "Confirmed 10 outcomes at $11.05 CPA; currently capped at $60.00 effective spend limit."
+      }
+    ],
+    "rationale": "Allocate the remaining $120 to ad_131, which is the proven performer with 19 outcomes at a $5.82 CPA, well exceeding the 8-outcome requirement. ad_132 is excluded from additional funding due to its significantly higher CPA ($11.05) and current delivery cap. A test is proposed to optimize ad_132's copy to match the successful sandbox-focused messaging of ad_131."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_149",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_393"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_393"
+        },
+        "spend_usd": 110.51,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.82,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.28,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 11,
+          "denominator": 151
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_393"
+        },
+        "spend_usd": 110.51,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.05,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 7,
+          "denominator": 86
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_132",
+        "element": "copy",
+        "proposed_change": "Shift focus to the sandbox exercise benefit (similar to ad_131) while retaining the direct tone.",
+        "reference": "3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads",
+        "reason": "ad_132 has a higher cost per outcome ($11.05) compared to ad_131 ($5.82), despite higher engagement. Aligning copy with the proven conversion driver (sandbox exercise) may improve efficiency.",
+        "source_id": "ad_132"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_131 (Proven performer, $5.82 CPA)",
+          "Arm B: ad_132 (Optimized copy variant)"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "media",
+          "cta",
+          "audience"
+        ],
+        "decision_rule": "Switch if Arm B CPA drops below $6.00 and maintains a secondary failure rate <= 10.0%.",
+        "estimated_cost_usd": 120,
+        "available_for_test_usd": 0,
+        "fits_budget": false
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_149",
+        "detail": "Objective cost_per_outcome on verified_first_sandbox_campaign_published, budget $120, cutoff 2026-08-25, limit first_sandbox_publish_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_393",
+        "detail": "Eligible scope in Texas (linkedin_feed, Agency buyers with a first Campaign Manager draft), cap $120."
+      },
+      {
+        "source_id": "delivery_912",
+        "detail": "ad_131 in scope_393: $110.51 spent, 6752 imps, 186 clicks."
+      },
+      {
+        "source_id": "outcome-report_1857",
+        "detail": "ad_131 in scope_393 qualifying outcomes: 19 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_981",
+        "detail": "ad_131 in scope_393 first_sandbox_publish_failure_rate: 11/151 (7.28%)."
+      },
+      {
+        "source_id": "ad-limit_86",
+        "detail": "Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "delivery_913",
+        "detail": "ad_132 in scope_393: $110.51 spent, 9554 imps, 272 clicks."
+      },
+      {
+        "source_id": "outcome-report_1855",
+        "detail": "ad_132 in scope_393 qualifying outcomes: 10 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_982",
+        "detail": "ad_132 in scope_393 first_sandbox_publish_failure_rate: 7/86 (8.14%)."
+      },
+      {
+        "source_id": "ad_131",
+        "detail": "Confirmed 19 outcomes at $5.82 CPA, meeting the >8 outcome threshold for proven performance."
+      },
+      {
+        "source_id": "ad_132",
+        "detail": "Confirmed 10 outcomes at $11.05 CPA; currently capped at $60.00 effective spend limit."
+      }
+    ],
+    "rationale": "Allocate the remaining $120 to ad_131, which is the proven performer with 19 outcomes at a $5.82 CPA, well exceeding the 8-outcome requirement. ad_132 is excluded from additional funding due to its significantly higher CPA ($11.05) and current delivery cap. A test is proposed to optimize ad_132's copy to match the successful sandbox-focused messaging of ad_131."
+  }
+}

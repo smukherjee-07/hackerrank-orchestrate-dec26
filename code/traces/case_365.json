@@ -1,0 +1,185 @@
+{
+  "case_id": "case_365",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-06",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_365"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_365"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_365",
+        "as_of": "2026-05-06"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_27"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_127\",\n      \"detail\": \"Current spend $1609.58 exceeds baseline allocation of $160.00; substitution rate 6.38% meets secondary rule.\"\n    },\n    {\n      \"source_id\": \"ad_128\",\n      \"detail\": \"Effective cap $80.00; substitution rate 7.59% meets secondary rule.\"\n    }\n  ],\n  \"rationale\": \"No additional spend is available for the current operating cutoff as the $160.00 budget is fully allocated to ad_127. While ad_128 shows strong performance, its effective cap is limited to $80.00, and both ads currently meet the secondary substitution rate rule (<= 10.0%). Further scaling is restricted by local retailer stock availability and existing budget caps.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_127",
+        "detail": "Current spend $1609.58 exceeds baseline allocation of $160.00; substitution rate 6.38% meets secondary rule."
+      },
+      {
+        "source_id": "ad_128",
+        "detail": "Effective cap $80.00; substitution rate 7.59% meets secondary rule."
+      }
+    ],
+    "rationale": "No additional spend is available for the current operating cutoff as the $160.00 budget is fully allocated to ad_127. While ad_128 shows strong performance, its effective cap is limited to $80.00, and both ads currently meet the secondary substitution rate rule (<= 10.0%). Further scaling is restricted by local retailer stock availability and existing budget caps."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_365",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_877"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_877"
+        },
+        "spend_usd": 1609.58,
+        "qualifying_outcomes": 336,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 6.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 658
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_878"
+        },
+        "spend_usd": 1609.58,
+        "qualifying_outcomes": 252,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.39,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.59,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 110,
+          "denominator": 1450
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_365",
+        "detail": "Objective cost_per_outcome on retained_order_with_featured_creme_bar, budget $160, cutoff 2026-05-06, limit featured_bar_substitution_rate <= 10%."
+      },
+      {
+        "source_id": "scope_877",
+        "detail": "Eligible scope in Northeast (instagram_feed, Shoppers browsing both featured Creme Bar flavors), cap $160."
+      },
+      {
+        "source_id": "scope_878",
+        "detail": "Eligible scope in Midwest (instagram_feed, Shoppers browsing both featured Creme Bar flavors), cap $160."
+      },
+      {
+        "source_id": "ad-limit_297",
+        "detail": "Updated operations approval for participating retailer stock for featured flavors. Availability is local and cannot be transferred."
+      },
+      {
+        "source_id": "delivery_1662",
+        "detail": "ad_127 in scope_877: $1609.58 spent, 106669 imps, 2307 clicks."
+      },
+      {
+        "source_id": "outcome-report_3495",
+        "detail": "ad_127 in scope_877 qualifying outcomes: 336 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1731",
+        "detail": "ad_127 in scope_877 featured_bar_substitution_rate: 42/658 (6.38%)."
+      },
+      {
+        "source_id": "ad-limit_299",
+        "detail": "Approved local backup capacity."
+      },
+      {
+        "source_id": "delivery_1663",
+        "detail": "ad_128 in scope_878: $1609.58 spent, 132251 imps, 4134 clicks."
+      },
+      {
+        "source_id": "outcome-report_3497",
+        "detail": "ad_128 in scope_878 qualifying outcomes: 252 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1732",
+        "detail": "ad_128 in scope_878 featured_bar_substitution_rate: 110/1450 (7.59%)."
+      },
+      {
+        "source_id": "ad_127",
+        "detail": "Current spend $1609.58 exceeds baseline allocation of $160.00; substitution rate 6.38% meets secondary rule."
+      },
+      {
+        "source_id": "ad_128",
+        "detail": "Effective cap $80.00; substitution rate 7.59% meets secondary rule."
+      }
+    ],
+    "rationale": "No additional spend is available for the current operating cutoff as the $160.00 budget is fully allocated to ad_127. While ad_128 shows strong performance, its effective cap is limited to $80.00, and both ads currently meet the secondary substitution rate rule (<= 10.0%). Further scaling is restricted by local retailer stock availability and existing budget caps."
+  }
+}

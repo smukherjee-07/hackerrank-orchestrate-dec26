@@ -1,0 +1,247 @@
+{
+  "case_id": "case_334",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-10",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_334"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_334"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_334",
+        "as_of": "2026-12-10"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_04"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"element\": \"video_content\",\n      \"proposed_change\": \"Prioritize the 'shushing santa' creative over 'jeff' creative.\",\n      \"reference\": \"ad_23 vs ad_21 performance\",\n      \"reason\": \"ad_23 demonstrates significantly lower cost per confirmed claim ($6.15 vs $10.76 in scope_850), indicating higher efficiency in driving the target outcome.\",\n      \"source_id\": \"ad_23\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_23\",\n      \"detail\": \"Outperforms ad_21 in scope_850 with a $6.15 cost per confirmed claim vs $10.76.\"\n    },\n    {\n      \"source_id\": \"delivery_850\",\n      \"detail\": \"Scope 850 has an effective cap of $67.00; ad_23 is the clear winner here.\"\n    }\n  ],\n  \"rationale\": \"Fund ad_23 exclusively, as it achieves a superior cost per confirmed free-gift claim ($6.15) compared to ad_21 ($10.76) in scope_850. Allocate the full remaining budget of $135.00 to ad_23 across scope_850 ($67.00 cap) and scope_851 ($35.00 cap), utilizing the available room to maximize efficient conversions. Ad_21 is excluded from further funding due to its higher cost per outcome.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_23",
+        "element": "video_content",
+        "proposed_change": "Prioritize the 'shushing santa' creative over 'jeff' creative.",
+        "reference": "ad_23 vs ad_21 performance",
+        "reason": "ad_23 demonstrates significantly lower cost per confirmed claim ($6.15 vs $10.76 in scope_850), indicating higher efficiency in driving the target outcome.",
+        "source_id": "ad_23"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_23",
+        "detail": "Outperforms ad_21 in scope_850 with a $6.15 cost per confirmed claim vs $10.76."
+      },
+      {
+        "source_id": "delivery_850",
+        "detail": "Scope 850 has an effective cap of $67.00; ad_23 is the clear winner here."
+      }
+    ],
+    "rationale": "Fund ad_23 exclusively, as it achieves a superior cost per confirmed free-gift claim ($6.15) compared to ad_21 ($10.76) in scope_850. Allocate the full remaining budget of $135.00 to ad_23 across scope_850 ($67.00 cap) and scope_851 ($35.00 cap), utilizing the available room to maximize efficient conversions. Ad_21 is excluded from further funding due to its higher cost per outcome."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_334",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_850"
+        },
+        "allocation_usd": 67
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_851"
+        },
+        "allocation_usd": 35
+      }
+    ],
+    "unallocated_budget_usd": 33,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_850"
+        },
+        "spend_usd": 1119.43,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.76,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 4.08,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 26,
+          "denominator": 637
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_850"
+        },
+        "spend_usd": 1119.43,
+        "qualifying_outcomes": 182,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 5.26,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 52,
+          "denominator": 988
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_851"
+        },
+        "spend_usd": 1189.5,
+        "qualifying_outcomes": 65,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 18.3,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 6.12,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 39,
+          "denominator": 637
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_23",
+        "element": "video_content",
+        "proposed_change": "Prioritize the 'shushing santa' creative over 'jeff' creative.",
+        "reference": "ad_23 vs ad_21 performance",
+        "reason": "ad_23 demonstrates significantly lower cost per confirmed claim ($6.15 vs $10.76 in scope_850), indicating higher efficiency in driving the target outcome.",
+        "source_id": "ad_23"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_334",
+        "detail": "Objective cost_per_outcome on confirmed_eligible_gift_claim, budget $135, cutoff 2026-12-10, limit rejected_eligible_area_claim_rate <= 8%."
+      },
+      {
+        "source_id": "scope_850",
+        "detail": "Eligible scope in Greater London (instagram_reels, Gift shoppers who opened the Secret Santa poster map), cap $67."
+      },
+      {
+        "source_id": "scope_851",
+        "detail": "Eligible scope in West Midlands (instagram_reels, Gift shoppers who opened the Secret Santa poster map), cap $35."
+      },
+      {
+        "source_id": "ad-limit_280",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1616",
+        "detail": "ad_21 in scope_850: $1119.43 spent, 81507 imps, 2021 clicks."
+      },
+      {
+        "source_id": "outcome-report_3399",
+        "detail": "ad_21 in scope_850 qualifying outcomes: 104 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1685",
+        "detail": "ad_21 in scope_850 rejected_eligible_area_claim_rate: 26/637 (4.08%)."
+      },
+      {
+        "source_id": "ad-limit_281",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1617",
+        "detail": "ad_23 in scope_850: $1119.43 spent, 114725 imps, 2548 clicks."
+      },
+      {
+        "source_id": "outcome-report_3401",
+        "detail": "ad_23 in scope_850 qualifying outcomes: 182 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1686",
+        "detail": "ad_23 in scope_850 rejected_eligible_area_claim_rate: 52/988 (5.26%)."
+      },
+      {
+        "source_id": "delivery_1618",
+        "detail": "ad_23 in scope_851: $1189.5 spent, 78446 imps, 1993 clicks."
+      },
+      {
+        "source_id": "outcome-report_3403",
+        "detail": "ad_23 in scope_851 qualifying outcomes: 65 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1687",
+        "detail": "ad_23 in scope_851 rejected_eligible_area_claim_rate: 39/637 (6.12%)."
+      },
+      {
+        "source_id": "ad_23",
+        "detail": "Outperforms ad_21 in scope_850 with a $6.15 cost per confirmed claim vs $10.76."
+      },
+      {
+        "source_id": "delivery_850",
+        "detail": "Scope 850 has an effective cap of $67.00; ad_23 is the clear winner here."
+      }
+    ],
+    "rationale": "Fund ad_23 exclusively, as it achieves a superior cost per confirmed free-gift claim ($6.15) compared to ad_21 ($10.76) in scope_850. Allocate the full remaining budget of $135.00 to ad_23 across scope_850 ($67.00 cap) and scope_851 ($35.00 cap), utilizing the available room to maximize efficient conversions. Ad_21 is excluded from further funding due to its higher cost per outcome."
+  }
+}

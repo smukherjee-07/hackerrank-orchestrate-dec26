@@ -1,0 +1,195 @@
+{
+  "case_id": "case_302",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-17",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_302"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_302"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_302",
+        "as_of": "2026-07-17"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_25"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"delivery_678\",\n      \"detail\": \"Arm A (ad_117) secondary status is confirmed with a 9.32% return rate, meeting the <= 10.0% rule.\"\n    },\n    {\n      \"source_id\": \"delivery_679\",\n      \"detail\": \"Arm B (ad_181) secondary status is pending and settles on 2026-07-21, which is after the 2026-07-20 deadline.\"\n    }\n  ],\n  \"rationale\": \"The team cannot apply the proposed creative edit (ad_181) in California before the next flight because its secondary return-rate metric is pending and settles on 2026-07-21, missing the 2026-07-20 deadline. Therefore, funding should remain on ad_117 in scope_229, which meets the return rate limit of 9.32% <= 10.0%.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_678",
+        "detail": "Arm A (ad_117) secondary status is confirmed with a 9.32% return rate, meeting the <= 10.0% rule."
+      },
+      {
+        "source_id": "delivery_679",
+        "detail": "Arm B (ad_181) secondary status is pending and settles on 2026-07-21, which is after the 2026-07-20 deadline."
+      }
+    ],
+    "rationale": "The team cannot apply the proposed creative edit (ad_181) in California before the next flight because its secondary return-rate metric is pending and settles on 2026-07-21, missing the 2026-07-20 deadline. Therefore, funding should remain on ad_117 in scope_229, which meets the return rate limit of 9.32% <= 10.0%."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_302",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_229"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_229"
+        },
+        "spend_usd": 896.07,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 9.32,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 55,
+          "denominator": 590
+        }
+      },
+      {
+        "ad_variant_id": "ad_181",
+        "scope": {
+          "scope_id": "scope_229"
+        },
+        "spend_usd": 896.07,
+        "qualifying_outcomes": 147,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_302",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "arm_01 (ad_117, delivery_678): $896.07 spent, 84 outcomes ($10.67/outcome), 9.32% (55/590, passed <= 10%); arm_02 (ad_181, delivery_679): $896.07 spent, 147 outcomes ($6.1/outcome), secondary pending."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_302",
+        "detail": "Objective cost_per_outcome on retained_eligible_soundgear_clips_order, budget $150, cutoff 2026-07-17, limit eligible_soundgear_clips_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_229",
+        "detail": "Eligible scope in California (instagram_feed, Shoppers comparing open-ear clips for daily use), cap $150."
+      },
+      {
+        "source_id": "scope_230",
+        "detail": "Ineligible scope in Florida (instagram_feed, Shoppers comparing open-ear clips for daily use)."
+      },
+      {
+        "source_id": "ab-test_302",
+        "detail": "Completed A/B comparison reported 2026-07-15."
+      },
+      {
+        "source_id": "delivery_678",
+        "detail": "ad_117 in scope_229: $896.07 spent, 45805 imps, 2058 clicks."
+      },
+      {
+        "source_id": "outcome-report_1412",
+        "detail": "ad_117 in scope_229 qualifying outcomes: 84 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_773",
+        "detail": "ad_117 in scope_229 eligible_soundgear_clips_return_rate: 55/590 (9.32%)."
+      },
+      {
+        "source_id": "delivery_679",
+        "detail": "ad_181 in scope_229: $896.07 spent, 45805 imps, 2503 clicks."
+      },
+      {
+        "source_id": "outcome-report_1414",
+        "detail": "ad_181 in scope_229 qualifying outcomes: 147 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_774",
+        "detail": "ad_181 in scope_229 eligible_soundgear_clips_return_rate: pending (settles 2026-07-21)."
+      }
+    ],
+    "rationale": "The team cannot apply the proposed creative edit (ad_181) in California before the next flight because its secondary return-rate metric is pending and settles on 2026-07-21, missing the 2026-07-20 deadline. Therefore, funding should remain on ad_117 in scope_229, which meets the return rate limit of 9.32% <= 10.0%."
+  }
+}

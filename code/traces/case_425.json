@@ -1,0 +1,237 @@
+{
+  "case_id": "case_425",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-18",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_425"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_425"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_425",
+        "as_of": "2026-10-18"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_21"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"element\": \"Copy\",\n      \"proposed_change\": \"Emphasize 'exclusive drops' and 'first order' incentives more directly in the headline.\",\n      \"reference\": \"Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.\",\n      \"reason\": \"ad_97 is outperforming ad_98 on primary metric (5.66 vs 7.93 cost per outcome) within the eligible scope_1287.\",\n      \"source_id\": \"ad_97\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: ad_97 (Current high performer)\",\n        \"Arm B: ad_98 (Control/Benchmark)\"\n      ],\n      \"varied\": [\n        \"Creative messaging focus\"\n      ],\n      \"held_fixed\": [\n        \"Audience (scope_1287)\",\n        \"Placement (facebook_feed)\"\n      ],\n      \"decision_rule\": \"Switch if ad_98 demonstrates a lower cost per fulfilled first app order over a 7-day window.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_97\",\n      \"detail\": \"Primary metric (cost per fulfilled first app order) is 5.66 in scope_1287, outperforming ad_98 (7.93).\"\n    },\n    {\n      \"source_id\": \"ad_98\",\n      \"detail\": \"While ad_98 performed well in scope_1288 (3.89), that scope is ineligible for funding.\"",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "element": "Copy",
+        "proposed_change": "Emphasize 'exclusive drops' and 'first order' incentives more directly in the headline.",
+        "reference": "Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.",
+        "reason": "ad_97 is outperforming ad_98 on primary metric (5.66 vs 7.93 cost per outcome) within the eligible scope_1287.",
+        "source_id": "ad_97"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: ad_97 (Current high performer)",
+          "Arm B: ad_98 (Control/Benchmark)"
+        ],
+        "varied": [
+          "Creative messaging focus"
+        ],
+        "held_fixed": [
+          "Audience (scope_1287)",
+          "Placement (facebook_feed)"
+        ],
+        "decision_rule": "Switch if ad_98 demonstrates a lower cost per fulfilled first app order over a 7-day window.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_97",
+        "detail": "Primary metric (cost per fulfilled first app order) is 5.66 in scope_1287, outperforming ad_98 (7.93)."
+      },
+      {
+        "source_id": "ad_98",
+        "detail": "While ad_98 performed well in scope_1288 (3.89), that scope is ineligible for funding."
+      }
+    ],
+    "rationale": "Allocate the remaining $130.00 budget to ad_97 within scope_1287, as it is the most efficient eligible ad with a cost per fulfilled first app order of 5.66. ad_98 is excluded from funding in scope_1288 due to ineligibility and underperforms ad_97 in the eligible scope_1287. The past campaign data confirms ad_97 is the stronger benchmark for this specific audience segment."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_425",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1287"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1287"
+        },
+        "spend_usd": 951.36,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.66,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 8.51,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 564
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_1287"
+        },
+        "spend_usd": 951.36,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.93,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 612
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "element": "Copy",
+        "proposed_change": "Emphasize 'exclusive drops' and 'first order' incentives more directly in the headline.",
+        "reference": "Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.",
+        "reason": "ad_97 is outperforming ad_98 on primary metric (5.66 vs 7.93 cost per outcome) within the eligible scope_1287.",
+        "source_id": "ad_97"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_97 (Current high performer)",
+          "Arm B: ad_98 (Control/Benchmark)"
+        ],
+        "varied": [
+          "Creative messaging focus"
+        ],
+        "held_fixed": [
+          "Audience (scope_1287)",
+          "Placement (facebook_feed)"
+        ],
+        "decision_rule": "Switch if ad_98 demonstrates a lower cost per fulfilled first app order over a 7-day window."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_425",
+        "detail": "Objective cost_per_outcome on fulfilled_first_app_order_from_new_install, budget $130, cutoff 2026-10-18, limit seven_day_uninstall_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1286",
+        "detail": "Ineligible scope in Colorado (facebook_feed, PUMA app users who have yet to place their first order)."
+      },
+      {
+        "source_id": "scope_1287",
+        "detail": "Eligible scope in Colorado (facebook_feed, PUMA app users who have yet to place their first order), cap $130."
+      },
+      {
+        "source_id": "scope_1288",
+        "detail": "Ineligible scope in Texas (facebook_feed, PUMA app users who have yet to place their first order)."
+      },
+      {
+        "source_id": "delivery_2245",
+        "detail": "ad_97 in scope_1287: $951.36 spent, 83664 imps, 1860 clicks."
+      },
+      {
+        "source_id": "outcome-report_4718",
+        "detail": "ad_97 in scope_1287 qualifying outcomes: 168 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2272",
+        "detail": "ad_97 in scope_1287 seven_day_uninstall_rate: 48/564 (8.51%)."
+      },
+      {
+        "source_id": "delivery_2246",
+        "detail": "ad_98 in scope_1287: $951.36 spent, 58466 imps, 1259 clicks."
+      },
+      {
+        "source_id": "outcome-report_4720",
+        "detail": "ad_98 in scope_1287 qualifying outcomes: 120 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2273",
+        "detail": "ad_98 in scope_1287 seven_day_uninstall_rate: 48/612 (7.84%)."
+      },
+      {
+        "source_id": "ad_97",
+        "detail": "Primary metric (cost per fulfilled first app order) is 5.66 in scope_1287, outperforming ad_98 (7.93)."
+      },
+      {
+        "source_id": "ad_98",
+        "detail": "While ad_98 performed well in scope_1288 (3.89), that scope is ineligible for funding."
+      }
+    ],
+    "rationale": "Allocate the remaining $130.00 budget to ad_97 within scope_1287, as it is the most efficient eligible ad with a cost per fulfilled first app order of 5.66. ad_98 is excluded from funding in scope_1288 due to ineligibility and underperforms ad_97 in the eligible scope_1287. The past campaign data confirms ad_97 is the stronger benchmark for this specific audience segment."
+  }
+}

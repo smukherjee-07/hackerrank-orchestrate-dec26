@@ -1,0 +1,235 @@
+{
+  "case_id": "case_298",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-13",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_298"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_298"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_298",
+        "as_of": "2026-05-13"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_07"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"element\": \"media\",\n      \"proposed_change\": \"Expand media set to include the full carousel sequence from ad_33\",\n      \"reference\": \"media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg through 08.jpg\",\n      \"reason\": \"ad_34 is currently outperforming ad_33 in retained eligible outcomes (13 vs 0 confirmed), but uses a single image. Expanding the media set to match the carousel format of ad_33 may improve engagement while maintaining the higher conversion efficiency.\",\n      \"source_id\": \"ad_34\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: ad_34 with single image (current)\",\n        \"Arm B: ad_34 with full carousel media (proposed)\"\n      ],\n      \"varied\": [\n        \"media format\"\n      ],\n      \"held_fixed\": [\n        \"copy\",\n        \"audience\",\n        \"placement\"\n      ],\n      \"decision_rule\": \"Switch if Arm B achieves a lower cost per retained eligible order while maintaining a return rate <= 10.0%.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_34\",\n      \"detail\": \"Confirmed 13 retained eligible outcomes with an 8.9% return rate, meeting the <10% requirement.\"\n    },\n    {\n      \"source_id\": \"ad_",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_34",
+        "element": "media",
+        "proposed_change": "Expand media set to include the full carousel sequence from ad_33",
+        "reference": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg through 08.jpg",
+        "reason": "ad_34 is currently outperforming ad_33 in retained eligible outcomes (13 vs 0 confirmed), but uses a single image. Expanding the media set to match the carousel format of ad_33 may improve engagement while maintaining the higher conversion efficiency.",
+        "source_id": "ad_34"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: ad_34 with single image (current)",
+          "Arm B: ad_34 with full carousel media (proposed)"
+        ],
+        "varied": [
+          "media format"
+        ],
+        "held_fixed": [
+          "copy",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per retained eligible order while maintaining a return rate <= 10.0%.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_34",
+        "detail": "Confirmed 13 retained eligible outcomes with an 8.9% return rate, meeting the <10% requirement."
+      },
+      {
+        "source_id": "ad_33",
+        "detail": "Zero confirmed outcomes despite higher CTR; ineligible for further funding based on the 11-outcome threshold."
+      }
+    ],
+    "rationale": "Allocate the remaining $150 to ad_34, as it is the only variant meeting the 11-outcome threshold (13 confirmed) and the <10% return rate requirement (8.9%). ad_33 is excluded from further funding due to zero confirmed outcomes. A test is proposed to determine if expanding ad_34's single-image media to the carousel format used in ad_33 improves performance."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_298",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_477"
+        },
+        "allocation_usd": 75
+      }
+    ],
+    "unallocated_budget_usd": 75,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_477"
+        },
+        "spend_usd": 115.66,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 8,
+          "denominator": 108
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_477"
+        },
+        "spend_usd": 115.66,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.9,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 8,
+          "denominator": 100
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_34",
+        "element": "media",
+        "proposed_change": "Expand media set to include the full carousel sequence from ad_33",
+        "reference": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg through 08.jpg",
+        "reason": "ad_34 is currently outperforming ad_33 in retained eligible outcomes (13 vs 0 confirmed), but uses a single image. Expanding the media set to match the carousel format of ad_33 may improve engagement while maintaining the higher conversion efficiency.",
+        "source_id": "ad_34"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_34 with single image (current)",
+          "Arm B: ad_34 with full carousel media (proposed)"
+        ],
+        "varied": [
+          "media format"
+        ],
+        "held_fixed": [
+          "copy",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per retained eligible order while maintaining a return rate <= 10.0%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_298",
+        "detail": "Objective cost_per_outcome on retained_eligible_stack_case_order, budget $150, cutoff 2026-05-13, limit eligible_case_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_477",
+        "detail": "Eligible scope in Mumbai (instagram_feed, iPhone owners comparing case sizes for their model)."
+      },
+      {
+        "source_id": "delivery_1040",
+        "detail": "ad_33 in scope_477: $115.66 spent, 20089 imps, 636 clicks."
+      },
+      {
+        "source_id": "outcome-report_2152",
+        "detail": "ad_33 in scope_477 qualifying outcomes: None (pending)."
+      },
+      {
+        "source_id": "secondary-report_1109",
+        "detail": "ad_33 in scope_477 eligible_case_return_rate: 8/108 (7.41%)."
+      },
+      {
+        "source_id": "ad-limit_101",
+        "detail": "Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "delivery_1041",
+        "detail": "ad_34 in scope_477: $115.66 spent, 21726 imps, 365 clicks."
+      },
+      {
+        "source_id": "outcome-report_2151",
+        "detail": "ad_34 in scope_477 qualifying outcomes: 13 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1110",
+        "detail": "ad_34 in scope_477 eligible_case_return_rate: 8/100 (8.0%)."
+      },
+      {
+        "source_id": "ad_34",
+        "detail": "Confirmed 13 retained eligible outcomes with an 8.9% return rate, meeting the <10% requirement."
+      },
+      {
+        "source_id": "ad_33",
+        "detail": "Zero confirmed outcomes despite higher CTR; ineligible for further funding based on the 11-outcome threshold."
+      }
+    ],
+    "rationale": "Allocate the remaining $150 to ad_34, as it is the only variant meeting the 11-outcome threshold (13 confirmed) and the <10% return rate requirement (8.9%). ad_33 is excluded from further funding due to zero confirmed outcomes. A test is proposed to determine if expanding ad_34's single-image media to the carousel format used in ad_33 improves performance."
+  }
+}

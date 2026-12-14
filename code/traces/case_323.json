@@ -1,0 +1,177 @@
+{
+  "case_id": "case_323",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-29",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_323"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_323"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_323",
+        "as_of": "2026-01-29"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_01"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_01\",\n      \"detail\": \"ad_01@scope_490 achieved 27 confirmed outcomes at a cost of $4.14 per outcome with a 9.3% rejection rate, meeting the eligibility threshold.\"\n    },\n    {\n      \"source_id\": \"ad_05\",\n      \"detail\": \"ad_05@scope_490 achieved 17 confirmed outcomes at a cost of $6.58 per outcome with a 9.62% rejection rate.\"\n    }\n  ],\n  \"rationale\": \"Allocate the remaining $120 budget to ad_01 in scope_490 (NYC), as it demonstrates superior performance with a cost per outcome of $4.14 compared to $6.58 for ad_05. Both ads meet the secondary eligibility rejection rate rule (<= 12.0%), but ad_01 is significantly more efficient at driving confirmed kit requests. No further testing is required as the performance gap is clear.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_01",
+        "detail": "ad_01@scope_490 achieved 27 confirmed outcomes at a cost of $4.14 per outcome with a 9.3% rejection rate, meeting the eligibility threshold."
+      },
+      {
+        "source_id": "ad_05",
+        "detail": "ad_05@scope_490 achieved 17 confirmed outcomes at a cost of $6.58 per outcome with a 9.62% rejection rate."
+      }
+    ],
+    "rationale": "Allocate the remaining $120 budget to ad_01 in scope_490 (NYC), as it demonstrates superior performance with a cost per outcome of $4.14 compared to $6.58 for ad_05. Both ads meet the secondary eligibility rejection rate rule (<= 12.0%), but ad_01 is significantly more efficient at driving confirmed kit requests. No further testing is required as the performance gap is clear."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_323",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_490"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_490"
+        },
+        "spend_usd": 111.83,
+        "qualifying_outcomes": 27,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.14,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.3,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 129
+        }
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_490"
+        },
+        "spend_usd": 111.83,
+        "qualifying_outcomes": 17,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.62,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 10,
+          "denominator": 104
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_323",
+        "detail": "Objective cost_per_outcome on confirmed_eligible_kit_request, budget $120, cutoff 2026-01-29, limit kit_eligibility_rejection_rate <= 12%."
+      },
+      {
+        "source_id": "scope_490",
+        "detail": "Eligible scope in New York City (facebook_feed, eligible dresser owners), cap $120."
+      },
+      {
+        "source_id": "scope_491",
+        "detail": "Ineligible scope in Toronto (facebook_feed, eligible dresser owners)."
+      },
+      {
+        "source_id": "delivery_1061",
+        "detail": "ad_01 in scope_490: $111.83 spent, 11022 imps, 363 clicks."
+      },
+      {
+        "source_id": "outcome-report_5211",
+        "detail": "ad_01 in scope_490 qualifying outcomes: 27 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1130",
+        "detail": "ad_01 in scope_490 kit_eligibility_rejection_rate: 12/129 (9.3%)."
+      },
+      {
+        "source_id": "delivery_1062",
+        "detail": "ad_05 in scope_490: $111.83 spent, 7798 imps, 333 clicks."
+      },
+      {
+        "source_id": "outcome-report_2199",
+        "detail": "ad_05 in scope_490 qualifying outcomes: 17 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1131",
+        "detail": "ad_05 in scope_490 kit_eligibility_rejection_rate: 10/104 (9.62%)."
+      },
+      {
+        "source_id": "ad_01",
+        "detail": "ad_01@scope_490 achieved 27 confirmed outcomes at a cost of $4.14 per outcome with a 9.3% rejection rate, meeting the eligibility threshold."
+      },
+      {
+        "source_id": "ad_05",
+        "detail": "ad_05@scope_490 achieved 17 confirmed outcomes at a cost of $6.58 per outcome with a 9.62% rejection rate."
+      }
+    ],
+    "rationale": "Allocate the remaining $120 budget to ad_01 in scope_490 (NYC), as it demonstrates superior performance with a cost per outcome of $4.14 compared to $6.58 for ad_05. Both ads meet the secondary eligibility rejection rate rule (<= 12.0%), but ad_01 is significantly more efficient at driving confirmed kit requests. No further testing is required as the performance gap is clear."
+  }
+}

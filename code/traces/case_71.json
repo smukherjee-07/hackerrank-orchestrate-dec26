@@ -1,0 +1,278 @@
+{
+  "case_id": "case_71",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-16",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_71"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_71"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_71",
+        "as_of": "2026-07-16"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_25"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 6
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_201\",\n      \"element\": \"Video Hook\",\n      \"proposed_change\": \"Move the 'open sound technology' segment (00:31.70–00:34.61) to the beginning of the ad.\",\n      \"reference\": \"00:31.70–00:34.61\",\n      \"reason\": \"This segment in ad_201 (delivery_1979) generated higher engagement density (78 clicks in 1.6s) compared to the current intro, indicating stronger immediate value proposition for the target audience.\",\n      \"source_id\": \"video-segment_559\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Control (Current ad_201 edit)\",\n        \"Arm B: Hook-optimized (00:31.70–00:34.61 moved to 00:00)\"\n      ],\n      \"varied\": [\n        \"Video sequence/hook\"\n      ],\n      \"held_fixed\": [\n        \"Audience (California Shoppers)\",\n        \"Placement (Instagram Feed)\",\n        \"Offer\",\n        \"Destination\",\n        \"CTA\"\n      ],\n      \"decision_rule\": \"Switch if Arm B achieves a lower cost per retained order while maintaining a return rate <= 10.0%.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1979\",\n      \"detail\": \"ad_201 outperformed ad_200 with a primary cost of $9.94 vs $13.45 and a secondary return rate of 6.35%.\"\n    }\n  ],\n  \"rationale\":",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_201",
+        "element": "Video Hook",
+        "proposed_change": "Move the 'open sound technology' segment (00:31.70–00:34.61) to the beginning of the ad.",
+        "reference": "00:31.70–00:34.61",
+        "reason": "This segment in ad_201 (delivery_1979) generated higher engagement density (78 clicks in 1.6s) compared to the current intro, indicating stronger immediate value proposition for the target audience.",
+        "source_id": "video-segment_559"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Control (Current ad_201 edit)",
+          "Arm B: Hook-optimized (00:31.70–00:34.61 moved to 00:00)"
+        ],
+        "varied": [
+          "Video sequence/hook"
+        ],
+        "held_fixed": [
+          "Audience (California Shoppers)",
+          "Placement (Instagram Feed)",
+          "Offer",
+          "Destination",
+          "CTA"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per retained order while maintaining a return rate <= 10.0%.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_1979",
+        "detail": "ad_201 outperformed ad_200 with a primary cost of $9.94 vs $13.45 and a secondary return rate of 6.35%."
+      }
+    ],
+    "rationale": "Ad_201 is the clear winner, delivering a lower cost per retained order ($9.94) compared to ad_200 ($13.45) while meeting the <10% return rate requirement. We will fund ad_201 for the California placement. The proposed test focuses on front-loading the high-performing 'open sound technology' segment identified in video-segment_559 to further optimize conversion efficiency."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_71",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_201",
+        "scope": {
+          "scope_id": "scope_1094"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_200",
+        "scope": {
+          "scope_id": "scope_1094"
+        },
+        "spend_usd": 685.71,
+        "qualifying_outcomes": 51,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 13.45,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 300
+        }
+      },
+      {
+        "ad_variant_id": "ad_201",
+        "scope": {
+          "scope_id": "scope_1094"
+        },
+        "spend_usd": 685.71,
+        "qualifying_outcomes": 69,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.94,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 6.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 315
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_201",
+        "element": "Video Hook",
+        "proposed_change": "Move the 'open sound technology' segment (00:31.70–00:34.61) to the beginning of the ad.",
+        "reference": "00:31.70–00:34.61",
+        "reason": "This segment in ad_201 (delivery_1979) generated higher engagement density (78 clicks in 1.6s) compared to the current intro, indicating stronger immediate value proposition for the target audience.",
+        "source_id": "video-segment_559"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_71",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "arm_01 (ad_200, delivery_1978): $685.71 spent, 51 outcomes ($13.45/outcome), 6.67% (20/300, passed <= 10%); arm_02 (ad_201, delivery_1979): $685.71 spent, 69 outcomes ($9.94/outcome), 6.35% (20/315, passed <= 10%)."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Control (Current ad_201 edit)",
+          "Arm B: Hook-optimized (00:31.70–00:34.61 moved to 00:00)"
+        ],
+        "varied": [
+          "Video sequence/hook"
+        ],
+        "held_fixed": [
+          "Audience (California Shoppers)",
+          "Placement (Instagram Feed)",
+          "Offer",
+          "Destination",
+          "CTA"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per retained order while maintaining a return rate <= 10.0%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_71",
+        "detail": "Objective cost_per_outcome on retained_eligible_soundgear_clips_order, budget $150, cutoff 2026-07-16, limit eligible_soundgear_clips_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1094",
+        "detail": "Eligible scope in California (instagram_feed, Shoppers comparing open-ear earbuds for calls), cap $150."
+      },
+      {
+        "source_id": "scope_1095",
+        "detail": "Ineligible scope in Florida (instagram_feed, Shoppers comparing open-ear earbuds for calls)."
+      },
+      {
+        "source_id": "ab-test_71",
+        "detail": "Completed A/B comparison reported 2026-07-15."
+      },
+      {
+        "source_id": "ad-limit_819",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The training-story slot needs the forward-facing outdoor running footage with the training"
+      },
+      {
+        "source_id": "delivery_1978",
+        "detail": "ad_200 in scope_1094: $685.71 spent, 58936 imps, 1659 clicks."
+      },
+      {
+        "source_id": "outcome-report_5234",
+        "detail": "ad_200 in scope_1094 qualifying outcomes: 51 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2044",
+        "detail": "ad_200 in scope_1094 eligible_soundgear_clips_return_rate: 20/300 (6.67%)."
+      },
+      {
+        "source_id": "ad-limit_820",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The training-story slot needs the forward-facing outdoor running footage with the training"
+      },
+      {
+        "source_id": "delivery_1979",
+        "detail": "ad_201 in scope_1094: $685.71 spent, 64839 imps, 1576 clicks."
+      },
+      {
+        "source_id": "outcome-report_5235",
+        "detail": "ad_201 in scope_1094 qualifying outcomes: 69 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2045",
+        "detail": "ad_201 in scope_1094 eligible_soundgear_clips_return_rate: 20/315 (6.35%)."
+      },
+      {
+        "source_id": "video-segment_555",
+        "detail": "Video segment 00:00.40–00:01.68 on delivery_1978: 13555->10708 playbacks, 49 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_556",
+        "detail": "Video segment 00:01.68–00:03.24 on delivery_1978: 10708->8404 playbacks, 82 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_557",
+        "detail": "Video segment 00:03.24–00:04.40 on delivery_1978: 8404->7455 playbacks, 66 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_558",
+        "detail": "Video segment 00:31.70–00:33.01 on delivery_1979: 14913->11781 playbacks, 47 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_559",
+        "detail": "Video segment 00:33.01–00:34.61 on delivery_1979: 11781->9246 playbacks, 78 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_560",
+        "detail": "Video segment 00:34.61–00:35.80 on delivery_1979: 9246->8202 playbacks, 63 CTA clicks."
+      }
+    ],
+    "rationale": "Ad_201 is the clear winner, delivering a lower cost per retained order ($9.94) compared to ad_200 ($13.45) while meeting the <10% return rate requirement. We will fund ad_201 for the California placement. The proposed test focuses on front-loading the high-performing 'open sound technology' segment identified in video-segment_559 to further optimize conversion efficiency."
+  }
+}

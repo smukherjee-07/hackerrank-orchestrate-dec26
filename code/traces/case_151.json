@@ -1,0 +1,188 @@
+{
+  "case_id": "case_151",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-21",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_151"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_151"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_151",
+        "as_of": "2026-06-21"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_26"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": [
+          [
+            "ad_123",
+            "scope_394"
+          ]
+        ]
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [\n    {\n      \"ad_variant_id\": \"ad_123\",\n      \"scope_id\": \"scope_394\",\n      \"reason\": \"Return rate of 9.0% exceeds the 8.0% maximum threshold required for the Coastal Collection campaign.\"\n    }\n  ],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_124\",\n      \"detail\": \"Maintains a 6.0% return rate, successfully meeting the <8.0% constraint while delivering confirmed net value.\"\n    },\n    {\n      \"source_id\": \"ad_123\",\n      \"detail\": \"Failed secondary metric constraint (9.0% return rate) in scope_394.\"\n    }\n  ],\n  \"rationale\": \"Allocate the remaining $155 budget to ad_124, as it is the only eligible creative in scope_394 that meets the strict 8.0% return rate constraint (6.0% actual). Ad_123 is excluded from further funding due to its 9.0% return rate, which violates the campaign's secondary metric requirement.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope_id": "scope_394",
+        "reason": "Return rate of 9.0% exceeds the 8.0% maximum threshold required for the Coastal Collection campaign."
+      }
+    ],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_124",
+        "detail": "Maintains a 6.0% return rate, successfully meeting the <8.0% constraint while delivering confirmed net value."
+      },
+      {
+        "source_id": "ad_123",
+        "detail": "Failed secondary metric constraint (9.0% return rate) in scope_394."
+      }
+    ],
+    "rationale": "Allocate the remaining $155 budget to ad_124, as it is the only eligible creative in scope_394 that meets the strict 8.0% return rate constraint (6.0% actual). Ad_123 is excluded from further funding due to its 9.0% return rate, which violates the campaign's secondary metric requirement."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_151",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_394"
+        },
+        "allocation_usd": 155
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_394"
+        },
+        "spend_usd": 541.24,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "net_value",
+          "value": 4162.76,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 9.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": false,
+          "numerator": 36,
+          "denominator": 400
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_394"
+        },
+        "spend_usd": 541.24,
+        "qualifying_outcomes": 77,
+        "primary": {
+          "name": "net_value",
+          "value": 2692.76,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 300
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_151",
+        "detail": "Objective net_value on retained_eligible_coastal_collection_order, budget $155, cutoff 2026-06-21, limit coastal_collection_return_rate <= 8%."
+      },
+      {
+        "source_id": "scope_394",
+        "detail": "Eligible scope in New York (instagram_feed, Shoppers looking for Bose Coastal Collection stock), cap $155."
+      },
+      {
+        "source_id": "scope_395",
+        "detail": "Ineligible scope in Massachusetts (instagram_feed, Shoppers looking for Bose Coastal Collection stock)."
+      },
+      {
+        "source_id": "delivery_914",
+        "detail": "ad_123 in scope_394: $541.24 spent, 51119 imps, 1081 clicks."
+      },
+      {
+        "source_id": "outcome-report_1859",
+        "detail": "ad_123 in scope_394 qualifying outcomes: 112 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_983",
+        "detail": "ad_123 in scope_394 coastal_collection_return_rate: 36/400 (9.0%)."
+      },
+      {
+        "source_id": "delivery_915",
+        "detail": "ad_124 in scope_394: $541.24 spent, 31673 imps, 944 clicks."
+      },
+      {
+        "source_id": "outcome-report_1861",
+        "detail": "ad_124 in scope_394 qualifying outcomes: 77 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_984",
+        "detail": "ad_124 in scope_394 coastal_collection_return_rate: 18/300 (6.0%)."
+      },
+      {
+        "source_id": "ad_124",
+        "detail": "Maintains a 6.0% return rate, successfully meeting the <8.0% constraint while delivering confirmed net value."
+      },
+      {
+        "source_id": "ad_123",
+        "detail": "Failed secondary metric constraint (9.0% return rate) in scope_394."
+      }
+    ],
+    "rationale": "Allocate the remaining $155 budget to ad_124, as it is the only eligible creative in scope_394 that meets the strict 8.0% return rate constraint (6.0% actual). Ad_123 is excluded from further funding due to its 9.0% return rate, which violates the campaign's secondary metric requirement."
+  }
+}

@@ -1,0 +1,229 @@
+{
+  "case_id": "case_575",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-14",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_575"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_575"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_575",
+        "as_of": "2026-05-14"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_07"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_34\",\n      \"detail\": \"ad_34 outperforms ad_33 in primary metric (cost per outcome) at scope_1029 (3.26 vs 4.66) while maintaining a return rate of 8.51%, well within the 10% limit.\"\n    },\n    {\n      \"source_id\": \"delivery_1029\",\n      \"detail\": \"ad_34 at scope_1029 shows superior efficiency (3.26 cost per outcome) compared to ad_33 (4.66).\"\n    }\n  ],\n  \"rationale\": \"Fund ad_34 exclusively, as it demonstrates superior cost-per-outcome efficiency (3.26 vs 4.66) compared to ad_33 while meeting the return rate constraint (8.51% <= 10%). Allocate the full remaining budget of 150 USD to ad_34 across scope_1029 and scope_1030, prioritizing the more efficient scope_1029.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_34",
+        "detail": "ad_34 outperforms ad_33 in primary metric (cost per outcome) at scope_1029 (3.26 vs 4.66) while maintaining a return rate of 8.51%, well within the 10% limit."
+      },
+      {
+        "source_id": "delivery_1029",
+        "detail": "ad_34 at scope_1029 shows superior efficiency (3.26 cost per outcome) compared to ad_33 (4.66)."
+      }
+    ],
+    "rationale": "Fund ad_34 exclusively, as it demonstrates superior cost-per-outcome efficiency (3.26 vs 4.66) compared to ad_33 while meeting the return rate constraint (8.51% <= 10%). Allocate the full remaining budget of 150 USD to ad_34 across scope_1029 and scope_1030, prioritizing the more efficient scope_1029."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_575",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_1029"
+        },
+        "allocation_usd": 75
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_1030"
+        },
+        "allocation_usd": 35
+      }
+    ],
+    "unallocated_budget_usd": 40,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_1029"
+        },
+        "spend_usd": 521.36,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.66,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 80,
+          "denominator": 1060
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_1029"
+        },
+        "spend_usd": 521.36,
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.26,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 8.51,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 376
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_1030"
+        },
+        "spend_usd": 553.92,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.29,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 108,
+          "denominator": 1392
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_575",
+        "detail": "Objective cost_per_outcome on retained_eligible_stack_case_order, budget $150, cutoff 2026-05-14, limit eligible_case_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1029",
+        "detail": "Eligible scope in Mumbai (instagram_feed, iPhone owners who opened the Stack case fit guide), cap $75."
+      },
+      {
+        "source_id": "scope_1030",
+        "detail": "Eligible scope in Delhi NCR (instagram_feed, iPhone owners who opened the Stack case fit guide), cap $35."
+      },
+      {
+        "source_id": "ad-limit_451",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1878",
+        "detail": "ad_33 in scope_1029: $521.36 spent, 121338 imps, 4096 clicks."
+      },
+      {
+        "source_id": "outcome-report_3948",
+        "detail": "ad_33 in scope_1029 qualifying outcomes: 112 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1947",
+        "detail": "ad_33 in scope_1029 eligible_case_return_rate: 80/1060 (7.55%)."
+      },
+      {
+        "source_id": "ad-limit_450",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1877",
+        "detail": "ad_34 in scope_1029: $521.36 spent, 98755 imps, 3254 clicks."
+      },
+      {
+        "source_id": "outcome-report_3946",
+        "detail": "ad_34 in scope_1029 qualifying outcomes: 160 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1946",
+        "detail": "ad_34 in scope_1029 eligible_case_return_rate: 32/376 (8.51%)."
+      },
+      {
+        "source_id": "delivery_1879",
+        "detail": "ad_34 in scope_1030: $553.92 spent, 152272 imps, 5428 clicks."
+      },
+      {
+        "source_id": "outcome-report_3950",
+        "detail": "ad_34 in scope_1030 qualifying outcomes: 88 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1948",
+        "detail": "ad_34 in scope_1030 eligible_case_return_rate: 108/1392 (7.76%)."
+      },
+      {
+        "source_id": "ad_34",
+        "detail": "ad_34 outperforms ad_33 in primary metric (cost per outcome) at scope_1029 (3.26 vs 4.66) while maintaining a return rate of 8.51%, well within the 10% limit."
+      },
+      {
+        "source_id": "delivery_1029",
+        "detail": "ad_34 at scope_1029 shows superior efficiency (3.26 cost per outcome) compared to ad_33 (4.66)."
+      }
+    ],
+    "rationale": "Fund ad_34 exclusively, as it demonstrates superior cost-per-outcome efficiency (3.26 vs 4.66) compared to ad_33 while meeting the return rate constraint (8.51% <= 10%). Allocate the full remaining budget of 150 USD to ad_34 across scope_1029 and scope_1030, prioritizing the more efficient scope_1029."
+  }
+}

@@ -1,0 +1,229 @@
+{
+  "case_id": "case_353",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-22",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_353"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_353"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_353",
+        "as_of": "2026-10-22"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_23"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"ad_107\", \"detail\": \"Primary variant for scope_867 with 48 outcomes at pri=6.36 and spend cap of $70.0.\"},\n    {\"source_id\": \"ad_108\", \"detail\": \"Secondary variant for scope_868 with 21 outcomes at pri=15.43 and spend cap of $35.0.\"}\n  ],\n  \"rationale\": \"Fund ad_107 in scope_867 up to its $70.0 cap and ad_108 in scope_868 up to its $35.0 cap based on available approved market room and delivery-level efficiency. The remaining unallocated baseline budget of $35.0 should not be deployed as all approved scope caps are fully reached. Both placements meet the secondary safety rule with a 0.0% misrouting rate.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_107",
+        "detail": "Primary variant for scope_867 with 48 outcomes at pri=6.36 and spend cap of $70.0."
+      },
+      {
+        "source_id": "ad_108",
+        "detail": "Secondary variant for scope_868 with 21 outcomes at pri=15.43 and spend cap of $35.0."
+      }
+    ],
+    "rationale": "Fund ad_107 in scope_867 up to its $70.0 cap and ad_108 in scope_868 up to its $35.0 cap based on available approved market room and delivery-level efficiency. The remaining unallocated baseline budget of $35.0 should not be deployed as all approved scope caps are fully reached. Both placements meet the secondary safety rule with a 0.0% misrouting rate."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_353",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_867"
+        },
+        "allocation_usd": 70
+      },
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_868"
+        },
+        "allocation_usd": 35
+      }
+    ],
+    "unallocated_budget_usd": 35,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_867"
+        },
+        "spend_usd": 305.07,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.36,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2,
+          "meets_limit": true,
+          "numerator": 0,
+          "denominator": 216
+        }
+      },
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_867"
+        },
+        "spend_usd": 305.07,
+        "qualifying_outcomes": 30,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2,
+          "meets_limit": true,
+          "numerator": 0,
+          "denominator": 198
+        }
+      },
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_868"
+        },
+        "spend_usd": 324.12,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 15.43,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2,
+          "meets_limit": true,
+          "numerator": 0,
+          "denominator": 198
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_353",
+        "detail": "Objective cost_per_outcome on first_completed_assigned_test_mode_checkout, budget $140, cutoff 2026-10-22, limit live_mode_misrouting_rate <= 2%."
+      },
+      {
+        "source_id": "scope_867",
+        "detail": "Eligible scope in US Eastern (youtube_in_feed, Small merchants working through their assigned Payment Link exercise), cap $70."
+      },
+      {
+        "source_id": "scope_868",
+        "detail": "Eligible scope in US Pacific (youtube_in_feed, Small merchants working through their assigned Payment Link exercise), cap $35."
+      },
+      {
+        "source_id": "ad-limit_290",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1645",
+        "detail": "ad_107 in scope_867: $305.07 spent, 29572 imps, 879 clicks."
+      },
+      {
+        "source_id": "outcome-report_3460",
+        "detail": "ad_107 in scope_867 qualifying outcomes: 48 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1714",
+        "detail": "ad_107 in scope_867 live_mode_misrouting_rate: 0/216 (0.0%)."
+      },
+      {
+        "source_id": "ad-limit_291",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1646",
+        "detail": "ad_108 in scope_867: $305.07 spent, 22240 imps, 594 clicks."
+      },
+      {
+        "source_id": "outcome-report_3462",
+        "detail": "ad_108 in scope_867 qualifying outcomes: 30 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1715",
+        "detail": "ad_108 in scope_867 live_mode_misrouting_rate: 0/198 (0.0%)."
+      },
+      {
+        "source_id": "delivery_1647",
+        "detail": "ad_108 in scope_868: $324.12 spent, 26831 imps, 540 clicks."
+      },
+      {
+        "source_id": "outcome-report_3464",
+        "detail": "ad_108 in scope_868 qualifying outcomes: 21 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1716",
+        "detail": "ad_108 in scope_868 live_mode_misrouting_rate: 0/198 (0.0%)."
+      },
+      {
+        "source_id": "ad_107",
+        "detail": "Primary variant for scope_867 with 48 outcomes at pri=6.36 and spend cap of $70.0."
+      },
+      {
+        "source_id": "ad_108",
+        "detail": "Secondary variant for scope_868 with 21 outcomes at pri=15.43 and spend cap of $35.0."
+      }
+    ],
+    "rationale": "Fund ad_107 in scope_867 up to its $70.0 cap and ad_108 in scope_868 up to its $35.0 cap based on available approved market room and delivery-level efficiency. The remaining unallocated baseline budget of $35.0 should not be deployed as all approved scope caps are fully reached. Both placements meet the secondary safety rule with a 0.0% misrouting rate."
+  }
+}

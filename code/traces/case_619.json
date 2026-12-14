@@ -1,0 +1,238 @@
+{
+  "case_id": "case_619",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-01",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_619"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_619"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_619",
+        "as_of": "2026-07-01"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_18"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Shift focus from 'Planning dinners' to 'Restock the pantry' to align with the higher-performing messaging of ad_82.\",\n      \"reference\": \"ad_82 copy: 'Restock the pantry with your first Amazon Grocery order.'\",\n      \"reason\": \"ad_82 is currently the only proven performer with 12 outcomes; ad_81 has 0 outcomes despite similar spend.\",\n      \"source_id\": \"ad_81\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: ad_82 (Control - Restock pantry messaging)\",\n        \"Arm B: ad_81 (Test - Updated copy to match pantry messaging)\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"media\",\n        \"cta\",\n        \"audience\"\n      ],\n      \"decision_rule\": \"Switch if Arm B achieves > 5 outcomes with a substitution rate <= 10.0%.\",\n      \"test_arm_cost_usd\": 80.0,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": \"2026-07-05\"\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_82\",\n      \"detail\": \"Confirmed 12 outcomes at $8.91 CPA, meeting the >10 outcome threshold for proven options.\"\n    },\n    {\n      \"source_id\": \"ad_81\",\n      \"detail\": \"Zero outcomes confirmed despite $106.89 spend; requires creative optimization before further funding.\"\n    }\n  ],\n  \"ra",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "element": "copy",
+        "proposed_change": "Shift focus from 'Planning dinners' to 'Restock the pantry' to align with the higher-performing messaging of ad_82.",
+        "reference": "ad_82 copy: 'Restock the pantry with your first Amazon Grocery order.'",
+        "reason": "ad_82 is currently the only proven performer with 12 outcomes; ad_81 has 0 outcomes despite similar spend.",
+        "source_id": "ad_81"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: ad_82 (Control - Restock pantry messaging)",
+          "Arm B: ad_81 (Test - Updated copy to match pantry messaging)"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "media",
+          "cta",
+          "audience"
+        ],
+        "decision_rule": "Switch if Arm B achieves > 5 outcomes with a substitution rate <= 10.0%.",
+        "test_arm_cost_usd": 80.0,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": "2026-07-05"
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_82",
+        "detail": "Confirmed 12 outcomes at $8.91 CPA, meeting the >10 outcome threshold for proven options."
+      },
+      {
+        "source_id": "ad_81",
+        "detail": "Zero outcomes confirmed despite $106.89 spend; requires creative optimization before further funding."
+      }
+    ],
+    "rationale": "Fund the remaining $160 by allocating $80 to the proven ad_82 and $80 to a test of ad_81 with updated copy. ad_82 is the only eligible option with 12 confirmed outcomes, while ad_81 is currently unproven and requires creative alignment with the successful pantry-focused messaging before scaling. This split ensures we meet the 10-outcome threshold for the control while attempting to validate the second creative variant."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_619",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_647"
+        },
+        "allocation_usd": 80
+      }
+    ],
+    "unallocated_budget_usd": 80,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_647"
+        },
+        "spend_usd": 106.89,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 114
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_647"
+        },
+        "spend_usd": 106.89,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.91,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.53,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 7,
+          "denominator": 93
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "element": "copy",
+        "proposed_change": "Shift focus from 'Planning dinners' to 'Restock the pantry' to align with the higher-performing messaging of ad_82.",
+        "reference": "ad_82 copy: 'Restock the pantry with your first Amazon Grocery order.'",
+        "reason": "ad_82 is currently the only proven performer with 12 outcomes; ad_81 has 0 outcomes despite similar spend.",
+        "source_id": "ad_81"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_82 (Control - Restock pantry messaging)",
+          "Arm B: ad_81 (Test - Updated copy to match pantry messaging)"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "media",
+          "cta",
+          "audience"
+        ],
+        "decision_rule": "Switch if Arm B achieves > 5 outcomes with a substitution rate <= 10.0%.",
+        "estimated_cost_usd": 160,
+        "available_for_test_usd": 80,
+        "fits_budget": false
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_619",
+        "detail": "Objective cost_per_outcome on fulfilled_eligible_first_grocery_order, budget $160, cutoff 2026-07-01, limit substitution_rate <= 10%."
+      },
+      {
+        "source_id": "scope_647",
+        "detail": "Eligible scope in Atlanta (instagram_reels, New grocery customers who opened the delivery postcode checker), cap $160."
+      },
+      {
+        "source_id": "delivery_1300",
+        "detail": "ad_81 in scope_647: $106.89 spent, 9064 imps, 213 clicks."
+      },
+      {
+        "source_id": "outcome-report_2737",
+        "detail": "ad_81 in scope_647 qualifying outcomes: None (pending)."
+      },
+      {
+        "source_id": "secondary-report_1369",
+        "detail": "ad_81 in scope_647 substitution_rate: 9/114 (7.89%)."
+      },
+      {
+        "source_id": "ad-limit_127",
+        "detail": "Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "delivery_1301",
+        "detail": "ad_82 in scope_647: $106.89 spent, 10056 imps, 232 clicks."
+      },
+      {
+        "source_id": "outcome-report_2736",
+        "detail": "ad_82 in scope_647 qualifying outcomes: 12 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1370",
+        "detail": "ad_82 in scope_647 substitution_rate: 7/93 (7.53%)."
+      },
+      {
+        "source_id": "ad_82",
+        "detail": "Confirmed 12 outcomes at $8.91 CPA, meeting the >10 outcome threshold for proven options."
+      },
+      {
+        "source_id": "ad_81",
+        "detail": "Zero outcomes confirmed despite $106.89 spend; requires creative optimization before further funding."
+      }
+    ],
+    "rationale": "Fund the remaining $160 by allocating $80 to the proven ad_82 and $80 to a test of ad_81 with updated copy. ad_82 is the only eligible option with 12 confirmed outcomes, while ad_81 is currently unproven and requires creative alignment with the successful pantry-focused messaging before scaling. This split ensures we meet the 10-outcome threshold for the control while attempting to validate the second creative variant."
+  }
+}

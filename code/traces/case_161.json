@@ -1,0 +1,273 @@
+{
+  "case_id": "case_161",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-26",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_161"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_161"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_161",
+        "as_of": "2026-09-26"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_20"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": [
+          [
+            "ad_173",
+            "scope_208"
+          ]
+        ]
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [\n    {\n      \"ad_variant_id\": \"ad_173\",\n      \"scope_id\": \"scope_208\",\n      \"reason\": \"The variant failed the secondary metric requirement (return rate 10.46% > 10.0% limit).\"\n    }\n  ],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_92\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Maintain current copy; do not prepend the 'Check available sizes' warning.\",\n      \"reference\": \"ad_92 copy\",\n      \"reason\": \"The variant with the added size warning (ad_173) resulted in a return rate of 10.46%, exceeding the 10.0% threshold, whereas the control (ad_92) maintained a compliant 9.35% return rate.\",\n      \"source_id\": \"ad_92\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Control (ad_92) with existing copy.\",\n        \"Arm B: New variant with a softer size-check CTA button instead of a pre-click warning sentence.\"\n      ],\n      \"varied\": [\n        \"Placement of size-check messaging (CTA vs. body copy)\"\n      ],\n      \"held_fixed\": [\n        \"Media asset\",\n        \"Targeting (California)\",\n        \"Offer\"\n      ],\n      \"decision_rule\": \"Switch if Arm B achieves a return rate <= 10.0% while maintaining or improving primary cost per retained order.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": ",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [
+      {
+        "ad_variant_id": "ad_173",
+        "scope_id": "scope_208",
+        "reason": "The variant failed the secondary metric requirement (return rate 10.46% > 10.0% limit)."
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_92",
+        "element": "copy",
+        "proposed_change": "Maintain current copy; do not prepend the 'Check available sizes' warning.",
+        "reference": "ad_92 copy",
+        "reason": "The variant with the added size warning (ad_173) resulted in a return rate of 10.46%, exceeding the 10.0% threshold, whereas the control (ad_92) maintained a compliant 9.35% return rate.",
+        "source_id": "ad_92"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Control (ad_92) with existing copy.",
+          "Arm B: New variant with a softer size-check CTA button instead of a pre-click warning sentence."
+        ],
+        "varied": [
+          "Placement of size-check messaging (CTA vs. body copy)"
+        ],
+        "held_fixed": [
+          "Media asset",
+          "Targeting (California)",
+          "Offer"
+        ],
+        "decision_rule": "Switch if Arm B achieves a return rate <= 10.0% while maintaining or improving primary cost per retained order.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_647",
+        "detail": "Control (ad_92) confirmed return rate of 9.35%."
+      },
+      {
+        "source_id": "delivery_648",
+        "detail": "Test variant (ad_173) confirmed return rate of 10.46%."
+      }
+    ],
+    "rationale": "Ad 92 is the only eligible creative for California as it meets the 10.0% return rate limit (9.35%), whereas ad 173 failed (10.46%). The proposed size-check copy in ad 173 is excluded from further use due to this failure. A follow-up test is recommended to evaluate if moving the size-check messaging to the CTA button reduces return risk compared to the current body copy warning."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_161",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_208"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_173",
+        "scope": {
+          "scope_id": "scope_208"
+        },
+        "spend_usd": 638.85,
+        "qualifying_outcomes": 113,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.65,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 10.46,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": false,
+          "numerator": 57,
+          "denominator": 545
+        }
+      },
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_208"
+        },
+        "spend_usd": 638.85,
+        "qualifying_outcomes": 65,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.83,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 9.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 50,
+          "denominator": 535
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_92",
+        "element": "copy",
+        "proposed_change": "Maintain current copy; do not prepend the 'Check available sizes' warning.",
+        "reference": "ad_92 copy",
+        "reason": "The variant with the added size warning (ad_173) resulted in a return rate of 10.46%, exceeding the 10.0% threshold, whereas the control (ad_92) maintained a compliant 9.35% return rate.",
+        "source_id": "ad_92"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_161",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The incumbent retains the original first sentence."
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+        ],
+        "finding": "arm_01 (ad_92, delivery_647): $638.85 spent, 65 outcomes ($9.83/outcome), 9.35% (50/535, passed <= 10%); arm_02 (ad_173, delivery_648,delivery_649): $638.85 spent, 113 outcomes ($5.65/outcome), 10.46% (57/545, failed <= 10%)."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Control (ad_92) with existing copy.",
+          "Arm B: New variant with a softer size-check CTA button instead of a pre-click warning sentence."
+        ],
+        "varied": [
+          "Placement of size-check messaging (CTA vs. body copy)"
+        ],
+        "held_fixed": [
+          "Media asset",
+          "Targeting (California)",
+          "Offer"
+        ],
+        "decision_rule": "Switch if Arm B achieves a return rate <= 10.0% while maintaining or improving primary cost per retained order."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_161",
+        "detail": "Objective cost_per_outcome on retained_eligible_air_monarch_iv_order, budget $125, cutoff 2026-09-26, limit eligible_air_monarch_iv_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_208",
+        "detail": "Eligible scope in California (instagram_feed, People shopping for Air Monarch IV everyday trainers), cap $125."
+      },
+      {
+        "source_id": "scope_209",
+        "detail": "Ineligible scope in New York (instagram_feed, People shopping for Air Monarch IV everyday trainers)."
+      },
+      {
+        "source_id": "scope_210",
+        "detail": "Ineligible scope in California (instagram_feed, Unbooked reserve audience, excluded from this placement)."
+      },
+      {
+        "source_id": "ab-test_161",
+        "detail": "Completed A/B comparison reported 2026-09-26."
+      },
+      {
+        "source_id": "delivery_648",
+        "detail": "ad_173 in scope_208: $638.85 spent, 46312 imps, 3512 clicks."
+      },
+      {
+        "source_id": "delivery_649",
+        "detail": "ad_173 in scope_208: $638.85 spent, 46312 imps, 3512 clicks."
+      },
+      {
+        "source_id": "outcome-report_1352",
+        "detail": "ad_173 in scope_208 qualifying outcomes: 113 (confirmed)."
+      },
+      {
+        "source_id": "outcome-report_5217",
+        "detail": "ad_173 in scope_208 qualifying outcomes: 113 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2500",
+        "detail": "ad_173 in scope_208 eligible_air_monarch_iv_return_rate: 57/545 (10.46%)."
+      },
+      {
+        "source_id": "secondary-report_742",
+        "detail": "ad_173 in scope_208 eligible_air_monarch_iv_return_rate: 57/545 (10.46%)."
+      },
+      {
+        "source_id": "delivery_647",
+        "detail": "ad_92 in scope_208: $638.85 spent, 46312 imps, 2643 clicks."
+      },
+      {
+        "source_id": "outcome-report_1350",
+        "detail": "ad_92 in scope_208 qualifying outcomes: 65 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_741",
+        "detail": "ad_92 in scope_208 eligible_air_monarch_iv_return_rate: 50/535 (9.35%)."
+      }
+    ],
+    "rationale": "Ad 92 is the only eligible creative for California as it meets the 10.0% return rate limit (9.35%), whereas ad 173 failed (10.46%). The proposed size-check copy in ad 173 is excluded from further use due to this failure. A follow-up test is recommended to evaluate if moving the size-check messaging to the CTA button reduces return risk compared to the current body copy warning."
+  }
+}

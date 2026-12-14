@@ -1,0 +1,195 @@
+{
+  "case_id": "case_267",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-21",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_267"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_267"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_267",
+        "as_of": "2026-08-21"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_10"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Keep the copy highlighting cost and capacity sizing guide considerations explicitly visible to meet placement approval requirements.\",\n      \"reference\": \"Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\",\n      \"reason\": \"Placement approval requires the shipped creative to use the cost and capacity sizing guide message.\",\n      \"source_id\": \"ad_47\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_46\",\n      \"detail\": \"Fund ad_46 under scope_1194 with the $120.0 budget allocation.\"\n    },\n    {\n      \"source_id\": \"ad_47\",\n      \"detail\": \"ad_47 satisfies the placement approval requirement to use cost and capacity sizing guide message.\"\n    }\n  ],\n  \"rationale\": \"Fund ad_46 under scope_1194 using the $120.0 budget allocation as it meets eligibility and secondary rules. Ad_47 should be kept visible with its current copy as it explicitly includes the required cost and capacity sizing guide message. Ad_49 is excluded due to ineligible scope placement (scope_1195).\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_47",
+        "element": "copy",
+        "proposed_change": "Keep the copy highlighting cost and capacity sizing guide considerations explicitly visible to meet placement approval requirements.",
+        "reference": "Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.",
+        "reason": "Placement approval requires the shipped creative to use the cost and capacity sizing guide message.",
+        "source_id": "ad_47"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_46",
+        "detail": "Fund ad_46 under scope_1194 with the $120.0 budget allocation."
+      },
+      {
+        "source_id": "ad_47",
+        "detail": "ad_47 satisfies the placement approval requirement to use cost and capacity sizing guide message."
+      }
+    ],
+    "rationale": "Fund ad_46 under scope_1194 using the $120.0 budget allocation as it meets eligibility and secondary rules. Ad_47 should be kept visible with its current copy as it explicitly includes the required cost and capacity sizing guide message. Ad_49 is excluded due to ineligible scope placement (scope_1195)."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_267",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1194"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1194"
+        },
+        "spend_usd": 174.39,
+        "qualifying_outcomes": 45,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 180
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_1194"
+        },
+        "spend_usd": 174.39,
+        "qualifying_outcomes": 45,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 6.12,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 147
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_47",
+        "element": "copy",
+        "proposed_change": "Keep the copy highlighting cost and capacity sizing guide considerations explicitly visible to meet placement approval requirements.",
+        "reference": "Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.",
+        "reason": "Placement approval requires the shipped creative to use the cost and capacity sizing guide message.",
+        "source_id": "ad_47"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_267",
+        "detail": "Objective cost_per_outcome on unique_confirmed_ai_factory_guide_download, budget $120, cutoff 2026-08-21, limit failed_guide_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1194",
+        "detail": "Eligible scope in Northeast (facebook_feed, Engineering teams comparing enterprise AI infrastructure), cap $120."
+      },
+      {
+        "source_id": "scope_1195",
+        "detail": "Ineligible scope in West Coast (facebook_feed, Engineering teams comparing enterprise AI infrastructure)."
+      },
+      {
+        "source_id": "delivery_2119",
+        "detail": "ad_46 in scope_1194: $174.39 spent, 15851 imps, 487 clicks."
+      },
+      {
+        "source_id": "outcome-report_4451",
+        "detail": "ad_46 in scope_1194 qualifying outcomes: 45 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2167",
+        "detail": "ad_46 in scope_1194 failed_guide_delivery_rate: 9/180 (5.0%)."
+      },
+      {
+        "source_id": "delivery_2120",
+        "detail": "ad_47 in scope_1194: $174.39 spent, 14369 imps, 356 clicks."
+      },
+      {
+        "source_id": "outcome-report_4453",
+        "detail": "ad_47 in scope_1194 qualifying outcomes: 45 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2168",
+        "detail": "ad_47 in scope_1194 failed_guide_delivery_rate: 9/147 (6.12%)."
+      },
+      {
+        "source_id": "ad_46",
+        "detail": "Fund ad_46 under scope_1194 with the $120.0 budget allocation."
+      },
+      {
+        "source_id": "ad_47",
+        "detail": "ad_47 satisfies the placement approval requirement to use cost and capacity sizing guide message."
+      }
+    ],
+    "rationale": "Fund ad_46 under scope_1194 using the $120.0 budget allocation as it meets eligibility and secondary rules. Ad_47 should be kept visible with its current copy as it explicitly includes the required cost and capacity sizing guide message. Ad_49 is excluded due to ineligible scope placement (scope_1195)."
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "case_id": "case_315",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-14",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_315"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_315"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_315",
+        "as_of": "2026-07-14"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_25"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_117\",\n      \"detail\": \"Primary outcome cost is 4.26 USD per confirmed retained order with return rate at 7.14%.\"\n    },\n    {\n      \"source_id\": \"ad_118\",\n      \"detail\": \"Primary outcome cost is 7.74 USD per confirmed retained order with return rate at 8.0% and a current delivery ceiling of 75.0 USD.\"\n    }\n  ],\n  \"rationale\": \"Commit the remaining $150 to ad_117 within scope_487 because it achieves a superior primary cost per outcome of $4.26 compared to ad_118's $7.74, while easily surpassing the requirement of at least 9 confirmed outcomes (delivering 20 outcomes). ad_118 is excluded from receiving additional budget due to its stricter delivery ceiling and higher outcome cost. Both ads meet the secondary return rate rule of <= 10.0%.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_117",
+        "detail": "Primary outcome cost is 4.26 USD per confirmed retained order with return rate at 7.14%."
+      },
+      {
+        "source_id": "ad_118",
+        "detail": "Primary outcome cost is 7.74 USD per confirmed retained order with return rate at 8.0% and a current delivery ceiling of 75.0 USD."
+      }
+    ],
+    "rationale": "Commit the remaining $150 to ad_117 within scope_487 because it achieves a superior primary cost per outcome of $4.26 compared to ad_118's $7.74, while easily surpassing the requirement of at least 9 confirmed outcomes (delivering 20 outcomes). ad_118 is excluded from receiving additional budget due to its stricter delivery ceiling and higher outcome cost. Both ads meet the secondary return rate rule of <= 10.0%."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_315",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_487"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_487"
+        },
+        "spend_usd": 85.12,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.26,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 2,
+          "denominator": 28
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_487"
+        },
+        "spend_usd": 85.12,
+        "qualifying_outcomes": 11,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.74,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 50
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_315",
+        "detail": "Objective cost_per_outcome on retained_eligible_soundgear_clips_order, budget $150, cutoff 2026-07-14, limit eligible_soundgear_clips_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_487",
+        "detail": "Eligible scope in California (instagram_feed, JBL shoppers who opened the clips fit guide), cap $150."
+      },
+      {
+        "source_id": "delivery_1056",
+        "detail": "ad_117 in scope_487: $85.12 spent, 5042 imps, 126 clicks."
+      },
+      {
+        "source_id": "outcome-report_2189",
+        "detail": "ad_117 in scope_487 qualifying outcomes: 20 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1125",
+        "detail": "ad_117 in scope_487 eligible_soundgear_clips_return_rate: 2/28 (7.14%)."
+      },
+      {
+        "source_id": "ad-limit_103",
+        "detail": "Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "delivery_1057",
+        "detail": "ad_118 in scope_487: $85.12 spent, 6455 imps, 197 clicks."
+      },
+      {
+        "source_id": "outcome-report_2187",
+        "detail": "ad_118 in scope_487 qualifying outcomes: 11 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1126",
+        "detail": "ad_118 in scope_487 eligible_soundgear_clips_return_rate: 4/50 (8.0%)."
+      },
+      {
+        "source_id": "ad_117",
+        "detail": "Primary outcome cost is 4.26 USD per confirmed retained order with return rate at 7.14%."
+      },
+      {
+        "source_id": "ad_118",
+        "detail": "Primary outcome cost is 7.74 USD per confirmed retained order with return rate at 8.0% and a current delivery ceiling of 75.0 USD."
+      }
+    ],
+    "rationale": "Commit the remaining $150 to ad_117 within scope_487 because it achieves a superior primary cost per outcome of $4.26 compared to ad_118's $7.74, while easily surpassing the requirement of at least 9 confirmed outcomes (delivering 20 outcomes). ad_118 is excluded from receiving additional budget due to its stricter delivery ceiling and higher outcome cost. Both ads meet the secondary return rate rule of <= 10.0%."
+  }
+}

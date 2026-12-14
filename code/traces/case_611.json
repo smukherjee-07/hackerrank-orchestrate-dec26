@@ -1,0 +1,247 @@
+{
+  "case_id": "case_611",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-09",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_611"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_611"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_611",
+        "as_of": "2026-10-09"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_29"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_135@scope_1058\",\n      \"detail\": \"Primary cost of 3.71 with a secondary failure rate of 10.34% (meets <12% rule).\"\n    },\n    {\n      \"source_id\": \"ad_136@scope_1059\",\n      \"detail\": \"Primary cost of 3.10 with a secondary failure rate of 9.41% (meets <12% rule).\"\n    }\n  ],\n  \"rationale\": \"Allocate the remaining USD 125.00 budget to ad_135@scope_1058, as it is the only eligible, fundable scope currently active with a confirmed primary cost of 3.71 and a passing secondary failure rate of 10.34%. While ad_136@scope_1059 shows a more efficient primary cost of 3.10, it is ineligible for funding (cap=0.0). All other scopes are either ineligible or capped, making ad_135@scope_1058 the optimal choice for qualified delivery.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_135@scope_1058",
+        "detail": "Primary cost of 3.71 with a secondary failure rate of 10.34% (meets <12% rule)."
+      },
+      {
+        "source_id": "ad_136@scope_1059",
+        "detail": "Primary cost of 3.10 with a secondary failure rate of 9.41% (meets <12% rule)."
+      }
+    ],
+    "rationale": "Allocate the remaining USD 125.00 budget to ad_135@scope_1058, as it is the only eligible, fundable scope currently active with a confirmed primary cost of 3.71 and a passing secondary failure rate of 10.34%. While ad_136@scope_1059 shows a more efficient primary cost of 3.10, it is ineligible for funding (cap=0.0). All other scopes are either ineligible or capped, making ad_135@scope_1058 the optimal choice for qualified delivery."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_611",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1058"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1058"
+        },
+        "spend_usd": 297.16,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.71,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.34,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 116
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_1058"
+        },
+        "spend_usd": 297.16,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 9.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 336
+        }
+      },
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1059"
+        },
+        "spend_usd": 297.16,
+        "qualifying_outcomes": 44,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.75,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 9.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 244
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_1059"
+        },
+        "spend_usd": 297.16,
+        "qualifying_outcomes": 96,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 9.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 340
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_611",
+        "detail": "Objective cost_per_outcome on first_submitted_review_of_passing_agent_change, budget $125, cutoff 2026-10-09, limit first_exercise_test_failure_rate <= 12%."
+      },
+      {
+        "source_id": "scope_1058",
+        "detail": "Eligible scope in Northeast (facebook_feed, Developers who cloned the starter repo and opened setup), cap $125."
+      },
+      {
+        "source_id": "scope_1059",
+        "detail": "Eligible scope in Northeast (facebook_feed, Developers who cloned the starter repo and opened setup), cap $0."
+      },
+      {
+        "source_id": "scope_1060",
+        "detail": "Ineligible scope in West Coast (facebook_feed, Developers who cloned the starter repo and opened setup)."
+      },
+      {
+        "source_id": "delivery_1926",
+        "detail": "ad_135 in scope_1058: $297.16 spent, 18364 imps, 416 clicks."
+      },
+      {
+        "source_id": "outcome-report_4049",
+        "detail": "ad_135 in scope_1058 qualifying outcomes: 80 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1995",
+        "detail": "ad_135 in scope_1058 first_exercise_test_failure_rate: 12/116 (10.34%)."
+      },
+      {
+        "source_id": "delivery_1927",
+        "detail": "ad_136 in scope_1058: $297.16 spent, 32625 imps, 972 clicks."
+      },
+      {
+        "source_id": "outcome-report_4051",
+        "detail": "ad_136 in scope_1058 qualifying outcomes: 48 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1996",
+        "detail": "ad_136 in scope_1058 first_exercise_test_failure_rate: 32/336 (9.52%)."
+      },
+      {
+        "source_id": "delivery_1928",
+        "detail": "ad_135 in scope_1059: $297.16 spent, 20192 imps, 1008 clicks."
+      },
+      {
+        "source_id": "outcome-report_4053",
+        "detail": "ad_135 in scope_1059 qualifying outcomes: 44 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1997",
+        "detail": "ad_135 in scope_1059 first_exercise_test_failure_rate: 24/244 (9.84%)."
+      },
+      {
+        "source_id": "delivery_1929",
+        "detail": "ad_136 in scope_1059: $297.16 spent, 23999 imps, 1076 clicks."
+      },
+      {
+        "source_id": "outcome-report_4055",
+        "detail": "ad_136 in scope_1059 qualifying outcomes: 96 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1998",
+        "detail": "ad_136 in scope_1059 first_exercise_test_failure_rate: 32/340 (9.41%)."
+      }
+    ],
+    "rationale": "Allocate the remaining USD 125.00 budget to ad_135@scope_1058, as it is the only eligible, fundable scope currently active with a confirmed primary cost of 3.71 and a passing secondary failure rate of 10.34%. While ad_136@scope_1059 shows a more efficient primary cost of 3.10, it is ineligible for funding (cap=0.0). All other scopes are either ineligible or capped, making ad_135@scope_1058 the optimal choice for qualified delivery."
+  }
+}

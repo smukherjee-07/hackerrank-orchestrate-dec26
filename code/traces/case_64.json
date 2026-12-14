@@ -1,0 +1,198 @@
+{
+  "case_id": "case_64",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-27",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_64"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_64"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_64",
+        "as_of": "2026-08-27"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_28"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": [
+          [
+            "ad_131",
+            "scope_1089"
+          ]
+        ]
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"scope_id\": \"scope_1089\",\n      \"reason\": \"Placement approval requires the shipped creative to use views-without-conversions creative and copy, whereas ad_131 uses the sandbox exercise creative.\"\n    }\n  ],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"element\": \"narrative structure / flow\",\n      \"proposed_change\": \"Move the draft-to-publish sandbox step before the high-level benefit headline.\",\n      \"reference\": \"ad_132 copy & media\",\n      \"reason\": \"Directly addresses the campaign question regarding the order of the draft-to-publish step versus the high-level benefit.\",\n      \"source_id\": \"ad_132\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_132\",\n      \"detail\": \"ad_132 is eligible in scope_1089 and uses the required views-without-conversions creative.\"\n    }\n  ],\n  \"rationale\": \"Fund ad_132 under scope_1089 up to its $120.0 eff_cap because it complies with the placement requirement for views-without-conversions creative, while ad_131 is excluded for using the sandbox exercise creative. Ad_134 is ineligible due to scope_1090's elig=0 status. The draft-to-publish step should appear before the high-level benefit as recommended in the creative changes.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope_id": "scope_1089",
+        "reason": "Placement approval requires the shipped creative to use views-without-conversions creative and copy, whereas ad_131 uses the sandbox exercise creative."
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_132",
+        "element": "narrative structure / flow",
+        "proposed_change": "Move the draft-to-publish sandbox step before the high-level benefit headline.",
+        "reference": "ad_132 copy & media",
+        "reason": "Directly addresses the campaign question regarding the order of the draft-to-publish step versus the high-level benefit.",
+        "source_id": "ad_132"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_132",
+        "detail": "ad_132 is eligible in scope_1089 and uses the required views-without-conversions creative."
+      }
+    ],
+    "rationale": "Fund ad_132 under scope_1089 up to its $120.0 eff_cap because it complies with the placement requirement for views-without-conversions creative, while ad_131 is excluded for using the sandbox exercise creative. Ad_134 is ineligible due to scope_1090's elig=0 status. The draft-to-publish step should appear before the high-level benefit as recommended in the creative changes."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_64",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1089"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1089"
+        },
+        "spend_usd": 294.12,
+        "qualifying_outcomes": 36,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 204
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1089"
+        },
+        "spend_usd": 294.12,
+        "qualifying_outcomes": 36,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 6.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 252
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_132",
+        "element": "narrative structure / flow",
+        "proposed_change": "Move the draft-to-publish sandbox step before the high-level benefit headline.",
+        "reference": "ad_132 copy & media",
+        "reason": "Directly addresses the campaign question regarding the order of the draft-to-publish step versus the high-level benefit.",
+        "source_id": "ad_132"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_64",
+        "detail": "Objective cost_per_outcome on verified_first_sandbox_campaign_published, budget $120, cutoff 2026-08-27, limit first_sandbox_publish_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1089",
+        "detail": "Eligible scope in Texas (linkedin_feed, Marketing leads who have yet to publish their first sandbox ad), cap $120."
+      },
+      {
+        "source_id": "scope_1090",
+        "detail": "Ineligible scope in New York (linkedin_feed, Marketing leads who have yet to publish their first sandbox ad)."
+      },
+      {
+        "source_id": "delivery_1971",
+        "detail": "ad_131 in scope_1089: $294.12 spent, 23605 imps, 776 clicks."
+      },
+      {
+        "source_id": "outcome-report_4142",
+        "detail": "ad_131 in scope_1089 qualifying outcomes: 36 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2038",
+        "detail": "ad_131 in scope_1089 first_sandbox_publish_failure_rate: 16/204 (7.84%)."
+      },
+      {
+        "source_id": "delivery_1972",
+        "detail": "ad_132 in scope_1089: $294.12 spent, 21640 imps, 784 clicks."
+      },
+      {
+        "source_id": "outcome-report_4144",
+        "detail": "ad_132 in scope_1089 qualifying outcomes: 36 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2039",
+        "detail": "ad_132 in scope_1089 first_sandbox_publish_failure_rate: 16/252 (6.35%)."
+      },
+      {
+        "source_id": "ad_132",
+        "detail": "ad_132 is eligible in scope_1089 and uses the required views-without-conversions creative."
+      }
+    ],
+    "rationale": "Fund ad_132 under scope_1089 up to its $120.0 eff_cap because it complies with the placement requirement for views-without-conversions creative, while ad_131 is excluded for using the sandbox exercise creative. Ad_134 is ineligible due to scope_1090's elig=0 status. The draft-to-publish step should appear before the high-level benefit as recommended in the creative changes."
+  }
+}

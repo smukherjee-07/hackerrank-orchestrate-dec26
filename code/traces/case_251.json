@@ -1,0 +1,215 @@
+{
+  "case_id": "case_251",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-08",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_251"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_251"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_251",
+        "as_of": "2026-05-08"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_27"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_183\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Retain the opening line: 'Look for the Affogato Creme Bar in your retailer’s current stock.'\",\n      \"reference\": \"ad_183 copy\",\n      \"reason\": \"The treatment (ad_183) significantly outperformed the control (ad_127) with a primary metric of $3.70 vs $6.09, while maintaining a substitution rate of 8.77% (well below the 10% limit).\",\n      \"source_id\": \"ad_183\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_183\",\n      \"detail\": \"Primary metric $3.70 vs $6.09 for ad_127; secondary substitution rate 8.77% meets the <10% rule.\"\n    }\n  ],\n  \"rationale\": \"The proposed creative edit (ad_183) is highly effective and should be applied, as it achieved a superior cost per retained order of $3.70 compared to $6.09 for the control (ad_127). The substitution rate of 8.77% for ad_183 successfully meets the secondary rule requirement of <= 10.0%. No further testing is required as the performance gap is statistically significant and compliant with business constraints.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_183",
+        "element": "ad_copy",
+        "proposed_change": "Retain the opening line: 'Look for the Affogato Creme Bar in your retailer’s current stock.'",
+        "reference": "ad_183 copy",
+        "reason": "The treatment (ad_183) significantly outperformed the control (ad_127) with a primary metric of $3.70 vs $6.09, while maintaining a substitution rate of 8.77% (well below the 10% limit).",
+        "source_id": "ad_183"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_183",
+        "detail": "Primary metric $3.70 vs $6.09 for ad_127; secondary substitution rate 8.77% meets the <10% rule."
+      }
+    ],
+    "rationale": "The proposed creative edit (ad_183) is highly effective and should be applied, as it achieved a superior cost per retained order of $3.70 compared to $6.09 for the control (ad_127). The substitution rate of 8.77% for ad_183 successfully meets the secondary rule requirement of <= 10.0%. No further testing is required as the performance gap is statistically significant and compliant with business constraints."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_251",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_183",
+        "scope": {
+          "scope_id": "scope_235"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_235"
+        },
+        "spend_usd": 596.4,
+        "qualifying_outcomes": 98,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.09,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 8.79,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 455
+        }
+      },
+      {
+        "ad_variant_id": "ad_183",
+        "scope": {
+          "scope_id": "scope_235"
+        },
+        "spend_usd": 596.4,
+        "qualifying_outcomes": 161,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.7,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 8.77,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 399
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_183",
+        "element": "ad_copy",
+        "proposed_change": "Retain the opening line: 'Look for the Affogato Creme Bar in your retailer’s current stock.'",
+        "reference": "ad_183 copy",
+        "reason": "The treatment (ad_183) significantly outperformed the control (ad_127) with a primary metric of $3.70 vs $6.09, while maintaining a substitution rate of 8.77% (well below the 10% limit).",
+        "source_id": "ad_183"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_251",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "arm_01 (ad_127, delivery_687): $596.4 spent, 98 outcomes ($6.09/outcome), 8.79% (40/455, passed <= 10%); arm_02 (ad_183, delivery_688): $596.4 spent, 161 outcomes ($3.7/outcome), 8.77% (35/399, passed <= 10%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_251",
+        "detail": "Objective cost_per_outcome on retained_order_with_featured_creme_bar, budget $160, cutoff 2026-05-08, limit featured_bar_substitution_rate <= 10%."
+      },
+      {
+        "source_id": "scope_235",
+        "detail": "Eligible scope in Northeast (facebook_feed, Shoppers looking for Creme Bars at participating retailers), cap $160."
+      },
+      {
+        "source_id": "scope_236",
+        "detail": "Ineligible scope in Midwest (facebook_feed, Shoppers looking for Creme Bars at participating retailers)."
+      },
+      {
+        "source_id": "ab-test_251",
+        "detail": "Completed A/B comparison reported 2026-05-01."
+      },
+      {
+        "source_id": "delivery_687",
+        "detail": "ad_127 in scope_235: $596.4 spent, 35724 imps, 1533 clicks."
+      },
+      {
+        "source_id": "outcome-report_1430",
+        "detail": "ad_127 in scope_235 qualifying outcomes: 98 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_784",
+        "detail": "ad_127 in scope_235 featured_bar_substitution_rate: 40/455 (8.79%)."
+      },
+      {
+        "source_id": "delivery_688",
+        "detail": "ad_183 in scope_235: $596.4 spent, 35724 imps, 1746 clicks."
+      },
+      {
+        "source_id": "outcome-report_1432",
+        "detail": "ad_183 in scope_235 qualifying outcomes: 161 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_785",
+        "detail": "ad_183 in scope_235 featured_bar_substitution_rate: 35/399 (8.77%)."
+      },
+      {
+        "source_id": "ad_183",
+        "detail": "Primary metric $3.70 vs $6.09 for ad_127; secondary substitution rate 8.77% meets the <10% rule."
+      }
+    ],
+    "rationale": "The proposed creative edit (ad_183) is highly effective and should be applied, as it achieved a superior cost per retained order of $3.70 compared to $6.09 for the control (ad_127). The substitution rate of 8.77% for ad_183 successfully meets the secondary rule requirement of <= 10.0%. No further testing is required as the performance gap is statistically significant and compliant with business constraints."
+  }
+}

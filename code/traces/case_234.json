@@ -1,0 +1,255 @@
+{
+  "case_id": "case_234",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-07",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_234"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_234"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_234",
+        "as_of": "2026-02-07"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_24"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"ad_113\", \"detail\": \"ad_113@scope_788 has spend=$1207.7, out=100, and pri=$12.08.\"},\n    {\"source_id\": \"ad_114\", \"detail\": \"ad_114@scope_788 has spend=$1207.7, out=230, and pri=$5.25.\"}\n  ],\n  \"rationale\": \"The next spend should be backed by ad_114 at scope_788, which achieved the most efficient qualified delivery with a primary metric (cost per outcome) of $5.25 compared to ad_113's $12.08. Scope_789 is ineligible, and scope_787 has an effective spend cap of 0.0. Therefore, the baseline allocation of USD 145.0 funds ad_114 at scope_788.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_113",
+        "detail": "ad_113@scope_788 has spend=$1207.7, out=100, and pri=$12.08."
+      },
+      {
+        "source_id": "ad_114",
+        "detail": "ad_114@scope_788 has spend=$1207.7, out=230, and pri=$5.25."
+      }
+    ],
+    "rationale": "The next spend should be backed by ad_114 at scope_788, which achieved the most efficient qualified delivery with a primary metric (cost per outcome) of $5.25 compared to ad_113's $12.08. Scope_789 is ineligible, and scope_787 has an effective spend cap of 0.0. Therefore, the baseline allocation of USD 145.0 funds ad_114 at scope_788."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_234",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_788"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_787"
+        },
+        "spend_usd": 1207.7,
+        "qualifying_outcomes": 190,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.36,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 620
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_787"
+        },
+        "spend_usd": 1207.7,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.98,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.62,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 72,
+          "denominator": 945
+        }
+      },
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_788"
+        },
+        "spend_usd": 1207.7,
+        "qualifying_outcomes": 100,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 12.08,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.87,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 70,
+          "denominator": 890
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_788"
+        },
+        "spend_usd": 1207.7,
+        "qualifying_outcomes": 230,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.25,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 450
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_234",
+        "detail": "Objective cost_per_outcome on verified_first_published_working_project, budget $145, cutoff 2026-02-07, limit post_publish_verification_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_787",
+        "detail": "Eligible scope in Northeast (facebook_feed, First-time Lovable users checking whether their starter project works), cap $0."
+      },
+      {
+        "source_id": "scope_788",
+        "detail": "Eligible scope in Northeast (facebook_feed, First-time Lovable users checking whether their starter project works), cap $145."
+      },
+      {
+        "source_id": "scope_789",
+        "detail": "Ineligible scope in West Coast (facebook_feed, First-time Lovable users checking whether their starter project works)."
+      },
+      {
+        "source_id": "delivery_1522",
+        "detail": "ad_113 in scope_787: $1207.7 spent, 86035 imps, 1840 clicks."
+      },
+      {
+        "source_id": "outcome-report_3201",
+        "detail": "ad_113 in scope_787 qualifying outcomes: 190 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1591",
+        "detail": "ad_113 in scope_787 post_publish_verification_failure_rate: 40/620 (6.45%)."
+      },
+      {
+        "source_id": "delivery_1523",
+        "detail": "ad_114 in scope_787: $1207.7 spent, 92535 imps, 2430 clicks."
+      },
+      {
+        "source_id": "outcome-report_3203",
+        "detail": "ad_114 in scope_787 qualifying outcomes: 110 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1592",
+        "detail": "ad_114 in scope_787 post_publish_verification_failure_rate: 72/945 (7.62%)."
+      },
+      {
+        "source_id": "delivery_1524",
+        "detail": "ad_113 in scope_788: $1207.7 spent, 86467 imps, 2380 clicks."
+      },
+      {
+        "source_id": "outcome-report_3205",
+        "detail": "ad_113 in scope_788 qualifying outcomes: 100 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1593",
+        "detail": "ad_113 in scope_788 post_publish_verification_failure_rate: 70/890 (7.87%)."
+      },
+      {
+        "source_id": "delivery_1525",
+        "detail": "ad_114 in scope_788: $1207.7 spent, 84370 imps, 2740 clicks."
+      },
+      {
+        "source_id": "outcome-report_3207",
+        "detail": "ad_114 in scope_788 qualifying outcomes: 230 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1594",
+        "detail": "ad_114 in scope_788 post_publish_verification_failure_rate: 30/450 (6.67%)."
+      },
+      {
+        "source_id": "ad_113",
+        "detail": "ad_113@scope_788 has spend=$1207.7, out=100, and pri=$12.08."
+      },
+      {
+        "source_id": "ad_114",
+        "detail": "ad_114@scope_788 has spend=$1207.7, out=230, and pri=$5.25."
+      }
+    ],
+    "rationale": "The next spend should be backed by ad_114 at scope_788, which achieved the most efficient qualified delivery with a primary metric (cost per outcome) of $5.25 compared to ad_113's $12.08. Scope_789 is ineligible, and scope_787 has an effective spend cap of 0.0. Therefore, the baseline allocation of USD 145.0 funds ad_114 at scope_788."
+  }
+}

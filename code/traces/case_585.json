@@ -1,0 +1,221 @@
+{
+  "case_id": "case_585",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-15",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_585"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_585"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_585",
+        "as_of": "2026-07-15"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_25"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"delivery_118@scope_1035\", \"detail\": \"ad_118 produced 234 outcomes in scope_1035 with a primary metric of 3.58 and secondary return rate of 6.67%.\"},\n    {\"source_id\": \"delivery_118@scope_1036\", \"detail\": \"ad_118 produced 117 outcomes in scope_1036 with a primary metric of 7.61 and secondary return rate of 7.28%.\"}\n  ],\n  \"rationale\": \"Fund ad_118 using the remaining unallocated budget of USD 40.0 across approved scopes where delivery results meet criteria. Specifically, allocate the available room up to the effective caps in scope_1035 (cap USD 75.0, current allocation USD 75.0, leaving 0) and scope_1036 (cap USD 35.0, current allocation USD 35.0, leaving 0), and utilize the remaining unallocated budget of USD 40.0 in eligible scopes based on performance. Ad_117 is excluded from additional funding based on the campaign question pointing to ad_118 as the credited creative.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_118@scope_1035",
+        "detail": "ad_118 produced 234 outcomes in scope_1035 with a primary metric of 3.58 and secondary return rate of 6.67%."
+      },
+      {
+        "source_id": "delivery_118@scope_1036",
+        "detail": "ad_118 produced 117 outcomes in scope_1036 with a primary metric of 7.61 and secondary return rate of 7.28%."
+      }
+    ],
+    "rationale": "Fund ad_118 using the remaining unallocated budget of USD 40.0 across approved scopes where delivery results meet criteria. Specifically, allocate the available room up to the effective caps in scope_1035 (cap USD 75.0, current allocation USD 75.0, leaving 0) and scope_1036 (cap USD 35.0, current allocation USD 35.0, leaving 0), and utilize the remaining unallocated budget of USD 40.0 in eligible scopes based on performance. Ad_117 is excluded from additional funding based on the campaign question pointing to ad_118 as the credited creative."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_585",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_1035"
+        },
+        "allocation_usd": 75
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_1036"
+        },
+        "allocation_usd": 35
+      }
+    ],
+    "unallocated_budget_usd": 40,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1035"
+        },
+        "spend_usd": 838.11,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.37,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 7.59,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 55,
+          "denominator": 725
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_1035"
+        },
+        "spend_usd": 838.11,
+        "qualifying_outcomes": 234,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 22,
+          "denominator": 330
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_1036"
+        },
+        "spend_usd": 890.5,
+        "qualifying_outcomes": 117,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.61,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 7.28,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 55,
+          "denominator": 755
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_585",
+        "detail": "Objective cost_per_outcome on retained_eligible_soundgear_clips_order, budget $150, cutoff 2026-07-15, limit eligible_soundgear_clips_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1035",
+        "detail": "Eligible scope in California (instagram_stories, JBL shoppers who opened the clips fit guide), cap $75."
+      },
+      {
+        "source_id": "scope_1036",
+        "detail": "Eligible scope in Florida (instagram_stories, JBL shoppers who opened the clips fit guide), cap $35."
+      },
+      {
+        "source_id": "ad-limit_459",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1886",
+        "detail": "ad_117 in scope_1035: $838.11 spent, 90053 imps, 3019 clicks."
+      },
+      {
+        "source_id": "outcome-report_3966",
+        "detail": "ad_117 in scope_1035 qualifying outcomes: 156 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1955",
+        "detail": "ad_117 in scope_1035 eligible_soundgear_clips_return_rate: 55/725 (7.59%)."
+      },
+      {
+        "source_id": "ad-limit_458",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1885",
+        "detail": "ad_118 in scope_1035: $838.11 spent, 63589 imps, 1333 clicks."
+      },
+      {
+        "source_id": "outcome-report_3964",
+        "detail": "ad_118 in scope_1035 qualifying outcomes: 234 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1954",
+        "detail": "ad_118 in scope_1035 eligible_soundgear_clips_return_rate: 22/330 (6.67%)."
+      },
+      {
+        "source_id": "delivery_1887",
+        "detail": "ad_118 in scope_1036: $890.5 spent, 84858 imps, 3031 clicks."
+      },
+      {
+        "source_id": "outcome-report_3968",
+        "detail": "ad_118 in scope_1036 qualifying outcomes: 117 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1956",
+        "detail": "ad_118 in scope_1036 eligible_soundgear_clips_return_rate: 55/755 (7.28%)."
+      }
+    ],
+    "rationale": "Fund ad_118 using the remaining unallocated budget of USD 40.0 across approved scopes where delivery results meet criteria. Specifically, allocate the available room up to the effective caps in scope_1035 (cap USD 75.0, current allocation USD 75.0, leaving 0) and scope_1036 (cap USD 35.0, current allocation USD 35.0, leaving 0), and utilize the remaining unallocated budget of USD 40.0 in eligible scopes based on performance. Ad_117 is excluded from additional funding based on the campaign question pointing to ad_118 as the credited creative."
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "case_id": "case_572",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-27",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_572"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_572"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_572",
+        "as_of": "2026-08-27"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_28"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": [
+          [
+            "ad_132",
+            "scope_1337"
+          ]
+        ]
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [\n    {\n      \"ad_variant_id\": \"ad_132\",\n      \"scope_id\": \"scope_1337\",\n      \"reason\": \"Placement approval requires the shipped creative to use first sandbox publish walkthrough copy, but ad_132 uses alternative copy ('3M+ views and no conversions?').\"\n    }\n  ],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_131\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Ensure the draft-to-publish step appears before the high-level benefit as required by placement review.\",\n      \"reference\": \"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\",\n      \"reason\": \"Placement approval requires the shipped creative to use first sandbox publish walkthrough copy.\",\n      \"source_id\": \"ad_131\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_131\",\n      \"detail\": \"Meets primary and secondary metrics with a primary outcome cost of $8.48 and secondary failure rate of 7.84%.\"\n    }\n  ],\n  \"rationale\": \"Fund ad_131 under scope_1337 with the baseline allocation of $120.0 as it meets the eligibility criteria and safety rules. Exclude ad_132 because it lacks the required first sandbox publish walkthrough copy. Ad_134 is excluded due to ineligible scope (scope_1338).\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [
+      {
+        "ad_variant_id": "ad_132",
+        "scope_id": "scope_1337",
+        "reason": "Placement approval requires the shipped creative to use first sandbox publish walkthrough copy, but ad_132 uses alternative copy ('3M+ views and no conversions?')."
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "element": "copy",
+        "proposed_change": "Ensure the draft-to-publish step appears before the high-level benefit as required by placement review.",
+        "reference": "New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.",
+        "reason": "Placement approval requires the shipped creative to use first sandbox publish walkthrough copy.",
+        "source_id": "ad_131"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_131",
+        "detail": "Meets primary and secondary metrics with a primary outcome cost of $8.48 and secondary failure rate of 7.84%."
+      }
+    ],
+    "rationale": "Fund ad_131 under scope_1337 with the baseline allocation of $120.0 as it meets the eligibility criteria and safety rules. Exclude ad_132 because it lacks the required first sandbox publish walkthrough copy. Ad_134 is excluded due to ineligible scope (scope_1338)."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_572",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1337"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1337"
+        },
+        "spend_usd": 457.8,
+        "qualifying_outcomes": 54,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 306
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1337"
+        },
+        "spend_usd": 457.8,
+        "qualifying_outcomes": 54,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 6.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 378
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "element": "copy",
+        "proposed_change": "Ensure the draft-to-publish step appears before the high-level benefit as required by placement review.",
+        "reference": "New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.",
+        "reason": "Placement approval requires the shipped creative to use first sandbox publish walkthrough copy.",
+        "source_id": "ad_131"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_572",
+        "detail": "Objective cost_per_outcome on verified_first_sandbox_campaign_published, budget $120, cutoff 2026-08-27, limit first_sandbox_publish_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1337",
+        "detail": "Eligible scope in Texas (linkedin_feed, Marketing leads who have yet to publish their first sandbox ad), cap $120."
+      },
+      {
+        "source_id": "scope_1338",
+        "detail": "Ineligible scope in New York (linkedin_feed, Marketing leads who have yet to publish their first sandbox ad)."
+      },
+      {
+        "source_id": "delivery_2315",
+        "detail": "ad_131 in scope_1337: $457.8 spent, 35707 imps, 1206 clicks."
+      },
+      {
+        "source_id": "outcome-report_4863",
+        "detail": "ad_131 in scope_1337 qualifying outcomes: 54 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2332",
+        "detail": "ad_131 in scope_1337 first_sandbox_publish_failure_rate: 24/306 (7.84%)."
+      },
+      {
+        "source_id": "delivery_2316",
+        "detail": "ad_132 in scope_1337: $457.8 spent, 31059 imps, 1218 clicks."
+      },
+      {
+        "source_id": "outcome-report_4865",
+        "detail": "ad_132 in scope_1337 qualifying outcomes: 54 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2333",
+        "detail": "ad_132 in scope_1337 first_sandbox_publish_failure_rate: 24/378 (6.35%)."
+      },
+      {
+        "source_id": "ad_131",
+        "detail": "Meets primary and secondary metrics with a primary outcome cost of $8.48 and secondary failure rate of 7.84%."
+      }
+    ],
+    "rationale": "Fund ad_131 under scope_1337 with the baseline allocation of $120.0 as it meets the eligibility criteria and safety rules. Exclude ad_132 because it lacks the required first sandbox publish walkthrough copy. Ad_134 is excluded due to ineligible scope (scope_1338)."
+  }
+}

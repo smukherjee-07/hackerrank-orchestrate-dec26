@@ -1,0 +1,221 @@
+{
+  "case_id": "case_406",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-04",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_406"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_406"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_406",
+        "as_of": "2026-02-04"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_24"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Maintain current copy on ad_113 with existing workflow focus\",\n        \"Arm B: Revise copy on ad_113 to emphasize verified first published project outcomes\"\n      ],\n      \"varied\": [\n        \"Ad copy\"\n      ],\n      \"held_fixed\": [\n        \"Media asset\",\n        \"Placement\",\n        \"Audience\"\n      ],\n      \"decision_rule\": \"Switch if Arm B achieves a lower cost per verified first published project than baseline with settled outcomes > 0.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_113\",\n      \"detail\": \"Ad 113 has zero outcomes in scope_534 ($352.45 spend) meeting the settled count requirement for a follow-up test.\"\n    },\n    {\n      \"source_id\": \"ad_114\",\n      \"detail\": \"Ad 114 allocated USD 72 with 50 outcomes at scope_534.\"\n    }\n  ],\n  \"rationale\": \"Fund ad_114 with the baseline allocation of USD 72. Ad_113 is excluded from further funding as its current cohort has a settled outcome count of zero (out=None), meeting the account note condition to recommend a follow-up creative test for ad_113. A follow-up test is proposed for ad_113 to evaluate revised ad copy.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Maintain current copy on ad_113 with existing workflow focus",
+          "Arm B: Revise copy on ad_113 to emphasize verified first published project outcomes"
+        ],
+        "varied": [
+          "Ad copy"
+        ],
+        "held_fixed": [
+          "Media asset",
+          "Placement",
+          "Audience"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per verified first published project than baseline with settled outcomes > 0.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_113",
+        "detail": "Ad 113 has zero outcomes in scope_534 ($352.45 spend) meeting the settled count requirement for a follow-up test."
+      },
+      {
+        "source_id": "ad_114",
+        "detail": "Ad 114 allocated USD 72 with 50 outcomes at scope_534."
+      }
+    ],
+    "rationale": "Fund ad_114 with the baseline allocation of USD 72. Ad_113 is excluded from further funding as its current cohort has a settled outcome count of zero (out=None), meeting the account note condition to recommend a follow-up creative test for ad_113. A follow-up test is proposed for ad_113 to evaluate revised ad copy."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_406",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_534"
+        },
+        "allocation_usd": 72
+      }
+    ],
+    "unallocated_budget_usd": 73,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_534"
+        },
+        "spend_usd": 352.45,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 34,
+          "denominator": 459
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_534"
+        },
+        "spend_usd": 418.5,
+        "qualifying_outcomes": 50,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.37,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.48,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 321
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Maintain current copy on ad_113 with existing workflow focus",
+          "Arm B: Revise copy on ad_113 to emphasize verified first published project outcomes"
+        ],
+        "varied": [
+          "Ad copy"
+        ],
+        "held_fixed": [
+          "Media asset",
+          "Placement",
+          "Audience"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per verified first published project than baseline with settled outcomes > 0."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_406",
+        "detail": "Objective cost_per_outcome on verified_first_published_working_project, budget $145, cutoff 2026-02-04, limit post_publish_verification_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_534",
+        "detail": "Eligible scope in Northeast (linkedin_feed, New builders who opened the starter project), cap $145."
+      },
+      {
+        "source_id": "scope_535",
+        "detail": "Ineligible scope in West Coast (linkedin_feed, New builders who opened the starter project)."
+      },
+      {
+        "source_id": "delivery_1127",
+        "detail": "ad_113 in scope_534: $352.45 spent, 20809 imps, 719 clicks."
+      },
+      {
+        "source_id": "outcome-report_2350",
+        "detail": "ad_113 in scope_534 qualifying outcomes: None (pending)."
+      },
+      {
+        "source_id": "secondary-report_1196",
+        "detail": "ad_113 in scope_534 post_publish_verification_failure_rate: 34/459 (7.41%)."
+      },
+      {
+        "source_id": "ad-limit_108",
+        "detail": "Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "delivery_1128",
+        "detail": "ad_114 in scope_534: $418.5 spent, 24891 imps, 571 clicks."
+      },
+      {
+        "source_id": "outcome-report_2349",
+        "detail": "ad_114 in scope_534 qualifying outcomes: 50 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1197",
+        "detail": "ad_114 in scope_534 post_publish_verification_failure_rate: 24/321 (7.48%)."
+      },
+      {
+        "source_id": "ad_113",
+        "detail": "Ad 113 has zero outcomes in scope_534 ($352.45 spend) meeting the settled count requirement for a follow-up test."
+      },
+      {
+        "source_id": "ad_114",
+        "detail": "Ad 114 allocated USD 72 with 50 outcomes at scope_534."
+      }
+    ],
+    "rationale": "Fund ad_114 with the baseline allocation of USD 72. Ad_113 is excluded from further funding as its current cohort has a settled outcome count of zero (out=None), meeting the account note condition to recommend a follow-up creative test for ad_113. A follow-up test is proposed for ad_113 to evaluate revised ad copy."
+  }
+}

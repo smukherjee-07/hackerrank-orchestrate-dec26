@@ -1,0 +1,286 @@
+{
+  "case_id": "case_446",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-22",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_446"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_446"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_446",
+        "as_of": "2026-07-22"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_22"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Visual Crop\",\n      \"proposed_change\": \"Increase product crop size by 25% to emphasize texture and ingredients of the oolong tiramisu drink.\",\n      \"reference\": \"media/chagee/tiramisu-teas-1-1714832280077078-01.jpg\",\n      \"reason\": \"Testing the hypothesis that a larger product crop improves visual appetite appeal and conversion for the specific oolong tiramisu drink.\",\n      \"source_id\": \"ad_102\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Standard product crop (Control)\",\n        \"Arm B: Larger product crop (Test)\"\n      ],\n      \"varied\": [\n        \"Visual crop size\"\n      ],\n      \"held_fixed\": [\n        \"Copy\",\n        \"Placement\",\n        \"Audience\"\n      ],\n      \"decision_rule\": \"Switch if Arm B achieves a statistically significant lower cost per fulfilled order (CPO) while maintaining a pickup cancellation rate <= 8.0%.\",\n      \"test_arm_cost_usd\": 27.0,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": \"2026-07-24\"\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_102\",\n      \"detail\": \"Confirmed rollout eligibility in Los Angeles (scope_323) with a 4.17% cancellation rate, meeting the <= 8.0% security rule.\"\n    },\n    {\n      \"source_id\": \"ad_101\",\n      \"detail\": \"Confirmed rollout eligibility i",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Visual Crop",
+        "proposed_change": "Increase product crop size by 25% to emphasize texture and ingredients of the oolong tiramisu drink.",
+        "reference": "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+        "reason": "Testing the hypothesis that a larger product crop improves visual appetite appeal and conversion for the specific oolong tiramisu drink.",
+        "source_id": "ad_102"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Standard product crop (Control)",
+          "Arm B: Larger product crop (Test)"
+        ],
+        "varied": [
+          "Visual crop size"
+        ],
+        "held_fixed": [
+          "Copy",
+          "Placement",
+          "Audience"
+        ],
+        "decision_rule": "Switch if Arm B achieves a statistically significant lower cost per fulfilled order (CPO) while maintaining a pickup cancellation rate <= 8.0%.",
+        "test_arm_cost_usd": 27.0,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": "2026-07-24"
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_102",
+        "detail": "Confirmed rollout eligibility in Los Angeles (scope_323) with a 4.17% cancellation rate, meeting the <= 8.0% security rule."
+      },
+      {
+        "source_id": "ad_101",
+        "detail": "Confirmed rollout eligibility in Orange County (scope_324) with a 6.67% cancellation rate, meeting the <= 8.0% security rule."
+      }
+    ],
+    "rationale": "Fund the rollout of ad_102 in Los Angeles (up to $51) and ad_101 in Orange County (up to $71) as both meet the <= 8.0% cancellation rate security rule. The remaining $54 of the $176 budget is allocated to a two-arm test in Los Angeles ($27 per arm), comparing standard vs. larger product crops to optimize conversion. Ad_101 in Los Angeles is excluded from rollout due to a 10.71% cancellation rate, which violates the security rule."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_446",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_323"
+        },
+        "allocation_usd": 51
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_324"
+        },
+        "allocation_usd": 71
+      }
+    ],
+    "unallocated_budget_usd": 54,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_323"
+        },
+        "spend_usd": 106.0,
+        "qualifying_outcomes": 28,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 10.71,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": false,
+          "numerator": 6,
+          "denominator": 56
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_323"
+        },
+        "spend_usd": 106.0,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.05,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 4.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 2,
+          "denominator": 48
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_324"
+        },
+        "spend_usd": 106.0,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.07,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 3,
+          "denominator": 45
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Visual Crop",
+        "proposed_change": "Increase product crop size by 25% to emphasize texture and ingredients of the oolong tiramisu drink.",
+        "reference": "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+        "reason": "Testing the hypothesis that a larger product crop improves visual appetite appeal and conversion for the specific oolong tiramisu drink.",
+        "source_id": "ad_102"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Standard product crop (Control)",
+          "Arm B: Larger product crop (Test)"
+        ],
+        "varied": [
+          "Visual crop size"
+        ],
+        "held_fixed": [
+          "Copy",
+          "Placement",
+          "Audience"
+        ],
+        "decision_rule": "Switch if Arm B achieves a statistically significant lower cost per fulfilled order (CPO) while maintaining a pickup cancellation rate <= 8.0%.",
+        "estimated_cost_usd": 54,
+        "available_for_test_usd": 54,
+        "fits_budget": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_446",
+        "detail": "Objective cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order, budget $176, cutoff 2026-07-22, limit paid_pickup_cancellation_rate <= 8%."
+      },
+      {
+        "source_id": "scope_323",
+        "detail": "Eligible scope in Los Angeles (facebook_feed, adults in participating shops’ pickup areas), cap $86."
+      },
+      {
+        "source_id": "scope_324",
+        "detail": "Eligible scope in Orange County (facebook_feed, adults in participating shops’ pickup areas), cap $71."
+      },
+      {
+        "source_id": "delivery_806",
+        "detail": "ad_101 in scope_323: $106.0 spent, 10700 imps, 336 clicks."
+      },
+      {
+        "source_id": "outcome-report_1611",
+        "detail": "ad_101 in scope_323 qualifying outcomes: 28 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_875",
+        "detail": "ad_101 in scope_323 paid_pickup_cancellation_rate: 6/56 (10.71%)."
+      },
+      {
+        "source_id": "ad-limit_64",
+        "detail": "Signed placement clearance for the current rollout."
+      },
+      {
+        "source_id": "delivery_804",
+        "detail": "ad_102 in scope_323: $106.0 spent, 9880 imps, 258 clicks."
+      },
+      {
+        "source_id": "outcome-report_1607",
+        "detail": "ad_102 in scope_323 qualifying outcomes: 21 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_873",
+        "detail": "ad_102 in scope_323 paid_pickup_cancellation_rate: 2/48 (4.17%)."
+      },
+      {
+        "source_id": "delivery_805",
+        "detail": "ad_101 in scope_324: $106.0 spent, 10290 imps, 297 clicks."
+      },
+      {
+        "source_id": "outcome-report_1609",
+        "detail": "ad_101 in scope_324 qualifying outcomes: 15 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_874",
+        "detail": "ad_101 in scope_324 paid_pickup_cancellation_rate: 3/45 (6.67%)."
+      },
+      {
+        "source_id": "ad_102",
+        "detail": "Confirmed rollout eligibility in Los Angeles (scope_323) with a 4.17% cancellation rate, meeting the <= 8.0% security rule."
+      },
+      {
+        "source_id": "ad_101",
+        "detail": "Confirmed rollout eligibility in Orange County (scope_324) with a 6.67% cancellation rate, meeting the <= 8.0% security rule."
+      }
+    ],
+    "rationale": "Fund the rollout of ad_102 in Los Angeles (up to $51) and ad_101 in Orange County (up to $71) as both meet the <= 8.0% cancellation rate security rule. The remaining $54 of the $176 budget is allocated to a two-arm test in Los Angeles ($27 per arm), comparing standard vs. larger product crops to optimize conversion. Ad_101 in Los Angeles is excluded from rollout due to a 10.71% cancellation rate, which violates the security rule."
+  }
+}

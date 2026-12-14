@@ -1,0 +1,217 @@
+{
+  "case_id": "case_128",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-19",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_128"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_128"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_128",
+        "as_of": "2026-12-19"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_02"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_145\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Retain the 'Check holiday pickup availability' opening line.\",\n      \"reference\": \"Check holiday pickup availability for this Apple Watch before you order.\",\n      \"reason\": \"The treatment (ad_145) significantly outperformed the control (ad_09) in primary outcomes (154 vs 91) within the same spend and audience, indicating the copy addition drives higher conversion.\",\n      \"source_id\": \"ad_145\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_145\",\n      \"detail\": \"Outperformed ad_09 with 154 confirmed outcomes vs 91, despite identical spend.\"\n    },\n    {\n      \"source_id\": \"delivery_533\",\n      \"detail\": \"Secondary metric (late gift fulfillment rate) is pending settlement until 2026-12-23.\"\n    }\n  ],\n  \"rationale\": \"The proposed creative edit (ad_145) is highly effective, generating 154 outcomes compared to 91 for the control (ad_09) with identical spend. However, the team cannot fully validate the edit for the next flight until the secondary metric (late gift fulfillment rate) settles on 2026-12-23, as it is currently pending. Proceed with the edit for the next flight contingent on the 2026-12-23 settlement confirming the fulfillment rate remains <= 6.0%.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_145",
+        "element": "copy",
+        "proposed_change": "Retain the 'Check holiday pickup availability' opening line.",
+        "reference": "Check holiday pickup availability for this Apple Watch before you order.",
+        "reason": "The treatment (ad_145) significantly outperformed the control (ad_09) in primary outcomes (154 vs 91) within the same spend and audience, indicating the copy addition drives higher conversion.",
+        "source_id": "ad_145"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_145",
+        "detail": "Outperformed ad_09 with 154 confirmed outcomes vs 91, despite identical spend."
+      },
+      {
+        "source_id": "delivery_533",
+        "detail": "Secondary metric (late gift fulfillment rate) is pending settlement until 2026-12-23."
+      }
+    ],
+    "rationale": "The proposed creative edit (ad_145) is highly effective, generating 154 outcomes compared to 91 for the control (ad_09) with identical spend. However, the team cannot fully validate the edit for the next flight until the secondary metric (late gift fulfillment rate) settles on 2026-12-23, as it is currently pending. Proceed with the edit for the next flight contingent on the 2026-12-23 settlement confirming the fulfillment rate remains <= 6.0%."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_128",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_133"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_133"
+        },
+        "spend_usd": 814.87,
+        "qualifying_outcomes": 91,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 91.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 5.49,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 637
+        }
+      },
+      {
+        "ad_variant_id": "ad_145",
+        "scope": {
+          "scope_id": "scope_133"
+        },
+        "spend_usd": 814.87,
+        "qualifying_outcomes": 154,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 154.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 6,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_145",
+        "element": "copy",
+        "proposed_change": "Retain the 'Check holiday pickup availability' opening line.",
+        "reference": "Check holiday pickup availability for this Apple Watch before you order.",
+        "reason": "The treatment (ad_145) significantly outperformed the control (ad_09) in primary outcomes (154 vs 91) within the same spend and audience, indicating the copy addition drives higher conversion.",
+        "source_id": "ad_145"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_128",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "arm_01 (ad_09, delivery_532): $814.87 spent, 91 outcomes (91 outcomes), 5.49% (35/637, passed <= 6%); arm_02 (ad_145, delivery_533): $814.87 spent, 154 outcomes (154 outcomes), secondary pending."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_128",
+        "detail": "Objective max_confirmed_outcomes on net_fulfilled_featured_apple_unit, budget $125, cutoff 2026-12-19, limit late_gift_fulfillment_rate <= 6%."
+      },
+      {
+        "source_id": "scope_133",
+        "detail": "Eligible scope in Twin Cities (facebook_feed, Holiday shoppers browsing Apple gifts at Target), cap $125."
+      },
+      {
+        "source_id": "scope_134",
+        "detail": "Ineligible scope in Chicago (facebook_feed, Holiday shoppers browsing Apple gifts at Target)."
+      },
+      {
+        "source_id": "ab-test_128",
+        "detail": "Completed A/B comparison reported 2026-12-17."
+      },
+      {
+        "source_id": "delivery_532",
+        "detail": "ad_09 in scope_133: $814.87 spent, 50095 imps, 1838 clicks."
+      },
+      {
+        "source_id": "outcome-report_1120",
+        "detail": "ad_09 in scope_133 qualifying outcomes: 91 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_621",
+        "detail": "ad_09 in scope_133 late_gift_fulfillment_rate: 35/637 (5.49%)."
+      },
+      {
+        "source_id": "delivery_533",
+        "detail": "ad_145 in scope_133: $814.87 spent, 50095 imps, 2129 clicks."
+      },
+      {
+        "source_id": "outcome-report_1122",
+        "detail": "ad_145 in scope_133 qualifying outcomes: 154 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_622",
+        "detail": "ad_145 in scope_133 late_gift_fulfillment_rate: pending (settles 2026-12-23)."
+      },
+      {
+        "source_id": "ad_145",
+        "detail": "Outperformed ad_09 with 154 confirmed outcomes vs 91, despite identical spend."
+      }
+    ],
+    "rationale": "The proposed creative edit (ad_145) is highly effective, generating 154 outcomes compared to 91 for the control (ad_09) with identical spend. However, the team cannot fully validate the edit for the next flight until the secondary metric (late gift fulfillment rate) settles on 2026-12-23, as it is currently pending. Proceed with the edit for the next flight contingent on the 2026-12-23 settlement confirming the fulfillment rate remains <= 6.0%."
+  }
+}

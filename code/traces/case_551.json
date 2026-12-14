@@ -1,0 +1,169 @@
+{
+  "case_id": "case_551",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-10",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_551"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_551"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_551",
+        "as_of": "2026-10-10"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_29"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_136\",\n      \"detail\": \"ad_136@scope_613 meets the secondary rule (sec=10.0% <= 12.0%) and is fund_ok=True, earning the next $125 allocation.\"\n    }\n  ],\n  \"rationale\": \"Ad_136 at scope_613 is funded for the next $125 because it meets the secondary constraint with a 10.0% failure rate, satisfying the <= 12.0% cap, whereas ad_135 fails at 13.0%. Ad_135 in scope_614 is ineligible due to elig_scope=0.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_136",
+        "detail": "ad_136@scope_613 meets the secondary rule (sec=10.0% <= 12.0%) and is fund_ok=True, earning the next $125 allocation."
+      }
+    ],
+    "rationale": "Ad_136 at scope_613 is funded for the next $125 because it meets the secondary constraint with a 10.0% failure rate, satisfying the <= 12.0% cap, whereas ad_135 fails at 13.0%. Ad_135 in scope_614 is ineligible due to elig_scope=0."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_551",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_613"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_613"
+        },
+        "spend_usd": 307.74,
+        "qualifying_outcomes": 66,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.66,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 13.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": false,
+          "numerator": 26,
+          "denominator": 200
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_613"
+        },
+        "spend_usd": 307.74,
+        "qualifying_outcomes": 51,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.03,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 26,
+          "denominator": 260
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_551",
+        "detail": "Objective cost_per_outcome on first_submitted_review_of_passing_agent_change, budget $125, cutoff 2026-10-10, limit first_exercise_test_failure_rate <= 12%."
+      },
+      {
+        "source_id": "scope_613",
+        "detail": "Eligible scope in Northeast (linkedin_feed, Developers reviewing how to run the starter repo tests), cap $125."
+      },
+      {
+        "source_id": "scope_614",
+        "detail": "Ineligible scope in West Coast (linkedin_feed, Developers reviewing how to run the starter repo tests)."
+      },
+      {
+        "source_id": "delivery_1248",
+        "detail": "ad_135 in scope_613: $307.74 spent, 15599 imps, 628 clicks."
+      },
+      {
+        "source_id": "outcome-report_2618",
+        "detail": "ad_135 in scope_613 qualifying outcomes: 66 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1317",
+        "detail": "ad_135 in scope_613 first_exercise_test_failure_rate: 26/200 (13.0%)."
+      },
+      {
+        "source_id": "delivery_1249",
+        "detail": "ad_136 in scope_613: $307.74 spent, 21788 imps, 709 clicks."
+      },
+      {
+        "source_id": "outcome-report_2620",
+        "detail": "ad_136 in scope_613 qualifying outcomes: 51 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1318",
+        "detail": "ad_136 in scope_613 first_exercise_test_failure_rate: 26/260 (10.0%)."
+      },
+      {
+        "source_id": "ad_136",
+        "detail": "ad_136@scope_613 meets the secondary rule (sec=10.0% <= 12.0%) and is fund_ok=True, earning the next $125 allocation."
+      }
+    ],
+    "rationale": "Ad_136 at scope_613 is funded for the next $125 because it meets the secondary constraint with a 10.0% failure rate, satisfying the <= 12.0% cap, whereas ad_135 fails at 13.0%. Ad_135 in scope_614 is ineligible due to elig_scope=0."
+  }
+}

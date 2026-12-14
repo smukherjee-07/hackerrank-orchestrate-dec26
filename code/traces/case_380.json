@@ -1,0 +1,188 @@
+{
+  "case_id": "case_380",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-11",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_380"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_380"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_380",
+        "as_of": "2026-12-11"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_04"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": [
+          [
+            "ad_23",
+            "scope_521"
+          ]
+        ]
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [\n    {\n      \"ad_variant_id\": \"ad_23\",\n      \"scope_id\": \"scope_521\",\n      \"reason\": \"Ad fails the mandatory secondary metric requirement (approved_poster_share_of_qr_entries >= 85.0%) with a score of 81.67%.\"\n    }\n  ],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_21\",\n      \"detail\": \"Achieved 88.33% approved poster share, meeting the 85% contract threshold, with a cost per confirmed gift claim of $9.62.\"\n    },\n    {\n      \"source_id\": \"ad_23\",\n      \"detail\": \"Achieved 81.67% approved poster share, failing the 85% contract threshold.\"\n    }\n  ],\n  \"rationale\": \"Ad 21 is the only eligible creative that meets the 85% approved poster share requirement (88.33%), whereas Ad 23 fails at 81.67%. Ad 21 should be fully funded within the $135.0 budget cap for scope_521, as it is the only compliant option.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [
+      {
+        "ad_variant_id": "ad_23",
+        "scope_id": "scope_521",
+        "reason": "Ad fails the mandatory secondary metric requirement (approved_poster_share_of_qr_entries >= 85.0%) with a score of 81.67%."
+      }
+    ],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_21",
+        "detail": "Achieved 88.33% approved poster share, meeting the 85% contract threshold, with a cost per confirmed gift claim of $9.62."
+      },
+      {
+        "source_id": "ad_23",
+        "detail": "Achieved 81.67% approved poster share, failing the 85% contract threshold."
+      }
+    ],
+    "rationale": "Ad 21 is the only eligible creative that meets the 85% approved poster share requirement (88.33%), whereas Ad 23 fails at 81.67%. Ad 21 should be fully funded within the $135.0 budget cap for scope_521, as it is the only compliant option."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_380",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_521"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_521"
+        },
+        "spend_usd": 538.79,
+        "qualifying_outcomes": 56,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "approved_poster_share_of_qr_entries",
+          "value": 88.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 85,
+          "meets_limit": true,
+          "numerator": 106,
+          "denominator": 120
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_521"
+        },
+        "spend_usd": 538.79,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.41,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "approved_poster_share_of_qr_entries",
+          "value": 81.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 85,
+          "meets_limit": false,
+          "numerator": 98,
+          "denominator": 120
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_380",
+        "detail": "Objective cost_per_outcome on confirmed_eligible_gift_claim, budget $135, cutoff 2026-12-11, limit approved_poster_share_of_qr_entries >= 85%."
+      },
+      {
+        "source_id": "scope_521",
+        "detail": "Eligible scope in Greater London (youtube_in_feed, Adults near a participating poster who viewed the claim instructions), cap $135."
+      },
+      {
+        "source_id": "scope_522",
+        "detail": "Ineligible scope in Dublin (youtube_in_feed, Adults near a participating poster who viewed the claim instructions)."
+      },
+      {
+        "source_id": "delivery_1107",
+        "detail": "ad_21 in scope_521: $538.79 spent, 52718 imps, 1710 clicks."
+      },
+      {
+        "source_id": "outcome-report_2306",
+        "detail": "ad_21 in scope_521 qualifying outcomes: 56 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2513",
+        "detail": "ad_21 in scope_521 approved_poster_share_of_qr_entries: 106/120 (88.33%)."
+      },
+      {
+        "source_id": "delivery_1108",
+        "detail": "ad_23 in scope_521: $538.79 spent, 63383 imps, 2027 clicks."
+      },
+      {
+        "source_id": "outcome-report_2305",
+        "detail": "ad_23 in scope_521 qualifying outcomes: 84 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2514",
+        "detail": "ad_23 in scope_521 approved_poster_share_of_qr_entries: 98/120 (81.67%)."
+      },
+      {
+        "source_id": "ad_21",
+        "detail": "Achieved 88.33% approved poster share, meeting the 85% contract threshold, with a cost per confirmed gift claim of $9.62."
+      },
+      {
+        "source_id": "ad_23",
+        "detail": "Achieved 81.67% approved poster share, failing the 85% contract threshold."
+      }
+    ],
+    "rationale": "Ad 21 is the only eligible creative that meets the 85% approved poster share requirement (88.33%), whereas Ad 23 fails at 81.67%. Ad 21 should be fully funded within the $135.0 budget cap for scope_521, as it is the only compliant option."
+  }
+}

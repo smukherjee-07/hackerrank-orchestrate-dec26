@@ -1,0 +1,181 @@
+{
+  "case_id": "case_214",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-20",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_214"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_214"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_214",
+        "as_of": "2026-11-20"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_19"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_86\",\n      \"detail\": \"ad_86@scope_778 demonstrates the highest efficiency with a primary metric (cost per outcome) of 4.16 and a secondary metric (failure rate) of 7.73%, well within the 10% threshold.\"\n    },\n    {\n      \"source_id\": \"ad_85\",\n      \"detail\": \"ad_85@scope_778 shows a primary metric of 9.56, significantly less efficient than ad_86 in the same scope.\"\n    }\n  ],\n  \"rationale\": \"The next spend should be allocated to ad_86 within scope_778, as it is the only eligible scope (elig=1) and ad_86 delivers the most efficient primary metric (4.16 cost per outcome) compared to ad_85 (9.56). Both ads in this scope meet the secondary rule (failure rate <= 10%), but ad_86 significantly outperforms in volume and cost efficiency. Other scopes (777, 779) are ineligible for this specific campaign objective.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_86",
+        "detail": "ad_86@scope_778 demonstrates the highest efficiency with a primary metric (cost per outcome) of 4.16 and a secondary metric (failure rate) of 7.73%, well within the 10% threshold."
+      },
+      {
+        "source_id": "ad_85",
+        "detail": "ad_85@scope_778 shows a primary metric of 9.56, significantly less efficient than ad_86 in the same scope."
+      }
+    ],
+    "rationale": "The next spend should be allocated to ad_86 within scope_778, as it is the only eligible scope (elig=1) and ad_86 delivers the most efficient primary metric (4.16 cost per outcome) compared to ad_85 (9.56). Both ads in this scope meet the secondary rule (failure rate <= 10%), but ad_86 significantly outperforms in volume and cost efficiency. Other scopes (777, 779) are ineligible for this specific campaign objective."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_214",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_778"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_778"
+        },
+        "spend_usd": 956.3,
+        "qualifying_outcomes": 100,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.56,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 6.9,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 580
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_778"
+        },
+        "spend_usd": 956.3,
+        "qualifying_outcomes": 230,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.16,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.73,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 150,
+          "denominator": 1940
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_214",
+        "detail": "Objective cost_per_outcome on first_paid_delivered_eligible_app_order, budget $120, cutoff 2026-11-20, limit first_order_delivery_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_777",
+        "detail": "Ineligible scope in Hyderabad (app_acquisition, New app shoppers who saved an eligible clothing item)."
+      },
+      {
+        "source_id": "scope_778",
+        "detail": "Eligible scope in Hyderabad (app_acquisition, New app shoppers who saved an eligible clothing item), cap $120."
+      },
+      {
+        "source_id": "scope_779",
+        "detail": "Ineligible scope in Pune (facebook_feed, New app shoppers who saved an eligible clothing item)."
+      },
+      {
+        "source_id": "delivery_1507",
+        "detail": "ad_85 in scope_778: $956.3 spent, 136699 imps, 4079 clicks."
+      },
+      {
+        "source_id": "outcome-report_3170",
+        "detail": "ad_85 in scope_778 qualifying outcomes: 100 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1576",
+        "detail": "ad_85 in scope_778 first_order_delivery_failure_rate: 40/580 (6.9%)."
+      },
+      {
+        "source_id": "delivery_1508",
+        "detail": "ad_86 in scope_778: $956.3 spent, 203549 imps, 8381 clicks."
+      },
+      {
+        "source_id": "outcome-report_3172",
+        "detail": "ad_86 in scope_778 qualifying outcomes: 230 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1577",
+        "detail": "ad_86 in scope_778 first_order_delivery_failure_rate: 150/1940 (7.73%)."
+      },
+      {
+        "source_id": "ad_86",
+        "detail": "ad_86@scope_778 demonstrates the highest efficiency with a primary metric (cost per outcome) of 4.16 and a secondary metric (failure rate) of 7.73%, well within the 10% threshold."
+      },
+      {
+        "source_id": "ad_85",
+        "detail": "ad_85@scope_778 shows a primary metric of 9.56, significantly less efficient than ad_86 in the same scope."
+      }
+    ],
+    "rationale": "The next spend should be allocated to ad_86 within scope_778, as it is the only eligible scope (elig=1) and ad_86 delivers the most efficient primary metric (4.16 cost per outcome) compared to ad_85 (9.56). Both ads in this scope meet the secondary rule (failure rate <= 10%), but ad_86 significantly outperforms in volume and cost efficiency. Other scopes (777, 779) are ineligible for this specific campaign objective."
+  }
+}

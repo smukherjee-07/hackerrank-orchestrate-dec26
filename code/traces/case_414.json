@@ -1,0 +1,286 @@
+{
+  "case_id": "case_414",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-23",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_414"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_414"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_414",
+        "as_of": "2026-09-23"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_20"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Size Cue Integration\",\n      \"proposed_change\": \"Overlay size availability or 'True to Size' indicator in the first 3 seconds of the creative or as a primary text headline.\",\n      \"reference\": \"New creative brief for size-cue testing\",\n      \"reason\": \"The request specifically asks to test giving buyers a size cue earlier to improve retention rates, as current ads lack this specific conversion-retention signal.\",\n      \"source_id\": \"ad_92\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Control (Current copy/creative)\",\n        \"Arm B: Size-Cue Variant (Overlay size availability/fit guide)\"\n      ],\n      \"varied\": [\n        \"Size cue presence\"\n      ],\n      \"held_fixed\": [\n        \"Placement (California)\",\n        \"Audience\",\n        \"CTA\"\n      ],\n      \"decision_rule\": \"Switch if Arm B demonstrates a statistically significant reduction in return rate (below 10%) while maintaining a cost per retained order within 10% of the control.\",\n      \"test_arm_cost_usd\": 27,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 6,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": \"2026-09-26\"\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_92\",\n      \"detail\": \"Confirmed performance in California (pri=3.54, sec=7.55%) meets the return rate rule (<=10.0%).\"\n    },\n    {\n   ",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Size Cue Integration",
+        "proposed_change": "Overlay size availability or 'True to Size' indicator in the first 3 seconds of the creative or as a primary text headline.",
+        "reference": "New creative brief for size-cue testing",
+        "reason": "The request specifically asks to test giving buyers a size cue earlier to improve retention rates, as current ads lack this specific conversion-retention signal.",
+        "source_id": "ad_92"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Control (Current copy/creative)",
+          "Arm B: Size-Cue Variant (Overlay size availability/fit guide)"
+        ],
+        "varied": [
+          "Size cue presence"
+        ],
+        "held_fixed": [
+          "Placement (California)",
+          "Audience",
+          "CTA"
+        ],
+        "decision_rule": "Switch if Arm B demonstrates a statistically significant reduction in return rate (below 10%) while maintaining a cost per retained order within 10% of the control.",
+        "test_arm_cost_usd": 27,
+        "num_arms": 2,
+        "one_time_fee_usd": 6,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": "2026-09-26"
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_92",
+        "detail": "Confirmed performance in California (pri=3.54, sec=7.55%) meets the return rate rule (<=10.0%)."
+      },
+      {
+        "source_id": "ad_93",
+        "detail": "Confirmed performance in New York (pri=4.84, sec=8.16%) meets the return rate rule (<=10.0%)."
+      }
+    ],
+    "rationale": "Fund the approved rollout for ad_92 in California ($73) and ad_93 in New York ($70), totaling $143. The remaining $41 budget supports the proposed size-cue test in California, which requires $60 total ($27/arm + $6 fee). This test is financially viable and aligns with the deadline of 2026-09-26 to optimize retention."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_414",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_321"
+        },
+        "allocation_usd": 73
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_322"
+        },
+        "allocation_usd": 70
+      }
+    ],
+    "unallocated_budget_usd": 41,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_321"
+        },
+        "spend_usd": 92.0,
+        "qualifying_outcomes": 26,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.54,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 53
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_321"
+        },
+        "spend_usd": 92.0,
+        "qualifying_outcomes": 33,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 13.11,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": false,
+          "numerator": 8,
+          "denominator": 61
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_322"
+        },
+        "spend_usd": 92.0,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.84,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 8.16,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 49
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Size Cue Integration",
+        "proposed_change": "Overlay size availability or 'True to Size' indicator in the first 3 seconds of the creative or as a primary text headline.",
+        "reference": "New creative brief for size-cue testing",
+        "reason": "The request specifically asks to test giving buyers a size cue earlier to improve retention rates, as current ads lack this specific conversion-retention signal.",
+        "source_id": "ad_92"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Control (Current copy/creative)",
+          "Arm B: Size-Cue Variant (Overlay size availability/fit guide)"
+        ],
+        "varied": [
+          "Size cue presence"
+        ],
+        "held_fixed": [
+          "Placement (California)",
+          "Audience",
+          "CTA"
+        ],
+        "decision_rule": "Switch if Arm B demonstrates a statistically significant reduction in return rate (below 10%) while maintaining a cost per retained order within 10% of the control.",
+        "estimated_cost_usd": 60,
+        "available_for_test_usd": 41,
+        "fits_budget": false
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_414",
+        "detail": "Objective cost_per_outcome on retained_eligible_air_monarch_iv_order, budget $184, cutoff 2026-09-23, limit eligible_air_monarch_iv_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_321",
+        "detail": "Eligible scope in California (facebook_feed, eligible Air Monarch IV shoppers), cap $91."
+      },
+      {
+        "source_id": "scope_322",
+        "detail": "Eligible scope in New York (facebook_feed, eligible Air Monarch IV shoppers), cap $70."
+      },
+      {
+        "source_id": "ad-limit_61",
+        "detail": "Signed placement clearance for the current rollout."
+      },
+      {
+        "source_id": "delivery_801",
+        "detail": "ad_92 in scope_321: $92.0 spent, 9450 imps, 250 clicks."
+      },
+      {
+        "source_id": "outcome-report_1601",
+        "detail": "ad_92 in scope_321 qualifying outcomes: 26 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_870",
+        "detail": "ad_92 in scope_321 eligible_air_monarch_iv_return_rate: 4/53 (7.55%)."
+      },
+      {
+        "source_id": "delivery_803",
+        "detail": "ad_93 in scope_321: $92.0 spent, 10270 imps, 328 clicks."
+      },
+      {
+        "source_id": "outcome-report_1605",
+        "detail": "ad_93 in scope_321 qualifying outcomes: 33 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_872",
+        "detail": "ad_93 in scope_321 eligible_air_monarch_iv_return_rate: 8/61 (13.11%)."
+      },
+      {
+        "source_id": "delivery_802",
+        "detail": "ad_93 in scope_322: $92.0 spent, 9860 imps, 289 clicks."
+      },
+      {
+        "source_id": "outcome-report_1603",
+        "detail": "ad_93 in scope_322 qualifying outcomes: 19 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_871",
+        "detail": "ad_93 in scope_322 eligible_air_monarch_iv_return_rate: 4/49 (8.16%)."
+      },
+      {
+        "source_id": "ad_92",
+        "detail": "Confirmed performance in California (pri=3.54, sec=7.55%) meets the return rate rule (<=10.0%)."
+      },
+      {
+        "source_id": "ad_93",
+        "detail": "Confirmed performance in New York (pri=4.84, sec=8.16%) meets the return rate rule (<=10.0%)."
+      }
+    ],
+    "rationale": "Fund the approved rollout for ad_92 in California ($73) and ad_93 in New York ($70), totaling $143. The remaining $41 budget supports the proposed size-cue test in California, which requires $60 total ($27/arm + $6 fee). This test is financially viable and aligns with the deadline of 2026-09-26 to optimize retention."
+  }
+}

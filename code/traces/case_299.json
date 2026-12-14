@@ -1,0 +1,177 @@
+{
+  "case_id": "case_299",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-10",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_299"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_299"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_299",
+        "as_of": "2026-10-10"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_29"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"ad_135\", \"detail\": \"ad_135@scope_478 has pri=4.47 and sec=12.0%, meeting the <= 12% failure rate constraint.\"},\n    {\"source_id\": \"ad_136\", \"detail\": \"ad_136@scope_478 has pri=5.78 and sec=10.0%, which is less efficient on primary cost per outcome than ad_135.\"}\n  ],\n  \"rationale\": \"Ad_135 earns the next $125 allocation in scope_478 because it delivers a superior primary cost per outcome (4.47 vs 5.78 for ad_136) while strictly satisfying the secondary failure rate constraint of exactly 12.0%. Ad_136 is excluded from this marginal funding increment due to its higher primary cost. No additional tests were requested.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_135",
+        "detail": "ad_135@scope_478 has pri=4.47 and sec=12.0%, meeting the <= 12% failure rate constraint."
+      },
+      {
+        "source_id": "ad_136",
+        "detail": "ad_136@scope_478 has pri=5.78 and sec=10.0%, which is less efficient on primary cost per outcome than ad_135."
+      }
+    ],
+    "rationale": "Ad_135 earns the next $125 allocation in scope_478 because it delivers a superior primary cost per outcome (4.47 vs 5.78 for ad_136) while strictly satisfying the secondary failure rate constraint of exactly 12.0%. Ad_136 is excluded from this marginal funding increment due to its higher primary cost. No additional tests were requested."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_299",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_478"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_478"
+        },
+        "spend_usd": 688.24,
+        "qualifying_outcomes": 154,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 12.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 54,
+          "denominator": 450
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_478"
+        },
+        "spend_usd": 688.24,
+        "qualifying_outcomes": 119,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.78,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 49,
+          "denominator": 490
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_299",
+        "detail": "Objective cost_per_outcome on first_submitted_review_of_passing_agent_change, budget $125, cutoff 2026-10-10, limit first_exercise_test_failure_rate <= 12%."
+      },
+      {
+        "source_id": "scope_478",
+        "detail": "Eligible scope in Northeast (linkedin_feed, Developers reviewing how to run the starter repo tests), cap $125."
+      },
+      {
+        "source_id": "scope_479",
+        "detail": "Ineligible scope in West Coast (linkedin_feed, Developers reviewing how to run the starter repo tests)."
+      },
+      {
+        "source_id": "delivery_1042",
+        "detail": "ad_135 in scope_478: $688.24 spent, 37817 imps, 1036 clicks."
+      },
+      {
+        "source_id": "outcome-report_2155",
+        "detail": "ad_135 in scope_478 qualifying outcomes: 154 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1111",
+        "detail": "ad_135 in scope_478 first_exercise_test_failure_rate: 54/450 (12.0%)."
+      },
+      {
+        "source_id": "delivery_1043",
+        "detail": "ad_136 in scope_478: $688.24 spent, 40246 imps, 1179 clicks."
+      },
+      {
+        "source_id": "outcome-report_2157",
+        "detail": "ad_136 in scope_478 qualifying outcomes: 119 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1112",
+        "detail": "ad_136 in scope_478 first_exercise_test_failure_rate: 49/490 (10.0%)."
+      },
+      {
+        "source_id": "ad_135",
+        "detail": "ad_135@scope_478 has pri=4.47 and sec=12.0%, meeting the <= 12% failure rate constraint."
+      },
+      {
+        "source_id": "ad_136",
+        "detail": "ad_136@scope_478 has pri=5.78 and sec=10.0%, which is less efficient on primary cost per outcome than ad_135."
+      }
+    ],
+    "rationale": "Ad_135 earns the next $125 allocation in scope_478 because it delivers a superior primary cost per outcome (4.47 vs 5.78 for ad_136) while strictly satisfying the secondary failure rate constraint of exactly 12.0%. Ad_136 is excluded from this marginal funding increment due to its higher primary cost. No additional tests were requested."
+  }
+}

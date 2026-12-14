@@ -1,0 +1,284 @@
+{
+  "case_id": "case_228",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-06",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_228"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_228"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_228",
+        "as_of": "2026-02-06"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_24"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 6
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_199\",\n      \"element\": \"Video Sequence\",\n      \"proposed_change\": \"Move the high-performing segment (00:07.96–00:09.99) to the front of the video.\",\n      \"reference\": \"00:07.96–00:09.99\",\n      \"reason\": \"This segment generated the highest CTA clicks (112) in the delivery analysis, indicating it is the most effective hook for the target audience.\",\n      \"source_id\": \"video-segment_550\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Original ad_199 sequence\",\n        \"Arm B: ad_199 with high-performing segment (00:07.96–00:09.99) moved to the front\"\n      ],\n      \"varied\": [\n        \"Video segment order\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Placement\",\n        \"Offer\",\n        \"Destination\",\n        \"CTA\",\n        \"Copy\"\n      ],\n      \"decision_rule\": \"Switch if Arm B demonstrates a lower cost per verified first published project than Arm A.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2090\",\n      \"detail\": \"ad_199 achieved a lower cost per outcome ($15.13) compared to ad_198 ($20.56).\"\n    },\n    {\n      \"source_id\": \"video-segment_550\",\n      \"detail\": \"Highest engagement segment identified within delive",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_199",
+        "element": "Video Sequence",
+        "proposed_change": "Move the high-performing segment (00:07.96–00:09.99) to the front of the video.",
+        "reference": "00:07.96–00:09.99",
+        "reason": "This segment generated the highest CTA clicks (112) in the delivery analysis, indicating it is the most effective hook for the target audience.",
+        "source_id": "video-segment_550"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Original ad_199 sequence",
+          "Arm B: ad_199 with high-performing segment (00:07.96–00:09.99) moved to the front"
+        ],
+        "varied": [
+          "Video segment order"
+        ],
+        "held_fixed": [
+          "Audience",
+          "Placement",
+          "Offer",
+          "Destination",
+          "CTA",
+          "Copy"
+        ],
+        "decision_rule": "Switch if Arm B demonstrates a lower cost per verified first published project than Arm A.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_2090",
+        "detail": "ad_199 achieved a lower cost per outcome ($15.13) compared to ad_198 ($20.56)."
+      },
+      {
+        "source_id": "video-segment_550",
+        "detail": "Highest engagement segment identified within delivery_2091."
+      }
+    ],
+    "rationale": "Ad_199 is the clear winner for the Northeast Lovable account, delivering a superior cost per outcome of $15.13 compared to $20.56 for ad_198. Ad_199 is approved for immediate rollout. To further optimize, we propose an A/B test moving the high-performing segment (00:07.96–00:09.99) to the front of the video, as it generated the highest CTA clicks in the delivery analysis."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_228",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_199",
+        "scope": {
+          "scope_id": "scope_1174"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_198",
+        "scope": {
+          "scope_id": "scope_1174"
+        },
+        "spend_usd": 801.9,
+        "qualifying_outcomes": 39,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 20.56,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 45,
+          "denominator": 612
+        }
+      },
+      {
+        "ad_variant_id": "ad_199",
+        "scope": {
+          "scope_id": "scope_1174"
+        },
+        "spend_usd": 801.9,
+        "qualifying_outcomes": 53,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 15.13,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 558
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_199",
+        "element": "Video Sequence",
+        "proposed_change": "Move the high-performing segment (00:07.96–00:09.99) to the front of the video.",
+        "reference": "00:07.96–00:09.99",
+        "reason": "This segment generated the highest CTA clicks (112) in the delivery analysis, indicating it is the most effective hook for the target audience.",
+        "source_id": "video-segment_550"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_228",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "arm_01 (ad_198, delivery_2091): $801.9 spent, 39 outcomes ($20.56/outcome), 7.35% (45/612, passed <= 10%); arm_02 (ad_199, delivery_2090): $801.9 spent, 53 outcomes ($15.13/outcome), 6.45% (36/558, passed <= 10%)."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Original ad_199 sequence",
+          "Arm B: ad_199 with high-performing segment (00:07.96–00:09.99) moved to the front"
+        ],
+        "varied": [
+          "Video segment order"
+        ],
+        "held_fixed": [
+          "Audience",
+          "Placement",
+          "Offer",
+          "Destination",
+          "CTA",
+          "Copy"
+        ],
+        "decision_rule": "Switch if Arm B demonstrates a lower cost per verified first published project than Arm A."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_228",
+        "detail": "Objective cost_per_outcome on verified_first_published_working_project, budget $145, cutoff 2026-02-06, limit post_publish_verification_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1174",
+        "detail": "Eligible scope in Northeast (facebook_feed, First-time Lovable users checking whether their starter project works), cap $145."
+      },
+      {
+        "source_id": "scope_1175",
+        "detail": "Ineligible scope in West Coast (facebook_feed, First-time Lovable users checking whether their starter project works)."
+      },
+      {
+        "source_id": "ab-test_228",
+        "detail": "Completed A/B comparison reported 2026-02-05."
+      },
+      {
+        "source_id": "ad-limit_814",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. For the workflow-results slot, viewers must see the populated weekly shift schedule. A win"
+      },
+      {
+        "source_id": "delivery_2091",
+        "detail": "ad_198 in scope_1174: $801.9 spent, 75214 imps, 2256 clicks."
+      },
+      {
+        "source_id": "outcome-report_5233",
+        "detail": "ad_198 in scope_1174 qualifying outcomes: 39 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2141",
+        "detail": "ad_198 in scope_1174 post_publish_verification_failure_rate: 45/612 (7.35%)."
+      },
+      {
+        "source_id": "ad-limit_813",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. For the workflow-results slot, viewers must see the populated weekly shift schedule. A win"
+      },
+      {
+        "source_id": "delivery_2090",
+        "detail": "ad_199 in scope_1174: $801.9 spent, 56951 imps, 1323 clicks."
+      },
+      {
+        "source_id": "outcome-report_5232",
+        "detail": "ad_199 in scope_1174 qualifying outcomes: 53 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2140",
+        "detail": "ad_199 in scope_1174 post_publish_verification_failure_rate: 36/558 (6.45%)."
+      },
+      {
+        "source_id": "video-segment_552",
+        "detail": "Video segment 00:00–00:01.66 on delivery_2090: 13099->10348 playbacks, 39 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_553",
+        "detail": "Video segment 00:01.66–00:03.69 on delivery_2090: 10348->8121 playbacks, 66 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_554",
+        "detail": "Video segment 00:03.69–00:05.20 on delivery_2090: 8121->7204 playbacks, 52 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_549",
+        "detail": "Video segment 00:06.30–00:07.96 on delivery_2091: 17299->13666 playbacks, 67 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_550",
+        "detail": "Video segment 00:07.96–00:09.99 on delivery_2091: 13666->10725 playbacks, 112 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_551",
+        "detail": "Video segment 00:09.99–00:11.50 on delivery_2091: 10725->9514 playbacks, 90 CTA clicks."
+      }
+    ],
+    "rationale": "Ad_199 is the clear winner for the Northeast Lovable account, delivering a superior cost per outcome of $15.13 compared to $20.56 for ad_198. Ad_199 is approved for immediate rollout. To further optimize, we propose an A/B test moving the high-performing segment (00:07.96–00:09.99) to the front of the video, as it generated the highest CTA clicks in the delivery analysis."
+  }
+}

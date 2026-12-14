@@ -1,0 +1,231 @@
+{
+  "case_id": "case_354",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-17",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_354"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_354"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_354",
+        "as_of": "2026-01-17"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_12"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_55\",\n      \"element\": \"CTA\",\n      \"proposed_change\": \"Update CTA to 'Learn More' to align with the higher-performing ad_54 conversion funnel, or test 'Request a demo' on ad_54.\",\n      \"reference\": \"ad_55 CTA: 'Request a demo'\",\n      \"reason\": \"ad_55 has higher CTR (2.68% vs 1.35%) but lower outcome efficiency (6.16 vs 4.93 cost_per_outcome) compared to ad_54, suggesting the CTA or landing page alignment needs optimization.\",\n      \"source_id\": \"ad_55\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: ad_54 (Current copy/CTA)\",\n        \"Arm B: ad_55 (Current copy/CTA)\"\n      ],\n      \"varied\": [\n        \"Creative copy and CTA\"\n      ],\n      \"held_fixed\": [\n        \"Audience (Operations teams)\",\n        \"Placement (facebook_feed)\",\n        \"Region (Northeast)\"\n      ],\n      \"decision_rule\": \"Switch if ad_55 improves cost_per_outcome below 4.93 while maintaining sec_rule <= 20.0%.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_54\",\n      \"detail\": \"ad_54@scope_1252 achieved a cost_per_outcome of 4.93, outperforming ad_55 (6.16) in efficiency despite lower CTR.\"\n    }\n  ],\n  \"rationale\": \"Allocate the remaining $130.0 budget to ad_54 within s",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_55",
+        "element": "CTA",
+        "proposed_change": "Update CTA to 'Learn More' to align with the higher-performing ad_54 conversion funnel, or test 'Request a demo' on ad_54.",
+        "reference": "ad_55 CTA: 'Request a demo'",
+        "reason": "ad_55 has higher CTR (2.68% vs 1.35%) but lower outcome efficiency (6.16 vs 4.93 cost_per_outcome) compared to ad_54, suggesting the CTA or landing page alignment needs optimization.",
+        "source_id": "ad_55"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: ad_54 (Current copy/CTA)",
+          "Arm B: ad_55 (Current copy/CTA)"
+        ],
+        "varied": [
+          "Creative copy and CTA"
+        ],
+        "held_fixed": [
+          "Audience (Operations teams)",
+          "Placement (facebook_feed)",
+          "Region (Northeast)"
+        ],
+        "decision_rule": "Switch if ad_55 improves cost_per_outcome below 4.93 while maintaining sec_rule <= 20.0%.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_54",
+        "detail": "ad_54@scope_1252 achieved a cost_per_outcome of 4.93, outperforming ad_55 (6.16) in efficiency despite lower CTR."
+      }
+    ],
+    "rationale": "Allocate the remaining $130.0 budget to ad_54 within scope_1252, as it demonstrates superior cost_per_outcome (4.93) compared to ad_55 (6.16). While ad_55 drives higher engagement (2.68% CTR), ad_54 is more efficient at converting qualified demos. Exclude scope_1251 and scope_1253 due to ineligibility."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_354",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1252"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1252"
+        },
+        "spend_usd": 394.4,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.93,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 18.42,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 152
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_1252"
+        },
+        "spend_usd": 394.4,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.16,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 15.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 204
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_55",
+        "element": "CTA",
+        "proposed_change": "Update CTA to 'Learn More' to align with the higher-performing ad_54 conversion funnel, or test 'Request a demo' on ad_54.",
+        "reference": "ad_55 CTA: 'Request a demo'",
+        "reason": "ad_55 has higher CTR (2.68% vs 1.35%) but lower outcome efficiency (6.16 vs 4.93 cost_per_outcome) compared to ad_54, suggesting the CTA or landing page alignment needs optimization.",
+        "source_id": "ad_55"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_54 (Current copy/CTA)",
+          "Arm B: ad_55 (Current copy/CTA)"
+        ],
+        "varied": [
+          "Creative copy and CTA"
+        ],
+        "held_fixed": [
+          "Audience (Operations teams)",
+          "Placement (facebook_feed)",
+          "Region (Northeast)"
+        ],
+        "decision_rule": "Switch if ad_55 improves cost_per_outcome below 4.93 while maintaining sec_rule <= 20.0%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_354",
+        "detail": "Objective cost_per_outcome on attended_qualified_token_spend_demo, budget $130, cutoff 2026-01-17, limit qualified_demo_no_show_rate <= 20%."
+      },
+      {
+        "source_id": "scope_1251",
+        "detail": "Ineligible scope in Northeast (facebook_feed, Operations teams reviewing bills from supported AI providers)."
+      },
+      {
+        "source_id": "scope_1252",
+        "detail": "Eligible scope in Northeast (facebook_feed, Operations teams reviewing bills from supported AI providers), cap $130."
+      },
+      {
+        "source_id": "scope_1253",
+        "detail": "Ineligible scope in West Coast (facebook_feed, Operations teams reviewing bills from supported AI providers)."
+      },
+      {
+        "source_id": "delivery_2196",
+        "detail": "ad_54 in scope_1252: $394.4 spent, 24364 imps, 328 clicks."
+      },
+      {
+        "source_id": "outcome-report_4614",
+        "detail": "ad_54 in scope_1252 qualifying outcomes: 80 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2230",
+        "detail": "ad_54 in scope_1252 qualified_demo_no_show_rate: 28/152 (18.42%)."
+      },
+      {
+        "source_id": "delivery_2197",
+        "detail": "ad_55 in scope_1252: $394.4 spent, 27849 imps, 746 clicks."
+      },
+      {
+        "source_id": "outcome-report_4616",
+        "detail": "ad_55 in scope_1252 qualifying outcomes: 64 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2231",
+        "detail": "ad_55 in scope_1252 qualified_demo_no_show_rate: 32/204 (15.69%)."
+      },
+      {
+        "source_id": "ad_54",
+        "detail": "ad_54@scope_1252 achieved a cost_per_outcome of 4.93, outperforming ad_55 (6.16) in efficiency despite lower CTR."
+      }
+    ],
+    "rationale": "Allocate the remaining $130.0 budget to ad_54 within scope_1252, as it demonstrates superior cost_per_outcome (4.93) compared to ad_55 (6.16). While ad_55 drives higher engagement (2.68% CTR), ad_54 is more efficient at converting qualified demos. Exclude scope_1251 and scope_1253 due to ineligibility."
+  }
+}

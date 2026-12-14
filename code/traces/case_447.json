@@ -1,0 +1,173 @@
+{
+  "case_id": "case_447",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-30",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_447"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_447"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_447",
+        "as_of": "2026-01-30"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_01"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"ad_05\", \"detail\": \"ad_05@scope_930 generated 84 outcomes with a primary cost of 3.09 and sec 10.47 meeting the eligibility rejection rate rule.\"}\n  ],\n  \"rationale\": \"The next spend should be backed by ad_05 in scope_930, which achieved the most efficient qualified delivery with 84 outcomes at a primary cost of 3.09. Scope eligibility breakdown matters because only scope_930 is fully qualified and uncapped for funding under the active rules. Ad_05 outperforms ad_01 in this eligible scope despite lower click volume.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_05",
+        "detail": "ad_05@scope_930 generated 84 outcomes with a primary cost of 3.09 and sec 10.47 meeting the eligibility rejection rate rule."
+      }
+    ],
+    "rationale": "The next spend should be backed by ad_05 in scope_930, which achieved the most efficient qualified delivery with 84 outcomes at a primary cost of 3.09. Scope eligibility breakdown matters because only scope_930 is fully qualified and uncapped for funding under the active rules. Ad_05 outperforms ad_01 in this eligible scope despite lower click volume."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_447",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_930"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_930"
+        },
+        "spend_usd": 259.88,
+        "qualifying_outcomes": 32,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.12,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 51,
+          "denominator": 516
+        }
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_930"
+        },
+        "spend_usd": 259.88,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.09,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 10.47,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 27,
+          "denominator": 258
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_447",
+        "detail": "Objective cost_per_outcome on confirmed_eligible_kit_request, budget $120, cutoff 2026-01-30, limit kit_eligibility_rejection_rate <= 12%."
+      },
+      {
+        "source_id": "scope_929",
+        "detail": "Ineligible scope in New York City (facebook_feed, Dresser owners who opened the model checker)."
+      },
+      {
+        "source_id": "scope_930",
+        "detail": "Eligible scope in New York City (facebook_feed, Dresser owners who opened the model checker), cap $120."
+      },
+      {
+        "source_id": "scope_931",
+        "detail": "Ineligible scope in Chicago (facebook_feed, Dresser owners who opened the model checker)."
+      },
+      {
+        "source_id": "delivery_1735",
+        "detail": "ad_01 in scope_930: $259.88 spent, 33481 imps, 1456 clicks."
+      },
+      {
+        "source_id": "outcome-report_3648",
+        "detail": "ad_01 in scope_930 qualifying outcomes: 32 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1804",
+        "detail": "ad_01 in scope_930 kit_eligibility_rejection_rate: 51/516 (9.88%)."
+      },
+      {
+        "source_id": "delivery_1736",
+        "detail": "ad_05 in scope_930: $259.88 spent, 24180 imps, 610 clicks."
+      },
+      {
+        "source_id": "outcome-report_3650",
+        "detail": "ad_05 in scope_930 qualifying outcomes: 84 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1805",
+        "detail": "ad_05 in scope_930 kit_eligibility_rejection_rate: 27/258 (10.47%)."
+      },
+      {
+        "source_id": "ad_05",
+        "detail": "ad_05@scope_930 generated 84 outcomes with a primary cost of 3.09 and sec 10.47 meeting the eligibility rejection rate rule."
+      }
+    ],
+    "rationale": "The next spend should be backed by ad_05 in scope_930, which achieved the most efficient qualified delivery with 84 outcomes at a primary cost of 3.09. Scope eligibility breakdown matters because only scope_930 is fully qualified and uncapped for funding under the active rules. Ad_05 outperforms ad_01 in this eligible scope despite lower click volume."
+  }
+}

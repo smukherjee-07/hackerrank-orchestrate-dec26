@@ -1,0 +1,237 @@
+{
+  "case_id": "case_573",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-08",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_573"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_573"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_573",
+        "as_of": "2026-02-08"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_24"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_114\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Shift focus to the 'verified first published' outcome explicitly, mirroring the successful framing of ad_113's direct call to action.\",\n      \"reference\": \"Start with the example brief and build a working version in Lovable. Check the starter workflow before you publish.\",\n      \"reason\": \"ad_114 has a higher CTR (2.68% vs 1.98%) but lower conversion efficiency (pri=5.57 vs 4.26) compared to ad_113, suggesting the copy needs to align better with the specific 'verified' outcome.\",\n      \"source_id\": \"ad_114\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: ad_113 (Control)\",\n        \"Arm B: ad_114 (Optimized Copy)\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"media\",\n        \"scope_1340\"\n      ],\n      \"decision_rule\": \"Switch if Arm B achieves a lower cost_per_outcome than Arm A over a 7-day window.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_113\",\n      \"detail\": \"Achieved a superior primary metric (pri=4.26) compared to ad_114 (pri=5.57) in scope_1340.\"\n    },\n    {\n      \"source_id\": \"ad_114\",\n      \"detail\": \"Demonstrated higher engagement (CT",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_114",
+        "element": "copy",
+        "proposed_change": "Shift focus to the 'verified first published' outcome explicitly, mirroring the successful framing of ad_113's direct call to action.",
+        "reference": "Start with the example brief and build a working version in Lovable. Check the starter workflow before you publish.",
+        "reason": "ad_114 has a higher CTR (2.68% vs 1.98%) but lower conversion efficiency (pri=5.57 vs 4.26) compared to ad_113, suggesting the copy needs to align better with the specific 'verified' outcome.",
+        "source_id": "ad_114"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: ad_113 (Control)",
+          "Arm B: ad_114 (Optimized Copy)"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "media",
+          "scope_1340"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost_per_outcome than Arm A over a 7-day window.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_113",
+        "detail": "Achieved a superior primary metric (pri=4.26) compared to ad_114 (pri=5.57) in scope_1340."
+      },
+      {
+        "source_id": "ad_114",
+        "detail": "Demonstrated higher engagement (CTR 2.68%) but lower conversion efficiency in scope_1340."
+      }
+    ],
+    "rationale": "Allocate the remaining $145.00 budget exclusively to ad_113 within scope_1340, as it currently delivers the lowest cost per verified first published project (pri=4.26). While ad_114 drives higher traffic (CTR 2.68%), it is less efficient at converting users to the verified outcome (pri=5.57). We exclude scope_1339 and scope_1341 due to ineligibility."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_573",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_1340"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_1340"
+        },
+        "spend_usd": 869.64,
+        "qualifying_outcomes": 204,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.26,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.32,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 492
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_1340"
+        },
+        "spend_usd": 869.64,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 6.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 564
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_114",
+        "element": "copy",
+        "proposed_change": "Shift focus to the 'verified first published' outcome explicitly, mirroring the successful framing of ad_113's direct call to action.",
+        "reference": "Start with the example brief and build a working version in Lovable. Check the starter workflow before you publish.",
+        "reason": "ad_114 has a higher CTR (2.68% vs 1.98%) but lower conversion efficiency (pri=5.57 vs 4.26) compared to ad_113, suggesting the copy needs to align better with the specific 'verified' outcome.",
+        "source_id": "ad_114"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_113 (Control)",
+          "Arm B: ad_114 (Optimized Copy)"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "media",
+          "scope_1340"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost_per_outcome than Arm A over a 7-day window."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_573",
+        "detail": "Objective cost_per_outcome on verified_first_published_working_project, budget $145, cutoff 2026-02-08, limit post_publish_verification_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1339",
+        "detail": "Ineligible scope in Northeast (facebook_feed, First-time builders getting a project ready to publish)."
+      },
+      {
+        "source_id": "scope_1340",
+        "detail": "Eligible scope in Northeast (facebook_feed, First-time builders getting a project ready to publish), cap $145."
+      },
+      {
+        "source_id": "scope_1341",
+        "detail": "Ineligible scope in West Coast (facebook_feed, First-time builders getting a project ready to publish)."
+      },
+      {
+        "source_id": "delivery_2318",
+        "detail": "ad_113 in scope_1340: $869.64 spent, 88584 imps, 1752 clicks."
+      },
+      {
+        "source_id": "outcome-report_4869",
+        "detail": "ad_113 in scope_1340 qualifying outcomes: 204 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2335",
+        "detail": "ad_113 in scope_1340 post_publish_verification_failure_rate: 36/492 (7.32%)."
+      },
+      {
+        "source_id": "delivery_2319",
+        "detail": "ad_114 in scope_1340: $869.64 spent, 84551 imps, 2263 clicks."
+      },
+      {
+        "source_id": "outcome-report_4871",
+        "detail": "ad_114 in scope_1340 qualifying outcomes: 156 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2336",
+        "detail": "ad_114 in scope_1340 post_publish_verification_failure_rate: 36/564 (6.38%)."
+      },
+      {
+        "source_id": "ad_113",
+        "detail": "Achieved a superior primary metric (pri=4.26) compared to ad_114 (pri=5.57) in scope_1340."
+      },
+      {
+        "source_id": "ad_114",
+        "detail": "Demonstrated higher engagement (CTR 2.68%) but lower conversion efficiency in scope_1340."
+      }
+    ],
+    "rationale": "Allocate the remaining $145.00 budget exclusively to ad_113 within scope_1340, as it currently delivers the lowest cost per verified first published project (pri=4.26). While ad_114 drives higher traffic (CTR 2.68%), it is less efficient at converting users to the verified outcome (pri=5.57). We exclude scope_1339 and scope_1341 due to ineligibility."
+  }
+}

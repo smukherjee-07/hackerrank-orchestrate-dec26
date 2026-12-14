@@ -1,0 +1,169 @@
+{
+  "case_id": "case_507",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-08",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_507"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_507"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_507",
+        "as_of": "2026-11-08"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_08"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"ad_37\", \"detail\": \"Primary candidate meeting SEC rule with 8.0% invalid estimate rate and lowest primary metric (5.47 cost per outcome).\"}\n  ],\n  \"rationale\": \"Ad 37 earns the next $155 because it is eligible for scope_586, meets the SEC rule of an 8.0% invalid estimate rate, and achieves the lowest cost per outcome at $5.47 compared to ad_38's $7.42. Ad_37@scope_587 is excluded due to eligibility limits (elig_scope=0). No tests or creative changes were requested.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_37",
+        "detail": "Primary candidate meeting SEC rule with 8.0% invalid estimate rate and lowest primary metric (5.47 cost per outcome)."
+      }
+    ],
+    "rationale": "Ad 37 earns the next $155 because it is eligible for scope_586, meets the SEC rule of an 8.0% invalid estimate rate, and achieves the lowest cost per outcome at $5.47 compared to ad_38's $7.42. Ad_37@scope_587 is excluded due to eligibility limits (elig_scope=0). No tests or creative changes were requested."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_507",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_586"
+        },
+        "allocation_usd": 155
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_586"
+        },
+        "spend_usd": 1142.24,
+        "qualifying_outcomes": 209,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 88,
+          "denominator": 1100
+        }
+      },
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_586"
+        },
+        "spend_usd": 1142.24,
+        "qualifying_outcomes": 154,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.42,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 57,
+          "denominator": 950
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_507",
+        "detail": "Objective cost_per_outcome on first_completed_eligible_trade_in_estimate, budget $155, cutoff 2026-11-08, limit invalid_estimate_rate <= 8%."
+      },
+      {
+        "source_id": "scope_586",
+        "detail": "Eligible scope in California (facebook_feed, Phone owners comparing the upgrade price after trade-in), cap $155."
+      },
+      {
+        "source_id": "scope_587",
+        "detail": "Ineligible scope in New York (facebook_feed, Phone owners comparing the upgrade price after trade-in)."
+      },
+      {
+        "source_id": "delivery_1206",
+        "detail": "ad_37 in scope_586: $1142.24 spent, 79008 imps, 2916 clicks."
+      },
+      {
+        "source_id": "outcome-report_2523",
+        "detail": "ad_37 in scope_586 qualifying outcomes: 209 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1275",
+        "detail": "ad_37 in scope_586 invalid_estimate_rate: 88/1100 (8.0%)."
+      },
+      {
+        "source_id": "delivery_1207",
+        "detail": "ad_38 in scope_586: $1142.24 spent, 101720 imps, 2108 clicks."
+      },
+      {
+        "source_id": "outcome-report_2525",
+        "detail": "ad_38 in scope_586 qualifying outcomes: 154 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1276",
+        "detail": "ad_38 in scope_586 invalid_estimate_rate: 57/950 (6.0%)."
+      },
+      {
+        "source_id": "ad_37",
+        "detail": "Primary candidate meeting SEC rule with 8.0% invalid estimate rate and lowest primary metric (5.47 cost per outcome)."
+      }
+    ],
+    "rationale": "Ad 37 earns the next $155 because it is eligible for scope_586, meets the SEC rule of an 8.0% invalid estimate rate, and achieves the lowest cost per outcome at $5.47 compared to ad_38's $7.42. Ad_37@scope_587 is excluded due to eligibility limits (elig_scope=0). No tests or creative changes were requested."
+  }
+}

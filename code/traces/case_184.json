@@ -1,0 +1,214 @@
+{
+  "case_id": "case_184",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-25",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_184"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_184"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_184",
+        "as_of": "2026-04-25"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_17"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_169\",\n      \"element\": \"copy and cta\",\n      \"proposed_change\": \"Add the opening hook line 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.' and update the CTA to 'See Details'.\",\n      \"reference\": \"ad_169 copy\",\n      \"reason\": \"Successfully improved primary value (cost per attended eligible test drive) from $10.20 to $4.71 while meeting the secondary dealer no-show rate limit.\",\n      \"source_id\": \"ad_169\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"delivery_628\",\n      \"detail\": \"Control arm delivery data for ad_75 showing $734.34 spend and primary value of 10.2.\"\n    },\n    {\n      \"source_id\": \"delivery_629\",\n      \"detail\": \"Treatment arm delivery data for ad_169 showing $734.34 spend and primary value of 4.71.\"\n    }\n  ],\n  \"rationale\": \"We can claim that adding the opening line 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.' and changing the CTA to 'See Details' successfully reduced the cost per attended eligible test drive from $10.20 to $4.71. This creative edit can be repeated in eligible scopes targeting small fleet buyers planning a van replacement, such as scope_196 in Greater London. All baseline allocations remain fully funded within the $155.0 spend cap.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_169",
+        "element": "copy and cta",
+        "proposed_change": "Add the opening hook line 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.' and update the CTA to 'See Details'.",
+        "reference": "ad_169 copy",
+        "reason": "Successfully improved primary value (cost per attended eligible test drive) from $10.20 to $4.71 while meeting the secondary dealer no-show rate limit.",
+        "source_id": "ad_169"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_628",
+        "detail": "Control arm delivery data for ad_75 showing $734.34 spend and primary value of 10.2."
+      },
+      {
+        "source_id": "delivery_629",
+        "detail": "Treatment arm delivery data for ad_169 showing $734.34 spend and primary value of 4.71."
+      }
+    ],
+    "rationale": "We can claim that adding the opening line 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.' and changing the CTA to 'See Details' successfully reduced the cost per attended eligible test drive from $10.20 to $4.71. This creative edit can be repeated in eligible scopes targeting small fleet buyers planning a van replacement, such as scope_196 in Greater London. All baseline allocations remain fully funded within the $155.0 spend cap."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_184",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_169",
+        "scope": {
+          "scope_id": "scope_196"
+        },
+        "allocation_usd": 155
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_169",
+        "scope": {
+          "scope_id": "scope_196"
+        },
+        "spend_usd": 734.34,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.71,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 17.36,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18,
+          "meets_limit": true,
+          "numerator": 105,
+          "denominator": 605
+        }
+      },
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_196"
+        },
+        "spend_usd": 734.34,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 16.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18,
+          "meets_limit": true,
+          "numerator": 80,
+          "denominator": 480
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_169",
+        "element": "copy and cta",
+        "proposed_change": "Add the opening hook line 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.' and update the CTA to 'See Details'.",
+        "reference": "ad_169 copy",
+        "reason": "Successfully improved primary value (cost per attended eligible test drive) from $10.20 to $4.71 while meeting the secondary dealer no-show rate limit.",
+        "source_id": "ad_169"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_184",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy. The CTA changed from “Learn More” to “See Details”"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "total arm spend"
+        ],
+        "finding": "arm_01 (ad_75, delivery_628): $734.34 spent, 72 outcomes ($10.2/outcome), 16.67% (80/480, passed <= 18%); arm_02 (ad_169, delivery_629): $734.34 spent, 156 outcomes ($4.71/outcome), 17.36% (105/605, passed <= 18%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_184",
+        "detail": "Objective cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive, budget $155, cutoff 2026-04-25, limit dealer_no_show_rate <= 18%."
+      },
+      {
+        "source_id": "scope_196",
+        "detail": "Eligible scope in Greater London (instagram_feed, Small fleet buyers planning a van replacement), cap $155."
+      },
+      {
+        "source_id": "scope_197",
+        "detail": "Ineligible scope in West Midlands (instagram_feed, Small fleet buyers planning a van replacement)."
+      },
+      {
+        "source_id": "ab-test_184",
+        "detail": "Completed A/B comparison reported 2025-07-28."
+      },
+      {
+        "source_id": "delivery_629",
+        "detail": "ad_169 in scope_196: $734.34 spent, 52137 imps, 1935 clicks."
+      },
+      {
+        "source_id": "outcome-report_1314",
+        "detail": "ad_169 in scope_196 qualifying outcomes: 156 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_722",
+        "detail": "ad_169 in scope_196 dealer_no_show_rate: 105/605 (17.36%)."
+      },
+      {
+        "source_id": "delivery_628",
+        "detail": "ad_75 in scope_196: $734.34 spent, 52137 imps, 1988 clicks."
+      },
+      {
+        "source_id": "outcome-report_1312",
+        "detail": "ad_75 in scope_196 qualifying outcomes: 72 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_721",
+        "detail": "ad_75 in scope_196 dealer_no_show_rate: 80/480 (16.67%)."
+      }
+    ],
+    "rationale": "We can claim that adding the opening line 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.' and changing the CTA to 'See Details' successfully reduced the cost per attended eligible test drive from $10.20 to $4.71. This creative edit can be repeated in eligible scopes targeting small fleet buyers planning a van replacement, such as scope_196 in Greater London. All baseline allocations remain fully funded within the $155.0 spend cap."
+  }
+}

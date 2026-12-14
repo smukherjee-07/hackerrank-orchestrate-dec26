@@ -1,0 +1,206 @@
+{
+  "case_id": "case_188",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-15",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_188"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_188"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_188",
+        "as_of": "2026-05-15"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_07"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": [
+          [
+            "ad_33",
+            "scope_1156"
+          ]
+        ]
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"scope_id\": \"scope_1156\",\n      \"reason\": \"The current media for ad_33 includes multiple images (01-08), violating the single-image requirement for the paid unit.\"\n    }\n  ],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Visual Asset\",\n      \"proposed_change\": \"Use a single static image featuring a real hand holding the dark-red (burgundy/maroon) leatherette case, ensuring the camera cutout is clearly visible.\",\n      \"reference\": \"ad_34 visual description\",\n      \"reason\": \"The paid unit requires exactly one image. Ad_34's visual content (real hand, dark-red case, visible camera cutout) aligns with the sign-off requirements, whereas ad_33's multi-image carousel is ineligible.\",\n      \"source_id\": \"ad_34\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_34\",\n      \"detail\": \"Ad_34 is the only creative currently utilizing a single image that aligns with the visual requirements (real hand, dark-red case, camera cutout).\"\n    }\n  ],\n  \"rationale\": \"Ad_33 is excluded from the handoff because it contains multiple images, violating the single-image constraint for the paid unit. Ad_34 is the recommended creative source as it features the required real hand holding the dark-red case with a visible camera cutout. No further testing is proposed as the primary objective is to align the creative asset with the strict placem",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope_id": "scope_1156",
+        "reason": "The current media for ad_33 includes multiple images (01-08), violating the single-image requirement for the paid unit."
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Visual Asset",
+        "proposed_change": "Use a single static image featuring a real hand holding the dark-red (burgundy/maroon) leatherette case, ensuring the camera cutout is clearly visible.",
+        "reference": "ad_34 visual description",
+        "reason": "The paid unit requires exactly one image. Ad_34's visual content (real hand, dark-red case, visible camera cutout) aligns with the sign-off requirements, whereas ad_33's multi-image carousel is ineligible.",
+        "source_id": "ad_34"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_34",
+        "detail": "Ad_34 is the only creative currently utilizing a single image that aligns with the visual requirements (real hand, dark-red case, camera cutout)."
+      }
+    ],
+    "rationale": "Ad_33 is excluded from the handoff because it contains multiple images, violating the single-image constraint for the paid unit. Ad_34 is the recommended creative source as it features the required real hand holding the dark-red case with a visible camera cutout. No further testing is proposed as the primary objective is to align the creative asset with the strict placement sign-off requirements."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_188",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_1156"
+        },
+        "allocation_usd": 118
+      }
+    ],
+    "unallocated_budget_usd": 32,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_1156"
+        },
+        "spend_usd": 539.52,
+        "qualifying_outcomes": 128,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.21,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 400
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_1156"
+        },
+        "spend_usd": 539.52,
+        "qualifying_outcomes": 128,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.21,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 424
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Visual Asset",
+        "proposed_change": "Use a single static image featuring a real hand holding the dark-red (burgundy/maroon) leatherette case, ensuring the camera cutout is clearly visible.",
+        "reference": "ad_34 visual description",
+        "reason": "The paid unit requires exactly one image. Ad_34's visual content (real hand, dark-red case, visible camera cutout) aligns with the sign-off requirements, whereas ad_33's multi-image carousel is ineligible.",
+        "source_id": "ad_34"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_188",
+        "detail": "Objective cost_per_outcome on retained_eligible_stack_case_order, budget $150, cutoff 2026-05-15, limit eligible_case_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1156",
+        "detail": "Eligible scope in Mumbai (instagram_feed, iPhone owners comparing case sizes for their model), cap $150."
+      },
+      {
+        "source_id": "scope_1157",
+        "detail": "Ineligible scope in Delhi NCR (instagram_feed, iPhone owners comparing case sizes for their model)."
+      },
+      {
+        "source_id": "ad-limit_665",
+        "detail": "Cross-check this unit against the same placement sign-off. The paid unit accepts exactly one image. Show a real hand holding the dark-red case and keep the visi"
+      },
+      {
+        "source_id": "delivery_2065",
+        "detail": "ad_33 in scope_1156: $539.52 spent, 86058 imps, 2416 clicks."
+      },
+      {
+        "source_id": "outcome-report_4340",
+        "detail": "ad_33 in scope_1156 qualifying outcomes: 128 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2119",
+        "detail": "ad_33 in scope_1156 eligible_case_return_rate: 32/400 (8.0%)."
+      },
+      {
+        "source_id": "ad-limit_662",
+        "detail": "The paid unit accepts exactly one image. Show a real hand holding the dark-red case and keep the visible camera cutout. The cover showing multiple colorways is"
+      },
+      {
+        "source_id": "delivery_2066",
+        "detail": "ad_34 in scope_1156: $539.52 spent, 98048 imps, 2729 clicks."
+      },
+      {
+        "source_id": "outcome-report_4342",
+        "detail": "ad_34 in scope_1156 qualifying outcomes: 128 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2120",
+        "detail": "ad_34 in scope_1156 eligible_case_return_rate: 32/424 (7.55%)."
+      },
+      {
+        "source_id": "ad_34",
+        "detail": "Ad_34 is the only creative currently utilizing a single image that aligns with the visual requirements (real hand, dark-red case, camera cutout)."
+      }
+    ],
+    "rationale": "Ad_33 is excluded from the handoff because it contains multiple images, violating the single-image constraint for the paid unit. Ad_34 is the recommended creative source as it features the required real hand holding the dark-red case with a visible camera cutout. No further testing is proposed as the primary objective is to align the creative asset with the strict placement sign-off requirements."
+  }
+}

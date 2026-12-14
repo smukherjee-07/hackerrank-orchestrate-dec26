@@ -1,0 +1,184 @@
+{
+  "case_id": "case_308",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-27",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_308"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_308"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_308",
+        "as_of": "2026-08-27"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_28"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"delivery_ad_131\", \"detail\": \"ad_131@scope_482 quote is $112 with 70 historical outcomes and spend of $617.33\"},\n    {\"source_id\": \"delivery_ad_132\", \"detail\": \"ad_132@scope_482 quote is $55 with 98 historical outcomes and spend of $617.33\"}\n  ],\n  \"rationale\": \"Fund ad_132 for scope_482 at its signed block price of $55, which yields 8 projected outcomes based on historical performance ($55 / $617.33 * 98 = 8.73 rounded down to 8). Ad_131 is excluded because its $112 quote exceeds the remaining budget capacity and delivers fewer projected outcomes. Scope_483 is ineligible due to failing the eligibility check.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_ad_131",
+        "detail": "ad_131@scope_482 quote is $112 with 70 historical outcomes and spend of $617.33"
+      },
+      {
+        "source_id": "delivery_ad_132",
+        "detail": "ad_132@scope_482 quote is $55 with 98 historical outcomes and spend of $617.33"
+      }
+    ],
+    "rationale": "Fund ad_132 for scope_482 at its signed block price of $55, which yields 8 projected outcomes based on historical performance ($55 / $617.33 * 98 = 8.73 rounded down to 8). Ad_131 is excluded because its $112 quote exceeds the remaining budget capacity and delivers fewer projected outcomes. Scope_483 is ineligible due to failing the eligibility check."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_308",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_482"
+        },
+        "allocation_usd": 55
+      },
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_482"
+        },
+        "allocation_usd": 65
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_482"
+        },
+        "spend_usd": 617.33,
+        "qualifying_outcomes": 70,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 70.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.92,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 202
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_482"
+        },
+        "spend_usd": 617.33,
+        "qualifying_outcomes": 98,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 98.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.04,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 426
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_308",
+        "detail": "Objective max_confirmed_outcomes on verified_first_sandbox_campaign_published, budget $120, cutoff 2026-08-27, limit first_sandbox_publish_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_482",
+        "detail": "Eligible scope in Texas (linkedin_feed, New advertiser teams who opened the setup checklist), cap $120."
+      },
+      {
+        "source_id": "scope_483",
+        "detail": "Ineligible scope in Sydney (linkedin_feed, New advertiser teams who opened the setup checklist)."
+      },
+      {
+        "source_id": "ad-limit_734",
+        "detail": "Signed indivisible booking for the next flight: $112 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already include"
+      },
+      {
+        "source_id": "delivery_1048",
+        "detail": "ad_131 in scope_482: $617.33 spent, 31385 imps, 709 clicks."
+      },
+      {
+        "source_id": "outcome-report_2171",
+        "detail": "ad_131 in scope_482 qualifying outcomes: 70 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1117",
+        "detail": "ad_131 in scope_482 first_sandbox_publish_failure_rate: 16/202 (7.92%)."
+      },
+      {
+        "source_id": "ad-limit_736",
+        "detail": "Signed indivisible booking for the next flight: $55 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included"
+      },
+      {
+        "source_id": "delivery_1049",
+        "detail": "ad_132 in scope_482: $617.33 spent, 41111 imps, 1209 clicks."
+      },
+      {
+        "source_id": "outcome-report_2170",
+        "detail": "ad_132 in scope_482 qualifying outcomes: 98 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1118",
+        "detail": "ad_132 in scope_482 first_sandbox_publish_failure_rate: 30/426 (7.04%)."
+      }
+    ],
+    "rationale": "Fund ad_132 for scope_482 at its signed block price of $55, which yields 8 projected outcomes based on historical performance ($55 / $617.33 * 98 = 8.73 rounded down to 8). Ad_131 is excluded because its $112 quote exceeds the remaining budget capacity and delivers fewer projected outcomes. Scope_483 is ineligible due to failing the eligibility check."
+  }
+}

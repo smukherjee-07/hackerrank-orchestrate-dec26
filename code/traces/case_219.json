@@ -1,0 +1,211 @@
+{
+  "case_id": "case_219",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-05",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_219"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_219"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_219",
+        "as_of": "2026-06-05"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_03"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_146\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Keep the added opening caption 'Choose a pickup time in the Starbucks app before you leave.' combined with the original body copy.\",\n      \"reference\": \"Choose a pickup time in the Starbucks app before you leave.\\nOn a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\",\n      \"reason\": \"Arm B (ad_146) achieved a significantly better primary cost per outcome ($4.58 vs $8.46) while meeting the secondary uninstall limit.\",\n      \"source_id\": \"ad_146\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"delivery_539\",\n      \"detail\": \"Main control delivery for ad_13 in Seattle showing spend of $880.16 and primary value of 8.46.\"\n    },\n    {\n      \"source_id\": \"delivery_540\",\n      \"detail\": \"First treatment delivery block for ad_146 in Seattle.\"\n    }\n  ],\n  \"rationale\": \"Seattle should fund ad_146 for the next booking as it demonstrates superior performance with a primary cost per outcome of $4.58 compared to ad_13's $8.46, while successfully meeting the secondary uninstall limit of 8.89%. Ad_13 is excluded due to higher acquisition costs. No further tests are proposed as the completed A/B test conclusively favors the new opening caption in ad_146.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_146",
+        "element": "copy",
+        "proposed_change": "Keep the added opening caption 'Choose a pickup time in the Starbucks app before you leave.' combined with the original body copy.",
+        "reference": "Choose a pickup time in the Starbucks app before you leave.\nOn a tight break? Order in the Starbucks app and choose a pickup time at a participating store.",
+        "reason": "Arm B (ad_146) achieved a significantly better primary cost per outcome ($4.58 vs $8.46) while meeting the secondary uninstall limit.",
+        "source_id": "ad_146"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_539",
+        "detail": "Main control delivery for ad_13 in Seattle showing spend of $880.16 and primary value of 8.46."
+      },
+      {
+        "source_id": "delivery_540",
+        "detail": "First treatment delivery block for ad_146 in Seattle."
+      }
+    ],
+    "rationale": "Seattle should fund ad_146 for the next booking as it demonstrates superior performance with a primary cost per outcome of $4.58 compared to ad_13's $8.46, while successfully meeting the secondary uninstall limit of 8.89%. Ad_13 is excluded due to higher acquisition costs. No further tests are proposed as the completed A/B test conclusively favors the new opening caption in ad_146."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_219",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_137"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_137"
+        },
+        "spend_usd": 880.16,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.46,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 8.73,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 88,
+          "denominator": 1008
+        }
+      },
+      {
+        "ad_variant_id": "ad_146",
+        "scope": {
+          "scope_id": "scope_137"
+        },
+        "spend_usd": 528.08,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 400
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_146",
+        "element": "copy",
+        "proposed_change": "Keep the added opening caption 'Choose a pickup time in the Starbucks app before you leave.' combined with the original body copy.",
+        "reference": "Choose a pickup time in the Starbucks app before you leave.\nOn a tight break? Order in the Starbucks app and choose a pickup time at a participating store.",
+        "reason": "Arm B (ad_146) achieved a significantly better primary cost per outcome ($4.58 vs $8.46) while meeting the secondary uninstall limit.",
+        "source_id": "ad_146"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_219",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The incumbent retains the original first sentence."
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates."
+        ],
+        "finding": "arm_01 (ad_13, delivery_539): $880.16 spent, 104 outcomes ($8.46/outcome), 8.73% (88/1008, passed <= 10%); arm_02 (ad_146, delivery_540,delivery_541): $880.16 spent, 192 outcomes ($4.58/outcome), 8.89% (64/720, passed <= 10%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_219",
+        "detail": "Objective cost_per_outcome on first_fulfilled_attributed_app_order, budget $130, cutoff 2026-06-05, limit seven_day_uninstall_rate <= 10%."
+      },
+      {
+        "source_id": "scope_137",
+        "detail": "Eligible scope in Seattle (facebook_feed, iPhone users browsing pickup at nearby Starbucks stores), cap $130."
+      },
+      {
+        "source_id": "scope_138",
+        "detail": "Ineligible scope in Boston (facebook_feed, iPhone users browsing pickup at nearby Starbucks stores)."
+      },
+      {
+        "source_id": "scope_139",
+        "detail": "Ineligible scope in Seattle (facebook_feed, Open prospecting outside the assigned eligibility cohort)."
+      },
+      {
+        "source_id": "ab-test_219",
+        "detail": "Completed A/B comparison reported 2026-06-05."
+      },
+      {
+        "source_id": "delivery_539",
+        "detail": "ad_13 in scope_137: $880.16 spent, 65041 imps, 3190 clicks."
+      },
+      {
+        "source_id": "outcome-report_1134",
+        "detail": "ad_13 in scope_137 qualifying outcomes: 104 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_629",
+        "detail": "ad_13 in scope_137 seven_day_uninstall_rate: 88/1008 (8.73%)."
+      },
+      {
+        "source_id": "delivery_540",
+        "detail": "ad_146 in scope_137: $528.08 spent, 39023 imps, 2222 clicks."
+      },
+      {
+        "source_id": "outcome-report_1136",
+        "detail": "ad_146 in scope_137 qualifying outcomes: 48 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_630",
+        "detail": "ad_146 in scope_137 seven_day_uninstall_rate: 32/400 (8.0%)."
+      }
+    ],
+    "rationale": "Seattle should fund ad_146 for the next booking as it demonstrates superior performance with a primary cost per outcome of $4.58 compared to ad_13's $8.46, while successfully meeting the secondary uninstall limit of 8.89%. Ad_13 is excluded due to higher acquisition costs. No further tests are proposed as the completed A/B test conclusively favors the new opening caption in ad_146."
+  }
+}

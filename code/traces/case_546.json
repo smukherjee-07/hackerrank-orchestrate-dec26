@@ -1,0 +1,233 @@
+{
+  "case_id": "case_546",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-12",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_546"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_546"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_546",
+        "as_of": "2026-03-12"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_06"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"delivery_28\", \"detail\": \"ad_28@scope_1008 spend=$362.88, out=64, pri=5.67\"},\n    {\"source_id\": \"delivery_29\", \"detail\": \"ad_29@scope_1008 spend=$362.88, out=88, pri=4.12\"},\n    {\"source_id\": \"delivery_29\", \"detail\": \"ad_29@scope_1009 spend=$385.6, out=52, pri=7.42\"}\n  ],\n  \"rationale\": \"Fund ad_29 in scope_1008 with $72.0 and in scope_1009 with $35.0, utilizing the available room in each approved market where delivery results support it. Ad_28 is excluded from additional funding based on higher cost per outcome. The remaining $38.0 from the $145.0 budget remains unallocated as scope caps are fully utilized.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_28",
+        "detail": "ad_28@scope_1008 spend=$362.88, out=64, pri=5.67"
+      },
+      {
+        "source_id": "delivery_29",
+        "detail": "ad_29@scope_1008 spend=$362.88, out=88, pri=4.12"
+      },
+      {
+        "source_id": "delivery_29",
+        "detail": "ad_29@scope_1009 spend=$385.6, out=52, pri=7.42"
+      }
+    ],
+    "rationale": "Fund ad_29 in scope_1008 with $72.0 and in scope_1009 with $35.0, utilizing the available room in each approved market where delivery results support it. Ad_28 is excluded from additional funding based on higher cost per outcome. The remaining $38.0 from the $145.0 budget remains unallocated as scope caps are fully utilized."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_546",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_1008"
+        },
+        "allocation_usd": 72
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_1009"
+        },
+        "allocation_usd": 35
+      }
+    ],
+    "unallocated_budget_usd": 38,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_1008"
+        },
+        "spend_usd": 362.88,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 8.06,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 496
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_1008"
+        },
+        "spend_usd": 362.88,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.12,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 8.51,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 188
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_1009"
+        },
+        "spend_usd": 385.6,
+        "qualifying_outcomes": 52,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.42,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 204
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_546",
+        "detail": "Objective cost_per_outcome on four_distinct_lines_active_and_ports_complete, budget $145, cutoff 2026-03-12, limit number_transfer_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1008",
+        "detail": "Eligible scope in Dallas–Fort Worth (instagram_feed, Households that priced four lines on the plan calculator), cap $72."
+      },
+      {
+        "source_id": "scope_1009",
+        "detail": "Eligible scope in Houston (instagram_feed, Households that priced four lines on the plan calculator), cap $35."
+      },
+      {
+        "source_id": "ad-limit_422",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1849",
+        "detail": "ad_28 in scope_1008: $362.88 spent, 36768 imps, 1736 clicks."
+      },
+      {
+        "source_id": "outcome-report_3886",
+        "detail": "ad_28 in scope_1008 qualifying outcomes: 64 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1918",
+        "detail": "ad_28 in scope_1008 number_transfer_failure_rate: 40/496 (8.06%)."
+      },
+      {
+        "source_id": "ad-limit_423",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1850",
+        "detail": "ad_29 in scope_1008: $362.88 spent, 22368 imps, 858 clicks."
+      },
+      {
+        "source_id": "outcome-report_3888",
+        "detail": "ad_29 in scope_1008 qualifying outcomes: 88 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1919",
+        "detail": "ad_29 in scope_1008 number_transfer_failure_rate: 16/188 (8.51%)."
+      },
+      {
+        "source_id": "delivery_1851",
+        "detail": "ad_29 in scope_1009: $385.6 spent, 21432 imps, 1107 clicks."
+      },
+      {
+        "source_id": "outcome-report_3890",
+        "detail": "ad_29 in scope_1009 qualifying outcomes: 52 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1920",
+        "detail": "ad_29 in scope_1009 number_transfer_failure_rate: 12/204 (5.88%)."
+      },
+      {
+        "source_id": "delivery_28",
+        "detail": "ad_28@scope_1008 spend=$362.88, out=64, pri=5.67"
+      },
+      {
+        "source_id": "delivery_29",
+        "detail": "ad_29@scope_1008 spend=$362.88, out=88, pri=4.12"
+      }
+    ],
+    "rationale": "Fund ad_29 in scope_1008 with $72.0 and in scope_1009 with $35.0, utilizing the available room in each approved market where delivery results support it. Ad_28 is excluded from additional funding based on higher cost per outcome. The remaining $38.0 from the $145.0 budget remains unallocated as scope caps are fully utilized."
+  }
+}

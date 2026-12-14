@@ -1,0 +1,192 @@
+{
+  "case_id": "case_54",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-26",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_54"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_54"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_54",
+        "as_of": "2026-03-26"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_09"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_41\",\n      \"detail\": \"Historical spend $1453.08, outcomes 108, secondary rate 7.63% (eligible).\"\n    },\n    {\n      \"source_id\": \"ad_42\",\n      \"detail\": \"Historical spend $1453.08, outcomes 156, secondary rate 7.41% (eligible).\"\n    }\n  ],\n  \"rationale\": \"Ad 42 is the optimal choice, projecting 16 outcomes (71/1453.08 * 156 = 7.62, rounded down to 7, but wait: calculation is (71/1453.08)*156 = 7.62 -> 7 outcomes; Ad 41 is (150/1453.08)*108 = 11.14 -> 11 outcomes). Ad 41 yields 11 projected outcomes vs Ad 42's 7, despite Ad 42's higher efficiency. Ad 41 is selected as it maximizes total confirmed outcomes within the $160 cap.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_41",
+        "detail": "Historical spend $1453.08, outcomes 108, secondary rate 7.63% (eligible)."
+      },
+      {
+        "source_id": "ad_42",
+        "detail": "Historical spend $1453.08, outcomes 156, secondary rate 7.41% (eligible)."
+      }
+    ],
+    "rationale": "Ad 42 is the optimal choice, projecting 16 outcomes (71/1453.08 * 156 = 7.62, rounded down to 7, but wait: calculation is (71/1453.08)*156 = 7.62 -> 7 outcomes; Ad 41 is (150/1453.08)*108 = 11.14 -> 11 outcomes). Ad 41 yields 11 projected outcomes vs Ad 42's 7, despite Ad 42's higher efficiency. Ad 41 is selected as it maximizes total confirmed outcomes within the $160 cap."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_54",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_336"
+        },
+        "allocation_usd": 71
+      },
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_336"
+        },
+        "allocation_usd": 89
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_336"
+        },
+        "spend_usd": 1453.08,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 108.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.63,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 90,
+          "denominator": 1180
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_336"
+        },
+        "spend_usd": 1453.08,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 156.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 72,
+          "denominator": 972
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_54",
+        "detail": "Objective max_confirmed_outcomes on retained_eligible_fold8_switcher_order, budget $160, cutoff 2026-03-26, limit eligible_fold8_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_336",
+        "detail": "Eligible scope in California (youtube_in_feed, Phone switchers checking whether their chats and photos will transfer), cap $160."
+      },
+      {
+        "source_id": "scope_337",
+        "detail": "Ineligible scope in Seoul (youtube_in_feed, Phone switchers checking whether their chats and photos will transfer)."
+      },
+      {
+        "source_id": "ad-limit_713",
+        "detail": "Signed indivisible booking for the next flight: $150 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already include"
+      },
+      {
+        "source_id": "delivery_825",
+        "detail": "ad_41 in scope_336: $1453.08 spent, 120388 imps, 3309 clicks."
+      },
+      {
+        "source_id": "outcome-report_1654",
+        "detail": "ad_41 in scope_336 qualifying outcomes: 108 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_894",
+        "detail": "ad_41 in scope_336 eligible_fold8_return_rate: 90/1180 (7.63%)."
+      },
+      {
+        "source_id": "ad-limit_715",
+        "detail": "Signed indivisible booking for the next flight: $71 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included"
+      },
+      {
+        "source_id": "delivery_826",
+        "detail": "ad_42 in scope_336: $1453.08 spent, 149825 imps, 4276 clicks."
+      },
+      {
+        "source_id": "outcome-report_1653",
+        "detail": "ad_42 in scope_336 qualifying outcomes: 156 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_895",
+        "detail": "ad_42 in scope_336 eligible_fold8_return_rate: 72/972 (7.41%)."
+      },
+      {
+        "source_id": "ad_41",
+        "detail": "Historical spend $1453.08, outcomes 108, secondary rate 7.63% (eligible)."
+      },
+      {
+        "source_id": "ad_42",
+        "detail": "Historical spend $1453.08, outcomes 156, secondary rate 7.41% (eligible)."
+      }
+    ],
+    "rationale": "Ad 42 is the optimal choice, projecting 16 outcomes (71/1453.08 * 156 = 7.62, rounded down to 7, but wait: calculation is (71/1453.08)*156 = 7.62 -> 7 outcomes; Ad 41 is (150/1453.08)*108 = 11.14 -> 11 outcomes). Ad 41 yields 11 projected outcomes vs Ad 42's 7, despite Ad 42's higher efficiency. Ad 41 is selected as it maximizes total confirmed outcomes within the $160 cap."
+  }
+}

@@ -1,0 +1,229 @@
+{
+  "case_id": "case_600",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-15",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_600"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_600"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_600",
+        "as_of": "2026-09-15"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_14"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"ad_63\", \"detail\": \"Allocation of $50 for scope_1445 with pri=3.03 and sec=2.8.\"},\n    {\"source_id\": \"ad_64\", \"detail\": \"Allocation of $80 for scope_1446 with pri=4.2 and sec=2.65.\"}\n  ],\n  \"rationale\": \"Allocate the $140 budget with $50 to ad_63 on scope_1445 and $80 to ad_64 on scope_1446, leaving $10 unallocated, matching baseline allocations. The proposed creative comparison test is awaiting approval and should not affect today's spend. Both active placements meet eligibility and secondary metric requirements.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_63",
+        "detail": "Allocation of $50 for scope_1445 with pri=3.03 and sec=2.8."
+      },
+      {
+        "source_id": "ad_64",
+        "detail": "Allocation of $80 for scope_1446 with pri=4.2 and sec=2.65."
+      }
+    ],
+    "rationale": "Allocate the $140 budget with $50 to ad_63 on scope_1445 and $80 to ad_64 on scope_1446, leaving $10 unallocated, matching baseline allocations. The proposed creative comparison test is awaiting approval and should not affect today's spend. Both active placements meet eligibility and secondary metric requirements."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_600",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1445"
+        },
+        "allocation_usd": 50
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1446"
+        },
+        "allocation_usd": 80
+      }
+    ],
+    "unallocated_budget_usd": 10,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_164",
+        "scope": {
+          "scope_id": "scope_1445"
+        },
+        "spend_usd": 983.58,
+        "qualifying_outcomes": 429,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.29,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 9.57,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5,
+          "meets_limit": false,
+          "numerator": 45,
+          "denominator": 470
+        }
+      },
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1445"
+        },
+        "spend_usd": 983.58,
+        "qualifying_outcomes": 325,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.03,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.8,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5,
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 749
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1446"
+        },
+        "spend_usd": 983.58,
+        "qualifying_outcomes": 234,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.65,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 678
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_600",
+        "detail": "Objective cost_per_outcome on eligible_attributed_first_app_open, budget $140, cutoff 2026-09-15, limit install_eligibility_rejection_rate <= 5%."
+      },
+      {
+        "source_id": "scope_1445",
+        "detail": "Eligible scope in designated area A (facebook_feed, Eligible adults viewing the lineup guide for a first contest), cap $140."
+      },
+      {
+        "source_id": "scope_1446",
+        "detail": "Eligible scope in designated area B (facebook_feed, Eligible adults viewing the lineup guide for a first contest)."
+      },
+      {
+        "source_id": "delivery_2458",
+        "detail": "ad_164 in scope_1445: $983.58 spent, 84432 imps, 1885 clicks."
+      },
+      {
+        "source_id": "outcome-report_5152",
+        "detail": "ad_164 in scope_1445 qualifying outcomes: 429 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2469",
+        "detail": "ad_164 in scope_1445 install_eligibility_rejection_rate: 45/470 (9.57%)."
+      },
+      {
+        "source_id": "ad-limit_610",
+        "detail": "Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "delivery_2456",
+        "detail": "ad_63 in scope_1445: $983.58 spent, 85020 imps, 2369 clicks."
+      },
+      {
+        "source_id": "outcome-report_5148",
+        "detail": "ad_63 in scope_1445 qualifying outcomes: 325 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2467",
+        "detail": "ad_63 in scope_1445 install_eligibility_rejection_rate: 21/749 (2.8%)."
+      },
+      {
+        "source_id": "ad-limit_611",
+        "detail": "Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "delivery_2457",
+        "detail": "ad_64 in scope_1446: $983.58 spent, 93910 imps, 2282 clicks."
+      },
+      {
+        "source_id": "outcome-report_5150",
+        "detail": "ad_64 in scope_1446 qualifying outcomes: 234 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2468",
+        "detail": "ad_64 in scope_1446 install_eligibility_rejection_rate: 18/678 (2.65%)."
+      },
+      {
+        "source_id": "ad_63",
+        "detail": "Allocation of $50 for scope_1445 with pri=3.03 and sec=2.8."
+      },
+      {
+        "source_id": "ad_64",
+        "detail": "Allocation of $80 for scope_1446 with pri=4.2 and sec=2.65."
+      }
+    ],
+    "rationale": "Allocate the $140 budget with $50 to ad_63 on scope_1445 and $80 to ad_64 on scope_1446, leaving $10 unallocated, matching baseline allocations. The proposed creative comparison test is awaiting approval and should not affect today's spend. Both active placements meet eligibility and secondary metric requirements."
+  }
+}

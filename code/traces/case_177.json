@@ -1,0 +1,177 @@
+{
+  "case_id": "case_177",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-16",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_177"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_177"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_177",
+        "as_of": "2026-12-16"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_11"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"ad_50\", \"detail\": \"ad_50@scope_408 generated 22 confirmed outcomes with $119.68 spend and 6.06% late gift delivery rate.\"},\n    {\"source_id\": \"ad_51\", \"detail\": \"ad_51@scope_408 generated 13 confirmed outcomes and meets the efficiency cap of $62.0.\"}\n  ],\n  \"rationale\": \"We can commit the remaining $125.0 baseline budget to ad_50@scope_408 since it exceeds the 11-outcome threshold with 22 confirmed outcomes and satisfies the secondary delivery rule of 6.06% <= 8.0%. Ad_51 is excluded from additional funding due to its current approved ceiling limit of $62.0.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_50",
+        "detail": "ad_50@scope_408 generated 22 confirmed outcomes with $119.68 spend and 6.06% late gift delivery rate."
+      },
+      {
+        "source_id": "ad_51",
+        "detail": "ad_51@scope_408 generated 13 confirmed outcomes and meets the efficiency cap of $62.0."
+      }
+    ],
+    "rationale": "We can commit the remaining $125.0 baseline budget to ad_50@scope_408 since it exceeds the 11-outcome threshold with 22 confirmed outcomes and satisfies the secondary delivery rule of 6.06% <= 8.0%. Ad_51 is excluded from additional funding due to its current approved ceiling limit of $62.0."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_177",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_408"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_408"
+        },
+        "spend_usd": 119.68,
+        "qualifying_outcomes": 22,
+        "primary": {
+          "name": "net_value",
+          "value": 452.32,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 6.06,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 6,
+          "denominator": 99
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_408"
+        },
+        "spend_usd": 119.68,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "net_value",
+          "value": 218.32,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.68,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 5,
+          "denominator": 88
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_177",
+        "detail": "Objective net_value on retained_eligible_playset_order, budget $125, cutoff 2026-12-16, limit late_gift_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_408",
+        "detail": "Eligible scope in Northeast (youtube_in_feed, Adults comparing Cozy Cottage and Country Home as gifts), cap $125."
+      },
+      {
+        "source_id": "delivery_935",
+        "detail": "ad_50 in scope_408: $119.68 spent, 7396 imps, 319 clicks."
+      },
+      {
+        "source_id": "outcome-report_1911",
+        "detail": "ad_50 in scope_408 qualifying outcomes: 22 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1004",
+        "detail": "ad_50 in scope_408 late_gift_delivery_rate: 6/99 (6.06%)."
+      },
+      {
+        "source_id": "ad-limit_89",
+        "detail": "Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "delivery_936",
+        "detail": "ad_51 in scope_408: $119.68 spent, 6548 imps, 358 clicks."
+      },
+      {
+        "source_id": "outcome-report_1909",
+        "detail": "ad_51 in scope_408 qualifying outcomes: 13 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1005",
+        "detail": "ad_51 in scope_408 late_gift_delivery_rate: 5/88 (5.68%)."
+      },
+      {
+        "source_id": "ad_50",
+        "detail": "ad_50@scope_408 generated 22 confirmed outcomes with $119.68 spend and 6.06% late gift delivery rate."
+      },
+      {
+        "source_id": "ad_51",
+        "detail": "ad_51@scope_408 generated 13 confirmed outcomes and meets the efficiency cap of $62.0."
+      }
+    ],
+    "rationale": "We can commit the remaining $125.0 baseline budget to ad_50@scope_408 since it exceeds the 11-outcome threshold with 22 confirmed outcomes and satisfies the secondary delivery rule of 6.06% <= 8.0%. Ad_51 is excluded from additional funding due to its current approved ceiling limit of $62.0."
+  }
+}

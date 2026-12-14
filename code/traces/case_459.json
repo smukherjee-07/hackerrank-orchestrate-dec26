@@ -1,0 +1,221 @@
+{
+  "case_id": "case_459",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-22",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_459"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_459"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_459",
+        "as_of": "2026-02-22"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_05"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Standard opening copy\",\n        \"Arm B: Alternative opening copy\"\n      ],\n      \"varied\": [\n        \"opening copy\"\n      ],\n      \"held_fixed\": [\n        \"PDF\",\n        \"CTA\",\n        \"placement\"\n      ],\n      \"decision_rule\": \"Switch if lower cost per outcome is achieved\",\n      \"test_arm_cost_usd\": 14.0,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 28,\n      \"test_delivery_days\": 1,\n      \"test_reporting_days\": 2,\n      \"test_result_deadline\": \"2026-02-25\"\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_24\",\n      \"detail\": \"ad_24@scope_1306 has spend $74.04 and 14 outcomes\"\n    }\n  ],\n  \"rationale\": \"Fund ad_24 on scope_1306 up to its cap of $110.0 with $74.04 actual spend, yielding 14 outcomes. The standard test slot fits the 30 available users per arm with a total cost of $28 ($14 per arm) and completes by the February 25 deadline. The accelerated slot is excluded because it only has 13 approved unique users per arm, failing the minimum requirement of 16 users.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Standard opening copy",
+          "Arm B: Alternative opening copy"
+        ],
+        "varied": [
+          "opening copy"
+        ],
+        "held_fixed": [
+          "PDF",
+          "CTA",
+          "placement"
+        ],
+        "decision_rule": "Switch if lower cost per outcome is achieved",
+        "test_arm_cost_usd": 14.0,
+        "num_arms": 2,
+        "one_time_fee_usd": 28,
+        "test_delivery_days": 1,
+        "test_reporting_days": 2,
+        "test_result_deadline": "2026-02-25"
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_24",
+        "detail": "ad_24@scope_1306 has spend $74.04 and 14 outcomes"
+      }
+    ],
+    "rationale": "Fund ad_24 on scope_1306 up to its cap of $110.0 with $74.04 actual spend, yielding 14 outcomes. The standard test slot fits the 30 available users per arm with a total cost of $28 ($14 per arm) and completes by the February 25 deadline. The accelerated slot is excluded because it only has 13 approved unique users per arm, failing the minimum requirement of 16 users."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_459",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_1306"
+        },
+        "allocation_usd": 110
+      }
+    ],
+    "unallocated_budget_usd": 30,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_1306"
+        },
+        "spend_usd": 74.04,
+        "qualifying_outcomes": 14,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.29,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 4.65,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 2,
+          "denominator": 43
+        }
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_1306"
+        },
+        "spend_usd": 74.04,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 6.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 3,
+          "denominator": 47
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Standard opening copy",
+          "Arm B: Alternative opening copy"
+        ],
+        "varied": [
+          "opening copy"
+        ],
+        "held_fixed": [
+          "PDF",
+          "CTA",
+          "placement"
+        ],
+        "decision_rule": "Switch if lower cost per outcome is achieved",
+        "estimated_cost_usd": 56,
+        "available_for_test_usd": 30,
+        "fits_budget": false,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_459",
+        "detail": "Objective cost_per_outcome on unique_confirmed_intended_guide_download, budget $140, cutoff 2026-02-22, limit failed_guide_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1305",
+        "detail": "Ineligible scope in United States (facebook_feed, platform engineering leads)."
+      },
+      {
+        "source_id": "scope_1306",
+        "detail": "Eligible scope in United States (facebook_feed, platform engineering leads), cap $110."
+      },
+      {
+        "source_id": "scope_1307",
+        "detail": "Ineligible scope in Canada (facebook_feed, platform engineering leads)."
+      },
+      {
+        "source_id": "ad-limit_701",
+        "detail": "Both slots attach to this general PDF version and share the same US population rules. Start February 22 and allow two more days after delivery for confirmed dow"
+      },
+      {
+        "source_id": "delivery_2271",
+        "detail": "ad_24 in scope_1306: $74.04 spent, 5221 imps, 98 clicks."
+      },
+      {
+        "source_id": "outcome-report_4771",
+        "detail": "ad_24 in scope_1306 qualifying outcomes: 14 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2296",
+        "detail": "ad_24 in scope_1306 failed_guide_delivery_rate: 2/43 (4.65%)."
+      },
+      {
+        "source_id": "delivery_2272",
+        "detail": "ad_25 in scope_1306: $74.04 spent, 7779 imps, 193 clicks."
+      },
+      {
+        "source_id": "outcome-report_4773",
+        "detail": "ad_25 in scope_1306 qualifying outcomes: 10 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2297",
+        "detail": "ad_25 in scope_1306 failed_guide_delivery_rate: 3/47 (6.38%)."
+      },
+      {
+        "source_id": "ad_24",
+        "detail": "ad_24@scope_1306 has spend $74.04 and 14 outcomes"
+      }
+    ],
+    "rationale": "Fund ad_24 on scope_1306 up to its cap of $110.0 with $74.04 actual spend, yielding 14 outcomes. The standard test slot fits the 30 available users per arm with a total cost of $28 ($14 per arm) and completes by the February 25 deadline. The accelerated slot is excluded because it only has 13 approved unique users per arm, failing the minimum requirement of 16 users."
+  }
+}

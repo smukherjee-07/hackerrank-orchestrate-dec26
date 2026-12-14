@@ -1,0 +1,231 @@
+{
+  "case_id": "case_274",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-31",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_274"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_274"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_274",
+        "as_of": "2026-01-31"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_01"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Incorporate the safety-first messaging style from ad_05 while retaining the specific 'IKEA dresser' and 'replacement wall anchor' clarity of ad_01.\",\n      \"reference\": \"ad_05 copy: 'Anchoring furniture keeps homes safer'\",\n      \"reason\": \"ad_05 demonstrates higher CTR (2.51% vs 1.74%) and better engagement in the eligible scope, suggesting the safety-focused hook resonates better than the direct product query.\",\n      \"source_id\": \"ad_05\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: ad_01 (Product-focused copy)\",\n        \"Arm B: ad_05 (Safety-focused copy)\"\n      ],\n      \"varied\": [\n        \"copy_hook\"\n      ],\n      \"held_fixed\": [\n        \"media\",\n        \"cta\",\n        \"scope_1202\"\n      ],\n      \"decision_rule\": \"Switch if Arm B maintains a lower cost per confirmed eligible kit request while keeping rejection rates below 12.0%.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_05\",\n      \"detail\": \"Achieved a 2.51% CTR and 8.4 cost per confirmed eligible kit request in scope_1202, outperforming ad_01 (6.3 cost, but lower CTR).\"\n    }\n  ],\n  \"rationale\": \"Focus spend on scope_1202",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_01",
+        "element": "copy",
+        "proposed_change": "Incorporate the safety-first messaging style from ad_05 while retaining the specific 'IKEA dresser' and 'replacement wall anchor' clarity of ad_01.",
+        "reference": "ad_05 copy: 'Anchoring furniture keeps homes safer'",
+        "reason": "ad_05 demonstrates higher CTR (2.51% vs 1.74%) and better engagement in the eligible scope, suggesting the safety-focused hook resonates better than the direct product query.",
+        "source_id": "ad_05"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: ad_01 (Product-focused copy)",
+          "Arm B: ad_05 (Safety-focused copy)"
+        ],
+        "varied": [
+          "copy_hook"
+        ],
+        "held_fixed": [
+          "media",
+          "cta",
+          "scope_1202"
+        ],
+        "decision_rule": "Switch if Arm B maintains a lower cost per confirmed eligible kit request while keeping rejection rates below 12.0%.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_05",
+        "detail": "Achieved a 2.51% CTR and 8.4 cost per confirmed eligible kit request in scope_1202, outperforming ad_01 (6.3 cost, but lower CTR)."
+      }
+    ],
+    "rationale": "Focus spend on scope_1202 as it is the only eligible scope (elig=1) where confirmed kit requests are generated. While ad_01 has a lower cost per outcome (6.3 vs 8.4), ad_05 drives significantly higher engagement (2.51% CTR vs 1.74% CTR) and should be prioritized for scaling to maximize volume. Exclude scopes 1201 and 1203 as they are ineligible (elig=0) and do not contribute to the primary success metric."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_274",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_1202"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_1202"
+        },
+        "spend_usd": 504.15,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.3,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 220
+        }
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_1202"
+        },
+        "spend_usd": 504.15,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.23,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 325
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_01",
+        "element": "copy",
+        "proposed_change": "Incorporate the safety-first messaging style from ad_05 while retaining the specific 'IKEA dresser' and 'replacement wall anchor' clarity of ad_01.",
+        "reference": "ad_05 copy: 'Anchoring furniture keeps homes safer'",
+        "reason": "ad_05 demonstrates higher CTR (2.51% vs 1.74%) and better engagement in the eligible scope, suggesting the safety-focused hook resonates better than the direct product query.",
+        "source_id": "ad_05"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_01 (Product-focused copy)",
+          "Arm B: ad_05 (Safety-focused copy)"
+        ],
+        "varied": [
+          "copy_hook"
+        ],
+        "held_fixed": [
+          "media",
+          "cta",
+          "scope_1202"
+        ],
+        "decision_rule": "Switch if Arm B maintains a lower cost per confirmed eligible kit request while keeping rejection rates below 12.0%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_274",
+        "detail": "Objective cost_per_outcome on confirmed_eligible_kit_request, budget $120, cutoff 2026-01-31, limit kit_eligibility_rejection_rate <= 12%."
+      },
+      {
+        "source_id": "scope_1201",
+        "detail": "Ineligible scope in New York City (facebook_feed, Households replacing missing IKEA wall anchors)."
+      },
+      {
+        "source_id": "scope_1202",
+        "detail": "Eligible scope in New York City (facebook_feed, Households replacing missing IKEA wall anchors), cap $120."
+      },
+      {
+        "source_id": "scope_1203",
+        "detail": "Ineligible scope in Chicago (facebook_feed, Households replacing missing IKEA wall anchors)."
+      },
+      {
+        "source_id": "delivery_2129",
+        "detail": "ad_01 in scope_1202: $504.15 spent, 37035 imps, 645 clicks."
+      },
+      {
+        "source_id": "outcome-report_4472",
+        "detail": "ad_01 in scope_1202 qualifying outcomes: 80 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2176",
+        "detail": "ad_01 in scope_1202 kit_eligibility_rejection_rate: 20/220 (9.09%)."
+      },
+      {
+        "source_id": "delivery_2130",
+        "detail": "ad_05 in scope_1202: $504.15 spent, 29982 imps, 753 clicks."
+      },
+      {
+        "source_id": "outcome-report_4474",
+        "detail": "ad_05 in scope_1202 qualifying outcomes: 60 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2177",
+        "detail": "ad_05 in scope_1202 kit_eligibility_rejection_rate: 30/325 (9.23%)."
+      },
+      {
+        "source_id": "ad_05",
+        "detail": "Achieved a 2.51% CTR and 8.4 cost per confirmed eligible kit request in scope_1202, outperforming ad_01 (6.3 cost, but lower CTR)."
+      }
+    ],
+    "rationale": "Focus spend on scope_1202 as it is the only eligible scope (elig=1) where confirmed kit requests are generated. While ad_01 has a lower cost per outcome (6.3 vs 8.4), ad_05 drives significantly higher engagement (2.51% CTR vs 1.74% CTR) and should be prioritized for scaling to maximize volume. Exclude scopes 1201 and 1203 as they are ineligible (elig=0) and do not contribute to the primary success metric."
+  }
+}

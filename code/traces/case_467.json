@@ -1,0 +1,177 @@
+{
+  "case_id": "case_467",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-03",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_467"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_467"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_467",
+        "as_of": "2026-06-03"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_03"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_13\",\n      \"detail\": \"Baseline allocation of USD 130 fully utilized under scope_945 cap of USD 130.0.\"\n    }\n  ],\n  \"rationale\": \"No additional spend can be used for scope_945 as the baseline allocation of USD 130.0 has fully reached its effective spend cap of USD 130.0. ad_13 achieved 209 outcomes at a primary metric cost of 6.32 while meeting the secondary security rule (7.41% uninstall rate <= 10.0%). No further test or budget increase is permitted under current local caps.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_13",
+        "detail": "Baseline allocation of USD 130 fully utilized under scope_945 cap of USD 130.0."
+      }
+    ],
+    "rationale": "No additional spend can be used for scope_945 as the baseline allocation of USD 130.0 has fully reached its effective spend cap of USD 130.0. ad_13 achieved 209 outcomes at a primary metric cost of 6.32 while meeting the secondary security rule (7.41% uninstall rate <= 10.0%). No further test or budget increase is permitted under current local caps."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_467",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_945"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_945"
+        },
+        "spend_usd": 1320.44,
+        "qualifying_outcomes": 209,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.32,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 54,
+          "denominator": 729
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_946"
+        },
+        "spend_usd": 1320.44,
+        "qualifying_outcomes": 143,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 22,
+          "denominator": 341
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_467",
+        "detail": "Objective cost_per_outcome on first_fulfilled_attributed_app_order, budget $130, cutoff 2026-06-03, limit seven_day_uninstall_rate <= 10%."
+      },
+      {
+        "source_id": "scope_945",
+        "detail": "Eligible scope in Seattle (facebook_feed, Nearby iPhone users who checked store hours before their commute), cap $130."
+      },
+      {
+        "source_id": "scope_946",
+        "detail": "Eligible scope in Boston (facebook_feed, Nearby iPhone users who checked store hours before their commute), cap $130."
+      },
+      {
+        "source_id": "ad-limit_361",
+        "detail": "Updated operations approval for participating store pickup slots. Availability is local and cannot be transferred."
+      },
+      {
+        "source_id": "delivery_1762",
+        "detail": "ad_13 in scope_945: $1320.44 spent, 73688 imps, 2187 clicks."
+      },
+      {
+        "source_id": "outcome-report_3703",
+        "detail": "ad_13 in scope_945 qualifying outcomes: 209 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1831",
+        "detail": "ad_13 in scope_945 seven_day_uninstall_rate: 54/729 (7.41%)."
+      },
+      {
+        "source_id": "ad-limit_363",
+        "detail": "Approved local backup capacity."
+      },
+      {
+        "source_id": "delivery_1763",
+        "detail": "ad_12 in scope_946: $1320.44 spent, 82749 imps, 1989 clicks."
+      },
+      {
+        "source_id": "outcome-report_3705",
+        "detail": "ad_12 in scope_946 qualifying outcomes: 143 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1832",
+        "detail": "ad_12 in scope_946 seven_day_uninstall_rate: 22/341 (6.45%)."
+      },
+      {
+        "source_id": "ad_13",
+        "detail": "Baseline allocation of USD 130 fully utilized under scope_945 cap of USD 130.0."
+      }
+    ],
+    "rationale": "No additional spend can be used for scope_945 as the baseline allocation of USD 130.0 has fully reached its effective spend cap of USD 130.0. ad_13 achieved 209 outcomes at a primary metric cost of 6.32 while meeting the secondary security rule (7.41% uninstall rate <= 10.0%). No further test or budget increase is permitted under current local caps."
+  }
+}

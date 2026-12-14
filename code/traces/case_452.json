@@ -1,0 +1,251 @@
+{
+  "case_id": "case_452",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-21",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_452"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_452"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_452",
+        "as_of": "2026-05-21"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_16"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": [
+          [
+            "ad_71",
+            "scope_1296"
+          ],
+          [
+            "ad_73",
+            "scope_1298"
+          ]
+        ]
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [\n    {\n      \"ad_variant_id\": \"ad_71\",\n      \"scope_id\": \"scope_1296\",\n      \"reason\": \"Ad copy references Nashik, violating the requirement for Parbhani-specific parlour wording.\"\n    },\n    {\n      \"ad_variant_id\": \"ad_73\",\n      \"scope_id\": \"scope_1298\",\n      \"reason\": \"Scope is ineligible (elig=0) and ad copy lacks specific Parbhani parlour identification.\"\n    }\n  ],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_72\",\n      \"element\": \"Headline/Opening Copy\",\n      \"proposed_change\": \"Move 'Parbhani participating Amul parlour' to the very beginning of the copy.\",\n      \"reference\": \"Current copy: 'Near a participating Amul parlour in Parbhani? Drop in...'\",\n      \"reason\": \"The user specifically asked if showing the parlour name first reduces location errors; front-loading the location identifier improves relevance and reduces misclicks from users outside the target area.\",\n      \"source_id\": \"ad_72\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Current copy structure (Location mentioned mid-sentence)\",\n        \"Arm B: Front-loaded location copy ('Parbhani participating Amul parlour: Visit us...')\"\n      ],\n      \"varied\": [\n        \"Copy structure/Location prominence\"\n      ],\n      \"held_fixed\": [\n        \"Visual creative\",\n        \"CTA\",\n        \"Targeting\"\n      ],\n      \"decision_rule\": \"Switch if Arm B shows a statistically significant reduction in invalid_campaign_code_rate compar",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope_id": "scope_1296",
+        "reason": "Ad copy references Nashik, violating the requirement for Parbhani-specific parlour wording."
+      },
+      {
+        "ad_variant_id": "ad_73",
+        "scope_id": "scope_1298",
+        "reason": "Scope is ineligible (elig=0) and ad copy lacks specific Parbhani parlour identification."
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_72",
+        "element": "Headline/Opening Copy",
+        "proposed_change": "Move 'Parbhani participating Amul parlour' to the very beginning of the copy.",
+        "reference": "Current copy: 'Near a participating Amul parlour in Parbhani? Drop in...'",
+        "reason": "The user specifically asked if showing the parlour name first reduces location errors; front-loading the location identifier improves relevance and reduces misclicks from users outside the target area.",
+        "source_id": "ad_72"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Current copy structure (Location mentioned mid-sentence)",
+          "Arm B: Front-loaded location copy ('Parbhani participating Amul parlour: Visit us...')"
+        ],
+        "varied": [
+          "Copy structure/Location prominence"
+        ],
+        "held_fixed": [
+          "Visual creative",
+          "CTA",
+          "Targeting"
+        ],
+        "decision_rule": "Switch if Arm B shows a statistically significant reduction in invalid_campaign_code_rate compared to Arm A.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_72",
+        "detail": "Ad 72 is the only eligible creative for the Parbhani scope (scope_1297) that meets the storefront creative requirement."
+      }
+    ],
+    "rationale": "Fund ad_72 for scope_1297 as it is the only creative meeting the Parbhani-specific location and storefront requirements. Ad_71 and ad_73 are excluded due to location mismatch or scope ineligibility. Front-loading the 'Parbhani participating parlour' wording is recommended to mitigate location errors, which can be validated via the proposed A/B test."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_452",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1297"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1296"
+        },
+        "spend_usd": 488.52,
+        "qualifying_outcomes": 96,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.09,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 312
+        }
+      },
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1297"
+        },
+        "spend_usd": 488.52,
+        "qualifying_outcomes": 96,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.09,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 300
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_72",
+        "element": "Headline/Opening Copy",
+        "proposed_change": "Move 'Parbhani participating Amul parlour' to the very beginning of the copy.",
+        "reference": "Current copy: 'Near a participating Amul parlour in Parbhani? Drop in...'",
+        "reason": "The user specifically asked if showing the parlour name first reduces location errors; front-loading the location identifier improves relevance and reduces misclicks from users outside the target area.",
+        "source_id": "ad_72"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Current copy structure (Location mentioned mid-sentence)",
+          "Arm B: Front-loaded location copy ('Parbhani participating Amul parlour: Visit us...')"
+        ],
+        "varied": [
+          "Copy structure/Location prominence"
+        ],
+        "held_fixed": [
+          "Visual creative",
+          "CTA",
+          "Targeting"
+        ],
+        "decision_rule": "Switch if Arm B shows a statistically significant reduction in invalid_campaign_code_rate compared to Arm A."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_452",
+        "detail": "Objective cost_per_outcome on verified_eligible_in_store_purchase, budget $150, cutoff 2026-05-21, limit invalid_campaign_code_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1296",
+        "detail": "Eligible scope in Nashik (facebook_feed, Nearby shoppers looking at the parlour flavours), cap $150."
+      },
+      {
+        "source_id": "scope_1297",
+        "detail": "Eligible scope in Parbhani (facebook_feed, Nearby shoppers looking at the parlour flavours), cap $150."
+      },
+      {
+        "source_id": "scope_1298",
+        "detail": "Ineligible scope in Nashik (facebook_feed, Nearby shoppers looking at the parlour flavours)."
+      },
+      {
+        "source_id": "delivery_2259",
+        "detail": "ad_71 in scope_1296: $488.52 spent, 76323 imps, 2223 clicks."
+      },
+      {
+        "source_id": "outcome-report_4747",
+        "detail": "ad_71 in scope_1296 qualifying outcomes: 96 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2284",
+        "detail": "ad_71 in scope_1296 invalid_campaign_code_rate: 24/312 (7.69%)."
+      },
+      {
+        "source_id": "delivery_2260",
+        "detail": "ad_72 in scope_1297: $488.52 spent, 67141 imps, 1663 clicks."
+      },
+      {
+        "source_id": "outcome-report_4749",
+        "detail": "ad_72 in scope_1297 qualifying outcomes: 96 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2285",
+        "detail": "ad_72 in scope_1297 invalid_campaign_code_rate: 24/300 (8.0%)."
+      },
+      {
+        "source_id": "ad_72",
+        "detail": "Ad 72 is the only eligible creative for the Parbhani scope (scope_1297) that meets the storefront creative requirement."
+      }
+    ],
+    "rationale": "Fund ad_72 for scope_1297 as it is the only creative meeting the Parbhani-specific location and storefront requirements. Ad_71 and ad_73 are excluded due to location mismatch or scope ineligibility. Front-loading the 'Parbhani participating parlour' wording is recommended to mitigate location errors, which can be validated via the proposed A/B test."
+  }
+}

@@ -1,0 +1,239 @@
+{
+  "case_id": "case_502",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-31",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_502"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_502"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_502",
+        "as_of": "2026-01-31"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_01"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"element\": \"Copy\",\n      \"proposed_change\": \"Incorporate the safety-focused messaging from ad_05 while retaining the specific 'IKEA dresser' and 'replacement wall anchor' clarity of ad_01.\",\n      \"reference\": \"ad_01 copy: 'Own an eligible IKEA dresser...'; ad_05 copy: 'Anchoring furniture keeps homes safer...'\",\n      \"reason\": \"ad_01 has a lower cost per confirmed outcome (5.34 vs 7.12) but ad_05 has higher engagement (CTR 2.49% vs 2.26%). Combining clarity with safety-first messaging may optimize conversion.\",\n      \"source_id\": \"ad_01\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: ad_01 (Control)\",\n        \"Arm B: ad_05 (Safety-focused copy)\"\n      ],\n      \"varied\": [\n        \"Copy messaging (Specific vs. General Safety)\"\n      ],\n      \"held_fixed\": [\n        \"Placement (facebook_feed)\",\n        \"Audience (Households replacing missing IKEA wall anchors)\",\n        \"Scope (scope_1321)\"\n      ],\n      \"decision_rule\": \"Switch if Arm B demonstrates a lower cost per confirmed eligible kit request while maintaining a rejection rate <= 12.0%.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_01\",\n      \"detail\": \"Primary metric (cos",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_01",
+        "element": "Copy",
+        "proposed_change": "Incorporate the safety-focused messaging from ad_05 while retaining the specific 'IKEA dresser' and 'replacement wall anchor' clarity of ad_01.",
+        "reference": "ad_01 copy: 'Own an eligible IKEA dresser...'; ad_05 copy: 'Anchoring furniture keeps homes safer...'",
+        "reason": "ad_01 has a lower cost per confirmed outcome (5.34 vs 7.12) but ad_05 has higher engagement (CTR 2.49% vs 2.26%). Combining clarity with safety-first messaging may optimize conversion.",
+        "source_id": "ad_01"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: ad_01 (Control)",
+          "Arm B: ad_05 (Safety-focused copy)"
+        ],
+        "varied": [
+          "Copy messaging (Specific vs. General Safety)"
+        ],
+        "held_fixed": [
+          "Placement (facebook_feed)",
+          "Audience (Households replacing missing IKEA wall anchors)",
+          "Scope (scope_1321)"
+        ],
+        "decision_rule": "Switch if Arm B demonstrates a lower cost per confirmed eligible kit request while maintaining a rejection rate <= 12.0%.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_01",
+        "detail": "Primary metric (cost per confirmed outcome) is 5.34 in scope_1321, outperforming ad_05 (7.12)."
+      },
+      {
+        "source_id": "ad_05",
+        "detail": "Higher CTR (2.49%) than ad_01 (2.26%) in scope_1321, but higher cost per confirmed outcome."
+      }
+    ],
+    "rationale": "Focus spend on ad_01 within scope_1321, as it delivers a superior cost per confirmed eligible kit request (5.34) compared to ad_05 (7.12) while meeting the 12% rejection rate constraint (9.09%). Ad_05 is excluded from primary funding due to higher acquisition costs despite higher engagement. A test is proposed to blend the high-intent clarity of ad_01 with the safety-focused engagement of ad_05."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_502",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_1321"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_1321"
+        },
+        "spend_usd": 341.72,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.34,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 176
+        }
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_1321"
+        },
+        "spend_usd": 341.72,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.12,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.23,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 195
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_01",
+        "element": "Copy",
+        "proposed_change": "Incorporate the safety-focused messaging from ad_05 while retaining the specific 'IKEA dresser' and 'replacement wall anchor' clarity of ad_01.",
+        "reference": "ad_01 copy: 'Own an eligible IKEA dresser...'; ad_05 copy: 'Anchoring furniture keeps homes safer...'",
+        "reason": "ad_01 has a lower cost per confirmed outcome (5.34 vs 7.12) but ad_05 has higher engagement (CTR 2.49% vs 2.26%). Combining clarity with safety-first messaging may optimize conversion.",
+        "source_id": "ad_01"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_01 (Control)",
+          "Arm B: ad_05 (Safety-focused copy)"
+        ],
+        "varied": [
+          "Copy messaging (Specific vs. General Safety)"
+        ],
+        "held_fixed": [
+          "Placement (facebook_feed)",
+          "Audience (Households replacing missing IKEA wall anchors)",
+          "Scope (scope_1321)"
+        ],
+        "decision_rule": "Switch if Arm B demonstrates a lower cost per confirmed eligible kit request while maintaining a rejection rate <= 12.0%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_502",
+        "detail": "Objective cost_per_outcome on confirmed_eligible_kit_request, budget $120, cutoff 2026-01-31, limit kit_eligibility_rejection_rate <= 12%."
+      },
+      {
+        "source_id": "scope_1320",
+        "detail": "Ineligible scope in New York City (facebook_feed, Households replacing missing IKEA wall anchors)."
+      },
+      {
+        "source_id": "scope_1321",
+        "detail": "Eligible scope in New York City (facebook_feed, Households replacing missing IKEA wall anchors), cap $120."
+      },
+      {
+        "source_id": "scope_1322",
+        "detail": "Ineligible scope in Chicago (facebook_feed, Households replacing missing IKEA wall anchors)."
+      },
+      {
+        "source_id": "delivery_2291",
+        "detail": "ad_01 in scope_1321: $341.72 spent, 22836 imps, 516 clicks."
+      },
+      {
+        "source_id": "outcome-report_4812",
+        "detail": "ad_01 in scope_1321 qualifying outcomes: 64 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2311",
+        "detail": "ad_01 in scope_1321 kit_eligibility_rejection_rate: 16/176 (9.09%)."
+      },
+      {
+        "source_id": "delivery_2292",
+        "detail": "ad_05 in scope_1321: $341.72 spent, 24427 imps, 608 clicks."
+      },
+      {
+        "source_id": "outcome-report_4814",
+        "detail": "ad_05 in scope_1321 qualifying outcomes: 48 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2312",
+        "detail": "ad_05 in scope_1321 kit_eligibility_rejection_rate: 18/195 (9.23%)."
+      },
+      {
+        "source_id": "ad_01",
+        "detail": "Primary metric (cost per confirmed outcome) is 5.34 in scope_1321, outperforming ad_05 (7.12)."
+      },
+      {
+        "source_id": "ad_05",
+        "detail": "Higher CTR (2.49%) than ad_01 (2.26%) in scope_1321, but higher cost per confirmed outcome."
+      }
+    ],
+    "rationale": "Focus spend on ad_01 within scope_1321, as it delivers a superior cost per confirmed eligible kit request (5.34) compared to ad_05 (7.12) while meeting the 12% rejection rate constraint (9.09%). Ad_05 is excluded from primary funding due to higher acquisition costs despite higher engagement. A test is proposed to blend the high-intent clarity of ad_01 with the safety-focused engagement of ad_05."
+  }
+}

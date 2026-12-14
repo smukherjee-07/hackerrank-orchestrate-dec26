@@ -1,0 +1,185 @@
+{
+  "case_id": "case_626",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-03",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_626"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_626"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_626",
+        "as_of": "2026-07-03"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_18"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_81\",\n      \"detail\": \"Historical performance: 96 outcomes / $589.6 spend = 0.1628 outcomes per dollar. Projected outcomes for $160 reservation: 0.1628 * 160 = 26.04 (26 rounded down).\"\n    },\n    {\n      \"source_id\": \"ad_82\",\n      \"detail\": \"Historical performance: 128 outcomes / $589.6 spend = 0.2171 outcomes per dollar. Projected outcomes for $160 reservation: 0.2171 * 160 = 34.73 (34 rounded down).\"\n    }\n  ],\n  \"rationale\": \"Ad 81 is the optimal choice, yielding a projected net contribution of $141.60 ($11.60 contribution * 26 orders - $160 reservation cost), which outperforms Ad 82's projected net of $69.50 ($6.75 contribution * 34 orders - $160 reservation cost). Both ads meet the substitution rate requirement (<= 10.0%). Ad 81 is selected for funding as it maximizes positive net value.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_81",
+        "detail": "Historical performance: 96 outcomes / $589.6 spend = 0.1628 outcomes per dollar. Projected outcomes for $160 reservation: 0.1628 * 160 = 26.04 (26 rounded down)."
+      },
+      {
+        "source_id": "ad_82",
+        "detail": "Historical performance: 128 outcomes / $589.6 spend = 0.2171 outcomes per dollar. Projected outcomes for $160 reservation: 0.2171 * 160 = 34.73 (34 rounded down)."
+      }
+    ],
+    "rationale": "Ad 81 is the optimal choice, yielding a projected net contribution of $141.60 ($11.60 contribution * 26 orders - $160 reservation cost), which outperforms Ad 82's projected net of $69.50 ($6.75 contribution * 34 orders - $160 reservation cost). Both ads meet the substitution rate requirement (<= 10.0%). Ad 81 is selected for funding as it maximizes positive net value."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_626",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_649"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_649"
+        },
+        "spend_usd": 589.6,
+        "qualifying_outcomes": 96,
+        "primary": {
+          "name": "net_value",
+          "value": 109.1,
+          "unit": "USD",
+          "status": "projected"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 64,
+          "denominator": 800
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_649"
+        },
+        "spend_usd": 589.6,
+        "qualifying_outcomes": 128,
+        "primary": {
+          "name": "net_value",
+          "value": 27.0,
+          "unit": "USD",
+          "status": "projected"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.23,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 664
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_626",
+        "detail": "Objective net_value on fulfilled_eligible_first_grocery_order, budget $160, cutoff 2026-07-03, limit substitution_rate <= 10%."
+      },
+      {
+        "source_id": "scope_649",
+        "detail": "Eligible scope in Atlanta (facebook_feed, First-time shoppers pricing their weekly grocery basket), cap $160."
+      },
+      {
+        "source_id": "scope_650",
+        "detail": "Ineligible scope in Monterrey (facebook_feed, First-time shoppers pricing their weekly grocery basket)."
+      },
+      {
+        "source_id": "ad-limit_758",
+        "detail": "Signed account finance terms for this full $160 booking. Contribution is $11.60 per qualifying order, after merchandise and fulfillment costs and before the per"
+      },
+      {
+        "source_id": "delivery_1304",
+        "detail": "ad_81 in scope_649: $589.6 spent, 44667 imps, 1287 clicks."
+      },
+      {
+        "source_id": "outcome-report_2748",
+        "detail": "ad_81 in scope_649 qualifying outcomes: 96 (projected)."
+      },
+      {
+        "source_id": "secondary-report_1373",
+        "detail": "ad_81 in scope_649 substitution_rate: 64/800 (8.0%)."
+      },
+      {
+        "source_id": "ad-limit_760",
+        "detail": "Signed account finance terms for this full $160 booking. Contribution is $6.75 per qualifying order, after merchandise and fulfillment costs and before the per-"
+      },
+      {
+        "source_id": "delivery_1305",
+        "detail": "ad_82 in scope_649: $589.6 spent, 44998 imps, 1576 clicks."
+      },
+      {
+        "source_id": "outcome-report_2747",
+        "detail": "ad_82 in scope_649 qualifying outcomes: 128 (projected)."
+      },
+      {
+        "source_id": "secondary-report_1374",
+        "detail": "ad_82 in scope_649 substitution_rate: 48/664 (7.23%)."
+      },
+      {
+        "source_id": "ad_81",
+        "detail": "Historical performance: 96 outcomes / $589.6 spend = 0.1628 outcomes per dollar. Projected outcomes for $160 reservation: 0.1628 * 160 = 26.04 (26 rounded down)."
+      },
+      {
+        "source_id": "ad_82",
+        "detail": "Historical performance: 128 outcomes / $589.6 spend = 0.2171 outcomes per dollar. Projected outcomes for $160 reservation: 0.2171 * 160 = 34.73 (34 rounded down)."
+      }
+    ],
+    "rationale": "Ad 81 is the optimal choice, yielding a projected net contribution of $141.60 ($11.60 contribution * 26 orders - $160 reservation cost), which outperforms Ad 82's projected net of $69.50 ($6.75 contribution * 34 orders - $160 reservation cost). Both ads meet the substitution rate requirement (<= 10.0%). Ad 81 is selected for funding as it maximizes positive net value."
+  }
+}

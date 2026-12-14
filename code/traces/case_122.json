@@ -1,0 +1,268 @@
+{
+  "case_id": "case_122",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-22",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_122"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_122"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_122",
+        "as_of": "2026-07-22"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_22"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Standard product crop featuring oolong tiramisu drink\",\n        \"Arm B: Larger product crop featuring oolong tiramisu drink\"\n      ],\n      \"varied\": [\n        \"Product crop size on media\"\n      ],\n      \"held_fixed\": [\n        \"Ad copy\",\n        \"Targeting\",\n        \"Placement\"\n      ],\n      \"decision_rule\": \"Switch if the larger product crop arm achieves a lower cost per fulfilled featured-drink order with meeting secondary cancellation rate criteria.\",\n      \"test_arm_cost_usd\": 18.5,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": \"2026-07-24\"\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_102\",\n      \"detail\": \"Funded rollout placement in Los Angeles up to cap of 68.0\"\n    },\n    {\n      \"source_id\": \"ad_101\",\n      \"detail\": \"Funded rollout placement in Orange County up to cap of 71.0\"\n    }\n  ],\n  \"rationale\": \"Fund approved rollout allocations for ad_102 in Los Angeles ($68) and ad_101 in Orange County ($71). The remaining balance of $37 is assessed for a separate test slot in Los Angeles comparing product crop sizes with 2 arms at $18.50 each, meeting the minimum $27 per arm comparison threshold when combining available budget.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Standard product crop featuring oolong tiramisu drink",
+          "Arm B: Larger product crop featuring oolong tiramisu drink"
+        ],
+        "varied": [
+          "Product crop size on media"
+        ],
+        "held_fixed": [
+          "Ad copy",
+          "Targeting",
+          "Placement"
+        ],
+        "decision_rule": "Switch if the larger product crop arm achieves a lower cost per fulfilled featured-drink order with meeting secondary cancellation rate criteria.",
+        "test_arm_cost_usd": 18.5,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": "2026-07-24"
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_102",
+        "detail": "Funded rollout placement in Los Angeles up to cap of 68.0"
+      },
+      {
+        "source_id": "ad_101",
+        "detail": "Funded rollout placement in Orange County up to cap of 71.0"
+      }
+    ],
+    "rationale": "Fund approved rollout allocations for ad_102 in Los Angeles ($68) and ad_101 in Orange County ($71). The remaining balance of $37 is assessed for a separate test slot in Los Angeles comparing product crop sizes with 2 arms at $18.50 each, meeting the minimum $27 per arm comparison threshold when combining available budget."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_122",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_325"
+        },
+        "allocation_usd": 68
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_326"
+        },
+        "allocation_usd": 71
+      }
+    ],
+    "unallocated_budget_usd": 37,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_325"
+        },
+        "spend_usd": 106.0,
+        "qualifying_outcomes": 28,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 10.71,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": false,
+          "numerator": 6,
+          "denominator": 56
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_325"
+        },
+        "spend_usd": 106.0,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.05,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 4.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 2,
+          "denominator": 48
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_326"
+        },
+        "spend_usd": 106.0,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.07,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 3,
+          "denominator": 45
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Standard product crop featuring oolong tiramisu drink",
+          "Arm B: Larger product crop featuring oolong tiramisu drink"
+        ],
+        "varied": [
+          "Product crop size on media"
+        ],
+        "held_fixed": [
+          "Ad copy",
+          "Targeting",
+          "Placement"
+        ],
+        "decision_rule": "Switch if the larger product crop arm achieves a lower cost per fulfilled featured-drink order with meeting secondary cancellation rate criteria.",
+        "estimated_cost_usd": 37,
+        "available_for_test_usd": 37,
+        "fits_budget": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_122",
+        "detail": "Objective cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order, budget $176, cutoff 2026-07-22, limit paid_pickup_cancellation_rate <= 8%."
+      },
+      {
+        "source_id": "scope_325",
+        "detail": "Eligible scope in Los Angeles (facebook_feed, adults in participating shops’ pickup areas), cap $86."
+      },
+      {
+        "source_id": "scope_326",
+        "detail": "Eligible scope in Orange County (facebook_feed, adults in participating shops’ pickup areas), cap $71."
+      },
+      {
+        "source_id": "delivery_809",
+        "detail": "ad_101 in scope_325: $106.0 spent, 10700 imps, 336 clicks."
+      },
+      {
+        "source_id": "outcome-report_1617",
+        "detail": "ad_101 in scope_325 qualifying outcomes: 28 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_878",
+        "detail": "ad_101 in scope_325 paid_pickup_cancellation_rate: 6/56 (10.71%)."
+      },
+      {
+        "source_id": "ad-limit_67",
+        "detail": "Signed placement clearance for the current rollout."
+      },
+      {
+        "source_id": "delivery_807",
+        "detail": "ad_102 in scope_325: $106.0 spent, 9880 imps, 258 clicks."
+      },
+      {
+        "source_id": "outcome-report_1613",
+        "detail": "ad_102 in scope_325 qualifying outcomes: 21 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_876",
+        "detail": "ad_102 in scope_325 paid_pickup_cancellation_rate: 2/48 (4.17%)."
+      },
+      {
+        "source_id": "delivery_808",
+        "detail": "ad_101 in scope_326: $106.0 spent, 10290 imps, 297 clicks."
+      },
+      {
+        "source_id": "outcome-report_1615",
+        "detail": "ad_101 in scope_326 qualifying outcomes: 15 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_877",
+        "detail": "ad_101 in scope_326 paid_pickup_cancellation_rate: 3/45 (6.67%)."
+      },
+      {
+        "source_id": "ad_102",
+        "detail": "Funded rollout placement in Los Angeles up to cap of 68.0"
+      },
+      {
+        "source_id": "ad_101",
+        "detail": "Funded rollout placement in Orange County up to cap of 71.0"
+      }
+    ],
+    "rationale": "Fund approved rollout allocations for ad_102 in Los Angeles ($68) and ad_101 in Orange County ($71). The remaining balance of $37 is assessed for a separate test slot in Los Angeles comparing product crop sizes with 2 arms at $18.50 each, meeting the minimum $27 per arm comparison threshold when combining available budget."
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "case_id": "case_235",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-13",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_235"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_235"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_235",
+        "as_of": "2026-01-13"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_12"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"element\": \"CTA\",\n      \"proposed_change\": \"Change 'Learn More' to 'Request a demo' to align with the higher-performing conversion intent of ad_55.\",\n      \"reference\": \"ad_54 copy/cta\",\n      \"reason\": \"ad_55 (Request a demo) achieved a 9.86 cost per outcome, significantly outperforming ad_54's pending outcome status.\",\n      \"source_id\": \"ad_54\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Current ad_54 copy with 'Learn More' CTA\",\n        \"Arm B: ad_54 copy with 'Request a demo' CTA\"\n      ],\n      \"varied\": [\n        \"CTA\"\n      ],\n      \"held_fixed\": [\n        \"Copy\",\n        \"Media\"\n      ],\n      \"decision_rule\": \"Switch if Arm B demonstrates a statistically significant improvement in qualified demo attendance rate.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": \"2026-01-17\"\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_54\",\n      \"detail\": \"ad_54@scope_442 has zero confirmed outcomes (out=None), meeting the condition for a follow-up test.\"\n    },\n    {\n      \"source_id\": \"ad_55\",\n      \"detail\": \"ad_55@scope_442 is the top performer with 50 outcomes and a 9.86 cost per outcome.\"\n    }\n  ],\n  \"rationale\": \"Since ad_54@scope_442 has zero confirmed outcomes, a follow-up te",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "element": "CTA",
+        "proposed_change": "Change 'Learn More' to 'Request a demo' to align with the higher-performing conversion intent of ad_55.",
+        "reference": "ad_54 copy/cta",
+        "reason": "ad_55 (Request a demo) achieved a 9.86 cost per outcome, significantly outperforming ad_54's pending outcome status.",
+        "source_id": "ad_54"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Current ad_54 copy with 'Learn More' CTA",
+          "Arm B: ad_54 copy with 'Request a demo' CTA"
+        ],
+        "varied": [
+          "CTA"
+        ],
+        "held_fixed": [
+          "Copy",
+          "Media"
+        ],
+        "decision_rule": "Switch if Arm B demonstrates a statistically significant improvement in qualified demo attendance rate.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": "2026-01-17"
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_54",
+        "detail": "ad_54@scope_442 has zero confirmed outcomes (out=None), meeting the condition for a follow-up test."
+      },
+      {
+        "source_id": "ad_55",
+        "detail": "ad_55@scope_442 is the top performer with 50 outcomes and a 9.86 cost per outcome."
+      }
+    ],
+    "rationale": "Since ad_54@scope_442 has zero confirmed outcomes, a follow-up test is recommended to isolate the CTA impact. We propose testing 'Request a demo' against the current 'Learn More' CTA, as ad_55's performance suggests higher intent conversion. ad_55 remains capped at its current delivery ceiling, while ad_54 requires optimization to improve its pending outcome status."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_235",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_442"
+        },
+        "allocation_usd": 65
+      }
+    ],
+    "unallocated_budget_usd": 65,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_442"
+        },
+        "spend_usd": 415.25,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 17.65,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 170
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_442"
+        },
+        "spend_usd": 493.1,
+        "qualifying_outcomes": 50,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.86,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 18.06,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20,
+          "meets_limit": true,
+          "numerator": 52,
+          "denominator": 288
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "element": "CTA",
+        "proposed_change": "Change 'Learn More' to 'Request a demo' to align with the higher-performing conversion intent of ad_55.",
+        "reference": "ad_54 copy/cta",
+        "reason": "ad_55 (Request a demo) achieved a 9.86 cost per outcome, significantly outperforming ad_54's pending outcome status.",
+        "source_id": "ad_54"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Current ad_54 copy with 'Learn More' CTA",
+          "Arm B: ad_54 copy with 'Request a demo' CTA"
+        ],
+        "varied": [
+          "CTA"
+        ],
+        "held_fixed": [
+          "Copy",
+          "Media"
+        ],
+        "decision_rule": "Switch if Arm B demonstrates a statistically significant improvement in qualified demo attendance rate."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_235",
+        "detail": "Objective cost_per_outcome on attended_qualified_token_spend_demo, budget $130, cutoff 2026-01-13, limit qualified_demo_no_show_rate <= 20%."
+      },
+      {
+        "source_id": "scope_442",
+        "detail": "Eligible scope in Northeast (facebook_feed, Finance teams reviewing AI vendor bills this month)."
+      },
+      {
+        "source_id": "scope_443",
+        "detail": "Ineligible scope in West Coast (facebook_feed, Finance teams reviewing AI vendor bills this month)."
+      },
+      {
+        "source_id": "delivery_986",
+        "detail": "ad_54 in scope_442: $415.25 spent, 31153 imps, 681 clicks."
+      },
+      {
+        "source_id": "outcome-report_2026",
+        "detail": "ad_54 in scope_442 qualifying outcomes: None (pending)."
+      },
+      {
+        "source_id": "secondary-report_1055",
+        "detail": "ad_54 in scope_442 qualified_demo_no_show_rate: 30/170 (17.65%)."
+      },
+      {
+        "source_id": "ad-limit_94",
+        "detail": "Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "delivery_987",
+        "detail": "ad_55 in scope_442: $493.1 spent, 35158 imps, 1086 clicks."
+      },
+      {
+        "source_id": "outcome-report_2025",
+        "detail": "ad_55 in scope_442 qualifying outcomes: 50 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1056",
+        "detail": "ad_55 in scope_442 qualified_demo_no_show_rate: 52/288 (18.06%)."
+      },
+      {
+        "source_id": "ad_54",
+        "detail": "ad_54@scope_442 has zero confirmed outcomes (out=None), meeting the condition for a follow-up test."
+      },
+      {
+        "source_id": "ad_55",
+        "detail": "ad_55@scope_442 is the top performer with 50 outcomes and a 9.86 cost per outcome."
+      }
+    ],
+    "rationale": "Since ad_54@scope_442 has zero confirmed outcomes, a follow-up test is recommended to isolate the CTA impact. We propose testing 'Request a demo' against the current 'Learn More' CTA, as ad_55's performance suggests higher intent conversion. ad_55 remains capped at its current delivery ceiling, while ad_54 requires optimization to improve its pending outcome status."
+  }
+}

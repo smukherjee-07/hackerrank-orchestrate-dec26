@@ -1,0 +1,177 @@
+{
+  "case_id": "case_389",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-15",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_389"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_389"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_389",
+        "as_of": "2026-01-15"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_12"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_54\",\n      \"detail\": \"Achieved 75.0% secondary metric (60/80) and 4.17 cost per outcome.\"\n    },\n    {\n      \"source_id\": \"ad_55\",\n      \"detail\": \"Failed secondary metric (72.0% < 75.0% threshold).\"\n    }\n  ],\n  \"rationale\": \"Ad 54 is the only eligible candidate for the Northeast scope (scope_527) that meets the mandatory 75% secondary metric threshold for relevant company share. Ad 55 is excluded due to failing the secondary rule (72.0%). Ad 54 should receive the $130.0 budget allocation as it is the sole compliant performer.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_54",
+        "detail": "Achieved 75.0% secondary metric (60/80) and 4.17 cost per outcome."
+      },
+      {
+        "source_id": "ad_55",
+        "detail": "Failed secondary metric (72.0% < 75.0% threshold)."
+      }
+    ],
+    "rationale": "Ad 54 is the only eligible candidate for the Northeast scope (scope_527) that meets the mandatory 75% secondary metric threshold for relevant company share. Ad 55 is excluded due to failing the secondary rule (72.0%). Ad 54 should receive the $130.0 budget allocation as it is the sole compliant performer."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_389",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_527"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_527"
+        },
+        "spend_usd": 187.77,
+        "qualifying_outcomes": 45,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "target_company_share_of_booked_demos",
+          "value": 75.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 75,
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 80
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_527"
+        },
+        "spend_usd": 187.77,
+        "qualifying_outcomes": 57,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.29,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "target_company_share_of_booked_demos",
+          "value": 72.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 75,
+          "meets_limit": false,
+          "numerator": 72,
+          "denominator": 100
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_389",
+        "detail": "Objective cost_per_outcome on attended_qualified_token_spend_demo, budget $130, cutoff 2026-01-15, limit target_company_share_of_booked_demos >= 75%."
+      },
+      {
+        "source_id": "scope_527",
+        "detail": "Eligible scope in Northeast (linkedin_feed, Controllers looking for a way to assign AI spend by team), cap $130."
+      },
+      {
+        "source_id": "scope_528",
+        "detail": "Ineligible scope in Singapore (linkedin_feed, Controllers looking for a way to assign AI spend by team)."
+      },
+      {
+        "source_id": "delivery_1116",
+        "detail": "ad_54 in scope_527: $187.77 spent, 13352 imps, 381 clicks."
+      },
+      {
+        "source_id": "outcome-report_2327",
+        "detail": "ad_54 in scope_527 qualifying outcomes: 45 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2509",
+        "detail": "ad_54 in scope_527 target_company_share_of_booked_demos: 60/80 (75.0%)."
+      },
+      {
+        "source_id": "delivery_1117",
+        "detail": "ad_55 in scope_527: $187.77 spent, 15121 imps, 402 clicks."
+      },
+      {
+        "source_id": "outcome-report_2326",
+        "detail": "ad_55 in scope_527 qualifying outcomes: 57 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2510",
+        "detail": "ad_55 in scope_527 target_company_share_of_booked_demos: 72/100 (72.0%)."
+      },
+      {
+        "source_id": "ad_54",
+        "detail": "Achieved 75.0% secondary metric (60/80) and 4.17 cost per outcome."
+      },
+      {
+        "source_id": "ad_55",
+        "detail": "Failed secondary metric (72.0% < 75.0% threshold)."
+      }
+    ],
+    "rationale": "Ad 54 is the only eligible candidate for the Northeast scope (scope_527) that meets the mandatory 75% secondary metric threshold for relevant company share. Ad 55 is excluded due to failing the secondary rule (72.0%). Ad 54 should receive the $130.0 budget allocation as it is the sole compliant performer."
+  }
+}

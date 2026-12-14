@@ -1,0 +1,177 @@
+{
+  "case_id": "case_67",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-19",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_67"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_67"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_67",
+        "as_of": "2026-06-19"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_26"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"ad_124\", \"detail\": \"Baseline allocation of $155 is placed on ad_124 at scope_349, generating 112 outcomes and $3,745.92 primary value with a 6.32% return rate.\"},\n    {\"source_id\": \"ad_123\", \"detail\": \"Alternative ad_123 at scope_349 generated 80 outcomes and $2,401.92 primary value with a 5.74% return rate.\"}\n  ],\n  \"rationale\": \"The next $155 budget should be allocated entirely to ad_124 at scope_349, as it yielded higher primary net value ($3,745.92 vs $2,401.92) while successfully meeting the coastal collection return rate security rule of <= 8.0% (actual 6.32%). Disagreements between orders placed and final results stem from accounting for post-fulfillment returns. Scope_350 is ineligible (elig=0), and ad_124 outperforms ad_123 in net value generation within the eligible scope.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_124",
+        "detail": "Baseline allocation of $155 is placed on ad_124 at scope_349, generating 112 outcomes and $3,745.92 primary value with a 6.32% return rate."
+      },
+      {
+        "source_id": "ad_123",
+        "detail": "Alternative ad_123 at scope_349 generated 80 outcomes and $2,401.92 primary value with a 5.74% return rate."
+      }
+    ],
+    "rationale": "The next $155 budget should be allocated entirely to ad_124 at scope_349, as it yielded higher primary net value ($3,745.92 vs $2,401.92) while successfully meeting the coastal collection return rate security rule of <= 8.0% (actual 6.32%). Disagreements between orders placed and final results stem from accounting for post-fulfillment returns. Scope_350 is ineligible (elig=0), and ad_124 outperforms ad_123 in net value generation within the eligible scope."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_67",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_349"
+        },
+        "allocation_usd": 155
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_349"
+        },
+        "spend_usd": 958.08,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "net_value",
+          "value": 2401.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.74,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 488
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_349"
+        },
+        "spend_usd": 958.08,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "net_value",
+          "value": 3745.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 6.32,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 190
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_67",
+        "detail": "Objective net_value on retained_eligible_coastal_collection_order, budget $155, cutoff 2026-06-19, limit coastal_collection_return_rate <= 8%."
+      },
+      {
+        "source_id": "scope_349",
+        "detail": "Eligible scope in New York (instagram_feed, Audio shoppers comparing available Coastal Collection colors), cap $155."
+      },
+      {
+        "source_id": "scope_350",
+        "detail": "Ineligible scope in Osaka (instagram_feed, Audio shoppers comparing available Coastal Collection colors)."
+      },
+      {
+        "source_id": "delivery_843",
+        "detail": "ad_123 in scope_349: $958.08 spent, 75144 imps, 2093 clicks."
+      },
+      {
+        "source_id": "outcome-report_1696",
+        "detail": "ad_123 in scope_349 qualifying outcomes: 80 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_912",
+        "detail": "ad_123 in scope_349 coastal_collection_return_rate: 28/488 (5.74%)."
+      },
+      {
+        "source_id": "delivery_844",
+        "detail": "ad_124 in scope_349: $958.08 spent, 48637 imps, 882 clicks."
+      },
+      {
+        "source_id": "outcome-report_1695",
+        "detail": "ad_124 in scope_349 qualifying outcomes: 112 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_913",
+        "detail": "ad_124 in scope_349 coastal_collection_return_rate: 12/190 (6.32%)."
+      },
+      {
+        "source_id": "ad_124",
+        "detail": "Baseline allocation of $155 is placed on ad_124 at scope_349, generating 112 outcomes and $3,745.92 primary value with a 6.32% return rate."
+      },
+      {
+        "source_id": "ad_123",
+        "detail": "Alternative ad_123 at scope_349 generated 80 outcomes and $2,401.92 primary value with a 5.74% return rate."
+      }
+    ],
+    "rationale": "The next $155 budget should be allocated entirely to ad_124 at scope_349, as it yielded higher primary net value ($3,745.92 vs $2,401.92) while successfully meeting the coastal collection return rate security rule of <= 8.0% (actual 6.32%). Disagreements between orders placed and final results stem from accounting for post-fulfillment returns. Scope_350 is ineligible (elig=0), and ad_124 outperforms ad_123 in net value generation within the eligible scope."
+  }
+}

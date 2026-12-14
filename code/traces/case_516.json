@@ -1,0 +1,198 @@
+{
+  "case_id": "case_516",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-18",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_516"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_516"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_516",
+        "as_of": "2026-12-18"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_02"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": [
+          [
+            "ad_09",
+            "scope_1325"
+          ]
+        ]
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [\n    {\n      \"ad_variant_id\": \"ad_09\",\n      \"scope_id\": \"scope_1325\",\n      \"reason\": \"Placement approval requires the shipped creative to use AirPods Max 2 creative, but ad_09 features Apple Watch Series 12.\"\n    }\n  ],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"element\": \"copy and headline focus\",\n      \"proposed_change\": \"Lead the ad copy with holiday pickup availability for AirPods Max 2.\",\n      \"reference\": \"Listening. Remastered. Shop AirPods Max 2...\",\n      \"reason\": \"Placement review requires holiday pickup availability to lead the ad and AirPods Max 2 creative.\",\n      \"source_id\": \"ad_11\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_11\",\n      \"detail\": \"ad_11 meets eligibility for scope_1325 and features AirPods Max 2.\"\n    }\n  ],\n  \"rationale\": \"Fund existing ad ad_11 under scope_1325 as it meets eligibility and utilizes the required AirPods Max 2 creative. Exclude ad_09 because it features Apple Watch Series 12 instead of AirPods Max 2. Holiday pickup availability should lead the ad copy for ad_11 per placement review requirements.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope_id": "scope_1325",
+        "reason": "Placement approval requires the shipped creative to use AirPods Max 2 creative, but ad_09 features Apple Watch Series 12."
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_11",
+        "element": "copy and headline focus",
+        "proposed_change": "Lead the ad copy with holiday pickup availability for AirPods Max 2.",
+        "reference": "Listening. Remastered. Shop AirPods Max 2...",
+        "reason": "Placement review requires holiday pickup availability to lead the ad and AirPods Max 2 creative.",
+        "source_id": "ad_11"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_11",
+        "detail": "ad_11 meets eligibility for scope_1325 and features AirPods Max 2."
+      }
+    ],
+    "rationale": "Fund existing ad ad_11 under scope_1325 as it meets eligibility and utilizes the required AirPods Max 2 creative. Exclude ad_09 because it features Apple Watch Series 12 instead of AirPods Max 2. Holiday pickup availability should lead the ad copy for ad_11 per placement review requirements."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_516",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_1325"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1325"
+        },
+        "spend_usd": 721.8,
+        "qualifying_outcomes": 170,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 170.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 4.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 480
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_1325"
+        },
+        "spend_usd": 721.8,
+        "qualifying_outcomes": 170,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 170.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 2.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6,
+          "meets_limit": true,
+          "numerator": 15,
+          "denominator": 510
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_11",
+        "element": "copy and headline focus",
+        "proposed_change": "Lead the ad copy with holiday pickup availability for AirPods Max 2.",
+        "reference": "Listening. Remastered. Shop AirPods Max 2...",
+        "reason": "Placement review requires holiday pickup availability to lead the ad and AirPods Max 2 creative.",
+        "source_id": "ad_11"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_516",
+        "detail": "Objective max_confirmed_outcomes on net_fulfilled_featured_apple_unit, budget $125, cutoff 2026-12-18, limit late_gift_fulfillment_rate <= 6%."
+      },
+      {
+        "source_id": "scope_1325",
+        "detail": "Eligible scope in Twin Cities (google_display, Shoppers comparing featured Apple gifts for December delivery), cap $125."
+      },
+      {
+        "source_id": "scope_1326",
+        "detail": "Ineligible scope in Chicago (google_display, Shoppers comparing featured Apple gifts for December delivery)."
+      },
+      {
+        "source_id": "delivery_2298",
+        "detail": "ad_09 in scope_1325: $721.8 spent, 94821 imps, 2130 clicks."
+      },
+      {
+        "source_id": "outcome-report_4827",
+        "detail": "ad_09 in scope_1325 qualifying outcomes: 170 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2317",
+        "detail": "ad_09 in scope_1325 late_gift_fulfillment_rate: 20/480 (4.17%)."
+      },
+      {
+        "source_id": "delivery_2299",
+        "detail": "ad_11 in scope_1325: $721.8 spent, 70587 imps, 1661 clicks."
+      },
+      {
+        "source_id": "outcome-report_4829",
+        "detail": "ad_11 in scope_1325 qualifying outcomes: 170 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2318",
+        "detail": "ad_11 in scope_1325 late_gift_fulfillment_rate: 15/510 (2.94%)."
+      },
+      {
+        "source_id": "ad_11",
+        "detail": "ad_11 meets eligibility for scope_1325 and features AirPods Max 2."
+      }
+    ],
+    "rationale": "Fund existing ad ad_11 under scope_1325 as it meets eligibility and utilizes the required AirPods Max 2 creative. Exclude ad_09 because it features Apple Watch Series 12 instead of AirPods Max 2. Holiday pickup availability should lead the ad copy for ad_11 per placement review requirements."
+  }
+}

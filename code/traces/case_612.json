@@ -1,0 +1,237 @@
+{
+  "case_id": "case_612",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-13",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_612"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_612"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_612",
+        "as_of": "2026-03-13"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_06"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 6
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"ad_197\", \"detail\": \"Delivered ad with CTA 'Shop Now' achieving 26 qualifying outcomes at a cost per outcome of $23.07.\"},\n    {\"source_id\": \"ad_196\", \"detail\": \"Delivered ad with CTA 'Learn More' achieving 19 qualifying outcomes at a cost per outcome of $31.57.\"},\n    {\"source_id\": \"delivery_2361\", \"detail\": \"Delivery payload for arm_01 utilizing ad_197 in scope_1371.\"},\n    {\"source_id\": \"delivery_2360\", \"detail\": \"Delivery payload for arm_02 utilizing ad_196 in scope_1371.\"}\n  ],\n  \"rationale\": \"Fund ad_197 in scope_1371 with the baseline budget allocation of $145.00, as it outperformed ad_196 with a lower cost per outcome ($23.07 vs $31.57) and 26 qualifying households. No creative exclusions or pending tests are required as ad_197 successfully met all secondary thresholds (6.45% <= 10.0%).\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_197",
+        "detail": "Delivered ad with CTA 'Shop Now' achieving 26 qualifying outcomes at a cost per outcome of $23.07."
+      },
+      {
+        "source_id": "ad_196",
+        "detail": "Delivered ad with CTA 'Learn More' achieving 19 qualifying outcomes at a cost per outcome of $31.57."
+      },
+      {
+        "source_id": "delivery_2361",
+        "detail": "Delivery payload for arm_01 utilizing ad_197 in scope_1371."
+      },
+      {
+        "source_id": "delivery_2360",
+        "detail": "Delivery payload for arm_02 utilizing ad_196 in scope_1371."
+      }
+    ],
+    "rationale": "Fund ad_197 in scope_1371 with the baseline budget allocation of $145.00, as it outperformed ad_196 with a lower cost per outcome ($23.07 vs $31.57) and 26 qualifying households. No creative exclusions or pending tests are required as ad_197 successfully met all secondary thresholds (6.45% <= 10.0%)."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_612",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_197",
+        "scope": {
+          "scope_id": "scope_1371"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_196",
+        "scope": {
+          "scope_id": "scope_1371"
+        },
+        "spend_usd": 599.76,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 31.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 25,
+          "denominator": 340
+        }
+      },
+      {
+        "ad_variant_id": "ad_197",
+        "scope": {
+          "scope_id": "scope_1371"
+        },
+        "spend_usd": 599.76,
+        "qualifying_outcomes": 26,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 23.07,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 372
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_612",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. The traffic handoff also reports a CTA difference. Use the ad catalog and the delivery playback window to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "arm_01 (ad_197, delivery_2361): $599.76 spent, 26 outcomes ($23.07/outcome), 6.45% (24/372, passed <= 10%); arm_02 (ad_196, delivery_2360): $599.76 spent, 19 outcomes ($31.57/outcome), 7.35% (25/340, passed <= 10%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_612",
+        "detail": "Objective cost_per_outcome on four_distinct_lines_active_and_ports_complete, budget $145, cutoff 2026-03-13, limit number_transfer_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1371",
+        "detail": "Eligible scope in Dallas–Fort Worth (instagram_feed, Households pricing a switch while keeping their four phones), cap $145."
+      },
+      {
+        "source_id": "scope_1372",
+        "detail": "Ineligible scope in Houston (instagram_feed, Households pricing a switch while keeping their four phones)."
+      },
+      {
+        "source_id": "ab-test_612",
+        "detail": "Completed A/B comparison reported 2026-03-12."
+      },
+      {
+        "source_id": "ad-limit_801",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The current price-led slot is cleared only if the starting monthly price and four-line qua"
+      },
+      {
+        "source_id": "delivery_2360",
+        "detail": "ad_196 in scope_1371: $599.76 spent, 50368 imps, 1194 clicks."
+      },
+      {
+        "source_id": "outcome-report_5228",
+        "detail": "ad_196 in scope_1371 qualifying outcomes: 19 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2371",
+        "detail": "ad_196 in scope_1371 number_transfer_failure_rate: 25/340 (7.35%)."
+      },
+      {
+        "source_id": "ad-limit_802",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The current price-led slot is cleared only if the starting monthly price and four-line qua"
+      },
+      {
+        "source_id": "delivery_2361",
+        "detail": "ad_197 in scope_1371: $599.76 spent, 54460 imps, 1336 clicks."
+      },
+      {
+        "source_id": "outcome-report_5229",
+        "detail": "ad_197 in scope_1371 qualifying outcomes: 26 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2372",
+        "detail": "ad_197 in scope_1371 number_transfer_failure_rate: 24/372 (6.45%)."
+      },
+      {
+        "source_id": "video-segment_540",
+        "detail": "Video segment 00:01.70–00:02.88 on delivery_2360: 11585->9152 playbacks, 35 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_541",
+        "detail": "Video segment 00:02.88–00:04.33 on delivery_2360: 9152->7182 playbacks, 59 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_542",
+        "detail": "Video segment 00:04.33–00:05.40 on delivery_2360: 7182->6371 playbacks, 47 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_537",
+        "detail": "Video segment 00:07.20–00:08.61 on delivery_2361: 12526->9895 playbacks, 40 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_538",
+        "detail": "Video segment 00:08.61–00:10.32 on delivery_2361: 9895->7766 playbacks, 66 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_539",
+        "detail": "Video segment 00:10.32–00:11.60 on delivery_2361: 7766->6889 playbacks, 53 CTA clicks."
+      },
+      {
+        "source_id": "ad_197",
+        "detail": "Delivered ad with CTA 'Shop Now' achieving 26 qualifying outcomes at a cost per outcome of $23.07."
+      },
+      {
+        "source_id": "ad_196",
+        "detail": "Delivered ad with CTA 'Learn More' achieving 19 qualifying outcomes at a cost per outcome of $31.57."
+      }
+    ],
+    "rationale": "Fund ad_197 in scope_1371 with the baseline budget allocation of $145.00, as it outperformed ad_196 with a lower cost per outcome ($23.07 vs $31.57) and 26 qualifying households. No creative exclusions or pending tests are required as ad_197 successfully met all secondary thresholds (6.45% <= 10.0%)."
+  }
+}

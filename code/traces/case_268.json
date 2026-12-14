@@ -1,0 +1,282 @@
+{
+  "case_id": "case_268",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-13",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_268"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_268"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_268",
+        "as_of": "2026-11-13"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_30"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 6
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_203\",\n      \"element\": \"Video pacing and segment order\",\n      \"proposed_change\": \"Move the high-performing automation output segment (00:09.63–00:10.76) to the 00:03.00 mark to front-load the 'Release notes draft' result.\",\n      \"reference\": \"00:09.63-00:10.76\",\n      \"reason\": \"Video segment 568 shows the highest CTA click density (50 clicks) compared to other segments, indicating users engage most with the final output visualization.\",\n      \"source_id\": \"video-segment_568\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Control (ad_203 original)\",\n        \"Arm B: Optimized (ad_203 with front-loaded output segment)\"\n      ],\n      \"varied\": [\n        \"Video segment order\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Placement\",\n        \"Offer\",\n        \"Destination\",\n        \"CTA\"\n      ],\n      \"decision_rule\": \"Switch if Arm B achieves a lower cost per first verified assigned workflow while maintaining a workflow verification failure rate <= 12.0%.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2123\",\n      \"detail\": \"ad_203 outperformed ad_202 with a primary value of 6.55 vs 8.92.\"\n    },\n    {\n      \"source_id\": ",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_203",
+        "element": "Video pacing and segment order",
+        "proposed_change": "Move the high-performing automation output segment (00:09.63–00:10.76) to the 00:03.00 mark to front-load the 'Release notes draft' result.",
+        "reference": "00:09.63-00:10.76",
+        "reason": "Video segment 568 shows the highest CTA click density (50 clicks) compared to other segments, indicating users engage most with the final output visualization.",
+        "source_id": "video-segment_568"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Control (ad_203 original)",
+          "Arm B: Optimized (ad_203 with front-loaded output segment)"
+        ],
+        "varied": [
+          "Video segment order"
+        ],
+        "held_fixed": [
+          "Audience",
+          "Placement",
+          "Offer",
+          "Destination",
+          "CTA"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per first verified assigned workflow while maintaining a workflow verification failure rate <= 12.0%.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_2123",
+        "detail": "ad_203 outperformed ad_202 with a primary value of 6.55 vs 8.92."
+      },
+      {
+        "source_id": "video-segment_568",
+        "detail": "Highest engagement segment (50 clicks) identified in ad_203 delivery."
+      }
+    ],
+    "rationale": "Ad_203 is the clear winner with a primary value of 6.55 compared to ad_202's 8.92, both meeting the secondary verification failure rate limit. I recommend optimizing ad_203 by front-loading the high-performing output visualization (00:09.63–00:10.76) to capitalize on the 50 CTA clicks observed in that segment. The proposed A/B test will validate if this structural change improves the cost per verified workflow within the remaining budget."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_268",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_203",
+        "scope": {
+          "scope_id": "scope_1196"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_202",
+        "scope": {
+          "scope_id": "scope_1196"
+        },
+        "spend_usd": 419.46,
+        "qualifying_outcomes": 47,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 8.2,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 25,
+          "denominator": 305
+        }
+      },
+      {
+        "ad_variant_id": "ad_203",
+        "scope": {
+          "scope_id": "scope_1196"
+        },
+        "spend_usd": 419.46,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 8.16,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 294
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_203",
+        "element": "Video pacing and segment order",
+        "proposed_change": "Move the high-performing automation output segment (00:09.63–00:10.76) to the 00:03.00 mark to front-load the 'Release notes draft' result.",
+        "reference": "00:09.63-00:10.76",
+        "reason": "Video segment 568 shows the highest CTA click density (50 clicks) compared to other segments, indicating users engage most with the final output visualization.",
+        "source_id": "video-segment_568"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_268",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "arm_01 (ad_203, delivery_2123): $419.46 spent, 64 outcomes ($6.55/outcome), 8.16% (24/294, passed <= 12%); arm_02 (ad_202, delivery_2122): $419.46 spent, 47 outcomes ($8.92/outcome), 8.2% (25/305, passed <= 12%)."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Control (ad_203 original)",
+          "Arm B: Optimized (ad_203 with front-loaded output segment)"
+        ],
+        "varied": [
+          "Video segment order"
+        ],
+        "held_fixed": [
+          "Audience",
+          "Placement",
+          "Offer",
+          "Destination",
+          "CTA"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per first verified assigned workflow while maintaining a workflow verification failure rate <= 12.0%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_268",
+        "detail": "Objective cost_per_outcome on first_verified_assigned_workflow_after_install, budget $130, cutoff 2026-11-13, limit workflow_verification_failure_rate <= 12%."
+      },
+      {
+        "source_id": "scope_1196",
+        "detail": "Eligible scope in Northeast (youtube_in_feed, New Copilot app users checking their first workflow result), cap $130."
+      },
+      {
+        "source_id": "scope_1197",
+        "detail": "Ineligible scope in West Coast (youtube_in_feed, New Copilot app users checking their first workflow result)."
+      },
+      {
+        "source_id": "ab-test_268",
+        "detail": "Completed A/B comparison reported 2026-11-12."
+      },
+      {
+        "source_id": "ad-limit_831",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The onboarding slot needs the actual automation setup dialog and its trigger fields. Showi"
+      },
+      {
+        "source_id": "delivery_2122",
+        "detail": "ad_202 in scope_1196: $419.46 spent, 28952 imps, 897 clicks."
+      },
+      {
+        "source_id": "outcome-report_5238",
+        "detail": "ad_202 in scope_1196 qualifying outcomes: 47 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2170",
+        "detail": "ad_202 in scope_1196 workflow_verification_failure_rate: 25/305 (8.2%)."
+      },
+      {
+        "source_id": "ad-limit_832",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The onboarding slot needs the actual automation setup dialog and its trigger fields. Showi"
+      },
+      {
+        "source_id": "delivery_2123",
+        "detail": "ad_203 in scope_1196: $419.46 spent, 32470 imps, 1002 clicks."
+      },
+      {
+        "source_id": "outcome-report_5239",
+        "detail": "ad_203 in scope_1196 qualifying outcomes: 64 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2171",
+        "detail": "ad_203 in scope_1196 workflow_verification_failure_rate: 24/294 (8.16%)."
+      },
+      {
+        "source_id": "video-segment_570",
+        "detail": "Video segment 00:02.70–00:03.82 on delivery_2122: 6659->5260 playbacks, 26 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_571",
+        "detail": "Video segment 00:03.82–00:05.18 on delivery_2122: 5260->4128 playbacks, 44 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_572",
+        "detail": "Video segment 00:05.18–00:06.20 on delivery_2122: 4128->3662 playbacks, 35 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_567",
+        "detail": "Video segment 00:08.70–00:09.63 on delivery_2123: 7468->5899 playbacks, 30 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_568",
+        "detail": "Video segment 00:09.63–00:10.76 on delivery_2123: 5899->4630 playbacks, 50 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_569",
+        "detail": "Video segment 00:10.76–00:11.60 on delivery_2123: 4630->4107 playbacks, 40 CTA clicks."
+      }
+    ],
+    "rationale": "Ad_203 is the clear winner with a primary value of 6.55 compared to ad_202's 8.92, both meeting the secondary verification failure rate limit. I recommend optimizing ad_203 by front-loading the high-performing output visualization (00:09.63–00:10.76) to capitalize on the 50 CTA clicks observed in that segment. The proposed A/B test will validate if this structural change improves the cost per verified workflow within the remaining budget."
+  }
+}

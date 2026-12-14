@@ -1,0 +1,276 @@
+{
+  "case_id": "case_86",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-07",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_86"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_86"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_86",
+        "as_of": "2026-05-07"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_27"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 6
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: ad_208 (00:00-00:02 blonde woman biting Salted Caramel bar on subway)\",\n        \"Arm B: ad_208 edited to start with the 00:01-00:02.22 higher-engagement segment\"\n      ],\n      \"varied\": [\n        \"Opening video segment start time\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Placement\",\n        \"Offer\",\n        \"Destination\",\n        \"CTA\"\n      ],\n      \"decision_rule\": \"Switch if cost per retained order improves while secondary substitution rate remains <= 10.0%\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_208\",\n      \"detail\": \"Ad 208 achieved 101 qualifying outcomes at a primary cost per outcome of $7.84 and a secondary substitution rate of 6.52%.\"\n    },\n    {\n      \"source_id\": \"ad_209\",\n      \"detail\": \"Ad 209 achieved 75 qualifying outcomes at a primary cost per outcome of $10.55 and a secondary substitution rate of 7.41%.\"\n    },\n    {\n      \"source_id\": \"delivery_1995\",\n      \"detail\": \"Delivery payload associated with ad_208 in scope_1106.\"\n    }\n  ],\n  \"rationale\": \"Fund ad_208 for the Northeast retail partner placement as it delivered a superior cost per outcome of $7.84 (101 qualifying outcomes) compared",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: ad_208 (00:00-00:02 blonde woman biting Salted Caramel bar on subway)",
+          "Arm B: ad_208 edited to start with the 00:01-00:02.22 higher-engagement segment"
+        ],
+        "varied": [
+          "Opening video segment start time"
+        ],
+        "held_fixed": [
+          "Audience",
+          "Placement",
+          "Offer",
+          "Destination",
+          "CTA"
+        ],
+        "decision_rule": "Switch if cost per retained order improves while secondary substitution rate remains <= 10.0%",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_208",
+        "detail": "Ad 208 achieved 101 qualifying outcomes at a primary cost per outcome of $7.84 and a secondary substitution rate of 6.52%."
+      },
+      {
+        "source_id": "ad_209",
+        "detail": "Ad 209 achieved 75 qualifying outcomes at a primary cost per outcome of $10.55 and a secondary substitution rate of 7.41%."
+      },
+      {
+        "source_id": "delivery_1995",
+        "detail": "Delivery payload associated with ad_208 in scope_1106."
+      }
+    ],
+    "rationale": "Fund ad_208 for the Northeast retail partner placement as it delivered a superior cost per outcome of $7.84 (101 qualifying outcomes) compared to ad_209's $10.55 (75 qualifying outcomes), while maintaining a compliant secondary substitution rate of 6.52% (well below the 10.0% ceiling). Ad_208 complies with the commuter-story requirement by introducing the bar with the rider visibly holding and interacting with it. The completed A/B test supports rolling out ad_208, and a follow-up test is proposed to evaluate optimizing the opening video segments based on engagement data."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_86",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_208",
+        "scope": {
+          "scope_id": "scope_1106"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_208",
+        "scope": {
+          "scope_id": "scope_1106"
+        },
+        "spend_usd": 791.44,
+        "qualifying_outcomes": 101,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.84,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 6.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 368
+        }
+      },
+      {
+        "ad_variant_id": "ad_209",
+        "scope": {
+          "scope_id": "scope_1106"
+        },
+        "spend_usd": 791.44,
+        "qualifying_outcomes": 75,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 432
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_86",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "arm_01 (ad_209, delivery_1996): $791.44 spent, 75 outcomes ($10.55/outcome), 7.41% (32/432, passed <= 10%); arm_02 (ad_208, delivery_1995): $791.44 spent, 101 outcomes ($7.84/outcome), 6.52% (24/368, passed <= 10%)."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_208 (00:00-00:02 blonde woman biting Salted Caramel bar on subway)",
+          "Arm B: ad_208 edited to start with the 00:01-00:02.22 higher-engagement segment"
+        ],
+        "varied": [
+          "Opening video segment start time"
+        ],
+        "held_fixed": [
+          "Audience",
+          "Placement",
+          "Offer",
+          "Destination",
+          "CTA"
+        ],
+        "decision_rule": "Switch if cost per retained order improves while secondary substitution rate remains <= 10.0%"
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_86",
+        "detail": "Objective cost_per_outcome on retained_order_with_featured_creme_bar, budget $160, cutoff 2026-05-07, limit featured_bar_substitution_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1106",
+        "detail": "Eligible scope in Northeast (youtube_in_feed, Adults checking which featured Creme Bars are in stock nearby), cap $160."
+      },
+      {
+        "source_id": "scope_1107",
+        "detail": "Ineligible scope in Midwest (youtube_in_feed, Adults checking which featured Creme Bars are in stock nearby)."
+      },
+      {
+        "source_id": "ab-test_86",
+        "detail": "Completed A/B comparison reported 2026-05-06."
+      },
+      {
+        "source_id": "ad-limit_867",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The commuter-story placement must introduce the bar with the train rider visibly holding i"
+      },
+      {
+        "source_id": "delivery_1995",
+        "detail": "ad_208 in scope_1106: $791.44 spent, 65523 imps, 1581 clicks."
+      },
+      {
+        "source_id": "outcome-report_5250",
+        "detail": "ad_208 in scope_1106 qualifying outcomes: 101 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2059",
+        "detail": "ad_208 in scope_1106 featured_bar_substitution_rate: 24/368 (6.52%)."
+      },
+      {
+        "source_id": "ad-limit_868",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The commuter-story placement must introduce the bar with the train rider visibly holding i"
+      },
+      {
+        "source_id": "delivery_1996",
+        "detail": "ad_209 in scope_1106: $791.44 spent, 68196 imps, 2059 clicks."
+      },
+      {
+        "source_id": "outcome-report_5251",
+        "detail": "ad_209 in scope_1106 qualifying outcomes: 75 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2060",
+        "detail": "ad_209 in scope_1106 featured_bar_substitution_rate: 32/432 (7.41%)."
+      },
+      {
+        "source_id": "video-segment_606",
+        "detail": "Video segment 00:00–00:01 on delivery_1995: 15070->11905 playbacks, 47 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_607",
+        "detail": "Video segment 00:01–00:02.22 on delivery_1995: 11905->9343 playbacks, 79 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_608",
+        "detail": "Video segment 00:02.22–00:03.10 on delivery_1995: 9343->8288 playbacks, 63 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_603",
+        "detail": "Video segment 00:00–00:01 on delivery_1996: 15685->12391 playbacks, 61 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_604",
+        "detail": "Video segment 00:01–00:02.22 on delivery_1996: 12391->9724 playbacks, 102 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_605",
+        "detail": "Video segment 00:02.22–00:03.10 on delivery_1996: 9724->8626 playbacks, 82 CTA clicks."
+      },
+      {
+        "source_id": "ad_208",
+        "detail": "Ad 208 achieved 101 qualifying outcomes at a primary cost per outcome of $7.84 and a secondary substitution rate of 6.52%."
+      },
+      {
+        "source_id": "ad_209",
+        "detail": "Ad 209 achieved 75 qualifying outcomes at a primary cost per outcome of $10.55 and a secondary substitution rate of 7.41%."
+      }
+    ],
+    "rationale": "Fund ad_208 for the Northeast retail partner placement as it delivered a superior cost per outcome of $7.84 (101 qualifying outcomes) compared to ad_209's $10.55 (75 qualifying outcomes), while maintaining a compliant secondary substitution rate of 6.52% (well below the 10.0% ceiling). Ad_208 complies with the commuter-story requirement by introducing the bar with the rider visibly holding and interacting with it. The completed A/B test supports rolling out ad_208, and a follow-up test is proposed to evaluate optimizing the opening video segments based on engagement data."
+  }
+}

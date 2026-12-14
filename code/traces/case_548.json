@@ -1,0 +1,177 @@
+{
+  "case_id": "case_548",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-06",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_548"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_548"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_548",
+        "as_of": "2026-02-06"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_24"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"ad_113\", \"detail\": \"ad_113@scope_609 achieved efficiency with pri=3.55 and sec=7.29% failure rate.\"},\n    {\"source_id\": \"ad_114\", \"detail\": \"ad_114@scope_609 had higher CTR (5.07%) but worse primary metric (pri=5.32).\"}\n  ],\n  \"rationale\": \"Allocate the next $145 entirely to ad_113 under scope_609, as it yields a superior primary cost-per-outcome of 3.55 compared to ad_114's 5.32, while safely meeting the secondary verification failure rate threshold of <= 10.0% at 7.29%. Scope_610 is ineligible (elig=0). No further tests are requested or required.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_113",
+        "detail": "ad_113@scope_609 achieved efficiency with pri=3.55 and sec=7.29% failure rate."
+      },
+      {
+        "source_id": "ad_114",
+        "detail": "ad_114@scope_609 had higher CTR (5.07%) but worse primary metric (pri=5.32)."
+      }
+    ],
+    "rationale": "Allocate the next $145 entirely to ad_113 under scope_609, as it yields a superior primary cost-per-outcome of 3.55 compared to ad_114's 5.32, while safely meeting the secondary verification failure rate threshold of <= 10.0% at 7.29%. Scope_610 is ineligible (elig=0). No further tests are requested or required."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_548",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_609"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_609"
+        },
+        "spend_usd": 638.8,
+        "qualifying_outcomes": 180,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.29,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 480
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_609"
+        },
+        "spend_usd": 638.8,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.32,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 70,
+          "denominator": 1000
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_548",
+        "detail": "Objective cost_per_outcome on verified_first_published_working_project, budget $145, cutoff 2026-02-06, limit post_publish_verification_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_609",
+        "detail": "Eligible scope in Northeast (instagram_feed, New Lovable users with a draft they have yet to publish)."
+      },
+      {
+        "source_id": "scope_610",
+        "detail": "Ineligible scope in Singapore (instagram_feed, New Lovable users with a draft they have yet to publish)."
+      },
+      {
+        "source_id": "delivery_1242",
+        "detail": "ad_113 in scope_609: $638.8 spent, 37995 imps, 1149 clicks."
+      },
+      {
+        "source_id": "outcome-report_2604",
+        "detail": "ad_113 in scope_609 qualifying outcomes: 180 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1311",
+        "detail": "ad_113 in scope_609 post_publish_verification_failure_rate: 35/480 (7.29%)."
+      },
+      {
+        "source_id": "delivery_1243",
+        "detail": "ad_114 in scope_609: $638.8 spent, 49720 imps, 2520 clicks."
+      },
+      {
+        "source_id": "outcome-report_2606",
+        "detail": "ad_114 in scope_609 qualifying outcomes: 120 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1312",
+        "detail": "ad_114 in scope_609 post_publish_verification_failure_rate: 70/1000 (7.0%)."
+      },
+      {
+        "source_id": "ad_113",
+        "detail": "ad_113@scope_609 achieved efficiency with pri=3.55 and sec=7.29% failure rate."
+      },
+      {
+        "source_id": "ad_114",
+        "detail": "ad_114@scope_609 had higher CTR (5.07%) but worse primary metric (pri=5.32)."
+      }
+    ],
+    "rationale": "Allocate the next $145 entirely to ad_113 under scope_609, as it yields a superior primary cost-per-outcome of 3.55 compared to ad_114's 5.32, while safely meeting the secondary verification failure rate threshold of <= 10.0% at 7.29%. Scope_610 is ineligible (elig=0). No further tests are requested or required."
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "case_id": "case_131",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-20",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_131"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_131"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_131",
+        "as_of": "2026-12-20"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_02"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Creative Concept\",\n      \"proposed_change\": \"Incorporate a 'Save $X' value proposition overlay on the product image, similar to the Best Buy peer benchmark.\",\n      \"reference\": \"Best Buy ad_10: 'Save $250' appears in the top left corner in white, bold, sans-serif font.\",\n      \"reason\": \"The peer benchmark (ad_10) demonstrates that highlighting specific savings directly on the creative asset drives engagement; applying this to Apple product ads may improve CTR and conversion.\",\n      \"source_id\": \"ad_10\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Current creative (ad_09/ad_11) with standard copy.\",\n        \"Arm B: Creative with 'Save $X' value proposition overlay on product image.\"\n      ],\n      \"varied\": [\n        \"Creative overlay (Value Prop)\"\n      ],\n      \"held_fixed\": [\n        \"Audience (Gift buyers checking local pickup dates)\",\n        \"Placement (Facebook Feed)\",\n        \"Offer (5% Target Circle Card)\"\n      ],\n      \"decision_rule\": \"Switch if Arm B achieves a higher net fulfilled unit rate per dollar spent than Arm A.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2024\",\n      \"detail\": \"Best Buy",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Creative Concept",
+        "proposed_change": "Incorporate a 'Save $X' value proposition overlay on the product image, similar to the Best Buy peer benchmark.",
+        "reference": "Best Buy ad_10: 'Save $250' appears in the top left corner in white, bold, sans-serif font.",
+        "reason": "The peer benchmark (ad_10) demonstrates that highlighting specific savings directly on the creative asset drives engagement; applying this to Apple product ads may improve CTR and conversion.",
+        "source_id": "ad_10"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Current creative (ad_09/ad_11) with standard copy.",
+          "Arm B: Creative with 'Save $X' value proposition overlay on product image."
+        ],
+        "varied": [
+          "Creative overlay (Value Prop)"
+        ],
+        "held_fixed": [
+          "Audience (Gift buyers checking local pickup dates)",
+          "Placement (Facebook Feed)",
+          "Offer (5% Target Circle Card)"
+        ],
+        "decision_rule": "Switch if Arm B achieves a higher net fulfilled unit rate per dollar spent than Arm A.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_2024",
+        "detail": "Best Buy peer delivery achieved 1,792 clicks and 63 fulfilled units, providing a baseline engagement-to-outcome ratio of ~3.5%."
+      }
+    ],
+    "rationale": "The current campaign budget of $125.0 should be allocated to ad_09, which maintains a lower late fulfillment rate (2.7%) compared to ad_11 (4.0%), ensuring compliance with the <6.0% secondary rule. Best Buy's peer performance (delivery_2024) suggests an engagement-to-outcome ratio of approximately 3.5%, which can serve as the target for the proposed creative test. The test will evaluate whether adding a 'Save $X' value proposition overlay—inspired by ad_10—improves conversion efficiency."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_131",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1125"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1125"
+        },
+        "spend_usd": 815.2,
+        "qualifying_outcomes": 200,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 200.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 2.7,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6,
+          "meets_limit": true,
+          "numerator": 10,
+          "denominator": 370
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_1125"
+        },
+        "spend_usd": 815.2,
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 160.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 4.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 500
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Creative Concept",
+        "proposed_change": "Incorporate a 'Save $X' value proposition overlay on the product image, similar to the Best Buy peer benchmark.",
+        "reference": "Best Buy ad_10: 'Save $250' appears in the top left corner in white, bold, sans-serif font.",
+        "reason": "The peer benchmark (ad_10) demonstrates that highlighting specific savings directly on the creative asset drives engagement; applying this to Apple product ads may improve CTR and conversion.",
+        "source_id": "ad_10"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Current creative (ad_09/ad_11) with standard copy.",
+          "Arm B: Creative with 'Save $X' value proposition overlay on product image."
+        ],
+        "varied": [
+          "Creative overlay (Value Prop)"
+        ],
+        "held_fixed": [
+          "Audience (Gift buyers checking local pickup dates)",
+          "Placement (Facebook Feed)",
+          "Offer (5% Target Circle Card)"
+        ],
+        "decision_rule": "Switch if Arm B achieves a higher net fulfilled unit rate per dollar spent than Arm A."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_131",
+        "detail": "Objective max_confirmed_outcomes on net_fulfilled_featured_apple_unit, budget $125, cutoff 2026-12-20, limit late_gift_fulfillment_rate <= 6%."
+      },
+      {
+        "source_id": "scope_1125",
+        "detail": "Eligible scope in Twin Cities (facebook_feed, Gift buyers checking local pickup dates for Apple products), cap $125."
+      },
+      {
+        "source_id": "scope_1126",
+        "detail": "Ineligible scope in Chicago (facebook_feed, Gift buyers checking local pickup dates for Apple products)."
+      },
+      {
+        "source_id": "delivery_2021",
+        "detail": "ad_09 in scope_1125: $815.2 spent, 63340 imps, 1870 clicks."
+      },
+      {
+        "source_id": "outcome-report_4246",
+        "detail": "ad_09 in scope_1125 qualifying outcomes: 200 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2083",
+        "detail": "ad_09 in scope_1125 late_gift_fulfillment_rate: 10/370 (2.7%)."
+      },
+      {
+        "source_id": "delivery_2022",
+        "detail": "ad_11 in scope_1125: $815.2 spent, 63107 imps, 1926 clicks."
+      },
+      {
+        "source_id": "outcome-report_4248",
+        "detail": "ad_11 in scope_1125 qualifying outcomes: 160 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2084",
+        "detail": "ad_11 in scope_1125 late_gift_fulfillment_rate: 20/500 (4.0%)."
+      },
+      {
+        "source_id": "delivery_2024",
+        "detail": "Best Buy peer delivery achieved 1,792 clicks and 63 fulfilled units, providing a baseline engagement-to-outcome ratio of ~3.5%."
+      }
+    ],
+    "rationale": "The current campaign budget of $125.0 should be allocated to ad_09, which maintains a lower late fulfillment rate (2.7%) compared to ad_11 (4.0%), ensuring compliance with the <6.0% secondary rule. Best Buy's peer performance (delivery_2024) suggests an engagement-to-outcome ratio of approximately 3.5%, which can serve as the target for the proposed creative test. The test will evaluate whether adding a 'Save $X' value proposition overlay—inspired by ad_10—improves conversion efficiency."
+  }
+}

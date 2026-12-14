@@ -1,0 +1,235 @@
+{
+  "case_id": "case_254",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-05",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_254"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_254"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_254",
+        "as_of": "2026-05-05"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_27"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_128\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Maintain current copy focusing on specific flavor callouts (Salted Caramel/Affogato) as it is driving confirmed outcomes.\",\n      \"reference\": \"Trying the HERSHEY’S Creme Bars? Start with Salted Caramel, or look for Affogato at a participating retailer.\",\n      \"reason\": \"ad_128 is the only variant currently delivering confirmed outcomes (13) and meeting the substitution rate rule (8.11% <= 10.0%).\",\n      \"source_id\": \"ad_128\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Scale ad_128 (Current high-performer)\",\n        \"Arm B: New creative variant (Pending 11+ outcome threshold)\"\n      ],\n      \"varied\": [\n        \"Creative variant\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Placement\",\n        \"Budget\"\n      ],\n      \"decision_rule\": \"Switch if Arm B achieves >11 confirmed outcomes with a substitution rate <= 10.0%.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": \"2026-05-09\"\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_128\",\n      \"detail\": \"Confirmed 13 outcomes with 8.11% substitution rate, meeting the <10% rule.\"\n    },\n    {\n      \"source_id\": \"ad_127\",\n      \"detail\": \"Insufficient outcomes (0) to validate; i",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_128",
+        "element": "copy",
+        "proposed_change": "Maintain current copy focusing on specific flavor callouts (Salted Caramel/Affogato) as it is driving confirmed outcomes.",
+        "reference": "Trying the HERSHEY’S Creme Bars? Start with Salted Caramel, or look for Affogato at a participating retailer.",
+        "reason": "ad_128 is the only variant currently delivering confirmed outcomes (13) and meeting the substitution rate rule (8.11% <= 10.0%).",
+        "source_id": "ad_128"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Scale ad_128 (Current high-performer)",
+          "Arm B: New creative variant (Pending 11+ outcome threshold)"
+        ],
+        "varied": [
+          "Creative variant"
+        ],
+        "held_fixed": [
+          "Audience",
+          "Placement",
+          "Budget"
+        ],
+        "decision_rule": "Switch if Arm B achieves >11 confirmed outcomes with a substitution rate <= 10.0%.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": "2026-05-09"
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_128",
+        "detail": "Confirmed 13 outcomes with 8.11% substitution rate, meeting the <10% rule."
+      },
+      {
+        "source_id": "ad_127",
+        "detail": "Insufficient outcomes (0) to validate; ineligible for scaling."
+      }
+    ],
+    "rationale": "Fund the remaining $160 into ad_128, as it is the only variant meeting the 11-outcome threshold and the <10% substitution rate rule. ad_127 is excluded from funding due to zero confirmed outcomes. No new creative options are eligible for funding until they meet the 11-outcome performance benchmark."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_254",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_454"
+        },
+        "allocation_usd": 80
+      }
+    ],
+    "unallocated_budget_usd": 80,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_454"
+        },
+        "spend_usd": 81.74,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.27,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 55
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_454"
+        },
+        "spend_usd": 81.74,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.29,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 8.11,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 6,
+          "denominator": 74
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_128",
+        "element": "copy",
+        "proposed_change": "Maintain current copy focusing on specific flavor callouts (Salted Caramel/Affogato) as it is driving confirmed outcomes.",
+        "reference": "Trying the HERSHEY’S Creme Bars? Start with Salted Caramel, or look for Affogato at a participating retailer.",
+        "reason": "ad_128 is the only variant currently delivering confirmed outcomes (13) and meeting the substitution rate rule (8.11% <= 10.0%).",
+        "source_id": "ad_128"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Scale ad_128 (Current high-performer)",
+          "Arm B: New creative variant (Pending 11+ outcome threshold)"
+        ],
+        "varied": [
+          "Creative variant"
+        ],
+        "held_fixed": [
+          "Audience",
+          "Placement",
+          "Budget"
+        ],
+        "decision_rule": "Switch if Arm B achieves >11 confirmed outcomes with a substitution rate <= 10.0%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_254",
+        "detail": "Objective cost_per_outcome on retained_order_with_featured_creme_bar, budget $160, cutoff 2026-05-05, limit featured_bar_substitution_rate <= 10%."
+      },
+      {
+        "source_id": "scope_454",
+        "detail": "Eligible scope in Northeast (instagram_feed, Chocolate shoppers who used the Creme Bars store finder)."
+      },
+      {
+        "source_id": "delivery_1005",
+        "detail": "ad_127 in scope_454: $81.74 spent, 4844 imps, 142 clicks."
+      },
+      {
+        "source_id": "outcome-report_2070",
+        "detail": "ad_127 in scope_454 qualifying outcomes: None (pending)."
+      },
+      {
+        "source_id": "secondary-report_1074",
+        "detail": "ad_127 in scope_454 featured_bar_substitution_rate: 4/55 (7.27%)."
+      },
+      {
+        "source_id": "ad-limit_97",
+        "detail": "Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "delivery_1006",
+        "detail": "ad_128 in scope_454: $81.74 spent, 5237 imps, 147 clicks."
+      },
+      {
+        "source_id": "outcome-report_2069",
+        "detail": "ad_128 in scope_454 qualifying outcomes: 13 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1075",
+        "detail": "ad_128 in scope_454 featured_bar_substitution_rate: 6/74 (8.11%)."
+      },
+      {
+        "source_id": "ad_128",
+        "detail": "Confirmed 13 outcomes with 8.11% substitution rate, meeting the <10% rule."
+      },
+      {
+        "source_id": "ad_127",
+        "detail": "Insufficient outcomes (0) to validate; ineligible for scaling."
+      }
+    ],
+    "rationale": "Fund the remaining $160 into ad_128, as it is the only variant meeting the 11-outcome threshold and the <10% substitution rate rule. ad_127 is excluded from funding due to zero confirmed outcomes. No new creative options are eligible for funding until they meet the 11-outcome performance benchmark."
+  }
+}

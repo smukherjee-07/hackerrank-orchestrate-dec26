@@ -1,0 +1,235 @@
+{
+  "case_id": "case_498",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-16",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_498"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_498"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_498",
+        "as_of": "2026-12-16"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_15"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Shift focus to 'availability' and 'fulfillment' to align with the verified order objective.\",\n      \"reference\": \"Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.\",\n      \"reason\": \"ad_68 is the only variant currently meeting the primary outcome threshold (13 outcomes) and secondary safety metrics (5.41% cancellation rate).\",\n      \"source_id\": \"ad_68\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: ad_68 (Current high-performer)\",\n        \"Arm B: ad_67 (Optimization of current creative to match ad_68's successful fulfillment messaging)\"\n      ],\n      \"varied\": [\n        \"Creative copy alignment\"\n      ],\n      \"held_fixed\": [\n        \"Placement\",\n        \"Audience\",\n        \"Budget\"\n      ],\n      \"decision_rule\": \"Switch if Arm B achieves a lower cost per fulfilled order than Arm A over a 7-day period.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_68\",\n      \"detail\": \"Confirmed 13 outcomes with a 5.41% cancellation rate, meeting the >11 outcome threshold and <8.0% safety rule.\"\n    },\n    {\n      \"source_id\": \"ad_67\",",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_68",
+        "element": "copy",
+        "proposed_change": "Shift focus to 'availability' and 'fulfillment' to align with the verified order objective.",
+        "reference": "Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.",
+        "reason": "ad_68 is the only variant currently meeting the primary outcome threshold (13 outcomes) and secondary safety metrics (5.41% cancellation rate).",
+        "source_id": "ad_68"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: ad_68 (Current high-performer)",
+          "Arm B: ad_67 (Optimization of current creative to match ad_68's successful fulfillment messaging)"
+        ],
+        "varied": [
+          "Creative copy alignment"
+        ],
+        "held_fixed": [
+          "Placement",
+          "Audience",
+          "Budget"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per fulfilled order than Arm A over a 7-day period.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_68",
+        "detail": "Confirmed 13 outcomes with a 5.41% cancellation rate, meeting the >11 outcome threshold and <8.0% safety rule."
+      },
+      {
+        "source_id": "ad_67",
+        "detail": "Currently has 0 outcomes and pending primary metrics; ineligible for funding until performance is proven."
+      }
+    ],
+    "rationale": "Allocate the remaining $145 to ad_68, as it is the only variant that has surpassed the 11-outcome threshold (13 outcomes) while maintaining a safe cancellation rate of 5.41%. ad_67 is excluded from funding because it has zero confirmed outcomes and fails the requirement to prove performance before scaling. The proposed test aims to align ad_67's messaging with ad_68's successful fulfillment-focused copy to potentially unlock a second high-performing variant."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_498",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_583"
+        },
+        "allocation_usd": 72
+      }
+    ],
+    "unallocated_budget_usd": 73,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_583"
+        },
+        "spend_usd": 111.76,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 5,
+          "denominator": 80
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_583"
+        },
+        "spend_usd": 111.76,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.6,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 74
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_68",
+        "element": "copy",
+        "proposed_change": "Shift focus to 'availability' and 'fulfillment' to align with the verified order objective.",
+        "reference": "Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.",
+        "reason": "ad_68 is the only variant currently meeting the primary outcome threshold (13 outcomes) and secondary safety metrics (5.41% cancellation rate).",
+        "source_id": "ad_68"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_68 (Current high-performer)",
+          "Arm B: ad_67 (Optimization of current creative to match ad_68's successful fulfillment messaging)"
+        ],
+        "varied": [
+          "Creative copy alignment"
+        ],
+        "held_fixed": [
+          "Placement",
+          "Audience",
+          "Budget"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per fulfilled order than Arm A over a 7-day period."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_498",
+        "detail": "Objective cost_per_outcome on fulfilled_featured_multipack_order, budget $145, cutoff 2026-12-16, limit stock_related_cancellation_rate <= 8%."
+      },
+      {
+        "source_id": "scope_583",
+        "detail": "Eligible scope in Greater London (facebook_stories, Holiday hosts checking Red Bull multipack availability), cap $145."
+      },
+      {
+        "source_id": "delivery_1201",
+        "detail": "ad_67 in scope_583: $111.76 spent, 9745 imps, 309 clicks."
+      },
+      {
+        "source_id": "outcome-report_2514",
+        "detail": "ad_67 in scope_583 qualifying outcomes: None (pending)."
+      },
+      {
+        "source_id": "secondary-report_1270",
+        "detail": "ad_67 in scope_583 stock_related_cancellation_rate: 5/80 (6.25%)."
+      },
+      {
+        "source_id": "ad-limit_115",
+        "detail": "Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "delivery_1202",
+        "detail": "ad_68 in scope_583: $111.76 spent, 9518 imps, 259 clicks."
+      },
+      {
+        "source_id": "outcome-report_2513",
+        "detail": "ad_68 in scope_583 qualifying outcomes: 13 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1271",
+        "detail": "ad_68 in scope_583 stock_related_cancellation_rate: 4/74 (5.41%)."
+      },
+      {
+        "source_id": "ad_68",
+        "detail": "Confirmed 13 outcomes with a 5.41% cancellation rate, meeting the >11 outcome threshold and <8.0% safety rule."
+      },
+      {
+        "source_id": "ad_67",
+        "detail": "Currently has 0 outcomes and pending primary metrics; ineligible for funding until performance is proven."
+      }
+    ],
+    "rationale": "Allocate the remaining $145 to ad_68, as it is the only variant that has surpassed the 11-outcome threshold (13 outcomes) while maintaining a safe cancellation rate of 5.41%. ad_67 is excluded from funding because it has zero confirmed outcomes and fails the requirement to prove performance before scaling. The proposed test aims to align ad_67's messaging with ad_68's successful fulfillment-focused copy to potentially unlock a second high-performing variant."
+  }
+}

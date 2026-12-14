@@ -1,0 +1,165 @@
+{
+  "case_id": "case_569",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-16",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_569"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_569"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_569",
+        "as_of": "2026-12-16"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_11"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_50\",\n      \"detail\": \"Contribution: 260 units * $18 = $4,680. Late delivery rate: 4.29%.\"\n    },\n    {\n      \"source_id\": \"ad_51\",\n      \"detail\": \"Contribution: 208 units * $25 = $5,200. Late delivery rate: 4.84%.\"\n    }\n  ],\n  \"rationale\": \"Allocate the remaining $125 budget to ad_51. While ad_50 has a higher volume of units (260 vs 208), ad_51 generates a higher total contribution ($5,200 vs $4,680) due to the $25 per unit value compared to $18. Both ads comfortably meet the service limit requirement of <= 8.0% late delivery rate.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_50",
+        "detail": "Contribution: 260 units * $18 = $4,680. Late delivery rate: 4.29%."
+      },
+      {
+        "source_id": "ad_51",
+        "detail": "Contribution: 208 units * $25 = $5,200. Late delivery rate: 4.84%."
+      }
+    ],
+    "rationale": "Allocate the remaining $125 budget to ad_51. While ad_50 has a higher volume of units (260 vs 208), ad_51 generates a higher total contribution ($5,200 vs $4,680) due to the $25 per unit value compared to $18. Both ads comfortably meet the service limit requirement of <= 8.0% late delivery rate."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_569",
+    "allocations_json": [],
+    "unallocated_budget_usd": 125,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_1444"
+        },
+        "spend_usd": 921.05,
+        "qualifying_outcomes": 260,
+        "primary": {
+          "name": "net_value",
+          "value": null,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 4.29,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 840
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_1444"
+        },
+        "spend_usd": 921.05,
+        "qualifying_outcomes": 208,
+        "primary": {
+          "name": "net_value",
+          "value": null,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 4.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 39,
+          "denominator": 806
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_569",
+        "detail": "Objective net_value on retained_eligible_playset_order, budget $125, cutoff 2026-12-16, limit late_gift_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1444",
+        "detail": "Eligible scope in Northeast (instagram_feed, Gift shoppers browsing the Calico Critters playsets), cap $125."
+      },
+      {
+        "source_id": "delivery_2454",
+        "detail": "ad_50 in scope_1444: $921.05 spent, 81841 imps, 2457 clicks."
+      },
+      {
+        "source_id": "outcome-report_5144",
+        "detail": "ad_50 in scope_1444 qualifying outcomes: 260 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2465",
+        "detail": "ad_50 in scope_1444 late_gift_delivery_rate: 36/840 (4.29%)."
+      },
+      {
+        "source_id": "delivery_2455",
+        "detail": "ad_51 in scope_1444: $921.05 spent, 80201 imps, 2496 clicks."
+      },
+      {
+        "source_id": "outcome-report_5146",
+        "detail": "ad_51 in scope_1444 qualifying outcomes: 208 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2466",
+        "detail": "ad_51 in scope_1444 late_gift_delivery_rate: 39/806 (4.84%)."
+      },
+      {
+        "source_id": "ad_50",
+        "detail": "Contribution: 260 units * $18 = $4,680. Late delivery rate: 4.29%."
+      },
+      {
+        "source_id": "ad_51",
+        "detail": "Contribution: 208 units * $25 = $5,200. Late delivery rate: 4.84%."
+      }
+    ],
+    "rationale": "Allocate the remaining $125 budget to ad_51. While ad_50 has a higher volume of units (260 vs 208), ad_51 generates a higher total contribution ($5,200 vs $4,680) due to the $25 per unit value compared to $18. Both ads comfortably meet the service limit requirement of <= 8.0% late delivery rate."
+  }
+}

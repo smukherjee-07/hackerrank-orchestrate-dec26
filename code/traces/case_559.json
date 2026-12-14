@@ -1,0 +1,206 @@
+{
+  "case_id": "case_559",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-16",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_559"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_559"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_559",
+        "as_of": "2026-12-16"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_11"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": [
+          [
+            "ad_50",
+            "scope_622"
+          ]
+        ]
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope_id\": \"scope_622\",\n      \"reason\": \"Ad 50 has zero confirmed outcomes; funding is restricted until the 11-outcome threshold is met per the request constraints.\"\n    }\n  ],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_51\",\n      \"element\": \"CTA/Copy\",\n      \"proposed_change\": \"Maintain current messaging; focus on the Country Home playset which is driving confirmed outcomes.\",\n      \"reference\": \"ad_51 copy: 'Set the scene for a new story with the Calico Critters Country Home playset.'\",\n      \"reason\": \"Ad 51 is the only variant with confirmed outcomes (13) exceeding the 11-outcome threshold required for additional funding.\",\n      \"source_id\": \"ad_51\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_51\",\n      \"detail\": \"Confirmed 13 outcomes with a net contribution of 222.94, meeting the 11-outcome threshold for continued funding.\"\n    },\n    {\n      \"source_id\": \"ad_50\",\n      \"detail\": \"Zero confirmed outcomes; ineligible for additional funding based on the 11-outcome requirement.\"\n    }\n  ],\n  \"rationale\": \"Allocate the remaining $125.00 exclusively to ad_51, as it is the only variant that has surpassed the 11-confirmed-outcome threshold (13 outcomes) and demonstrates positive net contribution. Ad 50 is excluded from further funding due to zero confirmed outcomes. No new tests are proposed as the priority is maximizing t",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope_id": "scope_622",
+        "reason": "Ad 50 has zero confirmed outcomes; funding is restricted until the 11-outcome threshold is met per the request constraints."
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_51",
+        "element": "CTA/Copy",
+        "proposed_change": "Maintain current messaging; focus on the Country Home playset which is driving confirmed outcomes.",
+        "reference": "ad_51 copy: 'Set the scene for a new story with the Calico Critters Country Home playset.'",
+        "reason": "Ad 51 is the only variant with confirmed outcomes (13) exceeding the 11-outcome threshold required for additional funding.",
+        "source_id": "ad_51"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_51",
+        "detail": "Confirmed 13 outcomes with a net contribution of 222.94, meeting the 11-outcome threshold for continued funding."
+      },
+      {
+        "source_id": "ad_50",
+        "detail": "Zero confirmed outcomes; ineligible for additional funding based on the 11-outcome requirement."
+      }
+    ],
+    "rationale": "Allocate the remaining $125.00 exclusively to ad_51, as it is the only variant that has surpassed the 11-confirmed-outcome threshold (13 outcomes) and demonstrates positive net contribution. Ad 50 is excluded from further funding due to zero confirmed outcomes. No new tests are proposed as the priority is maximizing the proven performer before the booking deadline."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_559",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_622"
+        },
+        "allocation_usd": 62
+      }
+    ],
+    "unallocated_budget_usd": 63,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_622"
+        },
+        "spend_usd": 115.06,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "net_value",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 6.06,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 6,
+          "denominator": 99
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_622"
+        },
+        "spend_usd": 115.06,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "net_value",
+          "value": 222.94,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.68,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 5,
+          "denominator": 88
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_51",
+        "element": "CTA/Copy",
+        "proposed_change": "Maintain current messaging; focus on the Country Home playset which is driving confirmed outcomes.",
+        "reference": "ad_51 copy: 'Set the scene for a new story with the Calico Critters Country Home playset.'",
+        "reason": "Ad 51 is the only variant with confirmed outcomes (13) exceeding the 11-outcome threshold required for additional funding.",
+        "source_id": "ad_51"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_559",
+        "detail": "Objective net_value on retained_eligible_playset_order, budget $125, cutoff 2026-12-16, limit late_gift_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_622",
+        "detail": "Eligible scope in Northeast (youtube_in_feed, Adults comparing Cozy Cottage and Country Home as gifts), cap $125."
+      },
+      {
+        "source_id": "delivery_1262",
+        "detail": "ad_50 in scope_622: $115.06 spent, 7753 imps, 326 clicks."
+      },
+      {
+        "source_id": "outcome-report_2651",
+        "detail": "ad_50 in scope_622 qualifying outcomes: None (pending)."
+      },
+      {
+        "source_id": "secondary-report_1331",
+        "detail": "ad_50 in scope_622 late_gift_delivery_rate: 6/99 (6.06%)."
+      },
+      {
+        "source_id": "ad-limit_121",
+        "detail": "Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "delivery_1263",
+        "detail": "ad_51 in scope_622: $115.06 spent, 7337 imps, 360 clicks."
+      },
+      {
+        "source_id": "outcome-report_2650",
+        "detail": "ad_51 in scope_622 qualifying outcomes: 13 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1332",
+        "detail": "ad_51 in scope_622 late_gift_delivery_rate: 5/88 (5.68%)."
+      },
+      {
+        "source_id": "ad_51",
+        "detail": "Confirmed 13 outcomes with a net contribution of 222.94, meeting the 11-outcome threshold for continued funding."
+      },
+      {
+        "source_id": "ad_50",
+        "detail": "Zero confirmed outcomes; ineligible for additional funding based on the 11-outcome requirement."
+      }
+    ],
+    "rationale": "Allocate the remaining $125.00 exclusively to ad_51, as it is the only variant that has surpassed the 11-confirmed-outcome threshold (13 outcomes) and demonstrates positive net contribution. Ad 50 is excluded from further funding due to zero confirmed outcomes. No new tests are proposed as the priority is maximizing the proven performer before the booking deadline."
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "case_id": "case_326",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-09",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_326"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_326"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_326",
+        "as_of": "2026-04-09"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_13"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": [
+          [
+            "ad_58",
+            "scope_1240"
+          ]
+        ]
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"scope_id\": \"scope_1240\",\n      \"reason\": \"Ad copy lacks the required 'Scheduling checklist' element mandated for placement approval.\"\n    }\n  ],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Retain current copy including 'Open on the scheduled post preview' and 'Scheduling checklist'.\",\n      \"reference\": \"Copy line: 'Open on the scheduled post preview\\nScheduling checklist'\",\n      \"reason\": \"This ad meets the specific placement approval requirement for preview wording and checklist inclusion, unlike ad_58.\",\n      \"source_id\": \"ad_61\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_61\",\n      \"detail\": \"Ad 61 meets the secondary rule (8.2% failure rate <= 12.0%) and includes the required checklist copy.\"\n    },\n    {\n      \"source_id\": \"ad_58\",\n      \"detail\": \"Ad 58 meets the secondary rule (9.68% failure rate) but lacks the required checklist copy.\"\n    }\n  ],\n  \"rationale\": \"Fund ad_61 for scope_1240 as it is the only eligible creative that satisfies the placement approval requirement for 'scheduled-post preview wording with checklist'. Ad_58 is excluded due to missing the mandatory checklist copy, despite meeting performance metrics. Ad_59 is ineligible due to scope_1241 restrictions.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope_id": "scope_1240",
+        "reason": "Ad copy lacks the required 'Scheduling checklist' element mandated for placement approval."
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_61",
+        "element": "copy",
+        "proposed_change": "Retain current copy including 'Open on the scheduled post preview' and 'Scheduling checklist'.",
+        "reference": "Copy line: 'Open on the scheduled post preview\nScheduling checklist'",
+        "reason": "This ad meets the specific placement approval requirement for preview wording and checklist inclusion, unlike ad_58.",
+        "source_id": "ad_61"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_61",
+        "detail": "Ad 61 meets the secondary rule (8.2% failure rate <= 12.0%) and includes the required checklist copy."
+      },
+      {
+        "source_id": "ad_58",
+        "detail": "Ad 58 meets the secondary rule (9.68% failure rate) but lacks the required checklist copy."
+      }
+    ],
+    "rationale": "Fund ad_61 for scope_1240 as it is the only eligible creative that satisfies the placement approval requirement for 'scheduled-post preview wording with checklist'. Ad_58 is excluded due to missing the mandatory checklist copy, despite meeting performance metrics. Ad_59 is ineligible due to scope_1241 restrictions."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_326",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_1240"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_1240"
+        },
+        "spend_usd": 216.54,
+        "qualifying_outcomes": 45,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.81,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.68,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 186
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_1240"
+        },
+        "spend_usd": 216.54,
+        "qualifying_outcomes": 45,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.81,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 8.2,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 15,
+          "denominator": 183
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_61",
+        "element": "copy",
+        "proposed_change": "Retain current copy including 'Open on the scheduled post preview' and 'Scheduling checklist'.",
+        "reference": "Copy line: 'Open on the scheduled post preview\nScheduling checklist'",
+        "reason": "This ad meets the specific placement approval requirement for preview wording and checklist inclusion, unlike ad_58.",
+        "source_id": "ad_61"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_326",
+        "detail": "Objective cost_per_outcome on first_confirmed_two_channel_cross_post, budget $135, cutoff 2026-04-09, limit two_channel_publication_failure_rate <= 12%."
+      },
+      {
+        "source_id": "scope_1240",
+        "detail": "Eligible scope in US Eastern (workspace_prompt, Teams checking the preview before publishing to both channels), cap $135."
+      },
+      {
+        "source_id": "scope_1241",
+        "detail": "Ineligible scope in US Pacific (workspace_prompt, Teams checking the preview before publishing to both channels)."
+      },
+      {
+        "source_id": "delivery_2181",
+        "detail": "ad_58 in scope_1240: $216.54 spent, 20925 imps, 419 clicks."
+      },
+      {
+        "source_id": "outcome-report_4582",
+        "detail": "ad_58 in scope_1240 qualifying outcomes: 45 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2218",
+        "detail": "ad_58 in scope_1240 two_channel_publication_failure_rate: 18/186 (9.68%)."
+      },
+      {
+        "source_id": "delivery_2182",
+        "detail": "ad_61 in scope_1240: $216.54 spent, 23223 imps, 351 clicks."
+      },
+      {
+        "source_id": "outcome-report_4584",
+        "detail": "ad_61 in scope_1240 qualifying outcomes: 45 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2219",
+        "detail": "ad_61 in scope_1240 two_channel_publication_failure_rate: 15/183 (8.2%)."
+      },
+      {
+        "source_id": "ad_61",
+        "detail": "Ad 61 meets the secondary rule (8.2% failure rate <= 12.0%) and includes the required checklist copy."
+      },
+      {
+        "source_id": "ad_58",
+        "detail": "Ad 58 meets the secondary rule (9.68% failure rate) but lacks the required checklist copy."
+      }
+    ],
+    "rationale": "Fund ad_61 for scope_1240 as it is the only eligible creative that satisfies the placement approval requirement for 'scheduled-post preview wording with checklist'. Ad_58 is excluded due to missing the mandatory checklist copy, despite meeting performance metrics. Ad_59 is ineligible due to scope_1241 restrictions."
+  }
+}

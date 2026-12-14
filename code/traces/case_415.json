@@ -1,0 +1,197 @@
+{
+  "case_id": "case_415",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-19",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_415"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_415"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_415",
+        "as_of": "2026-12-19"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_15"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"delivery_611\", \"detail\": \"Control arm delivery and performance metrics for ad_67 in Greater London.\"},\n    {\"source_id\": \"delivery_612\", \"detail\": \"Treatment arm delivery and performance metrics for ad_166 in Greater London.\"}\n  ],\n  \"rationale\": \"The completed A/B test for fulfilled featured multipack orders in Greater London demonstrates that the proposed creative edit (ad_166) significantly improves performance, achieving a cost per outcome of USD 4.24 compared to the control's USD 6.96 while meeting secondary stock-related cancellation limits. Therefore, the team can successfully apply this creative edit in Greater London before the next flight within the USD 145.0 budget allocation.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_611",
+        "detail": "Control arm delivery and performance metrics for ad_67 in Greater London."
+      },
+      {
+        "source_id": "delivery_612",
+        "detail": "Treatment arm delivery and performance metrics for ad_166 in Greater London."
+      }
+    ],
+    "rationale": "The completed A/B test for fulfilled featured multipack orders in Greater London demonstrates that the proposed creative edit (ad_166) significantly improves performance, achieving a cost per outcome of USD 4.24 compared to the control's USD 6.96 while meeting secondary stock-related cancellation limits. Therefore, the team can successfully apply this creative edit in Greater London before the next flight within the USD 145.0 budget allocation."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_415",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_166",
+        "scope": {
+          "scope_id": "scope_185"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_166",
+        "scope": {
+          "scope_id": "scope_185"
+        },
+        "spend_usd": 584.94,
+        "qualifying_outcomes": 138,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.24,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 6.6,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 636
+        }
+      },
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_185"
+        },
+        "spend_usd": 584.94,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.96,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 7.29,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 576
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_415",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "arm_01 (ad_67, delivery_611): $584.94 spent, 84 outcomes ($6.96/outcome), 7.29% (42/576, passed <= 8%); arm_02 (ad_166, delivery_612): $584.94 spent, 138 outcomes ($4.24/outcome), 6.6% (42/636, passed <= 8%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_415",
+        "detail": "Objective cost_per_outcome on fulfilled_featured_multipack_order, budget $145, cutoff 2026-12-19, limit stock_related_cancellation_rate <= 8%."
+      },
+      {
+        "source_id": "scope_185",
+        "detail": "Eligible scope in Greater London (instagram_feed, Shoppers adding drinks to a festive grocery order), cap $145."
+      },
+      {
+        "source_id": "scope_186",
+        "detail": "Ineligible scope in West Midlands (instagram_feed, Shoppers adding drinks to a festive grocery order)."
+      },
+      {
+        "source_id": "ab-test_415",
+        "detail": "Completed A/B comparison reported 2026-12-08."
+      },
+      {
+        "source_id": "delivery_612",
+        "detail": "ad_166 in scope_185: $584.94 spent, 45627 imps, 2433 clicks."
+      },
+      {
+        "source_id": "outcome-report_1280",
+        "detail": "ad_166 in scope_185 qualifying outcomes: 138 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_704",
+        "detail": "ad_166 in scope_185 stock_related_cancellation_rate: 42/636 (6.6%)."
+      },
+      {
+        "source_id": "delivery_611",
+        "detail": "ad_67 in scope_185: $584.94 spent, 45627 imps, 2006 clicks."
+      },
+      {
+        "source_id": "outcome-report_1278",
+        "detail": "ad_67 in scope_185 qualifying outcomes: 84 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_703",
+        "detail": "ad_67 in scope_185 stock_related_cancellation_rate: 42/576 (7.29%)."
+      }
+    ],
+    "rationale": "The completed A/B test for fulfilled featured multipack orders in Greater London demonstrates that the proposed creative edit (ad_166) significantly improves performance, achieving a cost per outcome of USD 4.24 compared to the control's USD 6.96 while meeting secondary stock-related cancellation limits. Therefore, the team can successfully apply this creative edit in Greater London before the next flight within the USD 145.0 budget allocation."
+  }
+}

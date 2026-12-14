@@ -1,0 +1,217 @@
+{
+  "case_id": "case_396",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-20",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_396"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_396"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_396",
+        "as_of": "2026-08-20"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_10"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"delivery_1\", \"detail\": \"ad_46@scope_898 spend=$478.38, out=133, pri=3.6\"}\n  ],\n  \"rationale\": \"Fund ad_47 in scope_899 with its available budget cap of $35.0, as it meets secondary rules with a 4.84% failed guide delivery rate. Ad_46 in scope_898 is fully capped at its $60.0 baseline allocation limit. Total funded amount utilizes the remaining available room across approved markets.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_1",
+        "detail": "ad_46@scope_898 spend=$478.38, out=133, pri=3.6"
+      }
+    ],
+    "rationale": "Fund ad_47 in scope_899 with its available budget cap of $35.0, as it meets secondary rules with a 4.84% failed guide delivery rate. Ad_46 in scope_898 is fully capped at its $60.0 baseline allocation limit. Total funded amount utilizes the remaining available room across approved markets."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_396",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_898"
+        },
+        "allocation_usd": 60
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_899"
+        },
+        "allocation_usd": 35
+      }
+    ],
+    "unallocated_budget_usd": 25,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_898"
+        },
+        "spend_usd": 478.38,
+        "qualifying_outcomes": 133,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.6,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 6.06,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 462
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_898"
+        },
+        "spend_usd": 478.38,
+        "qualifying_outcomes": 91,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.26,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 822
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_899"
+        },
+        "spend_usd": 508.27,
+        "qualifying_outcomes": 70,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.26,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 4.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 434
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_396",
+        "detail": "Objective cost_per_outcome on unique_confirmed_ai_factory_guide_download, budget $120, cutoff 2026-08-20, limit failed_guide_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_898",
+        "detail": "Eligible scope in Northeast (linkedin_feed, Infrastructure teams pricing their first DGX deployment), cap $60."
+      },
+      {
+        "source_id": "scope_899",
+        "detail": "Eligible scope in West Coast (linkedin_feed, Infrastructure teams pricing their first DGX deployment), cap $35."
+      },
+      {
+        "source_id": "ad-limit_318",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1693",
+        "detail": "ad_46 in scope_898: $478.38 spent, 40428 imps, 1139 clicks."
+      },
+      {
+        "source_id": "outcome-report_3558",
+        "detail": "ad_46 in scope_898 qualifying outcomes: 133 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1762",
+        "detail": "ad_46 in scope_898 failed_guide_delivery_rate: 28/462 (6.06%)."
+      },
+      {
+        "source_id": "ad-limit_319",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1694",
+        "detail": "ad_47 in scope_898: $478.38 spent, 36084 imps, 1760 clicks."
+      },
+      {
+        "source_id": "outcome-report_3560",
+        "detail": "ad_47 in scope_898 qualifying outcomes: 91 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1763",
+        "detail": "ad_47 in scope_898 failed_guide_delivery_rate: 48/822 (5.84%)."
+      },
+      {
+        "source_id": "delivery_1695",
+        "detail": "ad_47 in scope_899: $508.27 spent, 30539 imps, 1328 clicks."
+      },
+      {
+        "source_id": "outcome-report_3562",
+        "detail": "ad_47 in scope_899 qualifying outcomes: 70 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1764",
+        "detail": "ad_47 in scope_899 failed_guide_delivery_rate: 21/434 (4.84%)."
+      }
+    ],
+    "rationale": "Fund ad_47 in scope_899 with its available budget cap of $35.0, as it meets secondary rules with a 4.84% failed guide delivery rate. Ad_46 in scope_898 is fully capped at its $60.0 baseline allocation limit. Total funded amount utilizes the remaining available room across approved markets."
+  }
+}

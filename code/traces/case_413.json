@@ -1,0 +1,189 @@
+{
+  "case_id": "case_413",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-09",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_413"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_413"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_413",
+        "as_of": "2026-05-09"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_27"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"delivery_2244\", \"detail\": \"Reference extract reviewed for benchmark and allocation decision.\"},\n    {\"source_id\": \"ad_127\", \"detail\": \"Funded on scope_1284 with confirmed primary outcome metric of 4.66 and secondary substitution rate of 8.11% meeting compliance rules.\"},\n    {\"source_id\": \"ad_128\", \"detail\": \"Alternative ad evaluated on scope_1284 with higher primary cost per outcome of 5.7 compared to ad_127.\"}\n  ],\n  \"rationale\": \"Fund ad_127 on scope_1284 up to the 160.0 USD budget cap because it achieved a superior primary outcome of 4.66 compared to ad_128 at 5.7, while safely meeting the secondary substitution rate rule of 8.11%. The past campaign report serves as a usable benchmark since goal, audience, and measurement window match. No creative handoff exclusions or follow-up tests are needed as ad_127 meets all criteria.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_2244",
+        "detail": "Reference extract reviewed for benchmark and allocation decision."
+      },
+      {
+        "source_id": "ad_127",
+        "detail": "Funded on scope_1284 with confirmed primary outcome metric of 4.66 and secondary substitution rate of 8.11% meeting compliance rules."
+      },
+      {
+        "source_id": "ad_128",
+        "detail": "Alternative ad evaluated on scope_1284 with higher primary cost per outcome of 5.7 compared to ad_127."
+      }
+    ],
+    "rationale": "Fund ad_127 on scope_1284 up to the 160.0 USD budget cap because it achieved a superior primary outcome of 4.66 compared to ad_128 at 5.7, while safely meeting the secondary substitution rate rule of 8.11%. The past campaign report serves as a usable benchmark since goal, audience, and measurement window match. No creative handoff exclusions or follow-up tests are needed as ad_127 meets all criteria."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_413",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_1284"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_1284"
+        },
+        "spend_usd": 923.49,
+        "qualifying_outcomes": 198,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.66,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 8.11,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 27,
+          "denominator": 333
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_1284"
+        },
+        "spend_usd": 923.49,
+        "qualifying_outcomes": 162,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.7,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.81,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 448
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_413",
+        "detail": "Objective cost_per_outcome on retained_order_with_featured_creme_bar, budget $160, cutoff 2026-05-09, limit featured_bar_substitution_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1283",
+        "detail": "Ineligible scope in Northeast (facebook_feed, Chocolate shoppers comparing Salted Caramel and Affogato)."
+      },
+      {
+        "source_id": "scope_1284",
+        "detail": "Eligible scope in Northeast (facebook_feed, Chocolate shoppers comparing Salted Caramel and Affogato), cap $160."
+      },
+      {
+        "source_id": "scope_1285",
+        "detail": "Ineligible scope in Midwest (facebook_feed, Chocolate shoppers comparing Salted Caramel and Affogato)."
+      },
+      {
+        "source_id": "delivery_2241",
+        "detail": "ad_127 in scope_1284: $923.49 spent, 74835 imps, 1431 clicks."
+      },
+      {
+        "source_id": "outcome-report_4709",
+        "detail": "ad_127 in scope_1284 qualifying outcomes: 198 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2269",
+        "detail": "ad_127 in scope_1284 featured_bar_substitution_rate: 27/333 (8.11%)."
+      },
+      {
+        "source_id": "delivery_2242",
+        "detail": "ad_128 in scope_1284: $923.49 spent, 82692 imps, 1664 clicks."
+      },
+      {
+        "source_id": "outcome-report_4711",
+        "detail": "ad_128 in scope_1284 qualifying outcomes: 162 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2270",
+        "detail": "ad_128 in scope_1284 featured_bar_substitution_rate: 35/448 (7.81%)."
+      },
+      {
+        "source_id": "delivery_2244",
+        "detail": "Reference extract reviewed for benchmark and allocation decision."
+      },
+      {
+        "source_id": "ad_127",
+        "detail": "Funded on scope_1284 with confirmed primary outcome metric of 4.66 and secondary substitution rate of 8.11% meeting compliance rules."
+      },
+      {
+        "source_id": "ad_128",
+        "detail": "Alternative ad evaluated on scope_1284 with higher primary cost per outcome of 5.7 compared to ad_127."
+      }
+    ],
+    "rationale": "Fund ad_127 on scope_1284 up to the 160.0 USD budget cap because it achieved a superior primary outcome of 4.66 compared to ad_128 at 5.7, while safely meeting the secondary substitution rate rule of 8.11%. The past campaign report serves as a usable benchmark since goal, audience, and measurement window match. No creative handoff exclusions or follow-up tests are needed as ad_127 meets all criteria."
+  }
+}

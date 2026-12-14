@@ -1,0 +1,202 @@
+{
+  "case_id": "case_303",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-15",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_303"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_303"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_303",
+        "as_of": "2026-05-15"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_07"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": [
+          [
+            "ad_34",
+            "scope_1225"
+          ]
+        ]
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [\n    {\n      \"ad_variant_id\": \"ad_34\",\n      \"scope_id\": \"scope_1225\",\n      \"reason\": \"Placement note mandates full gallery usage; ad_34 is a stand-alone tile and violates the signed swipe inventory requirement.\"\n    }\n  ],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"element\": \"Gallery sequence\",\n      \"proposed_change\": \"Reorder gallery to start with the card showing multiple case colors (e.g., -01.jpg or -02.jpg) and retain the dark-red in-hand frame (e.g., -07.jpg or -08.jpg) later in the sequence.\",\n      \"reference\": \"media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg through -08.jpg\",\n      \"reason\": \"Placement note explicitly requires starting with the color options gallery and keeping the in-hand shot for the Mumbai slot.\",\n      \"source_id\": \"ad_33\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_33@scope_1225\",\n      \"detail\": \"Placement note confirms swipe inventory is signed for the full gallery; stand-alone tiles are ineligible.\"\n    }\n  ],\n  \"rationale\": \"Fund ad_33 for the Mumbai scope (scope_1225) as it supports the required full gallery format, while ad_34 is excluded for being a stand-alone tile. The gallery must be reordered to prioritize color selection cards at the start, retaining the dark-red in-hand shot for later, per the signed placement inventory. Ad_153 is ineligible due to scope restrictions (scope_1226).\"\n",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [
+      {
+        "ad_variant_id": "ad_34",
+        "scope_id": "scope_1225",
+        "reason": "Placement note mandates full gallery usage; ad_34 is a stand-alone tile and violates the signed swipe inventory requirement."
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "element": "Gallery sequence",
+        "proposed_change": "Reorder gallery to start with the card showing multiple case colors (e.g., -01.jpg or -02.jpg) and retain the dark-red in-hand frame (e.g., -07.jpg or -08.jpg) later in the sequence.",
+        "reference": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg through -08.jpg",
+        "reason": "Placement note explicitly requires starting with the color options gallery and keeping the in-hand shot for the Mumbai slot.",
+        "source_id": "ad_33"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_33@scope_1225",
+        "detail": "Placement note confirms swipe inventory is signed for the full gallery; stand-alone tiles are ineligible."
+      }
+    ],
+    "rationale": "Fund ad_33 for the Mumbai scope (scope_1225) as it supports the required full gallery format, while ad_34 is excluded for being a stand-alone tile. The gallery must be reordered to prioritize color selection cards at the start, retaining the dark-red in-hand shot for later, per the signed placement inventory. Ad_153 is ineligible due to scope restrictions (scope_1226)."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_303",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_1225"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_1225"
+        },
+        "spend_usd": 495.46,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.42,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 350
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_1225"
+        },
+        "spend_usd": 495.46,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.42,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 371
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "element": "Gallery sequence",
+        "proposed_change": "Reorder gallery to start with the card showing multiple case colors (e.g., -01.jpg or -02.jpg) and retain the dark-red in-hand frame (e.g., -07.jpg or -08.jpg) later in the sequence.",
+        "reference": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg through -08.jpg",
+        "reason": "Placement note explicitly requires starting with the color options gallery and keeping the in-hand shot for the Mumbai slot.",
+        "source_id": "ad_33"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_303",
+        "detail": "Objective cost_per_outcome on retained_eligible_stack_case_order, budget $150, cutoff 2026-05-15, limit eligible_case_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1225",
+        "detail": "Eligible scope in Mumbai (instagram_feed, iPhone owners comparing case sizes for their model), cap $150."
+      },
+      {
+        "source_id": "scope_1226",
+        "detail": "Ineligible scope in Delhi NCR (instagram_feed, iPhone owners comparing case sizes for their model)."
+      },
+      {
+        "source_id": "ad-limit_668",
+        "detail": "Swipe inventory is signed for the full Stack Leatherette gallery. Start on the card showing several case colors and keep a later dark-red in-hand frame. A stand"
+      },
+      {
+        "source_id": "delivery_2160",
+        "detail": "ad_33 in scope_1225: $495.46 spent, 72999 imps, 1676 clicks."
+      },
+      {
+        "source_id": "outcome-report_4538",
+        "detail": "ad_33 in scope_1225 qualifying outcomes: 112 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2200",
+        "detail": "ad_33 in scope_1225 eligible_case_return_rate: 28/350 (8.0%)."
+      },
+      {
+        "source_id": "ad-limit_671",
+        "detail": "Cross-check this unit against the same placement sign-off. Swipe inventory is signed for the full Stack Leatherette gallery. Start on the card showing several c"
+      },
+      {
+        "source_id": "delivery_2161",
+        "detail": "ad_34 in scope_1225: $495.46 spent, 72321 imps, 1795 clicks."
+      },
+      {
+        "source_id": "outcome-report_4540",
+        "detail": "ad_34 in scope_1225 qualifying outcomes: 112 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2201",
+        "detail": "ad_34 in scope_1225 eligible_case_return_rate: 28/371 (7.55%)."
+      }
+    ],
+    "rationale": "Fund ad_33 for the Mumbai scope (scope_1225) as it supports the required full gallery format, while ad_34 is excluded for being a stand-alone tile. The gallery must be reordered to prioritize color selection cards at the start, retaining the dark-red in-hand shot for later, per the signed placement inventory. Ad_153 is ineligible due to scope restrictions (scope_1226)."
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "case_id": "case_55",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-19",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_55"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_55"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_55",
+        "as_of": "2026-08-19"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_10"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: ad_46 original copy\",\n        \"Arm B: ad_46 revised copy\"\n      ],\n      \"varied\": [\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"media\",\n        \"placement\",\n        \"audience\"\n      ],\n      \"decision_rule\": \"Switch if Arm B achieves a lower cost per unique confirmed AI factory guide download.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_46\",\n      \"detail\": \"Spent $266.9 with 0 outcomes in scope_338.\"\n    },\n    {\n      \"source_id\": \"ad_47\",\n      \"detail\": \"Spent $316.95 with 60 outcomes in scope_338.\"\n    }\n  ],\n  \"rationale\": \"Fund ad_47 with the available $60 baseline budget allocation as it successfully generated 60 outcomes, while ad_46 is excluded from further funding in scope_338 due to a settled outcome count of zero despite $266.9 in spend. A follow-up creative test is proposed for ad_46 since its current cohort has a settled outcome count of zero. Secondary rule metrics for all active lines meet the <= 8.0% failed guide delivery rate threshold.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: ad_46 original copy",
+          "Arm B: ad_46 revised copy"
+        ],
+        "varied": [
+          "ad copy"
+        ],
+        "held_fixed": [
+          "media",
+          "placement",
+          "audience"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per unique confirmed AI factory guide download.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_46",
+        "detail": "Spent $266.9 with 0 outcomes in scope_338."
+      },
+      {
+        "source_id": "ad_47",
+        "detail": "Spent $316.95 with 60 outcomes in scope_338."
+      }
+    ],
+    "rationale": "Fund ad_47 with the available $60 baseline budget allocation as it successfully generated 60 outcomes, while ad_46 is excluded from further funding in scope_338 due to a settled outcome count of zero despite $266.9 in spend. A follow-up creative test is proposed for ad_46 since its current cohort has a settled outcome count of zero. Secondary rule metrics for all active lines meet the <= 8.0% failed guide delivery rate threshold."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_55",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_338"
+        },
+        "allocation_usd": 60
+      }
+    ],
+    "unallocated_budget_usd": 60,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_338"
+        },
+        "spend_usd": 266.9,
+        "qualifying_outcomes": 0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 725
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_338"
+        },
+        "spend_usd": 316.95,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.31,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 565
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_46 original copy",
+          "Arm B: ad_46 revised copy"
+        ],
+        "varied": [
+          "ad copy"
+        ],
+        "held_fixed": [
+          "media",
+          "placement",
+          "audience"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per unique confirmed AI factory guide download."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_55",
+        "detail": "Objective cost_per_outcome on unique_confirmed_ai_factory_guide_download, budget $120, cutoff 2026-08-19, limit failed_guide_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_338",
+        "detail": "Eligible scope in Northeast (facebook_feed, Infrastructure teams pricing their first DGX deployment), cap $120."
+      },
+      {
+        "source_id": "scope_339",
+        "detail": "Ineligible scope in West Coast (facebook_feed, Infrastructure teams pricing their first DGX deployment)."
+      },
+      {
+        "source_id": "delivery_828",
+        "detail": "ad_46 in scope_338: $266.9 spent, 36034 imps, 1558 clicks."
+      },
+      {
+        "source_id": "outcome-report_1661",
+        "detail": "ad_46 in scope_338 qualifying outcomes: 0 (unavailable)."
+      },
+      {
+        "source_id": "secondary-report_897",
+        "detail": "ad_46 in scope_338 failed_guide_delivery_rate: 40/725 (5.52%)."
+      },
+      {
+        "source_id": "ad-limit_72",
+        "detail": "Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "delivery_829",
+        "detail": "ad_47 in scope_338: $316.95 spent, 29469 imps, 1058 clicks."
+      },
+      {
+        "source_id": "outcome-report_1659",
+        "detail": "ad_47 in scope_338 qualifying outcomes: 60 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_898",
+        "detail": "ad_47 in scope_338 failed_guide_delivery_rate: 30/565 (5.31%)."
+      },
+      {
+        "source_id": "ad_46",
+        "detail": "Spent $266.9 with 0 outcomes in scope_338."
+      },
+      {
+        "source_id": "ad_47",
+        "detail": "Spent $316.95 with 60 outcomes in scope_338."
+      }
+    ],
+    "rationale": "Fund ad_47 with the available $60 baseline budget allocation as it successfully generated 60 outcomes, while ad_46 is excluded from further funding in scope_338 due to a settled outcome count of zero despite $266.9 in spend. A follow-up creative test is proposed for ad_46 since its current cohort has a settled outcome count of zero. Secondary rule metrics for all active lines meet the <= 8.0% failed guide delivery rate threshold."
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "case_id": "case_245",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-15",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_245"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_245"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_245",
+        "as_of": "2026-05-15"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_07"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"ad_33\", \"detail\": \"ad_33@scope_449 net proj $45.0 with proj_out=20\"},\n    {\"source_id\": \"ad_34\", \"detail\": \"ad_34@scope_449 net proj $9.6 with proj_out=24\"}\n  ],\n  \"rationale\": \"Fund ad_33 at scope_449 as it provides a higher positive net value of $45.0 compared to ad_34's net value of $9.6. Both placements meet the secondary eligibility rule with return rates under 10.0%. Ad_33 is chosen to maximize net contribution for the Mumbai budget.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_33",
+        "detail": "ad_33@scope_449 net proj $45.0 with proj_out=20"
+      },
+      {
+        "source_id": "ad_34",
+        "detail": "ad_34@scope_449 net proj $9.6 with proj_out=24"
+      }
+    ],
+    "rationale": "Fund ad_33 at scope_449 as it provides a higher positive net value of $45.0 compared to ad_34's net value of $9.6. Both placements meet the secondary eligibility rule with return rates under 10.0%. Ad_33 is chosen to maximize net contribution for the Mumbai budget."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_245",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_449"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_449"
+        },
+        "spend_usd": 661.25,
+        "qualifying_outcomes": 90,
+        "primary": {
+          "name": "net_value",
+          "value": 45.0,
+          "unit": "USD",
+          "status": "projected"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.63,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 472
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_449"
+        },
+        "spend_usd": 661.25,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "net_value",
+          "value": 9.6,
+          "unit": "USD",
+          "status": "projected"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 25,
+          "denominator": 345
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_245",
+        "detail": "Objective net_value on retained_eligible_stack_case_order, budget $150, cutoff 2026-05-15, limit eligible_case_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_449",
+        "detail": "Eligible scope in Mumbai (facebook_feed, DailyObjects visitors comparing Stack case finishes), cap $150."
+      },
+      {
+        "source_id": "scope_450",
+        "detail": "Ineligible scope in Dubai (facebook_feed, DailyObjects visitors comparing Stack case finishes)."
+      },
+      {
+        "source_id": "ad-limit_743",
+        "detail": "Signed account finance terms for this full $150 booking. Contribution is $10.50 per qualifying order, after merchandise and fulfillment costs and before the per"
+      },
+      {
+        "source_id": "delivery_997",
+        "detail": "ad_33 in scope_449: $661.25 spent, 92043 imps, 2105 clicks."
+      },
+      {
+        "source_id": "outcome-report_2052",
+        "detail": "ad_33 in scope_449 qualifying outcomes: 90 (projected)."
+      },
+      {
+        "source_id": "secondary-report_1066",
+        "detail": "ad_33 in scope_449 eligible_case_return_rate: 36/472 (7.63%)."
+      },
+      {
+        "source_id": "ad-limit_745",
+        "detail": "Signed account finance terms for this full $150 booking. Contribution is $7.40 per qualifying order, after merchandise and fulfillment costs and before the per-"
+      },
+      {
+        "source_id": "delivery_998",
+        "detail": "ad_34 in scope_449: $661.25 spent, 85213 imps, 2610 clicks."
+      },
+      {
+        "source_id": "outcome-report_2051",
+        "detail": "ad_34 in scope_449 qualifying outcomes: 110 (projected)."
+      },
+      {
+        "source_id": "secondary-report_1067",
+        "detail": "ad_34 in scope_449 eligible_case_return_rate: 25/345 (7.25%)."
+      },
+      {
+        "source_id": "ad_33",
+        "detail": "ad_33@scope_449 net proj $45.0 with proj_out=20"
+      },
+      {
+        "source_id": "ad_34",
+        "detail": "ad_34@scope_449 net proj $9.6 with proj_out=24"
+      }
+    ],
+    "rationale": "Fund ad_33 at scope_449 as it provides a higher positive net value of $45.0 compared to ad_34's net value of $9.6. Both placements meet the secondary eligibility rule with return rates under 10.0%. Ad_33 is chosen to maximize net contribution for the Mumbai budget."
+  }
+}

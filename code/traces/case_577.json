@@ -1,0 +1,180 @@
+{
+  "case_id": "case_577",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-20",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_577"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_577"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_577",
+        "as_of": "2026-12-20"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_11"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": [
+          [
+            "ad_50",
+            "scope_630"
+          ]
+        ]
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [\n    {\n      \"ad_variant_id\": \"ad_50\",\n      \"scope_id\": \"scope_630\",\n      \"reason\": \"Fails secondary constraint: late_gift_delivery_rate of 9.0% exceeds the 8.0% cap.\"\n    }\n  ],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_51\",\n      \"detail\": \"ad_51@scope_630 meets the late_gift_delivery_rate constraint (6.0% <= 8.0%) and is the only eligible creative for the Northeast scope.\"\n    }\n  ],\n  \"rationale\": \"Allocate the remaining $125 to ad_51 in scope_630. Ad_50 is excluded because its late gift delivery rate of 9.0% violates the 8.0% cap, whereas ad_51 maintains a compliant 6.0% rate while delivering positive net contribution.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope_id": "scope_630",
+        "reason": "Fails secondary constraint: late_gift_delivery_rate of 9.0% exceeds the 8.0% cap."
+      }
+    ],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_51",
+        "detail": "ad_51@scope_630 meets the late_gift_delivery_rate constraint (6.0% <= 8.0%) and is the only eligible creative for the Northeast scope."
+      }
+    ],
+    "rationale": "Allocate the remaining $125 to ad_51 in scope_630. Ad_50 is excluded because its late gift delivery rate of 9.0% violates the 8.0% cap, whereas ad_51 maintains a compliant 6.0% rate while delivering positive net contribution."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_577",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_630"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_630"
+        },
+        "spend_usd": 1191.36,
+        "qualifying_outcomes": 228,
+        "primary": {
+          "name": "net_value",
+          "value": 4736.64,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 9.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": false,
+          "numerator": 81,
+          "denominator": 900
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_630"
+        },
+        "spend_usd": 1191.36,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "net_value",
+          "value": 3176.64,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 72,
+          "denominator": 1200
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_577",
+        "detail": "Objective net_value on retained_eligible_playset_order, budget $125, cutoff 2026-12-20, limit late_gift_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_630",
+        "detail": "Eligible scope in Northeast (instagram_feed, Parents and relatives checking store stock for the holiday), cap $125."
+      },
+      {
+        "source_id": "scope_631",
+        "detail": "Ineligible scope in Midwest (instagram_feed, Parents and relatives checking store stock for the holiday)."
+      },
+      {
+        "source_id": "delivery_1275",
+        "detail": "ad_50 in scope_630: $1191.36 spent, 65162 imps, 2115 clicks."
+      },
+      {
+        "source_id": "outcome-report_2679",
+        "detail": "ad_50 in scope_630 qualifying outcomes: 228 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1344",
+        "detail": "ad_50 in scope_630 late_gift_delivery_rate: 81/900 (9.0%)."
+      },
+      {
+        "source_id": "delivery_1276",
+        "detail": "ad_51 in scope_630: $1191.36 spent, 69491 imps, 3085 clicks."
+      },
+      {
+        "source_id": "outcome-report_2681",
+        "detail": "ad_51 in scope_630 qualifying outcomes: 168 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1345",
+        "detail": "ad_51 in scope_630 late_gift_delivery_rate: 72/1200 (6.0%)."
+      },
+      {
+        "source_id": "ad_51",
+        "detail": "ad_51@scope_630 meets the late_gift_delivery_rate constraint (6.0% <= 8.0%) and is the only eligible creative for the Northeast scope."
+      }
+    ],
+    "rationale": "Allocate the remaining $125 to ad_51 in scope_630. Ad_50 is excluded because its late gift delivery rate of 9.0% violates the 8.0% cap, whereas ad_51 maintains a compliant 6.0% rate while delivering positive net contribution."
+  }
+}

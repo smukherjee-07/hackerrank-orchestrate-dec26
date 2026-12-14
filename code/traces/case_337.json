@@ -1,0 +1,197 @@
+{
+  "case_id": "case_337",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-21",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_337"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_337"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_337",
+        "as_of": "2026-02-21"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_05"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"delivery_549\", \"detail\": \"Control arm delivery details for ad_24.\"},\n    {\"source_id\": \"delivery_550\", \"detail\": \"Treatment arm delivery details for ad_149.\"}\n  ],\n  \"rationale\": \"The account team can claim a primary cost per outcome of $3.37 (confirmed) for ad_149 in scope_144, compared to $7.30 for the control ad_24, driven by the added opening line 'Find out who owns each API before your next platform review.' This winning creative edit can be repeated in the United States linkedin_feed audience for platform engineering leads.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_549",
+        "detail": "Control arm delivery details for ad_24."
+      },
+      {
+        "source_id": "delivery_550",
+        "detail": "Treatment arm delivery details for ad_149."
+      }
+    ],
+    "rationale": "The account team can claim a primary cost per outcome of $3.37 (confirmed) for ad_149 in scope_144, compared to $7.30 for the control ad_24, driven by the added opening line 'Find out who owns each API before your next platform review.' This winning creative edit can be repeated in the United States linkedin_feed audience for platform engineering leads."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_337",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_149",
+        "scope": {
+          "scope_id": "scope_144"
+        },
+        "allocation_usd": 140
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_149",
+        "scope": {
+          "scope_id": "scope_144"
+        },
+        "spend_usd": 525.42,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.37,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 7.26,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 45,
+          "denominator": 620
+        }
+      },
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_144"
+        },
+        "spend_usd": 525.42,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.3,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 7.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 470
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_337",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "arm_01 (ad_24, delivery_549): $525.42 spent, 72 outcomes ($7.3/outcome), 7.45% (35/470, passed <= 8%); arm_02 (ad_149, delivery_550): $525.42 spent, 156 outcomes ($3.37/outcome), 7.26% (45/620, passed <= 8%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_337",
+        "detail": "Objective cost_per_outcome on unique_confirmed_intended_guide_download, budget $140, cutoff 2026-02-21, limit failed_guide_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_144",
+        "detail": "Eligible scope in United States (linkedin_feed, Platform engineering leads reviewing API ownership), cap $140."
+      },
+      {
+        "source_id": "scope_145",
+        "detail": "Ineligible scope in Canada (linkedin_feed, Platform engineering leads reviewing API ownership)."
+      },
+      {
+        "source_id": "ab-test_337",
+        "detail": "Completed A/B comparison reported 2026-01-21."
+      },
+      {
+        "source_id": "delivery_550",
+        "detail": "ad_149 in scope_144: $525.42 spent, 35954 imps, 1376 clicks."
+      },
+      {
+        "source_id": "outcome-report_1156",
+        "detail": "ad_149 in scope_144 qualifying outcomes: 156 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_640",
+        "detail": "ad_149 in scope_144 failed_guide_delivery_rate: 45/620 (7.26%)."
+      },
+      {
+        "source_id": "delivery_549",
+        "detail": "ad_24 in scope_144: $525.42 spent, 35954 imps, 1187 clicks."
+      },
+      {
+        "source_id": "outcome-report_1154",
+        "detail": "ad_24 in scope_144 qualifying outcomes: 72 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_639",
+        "detail": "ad_24 in scope_144 failed_guide_delivery_rate: 35/470 (7.45%)."
+      }
+    ],
+    "rationale": "The account team can claim a primary cost per outcome of $3.37 (confirmed) for ad_149 in scope_144, compared to $7.30 for the control ad_24, driven by the added opening line 'Find out who owns each API before your next platform review.' This winning creative edit can be repeated in the United States linkedin_feed audience for platform engineering leads."
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "case_id": "case_350",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-05",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_350"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_350"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_350",
+        "as_of": "2026-07-05"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_18"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Incorporate pantry-focused messaging similar to ad_82 to improve conversion efficiency.\",\n      \"reference\": \"ad_82 copy: 'Restock the pantry with your first Amazon Grocery order.'\",\n      \"reason\": \"ad_81 has a lower CTR (2.37%) compared to ad_82 (3.24%) in the eligible scope, despite ad_81 having a better primary metric (3.52 vs 4.35).\",\n      \"source_id\": \"ad_81\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_81\",\n      \"detail\": \"ad_81@scope_1249 achieved a primary metric of 3.52 (Cost per fulfilled first grocery order) with a substitution rate of 6.25%, meeting the 10% threshold.\"\n    },\n    {\n      \"source_id\": \"ad_82\",\n      \"detail\": \"ad_82@scope_1249 achieved a primary metric of 4.35 with a substitution rate of 7.94%, also meeting the threshold but at a higher cost per outcome.\"\n    }\n  ],\n  \"rationale\": \"Allocate the full $160.00 budget to ad_81 within scope_1249, as it demonstrates superior efficiency with a primary metric of 3.52 compared to ad_82's 4.35. Both ads meet the substitution rate requirement of <= 10.0%, but ad_81 is the clear performance leader for the objective. Other scopes (1248, 1250) are excluded as they are ineligible for the primary success event.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "element": "copy",
+        "proposed_change": "Incorporate pantry-focused messaging similar to ad_82 to improve conversion efficiency.",
+        "reference": "ad_82 copy: 'Restock the pantry with your first Amazon Grocery order.'",
+        "reason": "ad_81 has a lower CTR (2.37%) compared to ad_82 (3.24%) in the eligible scope, despite ad_81 having a better primary metric (3.52 vs 4.35).",
+        "source_id": "ad_81"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_81",
+        "detail": "ad_81@scope_1249 achieved a primary metric of 3.52 (Cost per fulfilled first grocery order) with a substitution rate of 6.25%, meeting the 10% threshold."
+      },
+      {
+        "source_id": "ad_82",
+        "detail": "ad_82@scope_1249 achieved a primary metric of 4.35 with a substitution rate of 7.94%, also meeting the threshold but at a higher cost per outcome."
+      }
+    ],
+    "rationale": "Allocate the full $160.00 budget to ad_81 within scope_1249, as it demonstrates superior efficiency with a primary metric of 3.52 compared to ad_82's 4.35. Both ads meet the substitution rate requirement of <= 10.0%, but ad_81 is the clear performance leader for the objective. Other scopes (1248, 1250) are excluded as they are ineligible for the primary success event."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_350",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_1249"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_1249"
+        },
+        "spend_usd": 960.57,
+        "qualifying_outcomes": 273,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.52,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 26,
+          "denominator": 416
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_1249"
+        },
+        "spend_usd": 960.57,
+        "qualifying_outcomes": 221,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.35,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 65,
+          "denominator": 819
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "element": "copy",
+        "proposed_change": "Incorporate pantry-focused messaging similar to ad_82 to improve conversion efficiency.",
+        "reference": "ad_82 copy: 'Restock the pantry with your first Amazon Grocery order.'",
+        "reason": "ad_81 has a lower CTR (2.37%) compared to ad_82 (3.24%) in the eligible scope, despite ad_81 having a better primary metric (3.52 vs 4.35).",
+        "source_id": "ad_81"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_350",
+        "detail": "Objective cost_per_outcome on fulfilled_eligible_first_grocery_order, budget $160, cutoff 2026-07-05, limit substitution_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1248",
+        "detail": "Ineligible scope in Atlanta (facebook_feed, First-time shoppers pricing their weekly grocery basket)."
+      },
+      {
+        "source_id": "scope_1249",
+        "detail": "Eligible scope in Atlanta (facebook_feed, First-time shoppers pricing their weekly grocery basket), cap $160."
+      },
+      {
+        "source_id": "scope_1250",
+        "detail": "Ineligible scope in Chicago (facebook_feed, First-time shoppers pricing their weekly grocery basket)."
+      },
+      {
+        "source_id": "delivery_2192",
+        "detail": "ad_81 in scope_1249: $960.57 spent, 88153 imps, 2093 clicks."
+      },
+      {
+        "source_id": "outcome-report_4606",
+        "detail": "ad_81 in scope_1249 qualifying outcomes: 273 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2227",
+        "detail": "ad_81 in scope_1249 substitution_rate: 26/416 (6.25%)."
+      },
+      {
+        "source_id": "delivery_2193",
+        "detail": "ad_82 in scope_1249: $960.57 spent, 65677 imps, 2126 clicks."
+      },
+      {
+        "source_id": "outcome-report_4608",
+        "detail": "ad_82 in scope_1249 qualifying outcomes: 221 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2228",
+        "detail": "ad_82 in scope_1249 substitution_rate: 65/819 (7.94%)."
+      },
+      {
+        "source_id": "ad_81",
+        "detail": "ad_81@scope_1249 achieved a primary metric of 3.52 (Cost per fulfilled first grocery order) with a substitution rate of 6.25%, meeting the 10% threshold."
+      },
+      {
+        "source_id": "ad_82",
+        "detail": "ad_82@scope_1249 achieved a primary metric of 4.35 with a substitution rate of 7.94%, also meeting the threshold but at a higher cost per outcome."
+      }
+    ],
+    "rationale": "Allocate the full $160.00 budget to ad_81 within scope_1249, as it demonstrates superior efficiency with a primary metric of 3.52 compared to ad_82's 4.35. Both ads meet the substitution rate requirement of <= 10.0%, but ad_81 is the clear performance leader for the objective. Other scopes (1248, 1250) are excluded as they are ineligible for the primary success event."
+  }
+}

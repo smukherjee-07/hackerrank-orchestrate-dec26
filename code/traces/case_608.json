@@ -1,0 +1,255 @@
+{
+  "case_id": "case_608",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-14",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_608"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_608"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_608",
+        "as_of": "2026-03-14"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_06"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"ad_28\", \"detail\": \"ad_28@scope_1056 primary metric is 9.88\"},\n    {\"source_id\": \"ad_29\", \"detail\": \"ad_29@scope_1056 primary metric is 4.94\"}\n  ],\n  \"rationale\": \"Fund ad_29 at scope_1056 as it achieves the most efficient qualified delivery with a primary metric of 4.94 USD per outcome compared to ad_28 at 9.88. Scope_1055 and scope_1057 are excluded due to zero eligibility or spend caps. No creative edits or tests are requested.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_28",
+        "detail": "ad_28@scope_1056 primary metric is 9.88"
+      },
+      {
+        "source_id": "ad_29",
+        "detail": "ad_29@scope_1056 primary metric is 4.94"
+      }
+    ],
+    "rationale": "Fund ad_29 at scope_1056 as it achieves the most efficient qualified delivery with a primary metric of 4.94 USD per outcome compared to ad_28 at 9.88. Scope_1055 and scope_1057 are excluded due to zero eligibility or spend caps. No creative edits or tests are requested."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_608",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_1056"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_1055"
+        },
+        "spend_usd": 771.0,
+        "qualifying_outcomes": 132,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.84,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 5.71,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 210
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_1055"
+        },
+        "spend_usd": 771.0,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 414
+        }
+      },
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_1056"
+        },
+        "spend_usd": 771.0,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 180
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_1056"
+        },
+        "spend_usd": 771.0,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.94,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.47,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 52,
+          "denominator": 696
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_608",
+        "detail": "Objective cost_per_outcome on four_distinct_lines_active_and_ports_complete, budget $145, cutoff 2026-03-14, limit number_transfer_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1055",
+        "detail": "Eligible scope in Dallas–Fort Worth (facebook_feed, Households pricing a switch while keeping their four phones), cap $0."
+      },
+      {
+        "source_id": "scope_1056",
+        "detail": "Eligible scope in Dallas–Fort Worth (facebook_feed, Households pricing a switch while keeping their four phones), cap $145."
+      },
+      {
+        "source_id": "scope_1057",
+        "detail": "Ineligible scope in Houston (facebook_feed, Households pricing a switch while keeping their four phones)."
+      },
+      {
+        "source_id": "delivery_1920",
+        "detail": "ad_28 in scope_1055: $771.0 spent, 51179 imps, 879 clicks."
+      },
+      {
+        "source_id": "outcome-report_4037",
+        "detail": "ad_28 in scope_1055 qualifying outcomes: 132 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1989",
+        "detail": "ad_28 in scope_1055 number_transfer_failure_rate: 12/210 (5.71%)."
+      },
+      {
+        "source_id": "delivery_1921",
+        "detail": "ad_29 in scope_1055: $771.0 spent, 65736 imps, 1532 clicks."
+      },
+      {
+        "source_id": "outcome-report_4039",
+        "detail": "ad_29 in scope_1055 qualifying outcomes: 84 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1990",
+        "detail": "ad_29 in scope_1055 number_transfer_failure_rate: 30/414 (7.25%)."
+      },
+      {
+        "source_id": "delivery_1922",
+        "detail": "ad_28 in scope_1056: $771.0 spent, 47129 imps, 925 clicks."
+      },
+      {
+        "source_id": "outcome-report_4041",
+        "detail": "ad_28 in scope_1056 qualifying outcomes: 78 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1991",
+        "detail": "ad_28 in scope_1056 number_transfer_failure_rate: 12/180 (6.67%)."
+      },
+      {
+        "source_id": "delivery_1923",
+        "detail": "ad_29 in scope_1056: $771.0 spent, 69262 imps, 2067 clicks."
+      },
+      {
+        "source_id": "outcome-report_4043",
+        "detail": "ad_29 in scope_1056 qualifying outcomes: 156 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1992",
+        "detail": "ad_29 in scope_1056 number_transfer_failure_rate: 52/696 (7.47%)."
+      },
+      {
+        "source_id": "ad_28",
+        "detail": "ad_28@scope_1056 primary metric is 9.88"
+      },
+      {
+        "source_id": "ad_29",
+        "detail": "ad_29@scope_1056 primary metric is 4.94"
+      }
+    ],
+    "rationale": "Fund ad_29 at scope_1056 as it achieves the most efficient qualified delivery with a primary metric of 4.94 USD per outcome compared to ad_28 at 9.88. Scope_1055 and scope_1057 are excluded due to zero eligibility or spend caps. No creative edits or tests are requested."
+  }
+}

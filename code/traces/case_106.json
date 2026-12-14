@@ -1,0 +1,227 @@
+{
+  "case_id": "case_106",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-18",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_106"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_106"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_106",
+        "as_of": "2026-07-18"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_25"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Creative Concept\",\n      \"proposed_change\": \"Incorporate a 'reviewer-tested' or 'expert-verified' callout in the ad copy and visual overlay.\",\n      \"reference\": \"ad_122: 'The world's clearest open-ear clip-on earbuds for calls, Mrwhosetheboss Tested.'\",\n      \"reason\": \"Peer data from ad_122 (delivery_2014) demonstrates high engagement and conversion potential by leveraging third-party validation, which can be adapted for Soundgear Clips to improve trust and click-through rates.\",\n      \"source_id\": \"ad_122\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Standard lifestyle copy (current ad_117)\",\n        \"Arm B: Reviewer-verified copy (new variant incorporating 'Tested' claim)\"\n      ],\n      \"varied\": [\n        \"Ad Copy (Social Proof/Authority)\"\n      ],\n      \"held_fixed\": [\n        \"Visual Asset\",\n        \"CTA\",\n        \"Audience (scope_1118)\"\n      ],\n      \"decision_rule\": \"Switch if Arm B achieves a lower cost per retained order than Arm A while maintaining a return rate <= 10.0%.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2014\",\n      \"detail\": \"Reference delivery for ad_122 shows 1,104 clicks and 32 re",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Creative Concept",
+        "proposed_change": "Incorporate a 'reviewer-tested' or 'expert-verified' callout in the ad copy and visual overlay.",
+        "reference": "ad_122: 'The world's clearest open-ear clip-on earbuds for calls, Mrwhosetheboss Tested.'",
+        "reason": "Peer data from ad_122 (delivery_2014) demonstrates high engagement and conversion potential by leveraging third-party validation, which can be adapted for Soundgear Clips to improve trust and click-through rates.",
+        "source_id": "ad_122"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Standard lifestyle copy (current ad_117)",
+          "Arm B: Reviewer-verified copy (new variant incorporating 'Tested' claim)"
+        ],
+        "varied": [
+          "Ad Copy (Social Proof/Authority)"
+        ],
+        "held_fixed": [
+          "Visual Asset",
+          "CTA",
+          "Audience (scope_1118)"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per retained order than Arm A while maintaining a return rate <= 10.0%.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_2014",
+        "detail": "Reference delivery for ad_122 shows 1,104 clicks and 32 retained orders, establishing a strong engagement benchmark for the 'reviewer-tested' creative angle."
+      }
+    ],
+    "rationale": "Ad_117 is the only eligible ad for scope_1118 with a confirmed primary cost of $5.15 per retained order, making it the most efficient allocation for the remaining $150 budget. Peer ad_122 demonstrates that 'reviewer-tested' messaging drives high engagement, which should be tested against current creative to improve conversion. The return rate for all analyzed ads remains well below the 10% threshold, validating the current audience targeting."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_106",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1118"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1118"
+        },
+        "spend_usd": 1003.99,
+        "qualifying_outcomes": 195,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 29,
+          "denominator": 348
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_1118"
+        },
+        "spend_usd": 1003.99,
+        "qualifying_outcomes": 143,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.02,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 252
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Creative Concept",
+        "proposed_change": "Incorporate a 'reviewer-tested' or 'expert-verified' callout in the ad copy and visual overlay.",
+        "reference": "ad_122: 'The world's clearest open-ear clip-on earbuds for calls, Mrwhosetheboss Tested.'",
+        "reason": "Peer data from ad_122 (delivery_2014) demonstrates high engagement and conversion potential by leveraging third-party validation, which can be adapted for Soundgear Clips to improve trust and click-through rates.",
+        "source_id": "ad_122"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Standard lifestyle copy (current ad_117)",
+          "Arm B: Reviewer-verified copy (new variant incorporating 'Tested' claim)"
+        ],
+        "varied": [
+          "Ad Copy (Social Proof/Authority)"
+        ],
+        "held_fixed": [
+          "Visual Asset",
+          "CTA",
+          "Audience (scope_1118)"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per retained order than Arm A while maintaining a return rate <= 10.0%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_106",
+        "detail": "Objective cost_per_outcome on retained_eligible_soundgear_clips_order, budget $150, cutoff 2026-07-18, limit eligible_soundgear_clips_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1118",
+        "detail": "Eligible scope in California (facebook_feed, Earbud shoppers looking at how Soundgear Clips fit), cap $150."
+      },
+      {
+        "source_id": "scope_1119",
+        "detail": "Ineligible scope in Florida (facebook_feed, Earbud shoppers looking at how Soundgear Clips fit)."
+      },
+      {
+        "source_id": "delivery_2011",
+        "detail": "ad_117 in scope_1118: $1003.99 spent, 82589 imps, 1872 clicks."
+      },
+      {
+        "source_id": "outcome-report_4225",
+        "detail": "ad_117 in scope_1118 qualifying outcomes: 195 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2074",
+        "detail": "ad_117 in scope_1118 eligible_soundgear_clips_return_rate: 29/348 (8.33%)."
+      },
+      {
+        "source_id": "delivery_2012",
+        "detail": "ad_118 in scope_1118: $1003.99 spent, 60189 imps, 1252 clicks."
+      },
+      {
+        "source_id": "outcome-report_4227",
+        "detail": "ad_118 in scope_1118 qualifying outcomes: 143 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2075",
+        "detail": "ad_118 in scope_1118 eligible_soundgear_clips_return_rate: 18/252 (7.14%)."
+      },
+      {
+        "source_id": "delivery_2014",
+        "detail": "Reference delivery for ad_122 shows 1,104 clicks and 32 retained orders, establishing a strong engagement benchmark for the 'reviewer-tested' creative angle."
+      }
+    ],
+    "rationale": "Ad_117 is the only eligible ad for scope_1118 with a confirmed primary cost of $5.15 per retained order, making it the most efficient allocation for the remaining $150 budget. Peer ad_122 demonstrates that 'reviewer-tested' messaging drives high engagement, which should be tested against current creative to improve conversion. The return rate for all analyzed ads remains well below the 10% threshold, validating the current audience targeting."
+  }
+}

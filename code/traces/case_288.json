@@ -1,0 +1,173 @@
+{
+  "case_id": "case_288",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-15",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_288"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_288"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_288",
+        "as_of": "2026-03-15"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_06"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"delivery_2155\", \"detail\": \"Reference extract reviewed for campaign benchmarking and household activation criteria.\"}\n  ],\n  \"rationale\": \"Fund scope_1220 with ad_28 up to the USD 145.0 cap as it meets eligibility and secondary rules. Exclude scope_1219 and Houston scopes due to ineligible scope status (elig=0). The past campaign report provides a usable benchmark where four-line activation criteria and transfer success rates meet requirements.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_2155",
+        "detail": "Reference extract reviewed for campaign benchmarking and household activation criteria."
+      }
+    ],
+    "rationale": "Fund scope_1220 with ad_28 up to the USD 145.0 cap as it meets eligibility and secondary rules. Exclude scope_1219 and Houston scopes due to ineligible scope status (elig=0). The past campaign report provides a usable benchmark where four-line activation criteria and transfer success rates meet requirements."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_288",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_1220"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_1220"
+        },
+        "spend_usd": 566.5,
+        "qualifying_outcomes": 105,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 15,
+          "denominator": 225
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_1220"
+        },
+        "spend_usd": 566.5,
+        "qualifying_outcomes": 85,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.66,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 300
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_288",
+        "detail": "Objective cost_per_outcome on four_distinct_lines_active_and_ports_complete, budget $145, cutoff 2026-03-15, limit number_transfer_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1219",
+        "detail": "Ineligible scope in Dallas–Fort Worth (facebook_feed, Family plan shoppers comparing four-line costs)."
+      },
+      {
+        "source_id": "scope_1220",
+        "detail": "Eligible scope in Dallas–Fort Worth (facebook_feed, Family plan shoppers comparing four-line costs), cap $145."
+      },
+      {
+        "source_id": "scope_1221",
+        "detail": "Ineligible scope in Houston (facebook_feed, Family plan shoppers comparing four-line costs)."
+      },
+      {
+        "source_id": "delivery_2152",
+        "detail": "ad_28 in scope_1220: $566.5 spent, 37375 imps, 850 clicks."
+      },
+      {
+        "source_id": "outcome-report_4520",
+        "detail": "ad_28 in scope_1220 qualifying outcomes: 105 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2194",
+        "detail": "ad_28 in scope_1220 number_transfer_failure_rate: 15/225 (6.67%)."
+      },
+      {
+        "source_id": "delivery_2153",
+        "detail": "ad_29 in scope_1220: $566.5 spent, 42114 imps, 796 clicks."
+      },
+      {
+        "source_id": "outcome-report_4522",
+        "detail": "ad_29 in scope_1220 qualifying outcomes: 85 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2195",
+        "detail": "ad_29 in scope_1220 number_transfer_failure_rate: 20/300 (6.67%)."
+      },
+      {
+        "source_id": "delivery_2155",
+        "detail": "Reference extract reviewed for campaign benchmarking and household activation criteria."
+      }
+    ],
+    "rationale": "Fund scope_1220 with ad_28 up to the USD 145.0 cap as it meets eligibility and secondary rules. Exclude scope_1219 and Houston scopes due to ineligible scope status (elig=0). The past campaign report provides a usable benchmark where four-line activation criteria and transfer success rates meet requirements."
+  }
+}

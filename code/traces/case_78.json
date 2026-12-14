@@ -1,0 +1,208 @@
+{
+  "case_id": "case_78",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-25",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_78"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_78"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_78",
+        "as_of": "2026-09-25"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_20"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": [
+          [
+            "ad_218",
+            "scope_1104"
+          ]
+        ]
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [\n    {\n      \"ad_variant_id\": \"ad_218\",\n      \"scope_id\": \"scope_1104\",\n      \"reason\": \"The white SKU display is the required presentation per placement trafficking notes, whereas ad_218 features a black sneaker violating the light upper requirement.\"\n    }\n  ],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1992\",\n      \"detail\": \"Delivered payload for arm_02 (ad_219) achieving a primary value of 5.57.\"\n    },\n    {\n      \"source_id\": \"delivery_1993\",\n      \"detail\": \"Delivered payload for arm_01 (ad_218) achieving a primary value of 7.51.\"\n    }\n  ],\n  \"rationale\": \"Fund ad_219 under scope_1104 with the $125.00 budget as it won the completed A/B test with a superior primary value of 5.57 compared to ad_218's 7.51. Ad_218 is excluded because placement rules mandate a white SKU display with a light upper and contrasting Swoosh, which ad_218 violates by featuring a black shoe. Both completed arms and their metrics are confirmed via delivery records. No further tests are proposed.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [
+      {
+        "ad_variant_id": "ad_218",
+        "scope_id": "scope_1104",
+        "reason": "The white SKU display is the required presentation per placement trafficking notes, whereas ad_218 features a black sneaker violating the light upper requirement."
+      }
+    ],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_1992",
+        "detail": "Delivered payload for arm_02 (ad_219) achieving a primary value of 5.57."
+      },
+      {
+        "source_id": "delivery_1993",
+        "detail": "Delivered payload for arm_01 (ad_218) achieving a primary value of 7.51."
+      }
+    ],
+    "rationale": "Fund ad_219 under scope_1104 with the $125.00 budget as it won the completed A/B test with a superior primary value of 5.57 compared to ad_218's 7.51. Ad_218 is excluded because placement rules mandate a white SKU display with a light upper and contrasting Swoosh, which ad_218 violates by featuring a black shoe. Both completed arms and their metrics are confirmed via delivery records. No further tests are proposed."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_78",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_219",
+        "scope": {
+          "scope_id": "scope_1104"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_218",
+        "scope": {
+          "scope_id": "scope_1104"
+        },
+        "spend_usd": 518.14,
+        "qualifying_outcomes": 69,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.51,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 23,
+          "denominator": 322
+        }
+      },
+      {
+        "ad_variant_id": "ad_219",
+        "scope": {
+          "scope_id": "scope_1104"
+        },
+        "spend_usd": 518.14,
+        "qualifying_outcomes": 93,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.02,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 399
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_78",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. Use the served ad catalog and export to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "arm_01 (ad_218, delivery_1993): $518.14 spent, 69 outcomes ($7.51/outcome), 7.14% (23/322, passed <= 10%); arm_02 (ad_219, delivery_1992): $518.14 spent, 93 outcomes ($5.57/outcome), 7.02% (28/399, passed <= 10%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_78",
+        "detail": "Objective cost_per_outcome on retained_eligible_air_monarch_iv_order, budget $125, cutoff 2026-09-25, limit eligible_air_monarch_iv_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1104",
+        "detail": "Eligible scope in California (google_display, Shoppers comparing everyday trainers for walking and errands), cap $125."
+      },
+      {
+        "source_id": "scope_1105",
+        "detail": "Ineligible scope in New York (google_display, Shoppers comparing everyday trainers for walking and errands)."
+      },
+      {
+        "source_id": "ab-test_78",
+        "detail": "Completed A/B comparison reported 2026-09-24."
+      },
+      {
+        "source_id": "ad-limit_928",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The white SKU display is the only approved presentation for this placement. The still must"
+      },
+      {
+        "source_id": "delivery_1993",
+        "detail": "ad_218 in scope_1104: $518.14 spent, 35907 imps, 705 clicks."
+      },
+      {
+        "source_id": "outcome-report_5271",
+        "detail": "ad_218 in scope_1104 qualifying outcomes: 69 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2057",
+        "detail": "ad_218 in scope_1104 eligible_air_monarch_iv_return_rate: 23/322 (7.14%)."
+      },
+      {
+        "source_id": "ad-limit_927",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The white SKU display is the only approved presentation for this placement. The still must"
+      },
+      {
+        "source_id": "delivery_1992",
+        "detail": "ad_219 in scope_1104: $518.14 spent, 66481 imps, 1211 clicks."
+      },
+      {
+        "source_id": "outcome-report_5270",
+        "detail": "ad_219 in scope_1104 qualifying outcomes: 93 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2056",
+        "detail": "ad_219 in scope_1104 eligible_air_monarch_iv_return_rate: 28/399 (7.02%)."
+      }
+    ],
+    "rationale": "Fund ad_219 under scope_1104 with the $125.00 budget as it won the completed A/B test with a superior primary value of 5.57 compared to ad_218's 7.51. Ad_218 is excluded because placement rules mandate a white SKU display with a light upper and contrasting Swoosh, which ad_218 violates by featuring a black shoe. Both completed arms and their metrics are confirmed via delivery records. No further tests are proposed."
+  }
+}

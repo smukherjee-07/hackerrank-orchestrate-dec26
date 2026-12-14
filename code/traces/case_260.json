@@ -1,0 +1,181 @@
+{
+  "case_id": "case_260",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-19",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_260"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_260"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_260",
+        "as_of": "2026-08-19"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_10"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"ad_46\", \"detail\": \"Current cohort settled count of outcomes is not zero (out=None, but primary outcomes pending/present with spend=$160.35 and 821 clicks), so no follow-up creative test is recommended for ad_46 per the account note.\"},\n    {\"source_id\": \"ad_47\", \"detail\": \"Funded baseline allocation of USD 60 with spend=$190.41, 36 outcomes, and primary cost per outcome of 5.29.\"}\n  ],\n  \"rationale\": \"We commit to funding ad_47 up to its current approved ceiling of USD 60, which achieved 36 outcomes at a cost per outcome of 5.29. Ad_46 is excluded from further funding as its current cohort does not have a settled count of zero (having recorded significant spend and engagement), meaning no follow-up creative test is triggered under the account note rule. Baseline unallocated budget stands at USD 60 with a total campaign budget of USD 120.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_46",
+        "detail": "Current cohort settled count of outcomes is not zero (out=None, but primary outcomes pending/present with spend=$160.35 and 821 clicks), so no follow-up creative test is recommended for ad_46 per the account note."
+      },
+      {
+        "source_id": "ad_47",
+        "detail": "Funded baseline allocation of USD 60 with spend=$190.41, 36 outcomes, and primary cost per outcome of 5.29."
+      }
+    ],
+    "rationale": "We commit to funding ad_47 up to its current approved ceiling of USD 60, which achieved 36 outcomes at a cost per outcome of 5.29. Ad_46 is excluded from further funding as its current cohort does not have a settled count of zero (having recorded significant spend and engagement), meaning no follow-up creative test is triggered under the account note rule. Baseline unallocated budget stands at USD 60 with a total campaign budget of USD 120."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_260",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_457"
+        },
+        "allocation_usd": 60
+      }
+    ],
+    "unallocated_budget_usd": 60,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_457"
+        },
+        "spend_usd": 160.35,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 290
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_457"
+        },
+        "spend_usd": 190.41,
+        "qualifying_outcomes": 36,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.29,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.31,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 226
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_260",
+        "detail": "Objective cost_per_outcome on unique_confirmed_ai_factory_guide_download, budget $120, cutoff 2026-08-19, limit failed_guide_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_457",
+        "detail": "Eligible scope in Northeast (facebook_feed, Infrastructure teams pricing their first DGX deployment), cap $120."
+      },
+      {
+        "source_id": "scope_458",
+        "detail": "Ineligible scope in West Coast (facebook_feed, Infrastructure teams pricing their first DGX deployment)."
+      },
+      {
+        "source_id": "delivery_1010",
+        "detail": "ad_46 in scope_457: $160.35 spent, 16150 imps, 821 clicks."
+      },
+      {
+        "source_id": "outcome-report_2082",
+        "detail": "ad_46 in scope_457 qualifying outcomes: None (pending)."
+      },
+      {
+        "source_id": "secondary-report_1079",
+        "detail": "ad_46 in scope_457 failed_guide_delivery_rate: 16/290 (5.52%)."
+      },
+      {
+        "source_id": "ad-limit_98",
+        "detail": "Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "delivery_1011",
+        "detail": "ad_47 in scope_457: $190.41 spent, 15498 imps, 547 clicks."
+      },
+      {
+        "source_id": "outcome-report_2081",
+        "detail": "ad_47 in scope_457 qualifying outcomes: 36 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1080",
+        "detail": "ad_47 in scope_457 failed_guide_delivery_rate: 12/226 (5.31%)."
+      },
+      {
+        "source_id": "ad_46",
+        "detail": "Current cohort settled count of outcomes is not zero (out=None, but primary outcomes pending/present with spend=$160.35 and 821 clicks), so no follow-up creative test is recommended for ad_46 per the account note."
+      },
+      {
+        "source_id": "ad_47",
+        "detail": "Funded baseline allocation of USD 60 with spend=$190.41, 36 outcomes, and primary cost per outcome of 5.29."
+      }
+    ],
+    "rationale": "We commit to funding ad_47 up to its current approved ceiling of USD 60, which achieved 36 outcomes at a cost per outcome of 5.29. Ad_46 is excluded from further funding as its current cohort does not have a settled count of zero (having recorded significant spend and engagement), meaning no follow-up creative test is triggered under the account note rule. Baseline unallocated budget stands at USD 60 with a total campaign budget of USD 120."
+  }
+}

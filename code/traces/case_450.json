@@ -1,0 +1,255 @@
+{
+  "case_id": "case_450",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-08",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_450"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_450"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_450",
+        "as_of": "2026-05-08"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_27"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_128\",\n      \"detail\": \"ad_128@scope_933 demonstrates the highest efficiency for the primary metric (cost per retained order) at $4.99, while maintaining a substitution rate of 8.33%, which is well within the 10.0% threshold.\"\n    },\n    {\n      \"source_id\": \"ad_127\",\n      \"detail\": \"ad_127@scope_933 shows a significantly higher cost per retained order ($13.09) compared to ad_128, making it inefficient for the current budget allocation.\"\n    }\n  ],\n  \"rationale\": \"The next $160.0 budget should be allocated to ad_128 within scope_933. This variant is the most efficient, delivering a cost per retained order of $4.99, which outperforms ad_127 ($13.09) in the same scope. Both ads in scope_933 meet the substitution rate requirement (<= 10.0%), but ad_128 is the clear performance leader for the primary objective.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_128",
+        "detail": "ad_128@scope_933 demonstrates the highest efficiency for the primary metric (cost per retained order) at $4.99, while maintaining a substitution rate of 8.33%, which is well within the 10.0% threshold."
+      },
+      {
+        "source_id": "ad_127",
+        "detail": "ad_127@scope_933 shows a significantly higher cost per retained order ($13.09) compared to ad_128, making it inefficient for the current budget allocation."
+      }
+    ],
+    "rationale": "The next $160.0 budget should be allocated to ad_128 within scope_933. This variant is the most efficient, delivering a cost per retained order of $4.99, which outperforms ad_127 ($13.09) in the same scope. Both ads in scope_933 meet the substitution rate requirement (<= 10.0%), but ad_128 is the clear performance leader for the primary objective."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_450",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_933"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_932"
+        },
+        "spend_usd": 523.8,
+        "qualifying_outcomes": 85,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.16,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 8.21,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 44,
+          "denominator": 536
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_932"
+        },
+        "spend_usd": 523.8,
+        "qualifying_outcomes": 45,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.64,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 420
+        }
+      },
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_933"
+        },
+        "spend_usd": 523.8,
+        "qualifying_outcomes": 40,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 13.09,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 6.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 25,
+          "denominator": 360
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_933"
+        },
+        "spend_usd": 523.8,
+        "qualifying_outcomes": 105,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.99,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 420
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_450",
+        "detail": "Objective cost_per_outcome on retained_order_with_featured_creme_bar, budget $160, cutoff 2026-05-08, limit featured_bar_substitution_rate <= 10%."
+      },
+      {
+        "source_id": "scope_932",
+        "detail": "Eligible scope in Northeast (facebook_feed, Chocolate shoppers who used the Creme Bars store finder), cap $0."
+      },
+      {
+        "source_id": "scope_933",
+        "detail": "Eligible scope in Northeast (facebook_feed, Chocolate shoppers who used the Creme Bars store finder), cap $160."
+      },
+      {
+        "source_id": "scope_934",
+        "detail": "Ineligible scope in Midwest (facebook_feed, Chocolate shoppers who used the Creme Bars store finder)."
+      },
+      {
+        "source_id": "delivery_1739",
+        "detail": "ad_127 in scope_932: $523.8 spent, 44667 imps, 1922 clicks."
+      },
+      {
+        "source_id": "outcome-report_3656",
+        "detail": "ad_127 in scope_932 qualifying outcomes: 85 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1808",
+        "detail": "ad_127 in scope_932 featured_bar_substitution_rate: 44/536 (8.21%)."
+      },
+      {
+        "source_id": "delivery_1740",
+        "detail": "ad_128 in scope_932: $523.8 spent, 46768 imps, 1493 clicks."
+      },
+      {
+        "source_id": "outcome-report_3658",
+        "detail": "ad_128 in scope_932 qualifying outcomes: 45 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1809",
+        "detail": "ad_128 in scope_932 featured_bar_substitution_rate: 30/420 (7.14%)."
+      },
+      {
+        "source_id": "delivery_1741",
+        "detail": "ad_127 in scope_933: $523.8 spent, 45479 imps, 1222 clicks."
+      },
+      {
+        "source_id": "outcome-report_3660",
+        "detail": "ad_127 in scope_933 qualifying outcomes: 40 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1810",
+        "detail": "ad_127 in scope_933 featured_bar_substitution_rate: 25/360 (6.94%)."
+      },
+      {
+        "source_id": "delivery_1742",
+        "detail": "ad_128 in scope_933: $523.8 spent, 41084 imps, 1640 clicks."
+      },
+      {
+        "source_id": "outcome-report_3662",
+        "detail": "ad_128 in scope_933 qualifying outcomes: 105 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1811",
+        "detail": "ad_128 in scope_933 featured_bar_substitution_rate: 35/420 (8.33%)."
+      },
+      {
+        "source_id": "ad_128",
+        "detail": "ad_128@scope_933 demonstrates the highest efficiency for the primary metric (cost per retained order) at $4.99, while maintaining a substitution rate of 8.33%, which is well within the 10.0% threshold."
+      },
+      {
+        "source_id": "ad_127",
+        "detail": "ad_127@scope_933 shows a significantly higher cost per retained order ($13.09) compared to ad_128, making it inefficient for the current budget allocation."
+      }
+    ],
+    "rationale": "The next $160.0 budget should be allocated to ad_128 within scope_933. This variant is the most efficient, delivering a cost per retained order of $4.99, which outperforms ad_127 ($13.09) in the same scope. Both ads in scope_933 meet the substitution rate requirement (<= 10.0%), but ad_128 is the clear performance leader for the primary objective."
+  }
+}

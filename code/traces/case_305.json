@@ -1,0 +1,273 @@
+{
+  "case_id": "case_305",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-29",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_305"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_305"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_305",
+        "as_of": "2026-01-29"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_01"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": [
+          [
+            "ad_212",
+            "scope_1229"
+          ]
+        ]
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [\n    {\n      \"ad_variant_id\": \"ad_212\",\n      \"scope_id\": \"scope_1229\",\n      \"reason\": \"Trafficking note explicitly prohibits the demonstration-only tilt visual present in this ad.\"\n    }\n  ],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_213\",\n      \"element\": \"Copy\",\n      \"proposed_change\": \"Prepend 'Anchoring furniture keeps homes safer.' to the existing copy.\",\n      \"reference\": \"Check your dresser model before you request IKEA’s free wall-anchoring kit.\",\n      \"reason\": \"Aligns the ad copy with the trafficking requirement for a written anchoring safety headline in the model-check education slot.\",\n      \"source_id\": \"ad_213\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Current ad_213 copy\",\n        \"Arm B: ad_213 with prepended safety headline\"\n      ],\n      \"varied\": [\n        \"Copy\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Placement\",\n        \"Offer\",\n        \"Destination\",\n        \"CTA\"\n      ],\n      \"decision_rule\": \"Switch if Arm B achieves a lower CPA than Arm A.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ab-test_305\",\n      \"detail\": \"Completed test shows ad_213 (CPA $14.07) outperformed ad_212 (CPA $19.15).\"\n    },\n    {\n      \"source_id\": \"ad_213\"",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [
+      {
+        "ad_variant_id": "ad_212",
+        "scope_id": "scope_1229",
+        "reason": "Trafficking note explicitly prohibits the demonstration-only tilt visual present in this ad."
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_213",
+        "element": "Copy",
+        "proposed_change": "Prepend 'Anchoring furniture keeps homes safer.' to the existing copy.",
+        "reference": "Check your dresser model before you request IKEA’s free wall-anchoring kit.",
+        "reason": "Aligns the ad copy with the trafficking requirement for a written anchoring safety headline in the model-check education slot.",
+        "source_id": "ad_213"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Current ad_213 copy",
+          "Arm B: ad_213 with prepended safety headline"
+        ],
+        "varied": [
+          "Copy"
+        ],
+        "held_fixed": [
+          "Audience",
+          "Placement",
+          "Offer",
+          "Destination",
+          "CTA"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower CPA than Arm A.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ab-test_305",
+        "detail": "Completed test shows ad_213 (CPA $14.07) outperformed ad_212 (CPA $19.15)."
+      },
+      {
+        "source_id": "ad_213",
+        "detail": "Approved creative style using family context."
+      }
+    ],
+    "rationale": "The completed A/B test (ab-test_305) confirms ad_213 is the superior creative with a CPA of $14.07 compared to ad_212's $19.15. Per the trafficking note, ad_212 is excluded for using the prohibited demonstration-only tilt visual. We will fund ad_213 for the NYC placement and test a copy variation to better integrate the required safety headline."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_305",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_213",
+        "scope": {
+          "scope_id": "scope_1229"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_212",
+        "scope": {
+          "scope_id": "scope_1229"
+        },
+        "spend_usd": 689.43,
+        "qualifying_outcomes": 36,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 19.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.8,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 357
+        }
+      },
+      {
+        "ad_variant_id": "ad_213",
+        "scope": {
+          "scope_id": "scope_1229"
+        },
+        "spend_usd": 689.43,
+        "qualifying_outcomes": 49,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 14.07,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 8.82,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 476
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_213",
+        "element": "Copy",
+        "proposed_change": "Prepend 'Anchoring furniture keeps homes safer.' to the existing copy.",
+        "reference": "Check your dresser model before you request IKEA’s free wall-anchoring kit.",
+        "reason": "Aligns the ad copy with the trafficking requirement for a written anchoring safety headline in the model-check education slot.",
+        "source_id": "ad_213"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_305",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. Use the served ad catalog and export to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "arm_01 (ad_213, delivery_2166): $689.43 spent, 49 outcomes ($14.07/outcome), 8.82% (42/476, passed <= 12%); arm_02 (ad_212, delivery_2167): $689.43 spent, 36 outcomes ($19.15/outcome), 9.8% (35/357, passed <= 12%)."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Current ad_213 copy",
+          "Arm B: ad_213 with prepended safety headline"
+        ],
+        "varied": [
+          "Copy"
+        ],
+        "held_fixed": [
+          "Audience",
+          "Placement",
+          "Offer",
+          "Destination",
+          "CTA"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower CPA than Arm A."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_305",
+        "detail": "Objective cost_per_outcome on confirmed_eligible_kit_request, budget $120, cutoff 2026-01-29, limit kit_eligibility_rejection_rate <= 12%."
+      },
+      {
+        "source_id": "scope_1229",
+        "detail": "Eligible scope in New York City (google_display, Dresser owners checking whether their model qualifies), cap $120."
+      },
+      {
+        "source_id": "scope_1230",
+        "detail": "Ineligible scope in Chicago (google_display, Dresser owners checking whether their model qualifies)."
+      },
+      {
+        "source_id": "ab-test_305",
+        "detail": "Completed A/B comparison reported 2026-01-28."
+      },
+      {
+        "source_id": "ad-limit_892",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The model-check education slot needs the written anchoring safety headline and model-check"
+      },
+      {
+        "source_id": "delivery_2167",
+        "detail": "ad_212 in scope_1229: $689.43 spent, 57679 imps, 1258 clicks."
+      },
+      {
+        "source_id": "outcome-report_5259",
+        "detail": "ad_212 in scope_1229 qualifying outcomes: 36 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2207",
+        "detail": "ad_212 in scope_1229 kit_eligibility_rejection_rate: 35/357 (9.8%)."
+      },
+      {
+        "source_id": "ad-limit_891",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The model-check education slot needs the written anchoring safety headline and model-check"
+      },
+      {
+        "source_id": "delivery_2166",
+        "detail": "ad_213 in scope_1229: $689.43 spent, 61055 imps, 1192 clicks."
+      },
+      {
+        "source_id": "outcome-report_5258",
+        "detail": "ad_213 in scope_1229 qualifying outcomes: 49 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2206",
+        "detail": "ad_213 in scope_1229 kit_eligibility_rejection_rate: 42/476 (8.82%)."
+      },
+      {
+        "source_id": "ad_213",
+        "detail": "Approved creative style using family context."
+      }
+    ],
+    "rationale": "The completed A/B test (ab-test_305) confirms ad_213 is the superior creative with a CPA of $14.07 compared to ad_212's $19.15. Per the trafficking note, ad_212 is excluded for using the prohibited demonstration-only tilt visual. We will fund ad_213 for the NYC placement and test a copy variation to better integrate the required safety headline."
+  }
+}

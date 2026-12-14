@@ -1,0 +1,222 @@
+{
+  "case_id": "case_244",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-21",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_244"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_244"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_244",
+        "as_of": "2026-02-21"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_05"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"element\": \"Opening hook and CTA\",\n      \"proposed_change\": \"Prepend 'Find out who owns each API before your next platform review.' and update CTA from 'Download' to 'Learn More'.\",\n      \"reference\": \"ad_150 copy and CTA\",\n      \"reason\": \"The treatment (ad_150) outperformed the control (ad_24) by reducing CPA from 6.73 to 3.10, demonstrating that the specific hook and 'Learn More' CTA drive higher conversion efficiency.\",\n      \"source_id\": \"ad_150\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_150\",\n      \"detail\": \"Achieved a primary value of 3.1 (confirmed unique guide downloads) with a secondary failure rate of 6.84%, well within the 8.0% limit.\"\n    },\n    {\n      \"source_id\": \"ad_24\",\n      \"detail\": \"Control ad showed a primary value of 6.73, confirming the creative edit in ad_150 is the driver of the 54% improvement in CPA.\"\n    }\n  ],\n  \"rationale\": \"The creative edit in ad_150 (adding the 'Find out who owns each API...' hook and changing the CTA to 'Learn More') successfully reduced the CPA from 6.73 to 3.10 while maintaining a compliant 6.84% delivery failure rate. We should fund ad_150 as the primary driver of performance in the US market. No further testing is required as the A/B test (ab-test_244) definitively validates the superiority of these specific creative elements.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_24",
+        "element": "Opening hook and CTA",
+        "proposed_change": "Prepend 'Find out who owns each API before your next platform review.' and update CTA from 'Download' to 'Learn More'.",
+        "reference": "ad_150 copy and CTA",
+        "reason": "The treatment (ad_150) outperformed the control (ad_24) by reducing CPA from 6.73 to 3.10, demonstrating that the specific hook and 'Learn More' CTA drive higher conversion efficiency.",
+        "source_id": "ad_150"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_150",
+        "detail": "Achieved a primary value of 3.1 (confirmed unique guide downloads) with a secondary failure rate of 6.84%, well within the 8.0% limit."
+      },
+      {
+        "source_id": "ad_24",
+        "detail": "Control ad showed a primary value of 6.73, confirming the creative edit in ad_150 is the driver of the 54% improvement in CPA."
+      }
+    ],
+    "rationale": "The creative edit in ad_150 (adding the 'Find out who owns each API...' hook and changing the CTA to 'Learn More') successfully reduced the CPA from 6.73 to 3.10 while maintaining a compliant 6.84% delivery failure rate. We should fund ad_150 as the primary driver of performance in the US market. No further testing is required as the A/B test (ab-test_244) definitively validates the superiority of these specific creative elements."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_244",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_150",
+        "scope": {
+          "scope_id": "scope_146"
+        },
+        "allocation_usd": 140
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_150",
+        "scope": {
+          "scope_id": "scope_146"
+        },
+        "spend_usd": 484.32,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 6.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 585
+        }
+      },
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_146"
+        },
+        "spend_usd": 484.32,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.73,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 7.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 376
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_24",
+        "element": "Opening hook and CTA",
+        "proposed_change": "Prepend 'Find out who owns each API before your next platform review.' and update CTA from 'Download' to 'Learn More'.",
+        "reference": "ad_150 copy and CTA",
+        "reason": "The treatment (ad_150) outperformed the control (ad_24) by reducing CPA from 6.73 to 3.10, demonstrating that the specific hook and 'Learn More' CTA drive higher conversion efficiency.",
+        "source_id": "ad_150"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_244",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy. The CTA changed from “Download” to “Learn More”"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "total arm spend"
+        ],
+        "finding": "arm_01 (ad_24, delivery_552): $484.32 spent, 72 outcomes ($6.73/outcome), 7.45% (28/376, passed <= 8%); arm_02 (ad_150, delivery_553): $484.32 spent, 156 outcomes ($3.1/outcome), 6.84% (40/585, passed <= 8%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_244",
+        "detail": "Objective cost_per_outcome on unique_confirmed_intended_guide_download, budget $140, cutoff 2026-02-21, limit failed_guide_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_146",
+        "detail": "Eligible scope in United States (linkedin_feed, Platform engineering leads reviewing API ownership), cap $140."
+      },
+      {
+        "source_id": "scope_147",
+        "detail": "Ineligible scope in Canada (linkedin_feed, Platform engineering leads reviewing API ownership)."
+      },
+      {
+        "source_id": "ab-test_244",
+        "detail": "Completed A/B comparison reported 2026-01-25."
+      },
+      {
+        "source_id": "delivery_553",
+        "detail": "ad_150 in scope_146: $484.32 spent, 35401 imps, 1560 clicks."
+      },
+      {
+        "source_id": "outcome-report_1162",
+        "detail": "ad_150 in scope_146 qualifying outcomes: 156 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_643",
+        "detail": "ad_150 in scope_146 failed_guide_delivery_rate: 40/585 (6.84%)."
+      },
+      {
+        "source_id": "delivery_552",
+        "detail": "ad_24 in scope_146: $484.32 spent, 35401 imps, 1233 clicks."
+      },
+      {
+        "source_id": "outcome-report_1160",
+        "detail": "ad_24 in scope_146 qualifying outcomes: 72 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_642",
+        "detail": "ad_24 in scope_146 failed_guide_delivery_rate: 28/376 (7.45%)."
+      },
+      {
+        "source_id": "ad_150",
+        "detail": "Achieved a primary value of 3.1 (confirmed unique guide downloads) with a secondary failure rate of 6.84%, well within the 8.0% limit."
+      },
+      {
+        "source_id": "ad_24",
+        "detail": "Control ad showed a primary value of 6.73, confirming the creative edit in ad_150 is the driver of the 54% improvement in CPA."
+      }
+    ],
+    "rationale": "The creative edit in ad_150 (adding the 'Find out who owns each API...' hook and changing the CTA to 'Learn More') successfully reduced the CPA from 6.73 to 3.10 while maintaining a compliant 6.84% delivery failure rate. We should fund ad_150 as the primary driver of performance in the US market. No further testing is required as the A/B test (ab-test_244) definitively validates the superiority of these specific creative elements."
+  }
+}

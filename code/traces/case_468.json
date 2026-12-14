@@ -1,0 +1,203 @@
+{
+  "case_id": "case_468",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-18",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_468"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_468"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_468",
+        "as_of": "2026-06-18"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_26"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Remove redundant 'Limited-edition Coastal Collection' phrase.\",\n      \"reference\": \"Copy line: 'QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection'\",\n      \"reason\": \"The current copy contains a repetitive error that may negatively impact CTR and brand perception.\",\n      \"source_id\": \"ad_124\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_123\",\n      \"detail\": \"Primary metric (net contribution) is 9821.9 with a return rate of 4.76%, well within the 8.0% limit.\"\n    },\n    {\n      \"source_id\": \"ad_124\",\n      \"detail\": \"Primary metric (net contribution) is 7049.9 with a return rate of 4.35%, well within the 8.0% limit.\"\n    }\n  ],\n  \"rationale\": \"Ad 123 and Ad 124 are both performing well with return rates (4.76% and 4.35%) below the 8.0% threshold, confirming eligibility for further investment. Ad 123 is capped at $155.0 and Ad 124 has an effective cap of $77.0; additional spend should be prioritized toward these scopes up to their respective caps as they are currently generating positive net contribution. No further budget is available beyond these caps due to local stock limitations.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_124",
+        "element": "ad_copy",
+        "proposed_change": "Remove redundant 'Limited-edition Coastal Collection' phrase.",
+        "reference": "Copy line: 'QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection'",
+        "reason": "The current copy contains a repetitive error that may negatively impact CTR and brand perception.",
+        "source_id": "ad_124"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_123",
+        "detail": "Primary metric (net contribution) is 9821.9 with a return rate of 4.76%, well within the 8.0% limit."
+      },
+      {
+        "source_id": "ad_124",
+        "detail": "Primary metric (net contribution) is 7049.9 with a return rate of 4.35%, well within the 8.0% limit."
+      }
+    ],
+    "rationale": "Ad 123 and Ad 124 are both performing well with return rates (4.76% and 4.35%) below the 8.0% threshold, confirming eligibility for further investment. Ad 123 is capped at $155.0 and Ad 124 has an effective cap of $77.0; additional spend should be prioritized toward these scopes up to their respective caps as they are currently generating positive net contribution. No further budget is available beyond these caps due to local stock limitations."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_468",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_947"
+        },
+        "allocation_usd": 155
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_947"
+        },
+        "spend_usd": 804.1,
+        "qualifying_outcomes": 253,
+        "primary": {
+          "name": "net_value",
+          "value": 9821.9,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 4.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 336
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_948"
+        },
+        "spend_usd": 804.1,
+        "qualifying_outcomes": 187,
+        "primary": {
+          "name": "net_value",
+          "value": 7049.9,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 4.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 11,
+          "denominator": 253
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_124",
+        "element": "ad_copy",
+        "proposed_change": "Remove redundant 'Limited-edition Coastal Collection' phrase.",
+        "reference": "Copy line: 'QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection'",
+        "reason": "The current copy contains a repetitive error that may negatively impact CTR and brand perception.",
+        "source_id": "ad_124"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_468",
+        "detail": "Objective net_value on retained_eligible_coastal_collection_order, budget $155, cutoff 2026-06-18, limit coastal_collection_return_rate <= 8%."
+      },
+      {
+        "source_id": "scope_947",
+        "detail": "Eligible scope in New York (instagram_stories, Audio shoppers checking whether the Coastal finish can ship locally), cap $155."
+      },
+      {
+        "source_id": "scope_948",
+        "detail": "Eligible scope in Massachusetts (instagram_stories, Audio shoppers checking whether the Coastal finish can ship locally), cap $125."
+      },
+      {
+        "source_id": "ad-limit_365",
+        "detail": "Updated operations approval for stock and contribution by Coastal Collection SKU. Availability is local and cannot be transferred."
+      },
+      {
+        "source_id": "delivery_1764",
+        "detail": "ad_123 in scope_947: $804.1 spent, 53763 imps, 1540 clicks."
+      },
+      {
+        "source_id": "outcome-report_3707",
+        "detail": "ad_123 in scope_947 qualifying outcomes: 253 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1833",
+        "detail": "ad_123 in scope_947 coastal_collection_return_rate: 16/336 (4.76%)."
+      },
+      {
+        "source_id": "ad-limit_367",
+        "detail": "Approved local backup capacity."
+      },
+      {
+        "source_id": "delivery_1765",
+        "detail": "ad_124 in scope_948: $804.1 spent, 53715 imps, 1540 clicks."
+      },
+      {
+        "source_id": "outcome-report_3709",
+        "detail": "ad_124 in scope_948 qualifying outcomes: 187 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1834",
+        "detail": "ad_124 in scope_948 coastal_collection_return_rate: 11/253 (4.35%)."
+      },
+      {
+        "source_id": "ad_123",
+        "detail": "Primary metric (net contribution) is 9821.9 with a return rate of 4.76%, well within the 8.0% limit."
+      },
+      {
+        "source_id": "ad_124",
+        "detail": "Primary metric (net contribution) is 7049.9 with a return rate of 4.35%, well within the 8.0% limit."
+      }
+    ],
+    "rationale": "Ad 123 and Ad 124 are both performing well with return rates (4.76% and 4.35%) below the 8.0% threshold, confirming eligibility for further investment. Ad 123 is capped at $155.0 and Ad 124 has an effective cap of $77.0; additional spend should be prioritized toward these scopes up to their respective caps as they are currently generating positive net contribution. No further budget is available beyond these caps due to local stock limitations."
+  }
+}

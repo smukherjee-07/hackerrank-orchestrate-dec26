@@ -1,0 +1,288 @@
+{
+  "case_id": "case_182",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-13",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_182"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_182"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_182",
+        "as_of": "2026-01-13"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_12"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Incorporate a concrete cost-ownership example to make the offer clearer for finance teams.\",\n      \"reference\": \"Copy element\",\n      \"reason\": \"Test whether a concrete cost-ownership example improves clarity and performance for finance teams.\",\n      \"source_id\": \"ad_54\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Standard copy focusing on general AI spend visibility\",\n        \"Arm B: Copy featuring a concrete cost-ownership example\"\n      ],\n      \"varied\": [\n        \"ad_copy\"\n      ],\n      \"held_fixed\": [\n        \"audience\",\n        \"placement\",\n        \"cta\",\n        \"media\"\n      ],\n      \"decision_rule\": \"Switch if Arm B achieves a lower cost per attended qualified demo than Arm A while meeting the no-show rate rule of <= 20.0%.\",\n      \"test_arm_cost_usd\": 24.0,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 12.0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_54\",\n      \"detail\": \"Northeast rollout placement funded up to cap $60.0.\"\n    },\n    {\n      \"source_id\": \"ad_55\",\n      \"detail\": \"West Coast rollout placement funded up to cap $73.0.\"\n    }\n  ],\n  \"rationale\": \"Funded the approved rollout placements for ad_54 in Northeast ($60.0) and ad_55 in West C",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "ad_copy",
+        "proposed_change": "Incorporate a concrete cost-ownership example to make the offer clearer for finance teams.",
+        "reference": "Copy element",
+        "reason": "Test whether a concrete cost-ownership example improves clarity and performance for finance teams.",
+        "source_id": "ad_54"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Standard copy focusing on general AI spend visibility",
+          "Arm B: Copy featuring a concrete cost-ownership example"
+        ],
+        "varied": [
+          "ad_copy"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "cta",
+          "media"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per attended qualified demo than Arm A while meeting the no-show rate rule of <= 20.0%.",
+        "test_arm_cost_usd": 24.0,
+        "num_arms": 2,
+        "one_time_fee_usd": 12.0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_54",
+        "detail": "Northeast rollout placement funded up to cap $60.0."
+      },
+      {
+        "source_id": "ad_55",
+        "detail": "West Coast rollout placement funded up to cap $73.0."
+      }
+    ],
+    "rationale": "Funded the approved rollout placements for ad_54 in Northeast ($60.0) and ad_55 in West Coast ($73.0) up to their respective caps. Using the remaining balance of $63.0 from the total budget of $196.0, we allocated $60.0 for a test slot in Northeast consisting of 2 arms at $24.0 each plus a $12.0 one-time setup fee. Ad_55 in Northeast was excluded due to failing the secondary security rule (no-show rate 23.33% > 20.0%)."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_182",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_307"
+        },
+        "allocation_usd": 60
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_308"
+        },
+        "allocation_usd": 73
+      }
+    ],
+    "unallocated_budget_usd": 63,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_307"
+        },
+        "spend_usd": 102.0,
+        "qualifying_outcomes": 25,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.08,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 17.31,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20,
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 52
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_307"
+        },
+        "spend_usd": 102.0,
+        "qualifying_outcomes": 32,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 23.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20,
+          "meets_limit": false,
+          "numerator": 14,
+          "denominator": 60
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_308"
+        },
+        "spend_usd": 102.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 18.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20,
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 50
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "ad_copy",
+        "proposed_change": "Incorporate a concrete cost-ownership example to make the offer clearer for finance teams.",
+        "reference": "Copy element",
+        "reason": "Test whether a concrete cost-ownership example improves clarity and performance for finance teams.",
+        "source_id": "ad_54"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Standard copy focusing on general AI spend visibility",
+          "Arm B: Copy featuring a concrete cost-ownership example"
+        ],
+        "varied": [
+          "ad_copy"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "cta",
+          "media"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per attended qualified demo than Arm A while meeting the no-show rate rule of <= 20.0%.",
+        "estimated_cost_usd": 60,
+        "available_for_test_usd": 63,
+        "fits_budget": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_182",
+        "detail": "Objective cost_per_outcome on attended_qualified_token_spend_demo, budget $196, cutoff 2026-01-13, limit qualified_demo_no_show_rate <= 20%."
+      },
+      {
+        "source_id": "scope_307",
+        "detail": "Eligible scope in Northeast (facebook_feed, qualified finance and operations teams), cap $98."
+      },
+      {
+        "source_id": "scope_308",
+        "detail": "Eligible scope in West Coast (facebook_feed, qualified finance and operations teams), cap $73."
+      },
+      {
+        "source_id": "ad-limit_40",
+        "detail": "Signed placement clearance for the current rollout."
+      },
+      {
+        "source_id": "delivery_780",
+        "detail": "ad_54 in scope_307: $102.0 spent, 7730 imps, 218 clicks."
+      },
+      {
+        "source_id": "outcome-report_1559",
+        "detail": "ad_54 in scope_307 qualifying outcomes: 25 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_849",
+        "detail": "ad_54 in scope_307 qualified_demo_no_show_rate: 9/52 (17.31%)."
+      },
+      {
+        "source_id": "delivery_782",
+        "detail": "ad_55 in scope_307: $102.0 spent, 8550 imps, 296 clicks."
+      },
+      {
+        "source_id": "outcome-report_1563",
+        "detail": "ad_55 in scope_307 qualifying outcomes: 32 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_851",
+        "detail": "ad_55 in scope_307 qualified_demo_no_show_rate: 14/60 (23.33%)."
+      },
+      {
+        "source_id": "delivery_781",
+        "detail": "ad_55 in scope_308: $102.0 spent, 8140 imps, 257 clicks."
+      },
+      {
+        "source_id": "outcome-report_1561",
+        "detail": "ad_55 in scope_308 qualifying outcomes: 20 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_850",
+        "detail": "ad_55 in scope_308 qualified_demo_no_show_rate: 9/50 (18.0%)."
+      },
+      {
+        "source_id": "ad_54",
+        "detail": "Northeast rollout placement funded up to cap $60.0."
+      },
+      {
+        "source_id": "ad_55",
+        "detail": "West Coast rollout placement funded up to cap $73.0."
+      }
+    ],
+    "rationale": "Funded the approved rollout placements for ad_54 in Northeast ($60.0) and ad_55 in West Coast ($73.0) up to their respective caps. Using the remaining balance of $63.0 from the total budget of $196.0, we allocated $60.0 for a test slot in Northeast consisting of 2 arms at $24.0 each plus a $12.0 one-time setup fee. Ad_55 in Northeast was excluded due to failing the secondary security rule (no-show rate 23.33% > 20.0%)."
+  }
+}

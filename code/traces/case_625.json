@@ -1,0 +1,196 @@
+{
+  "case_id": "case_625",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-24",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_625"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_625"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_625",
+        "as_of": "2026-04-24"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_17"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": [
+          [
+            "ad_75",
+            "scope_1375"
+          ]
+        ]
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [\n    {\n      \"ad_variant_id\": \"ad_75\",\n      \"scope_id\": \"scope_1375\",\n      \"reason\": \"This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself; ad_75 uses 'Learn More' CTA and fails the direct-booking requirement.\"\n    }\n  ],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"delivery_75\",\n      \"detail\": \"ad_75@scope_1375 has eff_cap=155.0, cta=Learn More\"\n    },\n    {\n      \"source_id\": \"delivery_76\",\n      \"detail\": \"ad_76@scope_1375 has eff_cap=128.0, cta=Book Now, showing the exact E-Tech Electric trim and participating-dealer invitation.\"\n    }\n  ],\n  \"rationale\": \"Unit ad_76 can be reserved for the Greater London dealer-calendar placement because it meets the direct-booking 'Book Now' requirement and shows the exact E-Tech Electric trim in the artwork. Unit ad_75 is excluded because it uses 'Learn More' instead of the required 'Book Now' direct-booking CTA. Future dealer-calendar artwork must consistently feature the explicit E-Tech Electric trim and participating-dealer invitation.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope_id": "scope_1375",
+        "reason": "This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself; ad_75 uses 'Learn More' CTA and fails the direct-booking requirement."
+      }
+    ],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_75",
+        "detail": "ad_75@scope_1375 has eff_cap=155.0, cta=Learn More"
+      },
+      {
+        "source_id": "delivery_76",
+        "detail": "ad_76@scope_1375 has eff_cap=128.0, cta=Book Now, showing the exact E-Tech Electric trim and participating-dealer invitation."
+      }
+    ],
+    "rationale": "Unit ad_76 can be reserved for the Greater London dealer-calendar placement because it meets the direct-booking 'Book Now' requirement and shows the exact E-Tech Electric trim in the artwork. Unit ad_75 is excluded because it uses 'Learn More' instead of the required 'Book Now' direct-booking CTA. Future dealer-calendar artwork must consistently feature the explicit E-Tech Electric trim and participating-dealer invitation."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_625",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_1375"
+        },
+        "allocation_usd": 128
+      }
+    ],
+    "unallocated_budget_usd": 27,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_1375"
+        },
+        "spend_usd": 376.3,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.27,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 14.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 250
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_1375"
+        },
+        "spend_usd": 376.3,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.27,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 14.29,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18,
+          "meets_limit": true,
+          "numerator": 29,
+          "denominator": 203
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_625",
+        "detail": "Objective cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive, budget $155, cutoff 2026-04-24, limit dealer_no_show_rate <= 18%."
+      },
+      {
+        "source_id": "scope_1375",
+        "detail": "Eligible scope in Greater London (google_display, Local tradespeople weighing an electric van test drive), cap $155."
+      },
+      {
+        "source_id": "scope_1376",
+        "detail": "Ineligible scope in West Midlands (google_display, Local tradespeople weighing an electric van test drive)."
+      },
+      {
+        "source_id": "ad-limit_695",
+        "detail": "Cross-check this unit against the same placement sign-off. This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork"
+      },
+      {
+        "source_id": "delivery_2366",
+        "detail": "ad_75 in scope_1375: $376.3 spent, 41323 imps, 1359 clicks."
+      },
+      {
+        "source_id": "outcome-report_4968",
+        "detail": "ad_75 in scope_1375 qualifying outcomes: 60 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2377",
+        "detail": "ad_75 in scope_1375 dealer_no_show_rate: 35/250 (14.0%)."
+      },
+      {
+        "source_id": "ad-limit_692",
+        "detail": "This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself. A caption alone does not establish trim. Keep the p"
+      },
+      {
+        "source_id": "delivery_2367",
+        "detail": "ad_76 in scope_1375: $376.3 spent, 45207 imps, 869 clicks."
+      },
+      {
+        "source_id": "outcome-report_4970",
+        "detail": "ad_76 in scope_1375 qualifying outcomes: 60 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2378",
+        "detail": "ad_76 in scope_1375 dealer_no_show_rate: 29/203 (14.29%)."
+      },
+      {
+        "source_id": "delivery_75",
+        "detail": "ad_75@scope_1375 has eff_cap=155.0, cta=Learn More"
+      },
+      {
+        "source_id": "delivery_76",
+        "detail": "ad_76@scope_1375 has eff_cap=128.0, cta=Book Now, showing the exact E-Tech Electric trim and participating-dealer invitation."
+      }
+    ],
+    "rationale": "Unit ad_76 can be reserved for the Greater London dealer-calendar placement because it meets the direct-booking 'Book Now' requirement and shows the exact E-Tech Electric trim in the artwork. Unit ad_75 is excluded because it uses 'Learn More' instead of the required 'Book Now' direct-booking CTA. Future dealer-calendar artwork must consistently feature the explicit E-Tech Electric trim and participating-dealer invitation."
+  }
+}

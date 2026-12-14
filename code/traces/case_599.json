@@ -1,0 +1,207 @@
+{
+  "case_id": "case_599",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-09",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_599"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_599"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_599",
+        "as_of": "2026-04-09"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_13"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": [
+          [
+            "ad_59",
+            "scope_1359"
+          ],
+          [
+            "ad_61",
+            "scope_1358"
+          ]
+        ]
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [\n    {\n      \"ad_variant_id\": \"ad_59\",\n      \"scope_id\": \"scope_1359\",\n      \"reason\": \"Ineligible scope (elig=0) and contains 'Scheduling checklist' which violates the 'no checklist' placement requirement.\"\n    },\n    {\n      \"ad_variant_id\": \"ad_61\",\n      \"scope_id\": \"scope_1358\",\n      \"reason\": \"Contains 'Scheduling checklist' which violates the 'no checklist' placement requirement.\"\n    }\n  ],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_58\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Retain 'Schedule a test post' and 'Open on the calendar'. Ensure no mention of 'Scheduling checklist'.\",\n      \"reference\": \"ad_58 copy\",\n      \"reason\": \"Ad 58 is the only creative that meets the 'no checklist' requirement while maintaining the 'calendar-first' instruction.\",\n      \"source_id\": \"ad_58\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_58\",\n      \"detail\": \"Meets secondary rule (9.68% failure rate <= 12.0%) and primary rule (no checklist).\"\n    }\n  ],\n  \"rationale\": \"Fund ad_58 as it is the only eligible creative that satisfies the 'calendar-first text proof with no checklist' requirement. Ad_59 is excluded due to scope ineligibility and checklist inclusion, while ad_61 is excluded for checklist inclusion. The instruction should point to the calendar view as specified in ad_58's copy.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [
+      {
+        "ad_variant_id": "ad_59",
+        "scope_id": "scope_1359",
+        "reason": "Ineligible scope (elig=0) and contains 'Scheduling checklist' which violates the 'no checklist' placement requirement."
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope_id": "scope_1358",
+        "reason": "Contains 'Scheduling checklist' which violates the 'no checklist' placement requirement."
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "element": "copy",
+        "proposed_change": "Retain 'Schedule a test post' and 'Open on the calendar'. Ensure no mention of 'Scheduling checklist'.",
+        "reference": "ad_58 copy",
+        "reason": "Ad 58 is the only creative that meets the 'no checklist' requirement while maintaining the 'calendar-first' instruction.",
+        "source_id": "ad_58"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_58",
+        "detail": "Meets secondary rule (9.68% failure rate <= 12.0%) and primary rule (no checklist)."
+      }
+    ],
+    "rationale": "Fund ad_58 as it is the only eligible creative that satisfies the 'calendar-first text proof with no checklist' requirement. Ad_59 is excluded due to scope ineligibility and checklist inclusion, while ad_61 is excluded for checklist inclusion. The instruction should point to the calendar view as specified in ad_58's copy."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_599",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_1358"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_1358"
+        },
+        "spend_usd": 581.98,
+        "qualifying_outcomes": 105,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.54,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.68,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 434
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_1358"
+        },
+        "spend_usd": 581.98,
+        "qualifying_outcomes": 105,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.54,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 8.2,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 427
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "element": "copy",
+        "proposed_change": "Retain 'Schedule a test post' and 'Open on the calendar'. Ensure no mention of 'Scheduling checklist'.",
+        "reference": "ad_58 copy",
+        "reason": "Ad 58 is the only creative that meets the 'no checklist' requirement while maintaining the 'calendar-first' instruction.",
+        "source_id": "ad_58"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_599",
+        "detail": "Objective cost_per_outcome on first_confirmed_two_channel_cross_post, budget $135, cutoff 2026-04-09, limit two_channel_publication_failure_rate <= 12%."
+      },
+      {
+        "source_id": "scope_1358",
+        "detail": "Eligible scope in US Eastern (workspace_prompt, Teams checking the preview before publishing to both channels), cap $135."
+      },
+      {
+        "source_id": "scope_1359",
+        "detail": "Ineligible scope in US Pacific (workspace_prompt, Teams checking the preview before publishing to both channels)."
+      },
+      {
+        "source_id": "delivery_2342",
+        "detail": "ad_58 in scope_1358: $581.98 spent, 56301 imps, 1486 clicks."
+      },
+      {
+        "source_id": "outcome-report_4918",
+        "detail": "ad_58 in scope_1358 qualifying outcomes: 105 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2356",
+        "detail": "ad_58 in scope_1358 two_channel_publication_failure_rate: 42/434 (9.68%)."
+      },
+      {
+        "source_id": "delivery_2343",
+        "detail": "ad_61 in scope_1358: $581.98 spent, 52883 imps, 1286 clicks."
+      },
+      {
+        "source_id": "outcome-report_4920",
+        "detail": "ad_61 in scope_1358 qualifying outcomes: 105 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2357",
+        "detail": "ad_61 in scope_1358 two_channel_publication_failure_rate: 35/427 (8.2%)."
+      },
+      {
+        "source_id": "ad_58",
+        "detail": "Meets secondary rule (9.68% failure rate <= 12.0%) and primary rule (no checklist)."
+      }
+    ],
+    "rationale": "Fund ad_58 as it is the only eligible creative that satisfies the 'calendar-first text proof with no checklist' requirement. Ad_59 is excluded due to scope ineligibility and checklist inclusion, while ad_61 is excluded for checklist inclusion. The instruction should point to the calendar view as specified in ad_58's copy."
+  }
+}

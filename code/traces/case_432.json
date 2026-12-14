@@ -1,0 +1,239 @@
+{
+  "case_id": "case_432",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-09",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_432"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_432"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_432",
+        "as_of": "2026-12-09"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_04"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_21\",\n      \"element\": \"Video Hook\",\n      \"proposed_change\": \"Shift focus to the 'poster map' utility earlier in the creative.\",\n      \"reference\": \"00:00-00:02\",\n      \"reason\": \"Ad_21 is underperforming on primary outcome (pending) compared to ad_23 (8.13 cost per claim), suggesting the current hook lacks immediate clarity on the 'poster near you' call-to-action.\",\n      \"source_id\": \"ad_21\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Original ad_21 creative (Secret Santa Jeff)\",\n        \"Arm B: Revised ad_21 creative with map-first hook\"\n      ],\n      \"varied\": [\n        \"Video hook sequence\"\n      ],\n      \"held_fixed\": [\n        \"CTA\",\n        \"Copy\",\n        \"Targeting (scope_552)\"\n      ],\n      \"decision_rule\": \"Switch if Arm B achieves a lower cost per confirmed free-gift claim than the current ad_23 baseline of 8.13.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_21\",\n      \"detail\": \"Current primary outcome is pending with zero confirmed claims in scope_552, meeting the condition for a follow-up test.\"\n    },\n    {\n      \"source_id\": \"ad_23\",\n      \"detail\": \"Baseline performance shows 8.13 cost per confirmed claim, serving a",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "element": "Video Hook",
+        "proposed_change": "Shift focus to the 'poster map' utility earlier in the creative.",
+        "reference": "00:00-00:02",
+        "reason": "Ad_21 is underperforming on primary outcome (pending) compared to ad_23 (8.13 cost per claim), suggesting the current hook lacks immediate clarity on the 'poster near you' call-to-action.",
+        "source_id": "ad_21"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Original ad_21 creative (Secret Santa Jeff)",
+          "Arm B: Revised ad_21 creative with map-first hook"
+        ],
+        "varied": [
+          "Video hook sequence"
+        ],
+        "held_fixed": [
+          "CTA",
+          "Copy",
+          "Targeting (scope_552)"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per confirmed free-gift claim than the current ad_23 baseline of 8.13.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_21",
+        "detail": "Current primary outcome is pending with zero confirmed claims in scope_552, meeting the condition for a follow-up test."
+      },
+      {
+        "source_id": "ad_23",
+        "detail": "Baseline performance shows 8.13 cost per confirmed claim, serving as the benchmark for future tests."
+      }
+    ],
+    "rationale": "Ad_21 is eligible for a follow-up test because its primary outcome count is currently zero. We recommend testing a revised hook for ad_21 against the current ad_23 baseline of 8.13 cost per confirmed claim. Ad_23 remains the primary driver within its approved ceiling, while ad_21 requires creative optimization to improve conversion efficiency."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_432",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_552"
+        },
+        "allocation_usd": 67
+      }
+    ],
+    "unallocated_budget_usd": 68,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_552"
+        },
+        "spend_usd": 342.35,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 5.97,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 670
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_552"
+        },
+        "spend_usd": 406.6,
+        "qualifying_outcomes": 50,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.13,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 6.06,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 495
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "element": "Video Hook",
+        "proposed_change": "Shift focus to the 'poster map' utility earlier in the creative.",
+        "reference": "00:00-00:02",
+        "reason": "Ad_21 is underperforming on primary outcome (pending) compared to ad_23 (8.13 cost per claim), suggesting the current hook lacks immediate clarity on the 'poster near you' call-to-action.",
+        "source_id": "ad_21"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Original ad_21 creative (Secret Santa Jeff)",
+          "Arm B: Revised ad_21 creative with map-first hook"
+        ],
+        "varied": [
+          "Video hook sequence"
+        ],
+        "held_fixed": [
+          "CTA",
+          "Copy",
+          "Targeting (scope_552)"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per confirmed free-gift claim than the current ad_23 baseline of 8.13."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_432",
+        "detail": "Objective cost_per_outcome on confirmed_eligible_gift_claim, budget $135, cutoff 2026-12-09, limit rejected_eligible_area_claim_rate <= 8%."
+      },
+      {
+        "source_id": "scope_552",
+        "detail": "Eligible scope in Greater London (facebook_feed, Gift shoppers who opened the Secret Santa poster map)."
+      },
+      {
+        "source_id": "scope_553",
+        "detail": "Ineligible scope in West Midlands (facebook_feed, Gift shoppers who opened the Secret Santa poster map)."
+      },
+      {
+        "source_id": "delivery_1154",
+        "detail": "ad_21 in scope_552: $342.35 spent, 28731 imps, 1340 clicks."
+      },
+      {
+        "source_id": "outcome-report_2411",
+        "detail": "ad_21 in scope_552 qualifying outcomes: None (pending)."
+      },
+      {
+        "source_id": "secondary-report_1223",
+        "detail": "ad_21 in scope_552 rejected_eligible_area_claim_rate: 40/670 (5.97%)."
+      },
+      {
+        "source_id": "ad-limit_112",
+        "detail": "Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "delivery_1155",
+        "detail": "ad_23 in scope_552: $406.6 spent, 29012 imps, 995 clicks."
+      },
+      {
+        "source_id": "outcome-report_2410",
+        "detail": "ad_23 in scope_552 qualifying outcomes: 50 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1224",
+        "detail": "ad_23 in scope_552 rejected_eligible_area_claim_rate: 30/495 (6.06%)."
+      },
+      {
+        "source_id": "ad_21",
+        "detail": "Current primary outcome is pending with zero confirmed claims in scope_552, meeting the condition for a follow-up test."
+      },
+      {
+        "source_id": "ad_23",
+        "detail": "Baseline performance shows 8.13 cost per confirmed claim, serving as the benchmark for future tests."
+      }
+    ],
+    "rationale": "Ad_21 is eligible for a follow-up test because its primary outcome count is currently zero. We recommend testing a revised hook for ad_21 against the current ad_23 baseline of 8.13 cost per confirmed claim. Ad_23 remains the primary driver within its approved ceiling, while ad_21 requires creative optimization to improve conversion efficiency."
+  }
+}

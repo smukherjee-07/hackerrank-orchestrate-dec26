@@ -1,0 +1,229 @@
+{
+  "case_id": "case_150",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-17",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_150"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_150"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_150",
+        "as_of": "2026-12-17"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_11"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"ad_50\", \"detail\": \"ad_50@scope_723 pri=4194.8, sec=5.88%\"},\n    {\"source_id\": \"ad_51\", \"detail\": \"ad_51@scope_723 pri=2946.8, sec=5.45%\"}\n  ],\n  \"rationale\": \"Fund ad_50 in scope_723 with the available baseline allocation and remaining room up to its eff_cap of USD 62.0, as it delivers the highest confirmed primary metric value of 4194.8 while meeting the secondary late gift delivery rate rule at 5.88%. Ad_51 is funded in scope_724 up to its cap of USD 35.0 (pri=2286.0, sec=5.43%). All other placements or variants are excluded or limited based on the provided caps and eligibility.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_50",
+        "detail": "ad_50@scope_723 pri=4194.8, sec=5.88%"
+      },
+      {
+        "source_id": "ad_51",
+        "detail": "ad_51@scope_723 pri=2946.8, sec=5.45%"
+      }
+    ],
+    "rationale": "Fund ad_50 in scope_723 with the available baseline allocation and remaining room up to its eff_cap of USD 62.0, as it delivers the highest confirmed primary metric value of 4194.8 while meeting the secondary late gift delivery rate rule at 5.88%. Ad_51 is funded in scope_724 up to its cap of USD 35.0 (pri=2286.0, sec=5.43%). All other placements or variants are excluded or limited based on the provided caps and eligibility."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_150",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_723"
+        },
+        "allocation_usd": 62
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_724"
+        },
+        "allocation_usd": 35
+      }
+    ],
+    "unallocated_budget_usd": 28,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_723"
+        },
+        "spend_usd": 589.2,
+        "qualifying_outcomes": 184,
+        "primary": {
+          "name": "net_value",
+          "value": 4194.8,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 544
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_723"
+        },
+        "spend_usd": 589.2,
+        "qualifying_outcomes": 136,
+        "primary": {
+          "name": "net_value",
+          "value": 2946.8,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 660
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_724"
+        },
+        "spend_usd": 626.0,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "net_value",
+          "value": 2286.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.43,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 49,
+          "denominator": 903
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_150",
+        "detail": "Objective net_value on retained_eligible_playset_order, budget $125, cutoff 2026-12-17, limit late_gift_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_723",
+        "detail": "Eligible scope in Northeast (instagram_feed, Gift buyers who saved a Calico Critters playset), cap $62."
+      },
+      {
+        "source_id": "scope_724",
+        "detail": "Eligible scope in Midwest (instagram_feed, Gift buyers who saved a Calico Critters playset), cap $35."
+      },
+      {
+        "source_id": "ad-limit_184",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1414",
+        "detail": "ad_50 in scope_723: $589.2 spent, 54396 imps, 1596 clicks."
+      },
+      {
+        "source_id": "outcome-report_2977",
+        "detail": "ad_50 in scope_723 qualifying outcomes: 184 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1483",
+        "detail": "ad_50 in scope_723 late_gift_delivery_rate: 32/544 (5.88%)."
+      },
+      {
+        "source_id": "ad-limit_185",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1415",
+        "detail": "ad_51 in scope_723: $589.2 spent, 33449 imps, 2129 clicks."
+      },
+      {
+        "source_id": "outcome-report_2979",
+        "detail": "ad_51 in scope_723 qualifying outcomes: 136 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1484",
+        "detail": "ad_51 in scope_723 late_gift_delivery_rate: 36/660 (5.45%)."
+      },
+      {
+        "source_id": "delivery_1416",
+        "detail": "ad_51 in scope_724: $626.0 spent, 36088 imps, 2514 clicks."
+      },
+      {
+        "source_id": "outcome-report_2981",
+        "detail": "ad_51 in scope_724 qualifying outcomes: 112 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1485",
+        "detail": "ad_51 in scope_724 late_gift_delivery_rate: 49/903 (5.43%)."
+      },
+      {
+        "source_id": "ad_50",
+        "detail": "ad_50@scope_723 pri=4194.8, sec=5.88%"
+      },
+      {
+        "source_id": "ad_51",
+        "detail": "ad_51@scope_723 pri=2946.8, sec=5.45%"
+      }
+    ],
+    "rationale": "Fund ad_50 in scope_723 with the available baseline allocation and remaining room up to its eff_cap of USD 62.0, as it delivers the highest confirmed primary metric value of 4194.8 while meeting the secondary late gift delivery rate rule at 5.88%. Ad_51 is funded in scope_724 up to its cap of USD 35.0 (pri=2286.0, sec=5.43%). All other placements or variants are excluded or limited based on the provided caps and eligibility."
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "case_id": "case_418",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-19",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_418"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_418"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_418",
+        "as_of": "2026-05-19"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_16"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Scale ad_72 (Parbhani) with remaining $150 budget.\",\n        \"Arm B: Scale ad_71 (Nashik) with remaining $150 budget.\"\n      ],\n      \"varied\": [\n        \"Budget allocation\"\n      ],\n      \"held_fixed\": [\n        \"Creative\",\n        \"Audience\",\n        \"Placement\"\n      ],\n      \"decision_rule\": \"Switch if ad_71 (Nashik) demonstrates a lower cost per verified in-store purchase than ad_72 (Parbhani) while maintaining an invalid_campaign_code_rate <= 10.0%.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_72\",\n      \"detail\": \"Current performance: 19 outcomes, cost $3.78/outcome, invalid_campaign_code_rate 7.56%.\"\n    },\n    {\n      \"source_id\": \"ad_71\",\n      \"detail\": \"Current performance: 10 outcomes, cost $7.18/outcome, invalid_campaign_code_rate 7.96%.\"\n    }\n  ],\n  \"rationale\": \"Commit the remaining $150 to ad_72 (Parbhani) as it is the proven performer with 19 outcomes and a significantly lower cost per verified purchase ($3.78 vs $7.18). Both ads meet the invalid_campaign_code_rate requirement (<10%), but ad_72 has already exceeded the 8-outcome threshold required to justify further funding. No exclusions are necessary as both crea",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Scale ad_72 (Parbhani) with remaining $150 budget.",
+          "Arm B: Scale ad_71 (Nashik) with remaining $150 budget."
+        ],
+        "varied": [
+          "Budget allocation"
+        ],
+        "held_fixed": [
+          "Creative",
+          "Audience",
+          "Placement"
+        ],
+        "decision_rule": "Switch if ad_71 (Nashik) demonstrates a lower cost per verified in-store purchase than ad_72 (Parbhani) while maintaining an invalid_campaign_code_rate <= 10.0%.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_72",
+        "detail": "Current performance: 19 outcomes, cost $3.78/outcome, invalid_campaign_code_rate 7.56%."
+      },
+      {
+        "source_id": "ad_71",
+        "detail": "Current performance: 10 outcomes, cost $7.18/outcome, invalid_campaign_code_rate 7.96%."
+      }
+    ],
+    "rationale": "Commit the remaining $150 to ad_72 (Parbhani) as it is the proven performer with 19 outcomes and a significantly lower cost per verified purchase ($3.78 vs $7.18). Both ads meet the invalid_campaign_code_rate requirement (<10%), but ad_72 has already exceeded the 8-outcome threshold required to justify further funding. No exclusions are necessary as both creatives are compliant."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_418",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_542"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_542"
+        },
+        "spend_usd": 71.84,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.78,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 119
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_543"
+        },
+        "spend_usd": 71.84,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.96,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 113
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Scale ad_72 (Parbhani) with remaining $150 budget.",
+          "Arm B: Scale ad_71 (Nashik) with remaining $150 budget."
+        ],
+        "varied": [
+          "Budget allocation"
+        ],
+        "held_fixed": [
+          "Creative",
+          "Audience",
+          "Placement"
+        ],
+        "decision_rule": "Switch if ad_71 (Nashik) demonstrates a lower cost per verified in-store purchase than ad_72 (Parbhani) while maintaining an invalid_campaign_code_rate <= 10.0%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_418",
+        "detail": "Objective cost_per_outcome on verified_eligible_in_store_purchase, budget $150, cutoff 2026-05-19, limit invalid_campaign_code_rate <= 10%."
+      },
+      {
+        "source_id": "scope_542",
+        "detail": "Eligible scope in Parbhani (google_display, Nearby customers who opened the Amul parlour menu), cap $150."
+      },
+      {
+        "source_id": "scope_543",
+        "detail": "Eligible scope in Nashik (google_display, Nearby customers who opened the Amul parlour menu), cap $150."
+      },
+      {
+        "source_id": "delivery_1139",
+        "detail": "ad_72 in scope_542: $71.84 spent, 12936 imps, 316 clicks."
+      },
+      {
+        "source_id": "outcome-report_2377",
+        "detail": "ad_72 in scope_542 qualifying outcomes: 19 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1208",
+        "detail": "ad_72 in scope_542 invalid_campaign_code_rate: 9/119 (7.56%)."
+      },
+      {
+        "source_id": "ad-limit_109",
+        "detail": "Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "delivery_1140",
+        "detail": "ad_71 in scope_543: $71.84 spent, 17901 imps, 522 clicks."
+      },
+      {
+        "source_id": "outcome-report_2375",
+        "detail": "ad_71 in scope_543 qualifying outcomes: 10 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1209",
+        "detail": "ad_71 in scope_543 invalid_campaign_code_rate: 9/113 (7.96%)."
+      },
+      {
+        "source_id": "ad_72",
+        "detail": "Current performance: 19 outcomes, cost $3.78/outcome, invalid_campaign_code_rate 7.56%."
+      },
+      {
+        "source_id": "ad_71",
+        "detail": "Current performance: 10 outcomes, cost $7.18/outcome, invalid_campaign_code_rate 7.96%."
+      }
+    ],
+    "rationale": "Commit the remaining $150 to ad_72 (Parbhani) as it is the proven performer with 19 outcomes and a significantly lower cost per verified purchase ($3.78 vs $7.18). Both ads meet the invalid_campaign_code_rate requirement (<10%), but ad_72 has already exceeded the 8-outcome threshold required to justify further funding. No exclusions are necessary as both creatives are compliant."
+  }
+}

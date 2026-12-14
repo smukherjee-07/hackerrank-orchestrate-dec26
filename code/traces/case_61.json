@@ -1,0 +1,247 @@
+{
+  "case_id": "case_61",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-17",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_61"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_61"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_61",
+        "as_of": "2026-09-17"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_14"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": [
+          [
+            "ad_164",
+            "scope_1088"
+          ],
+          [
+            "ad_63",
+            "scope_1087"
+          ]
+        ]
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [\n    {\n      \"ad_variant_id\": \"ad_63\",\n      \"scope_id\": \"scope_1087\",\n      \"reason\": \"Ad copy does not contain the required 'football-season first-app-session explainer' mandated for placement approval.\"\n    },\n    {\n      \"ad_variant_id\": \"ad_164\",\n      \"scope_id\": \"scope_1088\",\n      \"reason\": \"Ineligible scope (elig_scope=0) and fund_ok=False.\"\n    }\n  ],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_64\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Update copy to explicitly detail the football-season first-app-session experience to meet placement requirements.\",\n      \"reference\": \"New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.\",\n      \"reason\": \"Ad 64 is the only eligible creative currently using the football-season media asset; updating the copy to be more descriptive will satisfy the placement review requirement for a 'football-season first-app-session explainer'.\",\n      \"source_id\": \"ad_64\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Current copy (New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.)\",\n        \"Arm B: Explicit football-season first-app-session explainer copy\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"media\",\n        \"cta\",\n        \"scope\"\n      ],\n      \"decision_rule\": \"Switch if Arm B demonstrates",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope_id": "scope_1087",
+        "reason": "Ad copy does not contain the required 'football-season first-app-session explainer' mandated for placement approval."
+      },
+      {
+        "ad_variant_id": "ad_164",
+        "scope_id": "scope_1088",
+        "reason": "Ineligible scope (elig_scope=0) and fund_ok=False."
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_64",
+        "element": "copy",
+        "proposed_change": "Update copy to explicitly detail the football-season first-app-session experience to meet placement requirements.",
+        "reference": "New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.",
+        "reason": "Ad 64 is the only eligible creative currently using the football-season media asset; updating the copy to be more descriptive will satisfy the placement review requirement for a 'football-season first-app-session explainer'.",
+        "source_id": "ad_64"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Current copy (New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.)",
+          "Arm B: Explicit football-season first-app-session explainer copy"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "media",
+          "cta",
+          "scope"
+        ],
+        "decision_rule": "Switch if Arm B demonstrates a statistically significant improvement in eligible_attributed_first_app_open rate.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_64",
+        "detail": "Currently utilizes the football-season media asset, making it the only viable candidate for the required placement update."
+      }
+    ],
+    "rationale": "Fund ad_64 as it is the only eligible creative using the required football-season media asset. Ad_63 is excluded for lacking the specific football-season explainer copy, and ad_164 is ineligible for the scope. A test is proposed to validate if more explicit copy regarding the first session improves verified opens."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_61",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1087"
+        },
+        "allocation_usd": 140
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1087"
+        },
+        "spend_usd": 635.16,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.14,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 1.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5,
+          "meets_limit": true,
+          "numerator": 6,
+          "denominator": 360
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1087"
+        },
+        "spend_usd": 635.16,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.14,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.27,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5,
+          "meets_limit": true,
+          "numerator": 6,
+          "denominator": 264
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_64",
+        "element": "copy",
+        "proposed_change": "Update copy to explicitly detail the football-season first-app-session experience to meet placement requirements.",
+        "reference": "New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.",
+        "reason": "Ad 64 is the only eligible creative currently using the football-season media asset; updating the copy to be more descriptive will satisfy the placement review requirement for a 'football-season first-app-session explainer'.",
+        "source_id": "ad_64"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Current copy (New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.)",
+          "Arm B: Explicit football-season first-app-session explainer copy"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "media",
+          "cta",
+          "scope"
+        ],
+        "decision_rule": "Switch if Arm B demonstrates a statistically significant improvement in eligible_attributed_first_app_open rate."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_61",
+        "detail": "Objective cost_per_outcome on eligible_attributed_first_app_open, budget $140, cutoff 2026-09-17, limit install_eligibility_rejection_rate <= 5%."
+      },
+      {
+        "source_id": "scope_1087",
+        "detail": "Eligible scope in designated area A (facebook_feed, Eligible first-time app users following football), cap $140."
+      },
+      {
+        "source_id": "scope_1088",
+        "detail": "Ineligible scope in designated area B (facebook_feed, Eligible first-time app users following football)."
+      },
+      {
+        "source_id": "delivery_1968",
+        "detail": "ad_63 in scope_1087: $635.16 spent, 42890 imps, 1299 clicks."
+      },
+      {
+        "source_id": "outcome-report_4136",
+        "detail": "ad_63 in scope_1087 qualifying outcomes: 78 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2035",
+        "detail": "ad_63 in scope_1087 install_eligibility_rejection_rate: 6/360 (1.67%)."
+      },
+      {
+        "source_id": "delivery_1969",
+        "detail": "ad_64 in scope_1087: $635.16 spent, 37632 imps, 1017 clicks."
+      },
+      {
+        "source_id": "outcome-report_4138",
+        "detail": "ad_64 in scope_1087 qualifying outcomes: 78 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2036",
+        "detail": "ad_64 in scope_1087 install_eligibility_rejection_rate: 6/264 (2.27%)."
+      },
+      {
+        "source_id": "ad_64",
+        "detail": "Currently utilizes the football-season media asset, making it the only viable candidate for the required placement update."
+      }
+    ],
+    "rationale": "Fund ad_64 as it is the only eligible creative using the required football-season media asset. Ad_63 is excluded for lacking the specific football-season explainer copy, and ad_164 is ineligible for the scope. A test is proposed to validate if more explicit copy regarding the first session improves verified opens."
+  }
+}

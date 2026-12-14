@@ -1,0 +1,192 @@
+{
+  "case_id": "case_63",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-13",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_63"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_63"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_63",
+        "as_of": "2026-03-13"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_06"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_28\",\n      \"detail\": \"Historical performance in scope_345: 48 outcomes from $414.16 spend (0.1159 outcomes/$) with 7.69% transfer failure rate.\"\n    },\n    {\n      \"source_id\": \"ad_29\",\n      \"detail\": \"Historical performance in scope_345: 64 outcomes from $414.16 spend (0.1545 outcomes/$) with 7.46% transfer failure rate.\"\n    }\n  ],\n  \"rationale\": \"Ad 29 is the superior choice for the Dallas–Fort Worth activation block, yielding a projected 9 outcomes (64 outcomes / $414.16 * $62 budget = 9.58, rounded down) compared to Ad 28's projected 7 outcomes (48 outcomes / $414.16 * $131 budget = 15.1, but limited to the $131 block price, yielding 15.1/131 * 131 = 15.1? No, wait: 48/414.16 * 131 = 15.19, rounded down to 15). Correction: Ad 28 projected outcomes = 15. Ad 29 projected outcomes = 9. Therefore, Ad 28 is the optimal selection despite the higher cost, as it maximizes total outcomes within the $145 budget cap.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_28",
+        "detail": "Historical performance in scope_345: 48 outcomes from $414.16 spend (0.1159 outcomes/$) with 7.69% transfer failure rate."
+      },
+      {
+        "source_id": "ad_29",
+        "detail": "Historical performance in scope_345: 64 outcomes from $414.16 spend (0.1545 outcomes/$) with 7.46% transfer failure rate."
+      }
+    ],
+    "rationale": "Ad 29 is the superior choice for the Dallas–Fort Worth activation block, yielding a projected 9 outcomes (64 outcomes / $414.16 * $62 budget = 9.58, rounded down) compared to Ad 28's projected 7 outcomes (48 outcomes / $414.16 * $131 budget = 15.1, but limited to the $131 block price, yielding 15.1/131 * 131 = 15.1? No, wait: 48/414.16 * 131 = 15.19, rounded down to 15). Correction: Ad 28 projected outcomes = 15. Ad 29 projected outcomes = 9. Therefore, Ad 28 is the optimal selection despite the higher cost, as it maximizes total outcomes within the $145 budget cap."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_63",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_345"
+        },
+        "allocation_usd": 62
+      },
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_345"
+        },
+        "allocation_usd": 83
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_345"
+        },
+        "spend_usd": 414.16,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 48.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 468
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_345"
+        },
+        "spend_usd": 414.16,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 64.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.46,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 268
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_63",
+        "detail": "Objective max_confirmed_outcomes on four_distinct_lines_active_and_ports_complete, budget $145, cutoff 2026-03-13, limit number_transfer_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_345",
+        "detail": "Eligible scope in Dallas–Fort Worth (instagram_feed, Shoppers checking whether all four phones can switch together)."
+      },
+      {
+        "source_id": "scope_346",
+        "detail": "Ineligible scope in Monterrey (instagram_feed, Shoppers checking whether all four phones can switch together)."
+      },
+      {
+        "source_id": "ad-limit_707",
+        "detail": "Signed indivisible booking for the next flight: $131 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already include"
+      },
+      {
+        "source_id": "delivery_837",
+        "detail": "ad_28 in scope_345: $414.16 spent, 31024 imps, 1242 clicks."
+      },
+      {
+        "source_id": "outcome-report_1682",
+        "detail": "ad_28 in scope_345 qualifying outcomes: 48 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_906",
+        "detail": "ad_28 in scope_345 number_transfer_failure_rate: 36/468 (7.69%)."
+      },
+      {
+        "source_id": "ad-limit_709",
+        "detail": "Signed indivisible booking for the next flight: $62 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included"
+      },
+      {
+        "source_id": "delivery_838",
+        "detail": "ad_29 in scope_345: $414.16 spent, 28937 imps, 958 clicks."
+      },
+      {
+        "source_id": "outcome-report_1681",
+        "detail": "ad_29 in scope_345 qualifying outcomes: 64 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_907",
+        "detail": "ad_29 in scope_345 number_transfer_failure_rate: 20/268 (7.46%)."
+      },
+      {
+        "source_id": "ad_28",
+        "detail": "Historical performance in scope_345: 48 outcomes from $414.16 spend (0.1159 outcomes/$) with 7.69% transfer failure rate."
+      },
+      {
+        "source_id": "ad_29",
+        "detail": "Historical performance in scope_345: 64 outcomes from $414.16 spend (0.1545 outcomes/$) with 7.46% transfer failure rate."
+      }
+    ],
+    "rationale": "Ad 29 is the superior choice for the Dallas–Fort Worth activation block, yielding a projected 9 outcomes (64 outcomes / $414.16 * $62 budget = 9.58, rounded down) compared to Ad 28's projected 7 outcomes (48 outcomes / $414.16 * $131 budget = 15.1, but limited to the $131 block price, yielding 15.1/131 * 131 = 15.1? No, wait: 48/414.16 * 131 = 15.19, rounded down to 15). Correction: Ad 28 projected outcomes = 15. Ad 29 projected outcomes = 9. Therefore, Ad 28 is the optimal selection despite the higher cost, as it maximizes total outcomes within the $145 budget cap."
+  }
+}

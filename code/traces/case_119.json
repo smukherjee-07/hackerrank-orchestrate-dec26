@@ -1,0 +1,221 @@
+{
+  "case_id": "case_119",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-13",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_119"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_119"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_119",
+        "as_of": "2026-01-13"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_12"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: ad_54 original copy\",\n        \"Arm B: ad_54 revised copy focusing on direct demo CTA\"\n      ],\n      \"varied\": [\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"media\",\n        \"audience\",\n        \"placement\"\n      ],\n      \"decision_rule\": \"Switch if cost per attended qualified demo is lower than ad_55.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_54\",\n      \"detail\": \"Spent $268.44 with 0 outcomes in scope_377.\"\n    },\n    {\n      \"source_id\": \"ad_55\",\n      \"detail\": \"Delivered 30 outcomes at pri=10.63 in scope_377.\"\n    }\n  ],\n  \"rationale\": \"Fund ad_55 up to its cap of USD 65.0 since it is generating outcomes efficiently, while ad_54 is excluded from further funding in scope_377 due to a settled count of zero outcomes. A follow-up creative test is recommended for ad_54 given its zero outcome count in the current cohort.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: ad_54 original copy",
+          "Arm B: ad_54 revised copy focusing on direct demo CTA"
+        ],
+        "varied": [
+          "ad copy"
+        ],
+        "held_fixed": [
+          "media",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Switch if cost per attended qualified demo is lower than ad_55.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_54",
+        "detail": "Spent $268.44 with 0 outcomes in scope_377."
+      },
+      {
+        "source_id": "ad_55",
+        "detail": "Delivered 30 outcomes at pri=10.63 in scope_377."
+      }
+    ],
+    "rationale": "Fund ad_55 up to its cap of USD 65.0 since it is generating outcomes efficiently, while ad_54 is excluded from further funding in scope_377 due to a settled count of zero outcomes. A follow-up creative test is recommended for ad_54 given its zero outcome count in the current cohort."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_119",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_377"
+        },
+        "allocation_usd": 65
+      }
+    ],
+    "unallocated_budget_usd": 65,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_377"
+        },
+        "spend_usd": 268.44,
+        "qualifying_outcomes": 0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 17.65,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20,
+          "meets_limit": true,
+          "numerator": 27,
+          "denominator": 153
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_377"
+        },
+        "spend_usd": 318.78,
+        "qualifying_outcomes": 30,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.63,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 18.06,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20,
+          "meets_limit": true,
+          "numerator": 39,
+          "denominator": 216
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_54 original copy",
+          "Arm B: ad_54 revised copy focusing on direct demo CTA"
+        ],
+        "varied": [
+          "ad copy"
+        ],
+        "held_fixed": [
+          "media",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Switch if cost per attended qualified demo is lower than ad_55."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_119",
+        "detail": "Objective cost_per_outcome on attended_qualified_token_spend_demo, budget $130, cutoff 2026-01-13, limit qualified_demo_no_show_rate <= 20%."
+      },
+      {
+        "source_id": "scope_377",
+        "detail": "Eligible scope in Northeast (facebook_feed, Finance teams reviewing AI vendor bills this month)."
+      },
+      {
+        "source_id": "scope_378",
+        "detail": "Ineligible scope in West Coast (facebook_feed, Finance teams reviewing AI vendor bills this month)."
+      },
+      {
+        "source_id": "delivery_887",
+        "detail": "ad_54 in scope_377: $268.44 spent, 24566 imps, 586 clicks."
+      },
+      {
+        "source_id": "outcome-report_1799",
+        "detail": "ad_54 in scope_377 qualifying outcomes: 0 (unavailable)."
+      },
+      {
+        "source_id": "secondary-report_956",
+        "detail": "ad_54 in scope_377 qualified_demo_no_show_rate: 27/153 (17.65%)."
+      },
+      {
+        "source_id": "ad-limit_82",
+        "detail": "Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "delivery_888",
+        "detail": "ad_55 in scope_377: $318.78 spent, 23631 imps, 812 clicks."
+      },
+      {
+        "source_id": "outcome-report_1797",
+        "detail": "ad_55 in scope_377 qualifying outcomes: 30 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_957",
+        "detail": "ad_55 in scope_377 qualified_demo_no_show_rate: 39/216 (18.06%)."
+      },
+      {
+        "source_id": "ad_54",
+        "detail": "Spent $268.44 with 0 outcomes in scope_377."
+      },
+      {
+        "source_id": "ad_55",
+        "detail": "Delivered 30 outcomes at pri=10.63 in scope_377."
+      }
+    ],
+    "rationale": "Fund ad_55 up to its cap of USD 65.0 since it is generating outcomes efficiently, while ad_54 is excluded from further funding in scope_377 due to a settled count of zero outcomes. A follow-up creative test is recommended for ad_54 given its zero outcome count in the current cohort."
+  }
+}

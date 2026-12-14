@@ -1,0 +1,197 @@
+{
+  "case_id": "case_471",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-16",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_471"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_471"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_471",
+        "as_of": "2026-05-16"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_07"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"delivery_561\", \"detail\": \"Control arm delivery in Mumbai with primary value 8.76 and secondary value 8.74%.\"},\n    {\"source_id\": \"delivery_562\", \"detail\": \"Treatment arm delivery in Mumbai with primary value 5.33 and secondary value 9.2%.\"}\n  ],\n  \"rationale\": \"The team can fund ad_153 in Mumbai under scope_152 as it successfully met the secondary return rule limit of 10.0% with a secondary value of 9.2% and achieved a better primary cost per outcome of 5.33 compared to the control's 8.76. Eligible Stack Leatherette orders paid for, fulfilled, and kept after the return window count toward the qualifying outcomes. No new tests are proposed since the completed A/B test clearly validates the treatment copy.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_561",
+        "detail": "Control arm delivery in Mumbai with primary value 8.76 and secondary value 8.74%."
+      },
+      {
+        "source_id": "delivery_562",
+        "detail": "Treatment arm delivery in Mumbai with primary value 5.33 and secondary value 9.2%."
+      }
+    ],
+    "rationale": "The team can fund ad_153 in Mumbai under scope_152 as it successfully met the secondary return rule limit of 10.0% with a secondary value of 9.2% and achieved a better primary cost per outcome of 5.33 compared to the control's 8.76. Eligible Stack Leatherette orders paid for, fulfilled, and kept after the return window count toward the qualifying outcomes. No new tests are proposed since the completed A/B test clearly validates the treatment copy."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_471",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_153",
+        "scope": {
+          "scope_id": "scope_152"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_153",
+        "scope": {
+          "scope_id": "scope_152"
+        },
+        "spend_usd": 981.6,
+        "qualifying_outcomes": 184,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 9.2,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 64,
+          "denominator": 696
+        }
+      },
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_152"
+        },
+        "spend_usd": 981.6,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.76,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 8.74,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 72,
+          "denominator": 824
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_471",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy. The caption opens with “Find the Stack Leatherette case for your phone model and pick the colour that suits you.” The ad has no CTA label"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "arm_01 (ad_33, delivery_561): $981.6 spent, 112 outcomes ($8.76/outcome), 8.74% (72/824, passed <= 10%); arm_02 (ad_153, delivery_562): $981.6 spent, 184 outcomes ($5.33/outcome), 9.2% (64/696, passed <= 10%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_471",
+        "detail": "Objective cost_per_outcome on retained_eligible_stack_case_order, budget $150, cutoff 2026-05-16, limit eligible_case_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_152",
+        "detail": "Eligible scope in Mumbai (instagram_feed, iPhone owners browsing Stack Leatherette colors), cap $150."
+      },
+      {
+        "source_id": "scope_153",
+        "detail": "Ineligible scope in Delhi NCR (instagram_feed, iPhone owners browsing Stack Leatherette colors)."
+      },
+      {
+        "source_id": "ab-test_471",
+        "detail": "Completed A/B comparison reported 2025-12-23."
+      },
+      {
+        "source_id": "delivery_562",
+        "detail": "ad_153 in scope_152: $981.6 spent, 127649 imps, 5611 clicks."
+      },
+      {
+        "source_id": "outcome-report_1180",
+        "detail": "ad_153 in scope_152 qualifying outcomes: 184 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_652",
+        "detail": "ad_153 in scope_152 eligible_case_return_rate: 64/696 (9.2%)."
+      },
+      {
+        "source_id": "delivery_561",
+        "detail": "ad_33 in scope_152: $981.6 spent, 127649 imps, 4902 clicks."
+      },
+      {
+        "source_id": "outcome-report_1178",
+        "detail": "ad_33 in scope_152 qualifying outcomes: 112 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_651",
+        "detail": "ad_33 in scope_152 eligible_case_return_rate: 72/824 (8.74%)."
+      }
+    ],
+    "rationale": "The team can fund ad_153 in Mumbai under scope_152 as it successfully met the secondary return rule limit of 10.0% with a secondary value of 9.2% and achieved a better primary cost per outcome of 5.33 compared to the control's 8.76. Eligible Stack Leatherette orders paid for, fulfilled, and kept after the return window count toward the qualifying outcomes. No new tests are proposed since the completed A/B test clearly validates the treatment copy."
+  }
+}

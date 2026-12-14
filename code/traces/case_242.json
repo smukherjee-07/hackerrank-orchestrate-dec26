@@ -1,0 +1,247 @@
+{
+  "case_id": "case_242",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-16",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_242"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_242"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_242",
+        "as_of": "2026-10-16"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_21"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": [
+          [
+            "ad_98",
+            "scope_1188"
+          ],
+          [
+            "ad_99",
+            "scope_1189"
+          ]
+        ]
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [\n    {\n      \"ad_variant_id\": \"ad_98\",\n      \"scope_id\": \"scope_1188\",\n      \"reason\": \"Ad copy lacks the required 'early-access drop' wording mandated by placement approval guidelines.\"\n    },\n    {\n      \"ad_variant_id\": \"ad_99\",\n      \"scope_id\": \"scope_1189\",\n      \"reason\": \"Scope is ineligible (elig=0) and ad copy lacks 'early-access drop' wording.\"\n    }\n  ],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"element\": \"Copy\",\n      \"proposed_change\": \"Move 'place your first order' cue to the beginning of the ad copy.\",\n      \"reference\": \"Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.\",\n      \"reason\": \"Testing if front-loading the conversion action reduces low-intent installs by setting clearer expectations for the first-order requirement.\",\n      \"source_id\": \"ad_97\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Control (Current ad_97 copy)\",\n        \"Arm B: Front-loaded first-order cue ('Place your first order to access drops...')\"\n      ],\n      \"varied\": [\n        \"Copy structure (CTA placement)\"\n      ],\n      \"held_fixed\": [\n        \"Visual media\",\n        \"Targeting (scope_1188)\",\n        \"CTA button\"\n      ],\n      \"decision_rule\": \"Switch if Arm B demonstrates a statistically significant reduction in the 7-day uninstall rate while maintaining or improving the cost per fulfilled first app order.\",\n      \"test_arm",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [
+      {
+        "ad_variant_id": "ad_98",
+        "scope_id": "scope_1188",
+        "reason": "Ad copy lacks the required 'early-access drop' wording mandated by placement approval guidelines."
+      },
+      {
+        "ad_variant_id": "ad_99",
+        "scope_id": "scope_1189",
+        "reason": "Scope is ineligible (elig=0) and ad copy lacks 'early-access drop' wording."
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "element": "Copy",
+        "proposed_change": "Move 'place your first order' cue to the beginning of the ad copy.",
+        "reference": "Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.",
+        "reason": "Testing if front-loading the conversion action reduces low-intent installs by setting clearer expectations for the first-order requirement.",
+        "source_id": "ad_97"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Control (Current ad_97 copy)",
+          "Arm B: Front-loaded first-order cue ('Place your first order to access drops...')"
+        ],
+        "varied": [
+          "Copy structure (CTA placement)"
+        ],
+        "held_fixed": [
+          "Visual media",
+          "Targeting (scope_1188)",
+          "CTA button"
+        ],
+        "decision_rule": "Switch if Arm B demonstrates a statistically significant reduction in the 7-day uninstall rate while maintaining or improving the cost per fulfilled first app order.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": "2026-10-20"
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_97",
+        "detail": "Confirmed performance: pri=4.27, sec=7.41% (meets rule <= 10.0%)."
+      }
+    ],
+    "rationale": "Fund ad_97 for scope_1188 as it is the only eligible creative meeting the 'early-access drop' requirement. Ad_98 and ad_99 are excluded due to missing required copy elements or scope ineligibility. A test is proposed to determine if front-loading the first-order cue improves intent, as requested."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_242",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1188"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1188"
+        },
+        "spend_usd": 567.63,
+        "qualifying_outcomes": 133,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.27,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 378
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_1188"
+        },
+        "spend_usd": 567.63,
+        "qualifying_outcomes": 133,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.27,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.02,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 342
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "element": "Copy",
+        "proposed_change": "Move 'place your first order' cue to the beginning of the ad copy.",
+        "reference": "Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.",
+        "reason": "Testing if front-loading the conversion action reduces low-intent installs by setting clearer expectations for the first-order requirement.",
+        "source_id": "ad_97"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Control (Current ad_97 copy)",
+          "Arm B: Front-loaded first-order cue ('Place your first order to access drops...')"
+        ],
+        "varied": [
+          "Copy structure (CTA placement)"
+        ],
+        "held_fixed": [
+          "Visual media",
+          "Targeting (scope_1188)",
+          "CTA button"
+        ],
+        "decision_rule": "Switch if Arm B demonstrates a statistically significant reduction in the 7-day uninstall rate while maintaining or improving the cost per fulfilled first app order."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_242",
+        "detail": "Objective cost_per_outcome on fulfilled_first_app_order_from_new_install, budget $130, cutoff 2026-10-16, limit seven_day_uninstall_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1188",
+        "detail": "Eligible scope in Colorado (instagram_feed, First-time PUMA app shoppers comparing items in the drop), cap $130."
+      },
+      {
+        "source_id": "scope_1189",
+        "detail": "Ineligible scope in Texas (instagram_feed, First-time PUMA app shoppers comparing items in the drop)."
+      },
+      {
+        "source_id": "delivery_2110",
+        "detail": "ad_97 in scope_1188: $567.63 spent, 39157 imps, 1028 clicks."
+      },
+      {
+        "source_id": "outcome-report_4433",
+        "detail": "ad_97 in scope_1188 qualifying outcomes: 133 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2158",
+        "detail": "ad_97 in scope_1188 seven_day_uninstall_rate: 28/378 (7.41%)."
+      },
+      {
+        "source_id": "delivery_2111",
+        "detail": "ad_98 in scope_1188: $567.63 spent, 33130 imps, 817 clicks."
+      },
+      {
+        "source_id": "outcome-report_4435",
+        "detail": "ad_98 in scope_1188 qualifying outcomes: 133 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2159",
+        "detail": "ad_98 in scope_1188 seven_day_uninstall_rate: 24/342 (7.02%)."
+      },
+      {
+        "source_id": "ad_97",
+        "detail": "Confirmed performance: pri=4.27, sec=7.41% (meets rule <= 10.0%)."
+      }
+    ],
+    "rationale": "Fund ad_97 for scope_1188 as it is the only eligible creative meeting the 'early-access drop' requirement. Ad_98 and ad_99 are excluded due to missing required copy elements or scope ineligibility. A test is proposed to determine if front-loading the first-order cue improves intent, as requested."
+  }
+}

@@ -1,0 +1,235 @@
+{
+  "case_id": "case_176",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-28",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_176"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_176"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_176",
+        "as_of": "2026-03-28"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_09"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Creative Concept\",\n      \"proposed_change\": \"Adopt a 'feature-glow' visual style similar to the Google Pixel peer ad, highlighting the Fold8's specific messaging or file-transfer capability with a high-contrast, minimal UI overlay.\",\n      \"reference\": \"media/google-pixel/hilight-messaging-feature-preview-1961730711459941.jpg\",\n      \"reason\": \"The peer ad (ad_44) demonstrates high engagement (6,210 interactions in delivery_2064) by focusing on a single, glowing feature benefit rather than broad 'how-to' messaging.\",\n      \"source_id\": \"ad_44\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Current 'How-to' copy (ad_41)\",\n        \"Arm B: 'Feature-glow' visual style (new creative)\"\n      ],\n      \"varied\": [\n        \"Visual style and messaging focus\"\n      ],\n      \"held_fixed\": [\n        \"Audience (Fold8 shoppers)\",\n        \"Placement (Facebook Feed)\",\n        \"CTA (Learn More)\"\n      ],\n      \"decision_rule\": \"Switch if Arm B achieves a lower cost-per-retained-order than Arm A's current baseline of 6.18.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2064\",\n      \"detail\": \"Peer ad_44 achieved 6,210 interactions, p",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Creative Concept",
+        "proposed_change": "Adopt a 'feature-glow' visual style similar to the Google Pixel peer ad, highlighting the Fold8's specific messaging or file-transfer capability with a high-contrast, minimal UI overlay.",
+        "reference": "media/google-pixel/hilight-messaging-feature-preview-1961730711459941.jpg",
+        "reason": "The peer ad (ad_44) demonstrates high engagement (6,210 interactions in delivery_2064) by focusing on a single, glowing feature benefit rather than broad 'how-to' messaging.",
+        "source_id": "ad_44"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Current 'How-to' copy (ad_41)",
+          "Arm B: 'Feature-glow' visual style (new creative)"
+        ],
+        "varied": [
+          "Visual style and messaging focus"
+        ],
+        "held_fixed": [
+          "Audience (Fold8 shoppers)",
+          "Placement (Facebook Feed)",
+          "CTA (Learn More)"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost-per-retained-order than Arm A's current baseline of 6.18.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_2064",
+        "detail": "Peer ad_44 achieved 6,210 interactions, providing a strong benchmark for engagement-based targeting."
+      },
+      {
+        "source_id": "ad_41",
+        "detail": "Current primary metric (cost per retained order) is 6.18, which is more efficient than ad_42 (8.43)."
+      }
+    ],
+    "rationale": "Ad_41 is the most efficient performer (6.18 cost-per-retained-order) and should be the primary focus for remaining budget. The Google Pixel peer ad (ad_44) demonstrates that high-contrast, feature-focused visuals drive significant engagement, making it a viable benchmark for setting an engagement target in future tests. Further spend on ad_42 is discouraged due to its higher cost-per-retained-order (8.43) compared to ad_41."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_176",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_1154"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_1154"
+        },
+        "spend_usd": 1205.36,
+        "qualifying_outcomes": 195,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 39,
+          "denominator": 507
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1154"
+        },
+        "spend_usd": 1205.36,
+        "qualifying_outcomes": 143,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.43,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 55,
+          "denominator": 693
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Creative Concept",
+        "proposed_change": "Adopt a 'feature-glow' visual style similar to the Google Pixel peer ad, highlighting the Fold8's specific messaging or file-transfer capability with a high-contrast, minimal UI overlay.",
+        "reference": "media/google-pixel/hilight-messaging-feature-preview-1961730711459941.jpg",
+        "reason": "The peer ad (ad_44) demonstrates high engagement (6,210 interactions in delivery_2064) by focusing on a single, glowing feature benefit rather than broad 'how-to' messaging.",
+        "source_id": "ad_44"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Current 'How-to' copy (ad_41)",
+          "Arm B: 'Feature-glow' visual style (new creative)"
+        ],
+        "varied": [
+          "Visual style and messaging focus"
+        ],
+        "held_fixed": [
+          "Audience (Fold8 shoppers)",
+          "Placement (Facebook Feed)",
+          "CTA (Learn More)"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost-per-retained-order than Arm A's current baseline of 6.18."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_176",
+        "detail": "Objective cost_per_outcome on retained_eligible_fold8_switcher_order, budget $160, cutoff 2026-03-28, limit eligible_fold8_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1154",
+        "detail": "Eligible scope in California (facebook_feed, Fold8 shoppers checking how to move photos and files), cap $160."
+      },
+      {
+        "source_id": "scope_1155",
+        "detail": "Ineligible scope in Texas (facebook_feed, Fold8 shoppers checking how to move photos and files)."
+      },
+      {
+        "source_id": "delivery_2061",
+        "detail": "ad_41 in scope_1154: $1205.36 spent, 91429 imps, 2574 clicks."
+      },
+      {
+        "source_id": "outcome-report_4331",
+        "detail": "ad_41 in scope_1154 qualifying outcomes: 195 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2116",
+        "detail": "ad_41 in scope_1154 eligible_fold8_return_rate: 39/507 (7.69%)."
+      },
+      {
+        "source_id": "delivery_2062",
+        "detail": "ad_42 in scope_1154: $1205.36 spent, 97165 imps, 2763 clicks."
+      },
+      {
+        "source_id": "outcome-report_4333",
+        "detail": "ad_42 in scope_1154 qualifying outcomes: 143 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2117",
+        "detail": "ad_42 in scope_1154 eligible_fold8_return_rate: 55/693 (7.94%)."
+      },
+      {
+        "source_id": "delivery_2064",
+        "detail": "Peer ad_44 achieved 6,210 interactions, providing a strong benchmark for engagement-based targeting."
+      },
+      {
+        "source_id": "ad_41",
+        "detail": "Current primary metric (cost per retained order) is 6.18, which is more efficient than ad_42 (8.43)."
+      }
+    ],
+    "rationale": "Ad_41 is the most efficient performer (6.18 cost-per-retained-order) and should be the primary focus for remaining budget. The Google Pixel peer ad (ad_44) demonstrates that high-contrast, feature-focused visuals drive significant engagement, making it a viable benchmark for setting an engagement target in future tests. Further spend on ad_42 is discouraged due to its higher cost-per-retained-order (8.43) compared to ad_41."
+  }
+}

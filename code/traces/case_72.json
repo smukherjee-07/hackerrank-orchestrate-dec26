@@ -1,0 +1,187 @@
+{
+  "case_id": "case_72",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-21",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_72"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_72"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_72",
+        "as_of": "2026-11-21"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_19"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Incorporate explicit first-order discount incentives and delivery transparency inspired by peer benchmarks.\",\n      \"reference\": \"ad_91 copy: Another reason to try Meesho? 🤩 Get up to 35% off on your first order! Also enjoy 🚚 Free Delivery 💸 Cash-on-delivery ↩️ Easy returns\",\n      \"reason\": \"Peer ad_91 successfully drove first-time app orders under delivery_1984 by highlighting clear value propositions and perks.\",\n      \"source_id\": \"ad_91\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1984\",\n      \"detail\": \"Delivered $1,387.82 in spend with 7,098 clicks and 154 first paid delivered eligible app orders.\"\n    }\n  ],\n  \"rationale\": \"We fund ad_85 at scope_1097 with the allocated $120.0 budget based on eligible baseline allocations. Peer delivery_1984 serves as a valid engagement and conversion reference, showing robust performance for first-time app shoppers. We suggest adopting the value-add messaging style from peer ad_91 for future creative briefs.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "ad_copy",
+        "proposed_change": "Incorporate explicit first-order discount incentives and delivery transparency inspired by peer benchmarks.",
+        "reference": "ad_91 copy: Another reason to try Meesho? 🤩 Get up to 35% off on your first order! Also enjoy 🚚 Free Delivery 💸 Cash-on-delivery ↩️ Easy returns",
+        "reason": "Peer ad_91 successfully drove first-time app orders under delivery_1984 by highlighting clear value propositions and perks.",
+        "source_id": "ad_91"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_1984",
+        "detail": "Delivered $1,387.82 in spend with 7,098 clicks and 154 first paid delivered eligible app orders."
+      }
+    ],
+    "rationale": "We fund ad_85 at scope_1097 with the allocated $120.0 budget based on eligible baseline allocations. Peer delivery_1984 serves as a valid engagement and conversion reference, showing robust performance for first-time app shoppers. We suggest adopting the value-add messaging style from peer ad_91 for future creative briefs."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_72",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1097"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1097"
+        },
+        "spend_usd": 768.74,
+        "qualifying_outcomes": 147,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 14,
+          "denominator": 224
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_1097"
+        },
+        "spend_usd": 768.74,
+        "qualifying_outcomes": 119,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.46,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 6.9,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 406
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "ad_copy",
+        "proposed_change": "Incorporate explicit first-order discount incentives and delivery transparency inspired by peer benchmarks.",
+        "reference": "ad_91 copy: Another reason to try Meesho? 🤩 Get up to 35% off on your first order! Also enjoy 🚚 Free Delivery 💸 Cash-on-delivery ↩️ Easy returns",
+        "reason": "Peer ad_91 successfully drove first-time app orders under delivery_1984 by highlighting clear value propositions and perks.",
+        "source_id": "ad_91"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_72",
+        "detail": "Objective cost_per_outcome on first_paid_delivered_eligible_app_order, budget $120, cutoff 2026-11-21, limit first_order_delivery_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1097",
+        "detail": "Eligible scope in Hyderabad (facebook_feed, First-time app shoppers browsing clothes with the welcome offer), cap $120."
+      },
+      {
+        "source_id": "scope_1098",
+        "detail": "Ineligible scope in Pune (facebook_feed, First-time app shoppers browsing clothes with the welcome offer)."
+      },
+      {
+        "source_id": "delivery_1981",
+        "detail": "ad_85 in scope_1097: $768.74 spent, 134162 imps, 2191 clicks."
+      },
+      {
+        "source_id": "outcome-report_4163",
+        "detail": "ad_85 in scope_1097 qualifying outcomes: 147 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2047",
+        "detail": "ad_85 in scope_1097 first_order_delivery_failure_rate: 14/224 (6.25%)."
+      },
+      {
+        "source_id": "delivery_1982",
+        "detail": "ad_86 in scope_1097: $768.74 spent, 101762 imps, 1868 clicks."
+      },
+      {
+        "source_id": "outcome-report_4165",
+        "detail": "ad_86 in scope_1097 qualifying outcomes: 119 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2048",
+        "detail": "ad_86 in scope_1097 first_order_delivery_failure_rate: 28/406 (6.9%)."
+      },
+      {
+        "source_id": "delivery_1984",
+        "detail": "Delivered $1,387.82 in spend with 7,098 clicks and 154 first paid delivered eligible app orders."
+      }
+    ],
+    "rationale": "We fund ad_85 at scope_1097 with the allocated $120.0 budget based on eligible baseline allocations. Peer delivery_1984 serves as a valid engagement and conversion reference, showing robust performance for first-time app shoppers. We suggest adopting the value-add messaging style from peer ad_91 for future creative briefs."
+  }
+}

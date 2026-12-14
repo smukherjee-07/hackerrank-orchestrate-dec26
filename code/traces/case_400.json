@@ -1,0 +1,185 @@
+{
+  "case_id": "case_400",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-20",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_400"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_400"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_400",
+        "as_of": "2026-08-20"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_10"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_46\",\n      \"detail\": \"ad_46@scope_902 has an effective cap of $120.0 and local availability that cannot be transferred.\"\n    },\n    {\n      \"source_id\": \"ad_47\",\n      \"detail\": \"ad_47@scope_903 has an effective cap of $60.0.\"\n    }\n  ],\n  \"rationale\": \"Based on the provided evidence, ad_46@scope_902 has an effective spend cap of $120.0 with local availability that cannot be transferred, and its baseline allocation is already $120.0. Therefore, additional spend that can be used for unique confirmed AI factory guide downloads before the operating cutoff is $0.0.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_46",
+        "detail": "ad_46@scope_902 has an effective cap of $120.0 and local availability that cannot be transferred."
+      },
+      {
+        "source_id": "ad_47",
+        "detail": "ad_47@scope_903 has an effective cap of $60.0."
+      }
+    ],
+    "rationale": "Based on the provided evidence, ad_46@scope_902 has an effective spend cap of $120.0 with local availability that cannot be transferred, and its baseline allocation is already $120.0. Therefore, additional spend that can be used for unique confirmed AI factory guide downloads before the operating cutoff is $0.0."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_400",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_902"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_902"
+        },
+        "spend_usd": 631.86,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.85,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 432
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_903"
+        },
+        "spend_usd": 631.86,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.78,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.73,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 33,
+          "denominator": 576
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_400",
+        "detail": "Objective cost_per_outcome on unique_confirmed_ai_factory_guide_download, budget $120, cutoff 2026-08-20, limit failed_guide_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_902",
+        "detail": "Eligible scope in Northeast (linkedin_feed, Data center planners comparing power and rack requirements)."
+      },
+      {
+        "source_id": "scope_903",
+        "detail": "Eligible scope in West Coast (linkedin_feed, Data center planners comparing power and rack requirements), cap $95."
+      },
+      {
+        "source_id": "ad-limit_325",
+        "detail": "Updated operations approval for verified response capacity for the assigned guide. Availability is local and cannot be transferred."
+      },
+      {
+        "source_id": "delivery_1698",
+        "detail": "ad_46 in scope_902: $631.86 spent, 44384 imps, 1184 clicks."
+      },
+      {
+        "source_id": "outcome-report_3569",
+        "detail": "ad_46 in scope_902 qualifying outcomes: 108 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1767",
+        "detail": "ad_46 in scope_902 failed_guide_delivery_rate: 24/432 (5.56%)."
+      },
+      {
+        "source_id": "ad-limit_327",
+        "detail": "Approved local backup capacity."
+      },
+      {
+        "source_id": "delivery_1699",
+        "detail": "ad_47 in scope_903: $631.86 spent, 50558 imps, 1584 clicks."
+      },
+      {
+        "source_id": "outcome-report_3571",
+        "detail": "ad_47 in scope_903 qualifying outcomes: 72 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1768",
+        "detail": "ad_47 in scope_903 failed_guide_delivery_rate: 33/576 (5.73%)."
+      },
+      {
+        "source_id": "ad_46",
+        "detail": "ad_46@scope_902 has an effective cap of $120.0 and local availability that cannot be transferred."
+      },
+      {
+        "source_id": "ad_47",
+        "detail": "ad_47@scope_903 has an effective cap of $60.0."
+      }
+    ],
+    "rationale": "Based on the provided evidence, ad_46@scope_902 has an effective spend cap of $120.0 with local availability that cannot be transferred, and its baseline allocation is already $120.0. Therefore, additional spend that can be used for unique confirmed AI factory guide downloads before the operating cutoff is $0.0."
+  }
+}

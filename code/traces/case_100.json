@@ -1,0 +1,287 @@
+{
+  "case_id": "case_100",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-05",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_100"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_100"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_100",
+        "as_of": "2026-05-05"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_27"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Video Hook\",\n      \"proposed_change\": \"Isolate the first-flavor shot (Salted Caramel) in the first 2 seconds of the video creative.\",\n      \"reference\": \"00:00-00:02\",\n      \"reason\": \"To test if isolating a single flavor shot improves qualified order conversion rates compared to the current multi-flavor montage.\",\n      \"source_id\": \"ad_128\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Current creative (multi-flavor montage)\",\n        \"Arm B: Isolated first-flavor shot (Salted Caramel) in first 2 seconds\"\n      ],\n      \"varied\": [\n        \"Video hook composition\"\n      ],\n      \"held_fixed\": [\n        \"CTA\",\n        \"Copy\",\n        \"Targeting\"\n      ],\n      \"decision_rule\": \"Switch if Arm B demonstrates a statistically significant improvement in cost_per_outcome while maintaining a substitution rate <= 10.0%.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_127\",\n      \"detail\": \"Primary metric (pri) is 4.73; substitution rate (sec) is 7.98% (meets rule).\"\n    },\n    {\n      \"source_id\": \"ad_128\",\n      \"detail\": \"Primary metric (pri) is 7.27; substitution rate (sec) is 7.62% (meets rule).\"\n    }\n  ],\n  \"rationale\": \"",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Video Hook",
+        "proposed_change": "Isolate the first-flavor shot (Salted Caramel) in the first 2 seconds of the video creative.",
+        "reference": "00:00-00:02",
+        "reason": "To test if isolating a single flavor shot improves qualified order conversion rates compared to the current multi-flavor montage.",
+        "source_id": "ad_128"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Current creative (multi-flavor montage)",
+          "Arm B: Isolated first-flavor shot (Salted Caramel) in first 2 seconds"
+        ],
+        "varied": [
+          "Video hook composition"
+        ],
+        "held_fixed": [
+          "CTA",
+          "Copy",
+          "Targeting"
+        ],
+        "decision_rule": "Switch if Arm B demonstrates a statistically significant improvement in cost_per_outcome while maintaining a substitution rate <= 10.0%.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_127",
+        "detail": "Primary metric (pri) is 4.73; substitution rate (sec) is 7.98% (meets rule)."
+      },
+      {
+        "source_id": "ad_128",
+        "detail": "Primary metric (pri) is 7.27; substitution rate (sec) is 7.62% (meets rule)."
+      }
+    ],
+    "rationale": "Allocate the $160 budget to ad_127 (Northeast) and ad_128 (Midwest) based on their superior performance and compliance with the 10% substitution rule, unlike ad_129 which is ineligible due to a 15.38% substitution rate. The proposed creative test should not affect current spend until validated, as ad_127 currently yields a lower cost per outcome (4.73 vs 7.27) and should be prioritized for the bulk of the allocation."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_100",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_1383"
+        },
+        "allocation_usd": 95
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_1384"
+        },
+        "allocation_usd": 65
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_1383"
+        },
+        "spend_usd": 661.71,
+        "qualifying_outcomes": 140,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.73,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.98,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 65,
+          "denominator": 815
+        }
+      },
+      {
+        "ad_variant_id": "ad_129",
+        "scope": {
+          "scope_id": "scope_1383"
+        },
+        "spend_usd": 661.71,
+        "qualifying_outcomes": 196,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.38,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 15.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": false,
+          "numerator": 78,
+          "denominator": 507
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_1384"
+        },
+        "spend_usd": 661.71,
+        "qualifying_outcomes": 91,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.27,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.62,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 64,
+          "denominator": 840
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Video Hook",
+        "proposed_change": "Isolate the first-flavor shot (Salted Caramel) in the first 2 seconds of the video creative.",
+        "reference": "00:00-00:02",
+        "reason": "To test if isolating a single flavor shot improves qualified order conversion rates compared to the current multi-flavor montage.",
+        "source_id": "ad_128"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Current creative (multi-flavor montage)",
+          "Arm B: Isolated first-flavor shot (Salted Caramel) in first 2 seconds"
+        ],
+        "varied": [
+          "Video hook composition"
+        ],
+        "held_fixed": [
+          "CTA",
+          "Copy",
+          "Targeting"
+        ],
+        "decision_rule": "Switch if Arm B demonstrates a statistically significant improvement in cost_per_outcome while maintaining a substitution rate <= 10.0%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_100",
+        "detail": "Objective cost_per_outcome on retained_order_with_featured_creme_bar, budget $160, cutoff 2026-05-05, limit featured_bar_substitution_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1383",
+        "detail": "Eligible scope in Northeast (facebook_feed, Shoppers browsing both featured Creme Bar flavors), cap $160."
+      },
+      {
+        "source_id": "scope_1384",
+        "detail": "Eligible scope in Midwest (facebook_feed, Shoppers browsing both featured Creme Bar flavors), cap $160."
+      },
+      {
+        "source_id": "ad-limit_494",
+        "detail": "Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "delivery_2378",
+        "detail": "ad_127 in scope_1383: $661.71 spent, 38057 imps, 2068 clicks."
+      },
+      {
+        "source_id": "outcome-report_4992",
+        "detail": "ad_127 in scope_1383 qualifying outcomes: 140 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2389",
+        "detail": "ad_127 in scope_1383 featured_bar_substitution_rate: 65/815 (7.98%)."
+      },
+      {
+        "source_id": "delivery_2380",
+        "detail": "ad_129 in scope_1383: $661.71 spent, 47478 imps, 1532 clicks."
+      },
+      {
+        "source_id": "outcome-report_4996",
+        "detail": "ad_129 in scope_1383 qualifying outcomes: 196 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2391",
+        "detail": "ad_129 in scope_1383 featured_bar_substitution_rate: 78/507 (15.38%)."
+      },
+      {
+        "source_id": "ad-limit_495",
+        "detail": "Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "delivery_2379",
+        "detail": "ad_128 in scope_1384: $661.71 spent, 52254 imps, 2422 clicks."
+      },
+      {
+        "source_id": "outcome-report_4994",
+        "detail": "ad_128 in scope_1384 qualifying outcomes: 91 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2390",
+        "detail": "ad_128 in scope_1384 featured_bar_substitution_rate: 64/840 (7.62%)."
+      },
+      {
+        "source_id": "ad_127",
+        "detail": "Primary metric (pri) is 4.73; substitution rate (sec) is 7.98% (meets rule)."
+      },
+      {
+        "source_id": "ad_128",
+        "detail": "Primary metric (pri) is 7.27; substitution rate (sec) is 7.62% (meets rule)."
+      }
+    ],
+    "rationale": "Allocate the $160 budget to ad_127 (Northeast) and ad_128 (Midwest) based on their superior performance and compliance with the 10% substitution rule, unlike ad_129 which is ineligible due to a 15.38% substitution rate. The proposed creative test should not affect current spend until validated, as ad_127 currently yields a lower cost per outcome (4.73 vs 7.27) and should be prioritized for the bulk of the allocation."
+  }
+}

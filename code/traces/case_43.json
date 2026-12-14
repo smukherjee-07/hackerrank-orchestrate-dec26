@@ -1,0 +1,177 @@
+{
+  "case_id": "case_43",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-24",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_43"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_43"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_43",
+        "as_of": "2026-03-24"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_09"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_41\",\n      \"detail\": \"Performance: $82.98 spend, 20 outcomes, $4.15 CPA (primary metric), 7.14% return rate (meets <10% rule).\"\n    },\n    {\n      \"source_id\": \"ad_42\",\n      \"detail\": \"Performance: $82.98 spend, 11 outcomes, $7.54 CPA (primary metric), 7.41% return rate (meets <10% rule).\"\n    }\n  ],\n  \"rationale\": \"Fund ad_41 with the remaining $160.00 as it demonstrates superior efficiency with a $4.15 CPA compared to ad_42's $7.54 CPA, while both ads satisfy the <10% return rate security rule. ad_41 has already generated 20 confirmed outcomes, exceeding the requirement of 9 confirmed outcomes before funding. ad_42 is excluded from further funding due to its higher CPA and the current approved delivery ceiling.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_41",
+        "detail": "Performance: $82.98 spend, 20 outcomes, $4.15 CPA (primary metric), 7.14% return rate (meets <10% rule)."
+      },
+      {
+        "source_id": "ad_42",
+        "detail": "Performance: $82.98 spend, 11 outcomes, $7.54 CPA (primary metric), 7.41% return rate (meets <10% rule)."
+      }
+    ],
+    "rationale": "Fund ad_41 with the remaining $160.00 as it demonstrates superior efficiency with a $4.15 CPA compared to ad_42's $7.54 CPA, while both ads satisfy the <10% return rate security rule. ad_41 has already generated 20 confirmed outcomes, exceeding the requirement of 9 confirmed outcomes before funding. ad_42 is excluded from further funding due to its higher CPA and the current approved delivery ceiling."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_43",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_333"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_333"
+        },
+        "spend_usd": 82.98,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 56
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_333"
+        },
+        "spend_usd": 82.98,
+        "qualifying_outcomes": 11,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.54,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 6,
+          "denominator": 81
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_43",
+        "detail": "Objective cost_per_outcome on retained_eligible_fold8_switcher_order, budget $160, cutoff 2026-03-24, limit eligible_fold8_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_333",
+        "detail": "Eligible scope in California (instagram_feed, Fold8 shoppers who opened the Smart Switch guide), cap $160."
+      },
+      {
+        "source_id": "delivery_820",
+        "detail": "ad_41 in scope_333: $82.98 spent, 4901 imps, 146 clicks."
+      },
+      {
+        "source_id": "outcome-report_1643",
+        "detail": "ad_41 in scope_333 qualifying outcomes: 20 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_889",
+        "detail": "ad_41 in scope_333 eligible_fold8_return_rate: 4/56 (7.14%)."
+      },
+      {
+        "source_id": "ad-limit_71",
+        "detail": "Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "delivery_821",
+        "detail": "ad_42 in scope_333: $82.98 spent, 8662 imps, 252 clicks."
+      },
+      {
+        "source_id": "outcome-report_1641",
+        "detail": "ad_42 in scope_333 qualifying outcomes: 11 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_890",
+        "detail": "ad_42 in scope_333 eligible_fold8_return_rate: 6/81 (7.41%)."
+      },
+      {
+        "source_id": "ad_41",
+        "detail": "Performance: $82.98 spend, 20 outcomes, $4.15 CPA (primary metric), 7.14% return rate (meets <10% rule)."
+      },
+      {
+        "source_id": "ad_42",
+        "detail": "Performance: $82.98 spend, 11 outcomes, $7.54 CPA (primary metric), 7.41% return rate (meets <10% rule)."
+      }
+    ],
+    "rationale": "Fund ad_41 with the remaining $160.00 as it demonstrates superior efficiency with a $4.15 CPA compared to ad_42's $7.54 CPA, while both ads satisfy the <10% return rate security rule. ad_41 has already generated 20 confirmed outcomes, exceeding the requirement of 9 confirmed outcomes before funding. ad_42 is excluded from further funding due to its higher CPA and the current approved delivery ceiling."
+  }
+}

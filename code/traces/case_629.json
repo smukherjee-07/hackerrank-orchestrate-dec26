@@ -1,0 +1,173 @@
+{
+  "case_id": "case_629",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-23",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_629"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_629"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_629",
+        "as_of": "2026-04-23"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_17"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"delivery_ad_76@scope_1078\",\n      \"detail\": \"Approved local backup capacity with spend cap of $77.0 and actual allocation of $77.\"\n    }\n  ],\n  \"rationale\": \"We can allocate the remaining unallocated budget of $78 to ad_76 on scope_1078 up to its effective spend cap of $77.0, fully utilizing the available local backup capacity. ad_75 on scope_1077 is excluded from additional funding because its fund_ok is False and effective cap is 0.0 due to localized availability limits.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_ad_76@scope_1078",
+        "detail": "Approved local backup capacity with spend cap of $77.0 and actual allocation of $77."
+      }
+    ],
+    "rationale": "We can allocate the remaining unallocated budget of $78 to ad_76 on scope_1078 up to its effective spend cap of $77.0, fully utilizing the available local backup capacity. ad_75 on scope_1077 is excluded from additional funding because its fund_ok is False and effective cap is 0.0 due to localized availability limits."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_629",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_1078"
+        },
+        "allocation_usd": 77
+      }
+    ],
+    "unallocated_budget_usd": 78,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_1077"
+        },
+        "spend_usd": 290.96,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.31,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.62,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18,
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 384
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_1078"
+        },
+        "spend_usd": 290.96,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.07,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18,
+          "meets_limit": true,
+          "numerator": 44,
+          "denominator": 292
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_629",
+        "detail": "Objective cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive, budget $155, cutoff 2026-04-23, limit dealer_no_show_rate <= 18%."
+      },
+      {
+        "source_id": "scope_1077",
+        "detail": "Eligible scope in Greater London (instagram_stories, Owner-operators looking up a participating Renault dealer), cap $120."
+      },
+      {
+        "source_id": "scope_1078",
+        "detail": "Eligible scope in West Midlands (instagram_stories, Owner-operators looking up a participating Renault dealer), cap $130."
+      },
+      {
+        "source_id": "ad-limit_484",
+        "detail": "Updated operations approval for eligible dealer appointments by trim and market. Availability is local and cannot be transferred."
+      },
+      {
+        "source_id": "delivery_1955",
+        "detail": "ad_75 in scope_1077: $290.96 spent, 39066 imps, 1063 clicks."
+      },
+      {
+        "source_id": "outcome-report_4109",
+        "detail": "ad_75 in scope_1077 qualifying outcomes: 88 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2024",
+        "detail": "ad_75 in scope_1077 dealer_no_show_rate: 60/384 (15.62%)."
+      },
+      {
+        "source_id": "ad-limit_486",
+        "detail": "Approved local backup capacity."
+      },
+      {
+        "source_id": "delivery_1956",
+        "detail": "ad_76 in scope_1078: $290.96 spent, 29809 imps, 1027 clicks."
+      },
+      {
+        "source_id": "outcome-report_4111",
+        "detail": "ad_76 in scope_1078 qualifying outcomes: 64 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2025",
+        "detail": "ad_76 in scope_1078 dealer_no_show_rate: 44/292 (15.07%)."
+      }
+    ],
+    "rationale": "We can allocate the remaining unallocated budget of $78 to ad_76 on scope_1078 up to its effective spend cap of $77.0, fully utilizing the available local backup capacity. ad_75 on scope_1077 is excluded from additional funding because its fund_ok is False and effective cap is 0.0 due to localized availability limits."
+  }
+}

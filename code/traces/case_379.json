@@ -1,0 +1,228 @@
+{
+  "case_id": "case_379",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-08",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_379"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_379"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_379",
+        "as_of": "2026-10-08"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_29"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 6
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": [
+          [
+            "ad_206",
+            "scope_1268"
+          ]
+        ]
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [\n    {\n      \"ad_variant_id\": \"ad_206\",\n      \"scope_id\": \"scope_1268\",\n      \"reason\": \"The work-session slot needs the opening shot with the presenter visibly at an open laptop. The discussion-only framing is outside its clearance.\"\n    }\n  ],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2220\",\n      \"detail\": \"Arm_02 using ad_207 achieved a better primary value of 11.27 USD per outcome compared to arm_01's 15.26.\"\n    }\n  ],\n  \"rationale\": \"Fund ad_207 in scope_1268 as it outperformed ad_206 with a lower cost per outcome of 11.27 USD versus 15.26 USD. Ad_206 is excluded due to clearance limitations requiring an open laptop opening shot rather than discussion-only framing. No follow-up test is proposed as the existing experiment clearly identifies the winning variant.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [
+      {
+        "ad_variant_id": "ad_206",
+        "scope_id": "scope_1268",
+        "reason": "The work-session slot needs the opening shot with the presenter visibly at an open laptop. The discussion-only framing is outside its clearance."
+      }
+    ],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_2220",
+        "detail": "Arm_02 using ad_207 achieved a better primary value of 11.27 USD per outcome compared to arm_01's 15.26."
+      }
+    ],
+    "rationale": "Fund ad_207 in scope_1268 as it outperformed ad_206 with a lower cost per outcome of 11.27 USD versus 15.26 USD. Ad_206 is excluded due to clearance limitations requiring an open laptop opening shot rather than discussion-only framing. No follow-up test is proposed as the existing experiment clearly identifies the winning variant."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_379",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_207",
+        "scope": {
+          "scope_id": "scope_1268"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_206",
+        "scope": {
+          "scope_id": "scope_1268"
+        },
+        "spend_usd": 473.16,
+        "qualifying_outcomes": 31,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 15.26,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 8.96,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 402
+        }
+      },
+      {
+        "ad_variant_id": "ad_207",
+        "scope": {
+          "scope_id": "scope_1268"
+        },
+        "spend_usd": 473.16,
+        "qualifying_outcomes": 42,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.27,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 8.7,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 414
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_379",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. The traffic handoff also reports a CTA difference. Use the ad catalog and the delivery playback window to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "arm_01 (ad_206, delivery_2219): $473.16 spent, 31 outcomes ($15.26/outcome), 8.96% (36/402, passed <= 12%); arm_02 (ad_207, delivery_2220): $473.16 spent, 42 outcomes ($11.27/outcome), 8.7% (36/414, passed <= 12%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_379",
+        "detail": "Objective cost_per_outcome on first_submitted_review_of_passing_agent_change, budget $125, cutoff 2026-10-08, limit first_exercise_test_failure_rate <= 12%."
+      },
+      {
+        "source_id": "scope_1268",
+        "detail": "Eligible scope in Northeast (linkedin_feed, Developers reviewing their first passing change in the starter repo), cap $125."
+      },
+      {
+        "source_id": "scope_1269",
+        "detail": "Ineligible scope in West Coast (linkedin_feed, Developers reviewing their first passing change in the starter repo)."
+      },
+      {
+        "source_id": "ab-test_379",
+        "detail": "Completed A/B comparison reported 2026-10-07."
+      },
+      {
+        "source_id": "ad-limit_861",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The work-session slot needs the opening shot with the presenter visibly at an open laptop."
+      },
+      {
+        "source_id": "delivery_2219",
+        "detail": "ad_206 in scope_1268: $473.16 spent, 32013 imps, 710 clicks."
+      },
+      {
+        "source_id": "outcome-report_5248",
+        "detail": "ad_206 in scope_1268 qualifying outcomes: 31 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2248",
+        "detail": "ad_206 in scope_1268 first_exercise_test_failure_rate: 36/402 (8.96%)."
+      },
+      {
+        "source_id": "ad-limit_862",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The work-session slot needs the opening shot with the presenter visibly at an open laptop."
+      },
+      {
+        "source_id": "delivery_2220",
+        "detail": "ad_207 in scope_1268: $473.16 spent, 36415 imps, 960 clicks."
+      },
+      {
+        "source_id": "outcome-report_5249",
+        "detail": "ad_207 in scope_1268 qualifying outcomes: 42 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2249",
+        "detail": "ad_207 in scope_1268 first_exercise_test_failure_rate: 36/414 (8.7%)."
+      },
+      {
+        "source_id": "video-segment_597",
+        "detail": "Video segment 00:00–00:00.93 on delivery_2219: 7363->5816 playbacks, 21 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_598",
+        "detail": "Video segment 00:00.93–00:02.07 on delivery_2219: 5816->4565 playbacks, 35 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_599",
+        "detail": "Video segment 00:02.07–00:02.90 on delivery_2219: 4565->4049 playbacks, 28 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_600",
+        "detail": "Video segment 00:00–00:00.96 on delivery_2220: 8375->6616 playbacks, 28 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_601",
+        "detail": "Video segment 00:00.96–00:02.13 on delivery_2220: 6616->5192 playbacks, 48 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_602",
+        "detail": "Video segment 00:02.13–00:03 on delivery_2220: 5192->4606 playbacks, 38 CTA clicks."
+      }
+    ],
+    "rationale": "Fund ad_207 in scope_1268 as it outperformed ad_206 with a lower cost per outcome of 11.27 USD versus 15.26 USD. Ad_206 is excluded due to clearance limitations requiring an open laptop opening shot rather than discussion-only framing. No follow-up test is proposed as the existing experiment clearly identifies the winning variant."
+  }
+}

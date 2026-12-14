@@ -1,0 +1,177 @@
+{
+  "case_id": "case_180",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-20",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_180"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_180"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_180",
+        "as_of": "2026-12-20"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_11"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_51\",\n      \"detail\": \"ad_51@scope_411 achieved a higher CTR (4.44%) and met the secondary constraint (6.0% late delivery rate) while maintaining a strong primary outcome.\"\n    },\n    {\n      \"source_id\": \"ad_50\",\n      \"detail\": \"ad_50@scope_411 has a lower CTR (2.74%) and a higher late delivery rate (8.0%) compared to ad_51.\"\n    }\n  ],\n  \"rationale\": \"Allocate the remaining $125 budget to ad_51 within scope_411. Ad_51 is the superior performer, delivering a 4.44% CTR and a 6.0% late delivery rate, which comfortably satisfies the 8.0% constraint while outperforming ad_50's 2.74% CTR and 8.0% late delivery rate.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_51",
+        "detail": "ad_51@scope_411 achieved a higher CTR (4.44%) and met the secondary constraint (6.0% late delivery rate) while maintaining a strong primary outcome."
+      },
+      {
+        "source_id": "ad_50",
+        "detail": "ad_50@scope_411 has a lower CTR (2.74%) and a higher late delivery rate (8.0%) compared to ad_51."
+      }
+    ],
+    "rationale": "Allocate the remaining $125 budget to ad_51 within scope_411. Ad_51 is the superior performer, delivering a 4.44% CTR and a 6.0% late delivery rate, which comfortably satisfies the 8.0% constraint while outperforming ad_50's 2.74% CTR and 8.0% late delivery rate."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_180",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_411"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_411"
+        },
+        "spend_usd": 1048.08,
+        "qualifying_outcomes": 209,
+        "primary": {
+          "name": "net_value",
+          "value": 4385.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 52,
+          "denominator": 650
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_411"
+        },
+        "spend_usd": 1048.08,
+        "qualifying_outcomes": 154,
+        "primary": {
+          "name": "net_value",
+          "value": 2955.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 66,
+          "denominator": 1100
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_180",
+        "detail": "Objective net_value on retained_eligible_playset_order, budget $125, cutoff 2026-12-20, limit late_gift_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_411",
+        "detail": "Eligible scope in Northeast (instagram_feed, Parents and relatives checking store stock for the holiday), cap $125."
+      },
+      {
+        "source_id": "scope_412",
+        "detail": "Ineligible scope in Midwest (instagram_feed, Parents and relatives checking store stock for the holiday)."
+      },
+      {
+        "source_id": "delivery_940",
+        "detail": "ad_50 in scope_411: $1048.08 spent, 55464 imps, 1517 clicks."
+      },
+      {
+        "source_id": "outcome-report_1919",
+        "detail": "ad_50 in scope_411 qualifying outcomes: 209 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1009",
+        "detail": "ad_50 in scope_411 late_gift_delivery_rate: 52/650 (8.0%)."
+      },
+      {
+        "source_id": "delivery_941",
+        "detail": "ad_51 in scope_411: $1048.08 spent, 59680 imps, 2652 clicks."
+      },
+      {
+        "source_id": "outcome-report_1921",
+        "detail": "ad_51 in scope_411 qualifying outcomes: 154 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1010",
+        "detail": "ad_51 in scope_411 late_gift_delivery_rate: 66/1100 (6.0%)."
+      },
+      {
+        "source_id": "ad_51",
+        "detail": "ad_51@scope_411 achieved a higher CTR (4.44%) and met the secondary constraint (6.0% late delivery rate) while maintaining a strong primary outcome."
+      },
+      {
+        "source_id": "ad_50",
+        "detail": "ad_50@scope_411 has a lower CTR (2.74%) and a higher late delivery rate (8.0%) compared to ad_51."
+      }
+    ],
+    "rationale": "Allocate the remaining $125 budget to ad_51 within scope_411. Ad_51 is the superior performer, delivering a 4.44% CTR and a 6.0% late delivery rate, which comfortably satisfies the 8.0% constraint while outperforming ad_50's 2.74% CTR and 8.0% late delivery rate."
+  }
+}

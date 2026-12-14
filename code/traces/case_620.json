@@ -1,0 +1,221 @@
+{
+  "case_id": "case_620",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-16",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_620"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_620"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_620",
+        "as_of": "2026-09-16"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_14"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"ad_64\", \"detail\": \"Outperformed ad_63 in eligible attributed first app opens with primary metric pri=5.84 on scope_1068 and pri=15.51 on scope_1069.\"}\n  ],\n  \"rationale\": \"Fund ad_64 across scope_1068 ($70.0 cap) and scope_1069 ($35.0 cap) utilizing the available budget room of $140.0. Ad_64 successfully satisfies the installation eligibility rejection rate rule and delivers superior outcome metrics compared to ad_63. Ad_63 is excluded due to inferior primary metric performance.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_64",
+        "detail": "Outperformed ad_63 in eligible attributed first app opens with primary metric pri=5.84 on scope_1068 and pri=15.51 on scope_1069."
+      }
+    ],
+    "rationale": "Fund ad_64 across scope_1068 ($70.0 cap) and scope_1069 ($35.0 cap) utilizing the available budget room of $140.0. Ad_64 successfully satisfies the installation eligibility rejection rate rule and delivers superior outcome metrics compared to ad_63. Ad_63 is excluded due to inferior primary metric performance."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_620",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1068"
+        },
+        "allocation_usd": 70
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1069"
+        },
+        "allocation_usd": 35
+      }
+    ],
+    "unallocated_budget_usd": 35,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1068"
+        },
+        "spend_usd": 700.8,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.73,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5,
+          "meets_limit": true,
+          "numerator": 8,
+          "denominator": 312
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1068"
+        },
+        "spend_usd": 700.8,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.84,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.61,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 920
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1069"
+        },
+        "spend_usd": 744.56,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 15.51,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 1.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5,
+          "meets_limit": true,
+          "numerator": 8,
+          "denominator": 424
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_620",
+        "detail": "Objective cost_per_outcome on eligible_attributed_first_app_open, budget $140, cutoff 2026-09-16, limit install_eligibility_rejection_rate <= 5%."
+      },
+      {
+        "source_id": "scope_1068",
+        "detail": "Eligible scope in designated area A (facebook_feed, Eligible adults exploring their first fantasy football app), cap $70."
+      },
+      {
+        "source_id": "scope_1069",
+        "detail": "Eligible scope in designated area B (facebook_feed, Eligible adults exploring their first fantasy football app), cap $35."
+      },
+      {
+        "source_id": "ad-limit_473",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1942",
+        "detail": "ad_63 in scope_1068: $700.8 spent, 45886 imps, 1777 clicks."
+      },
+      {
+        "source_id": "outcome-report_4082",
+        "detail": "ad_63 in scope_1068 qualifying outcomes: 72 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2011",
+        "detail": "ad_63 in scope_1068 install_eligibility_rejection_rate: 8/312 (2.56%)."
+      },
+      {
+        "source_id": "ad-limit_474",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1943",
+        "detail": "ad_64 in scope_1068: $700.8 spent, 70531 imps, 1949 clicks."
+      },
+      {
+        "source_id": "outcome-report_4084",
+        "detail": "ad_64 in scope_1068 qualifying outcomes: 120 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2012",
+        "detail": "ad_64 in scope_1068 install_eligibility_rejection_rate: 24/920 (2.61%)."
+      },
+      {
+        "source_id": "delivery_1944",
+        "detail": "ad_64 in scope_1069: $744.56 spent, 59752 imps, 1570 clicks."
+      },
+      {
+        "source_id": "outcome-report_4086",
+        "detail": "ad_64 in scope_1069 qualifying outcomes: 48 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2013",
+        "detail": "ad_64 in scope_1069 install_eligibility_rejection_rate: 8/424 (1.89%)."
+      },
+      {
+        "source_id": "ad_64",
+        "detail": "Outperformed ad_63 in eligible attributed first app opens with primary metric pri=5.84 on scope_1068 and pri=15.51 on scope_1069."
+      }
+    ],
+    "rationale": "Fund ad_64 across scope_1068 ($70.0 cap) and scope_1069 ($35.0 cap) utilizing the available budget room of $140.0. Ad_64 successfully satisfies the installation eligibility rejection rate rule and delivers superior outcome metrics compared to ad_63. Ad_63 is excluded due to inferior primary metric performance."
+  }
+}

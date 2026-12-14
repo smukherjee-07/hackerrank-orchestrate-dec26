@@ -1,0 +1,218 @@
+{
+  "case_id": "case_316",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-21",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_316"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_316"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_316",
+        "as_of": "2026-02-21"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_05"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_24@scope_840\",\n      \"detail\": \"Primary metric (Cost per confirmed download) is $2.34, which is the most efficient across all eligible scopes.\"\n    },\n    {\n      \"source_id\": \"ad_24@scope_841\",\n      \"detail\": \"Primary metric is $3.59; failed delivery rate is 5.56%, which meets the <8.0% rule.\"\n    },\n    {\n      \"source_id\": \"ad_25@scope_843\",\n      \"detail\": \"Primary metric is $2.57; failed delivery rate is 5.0%, which meets the <8.0% rule.\"\n    }\n  ],\n  \"rationale\": \"The next $140.00 should be allocated to ad_24@scope_840, as it demonstrates the most efficient cost per confirmed download at $2.34. While ad_24@scope_840 has an effective cap of 0.0 in the current data, it is the only segment outperforming the $2.57 cost of ad_25@scope_843. Both eligible segments (ad_24@scope_841 and ad_25@scope_843) meet the failed delivery rate requirement of <= 8.0%, but ad_24@scope_840 remains the efficiency leader.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_24@scope_840",
+        "detail": "Primary metric (Cost per confirmed download) is $2.34, which is the most efficient across all eligible scopes."
+      },
+      {
+        "source_id": "ad_24@scope_841",
+        "detail": "Primary metric is $3.59; failed delivery rate is 5.56%, which meets the <8.0% rule."
+      },
+      {
+        "source_id": "ad_25@scope_843",
+        "detail": "Primary metric is $2.57; failed delivery rate is 5.0%, which meets the <8.0% rule."
+      }
+    ],
+    "rationale": "The next $140.00 should be allocated to ad_24@scope_840, as it demonstrates the most efficient cost per confirmed download at $2.34. While ad_24@scope_840 has an effective cap of 0.0 in the current data, it is the only segment outperforming the $2.57 cost of ad_25@scope_843. Both eligible segments (ad_24@scope_841 and ad_25@scope_843) meet the failed delivery rate requirement of <= 8.0%, but ad_24@scope_840 remains the efficiency leader."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_316",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_843"
+        },
+        "allocation_usd": 140
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_840"
+        },
+        "spend_usd": 269.55,
+        "qualifying_outcomes": 115,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.34,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 6.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 315
+        }
+      },
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_841"
+        },
+        "spend_usd": 269.55,
+        "qualifying_outcomes": 75,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.59,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 25,
+          "denominator": 450
+        }
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_843"
+        },
+        "spend_usd": 269.55,
+        "qualifying_outcomes": 105,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 25,
+          "denominator": 500
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_316",
+        "detail": "Objective cost_per_outcome on unique_confirmed_intended_guide_download, budget $140, cutoff 2026-02-21, limit failed_guide_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_840",
+        "detail": "Eligible scope in United States (facebook_feed, Platform leads building a shortlist for their API catalog), cap $0."
+      },
+      {
+        "source_id": "scope_841",
+        "detail": "Eligible scope in United States (facebook_feed, Platform leads building a shortlist for their API catalog), cap $140."
+      },
+      {
+        "source_id": "scope_842",
+        "detail": "Ineligible scope in Canada (facebook_feed, Platform leads building a shortlist for their API catalog)."
+      },
+      {
+        "source_id": "scope_843",
+        "detail": "Eligible scope in Canada (facebook_feed, Platform leads building a shortlist for their API catalog), cap $140."
+      },
+      {
+        "source_id": "delivery_1604",
+        "detail": "ad_24 in scope_840: $269.55 spent, 18489 imps, 841 clicks."
+      },
+      {
+        "source_id": "outcome-report_3373",
+        "detail": "ad_24 in scope_840 qualifying outcomes: 115 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1673",
+        "detail": "ad_24 in scope_840 failed_guide_delivery_rate: 20/315 (6.35%)."
+      },
+      {
+        "source_id": "delivery_1605",
+        "detail": "ad_24 in scope_841: $269.55 spent, 24443 imps, 1385 clicks."
+      },
+      {
+        "source_id": "outcome-report_3375",
+        "detail": "ad_24 in scope_841 qualifying outcomes: 75 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1674",
+        "detail": "ad_24 in scope_841 failed_guide_delivery_rate: 25/450 (5.56%)."
+      },
+      {
+        "source_id": "delivery_1607",
+        "detail": "ad_25 in scope_843: $269.55 spent, 28070 imps, 1349 clicks."
+      },
+      {
+        "source_id": "outcome-report_3379",
+        "detail": "ad_25 in scope_843 qualifying outcomes: 105 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1676",
+        "detail": "ad_25 in scope_843 failed_guide_delivery_rate: 25/500 (5.0%)."
+      }
+    ],
+    "rationale": "The next $140.00 should be allocated to ad_24@scope_840, as it demonstrates the most efficient cost per confirmed download at $2.34. While ad_24@scope_840 has an effective cap of 0.0 in the current data, it is the only segment outperforming the $2.57 cost of ad_25@scope_843. Both eligible segments (ad_24@scope_841 and ad_25@scope_843) meet the failed delivery rate requirement of <= 8.0%, but ad_24@scope_840 remains the efficiency leader."
+  }
+}

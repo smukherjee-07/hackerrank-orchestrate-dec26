@@ -1,0 +1,229 @@
+{
+  "case_id": "case_256",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-18",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_256"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_256"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_256",
+        "as_of": "2026-11-18"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_19"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"ad_86\", \"detail\": \"ad_86@scope_800 achieved the lowest primary metric (4.08 cost per outcome) with a compliant secondary metric (7.14% failure rate).\"},\n    {\"source_id\": \"ad_85\", \"detail\": \"ad_85@scope_800 has a higher cost per outcome (5.71) compared to ad_86@scope_800 (4.08).\"}\n  ],\n  \"rationale\": \"Fund ad_86 in scope_800 (Hyderabad) as it demonstrates the superior primary metric (4.08 cost per outcome) while maintaining a compliant secondary failure rate of 7.14%. Scope_801 (Pune) is excluded from additional funding as ad_86@scope_801 shows a significantly higher cost per outcome (7.58). The remaining budget should be allocated to scale ad_86@scope_800 up to its effective cap.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_86",
+        "detail": "ad_86@scope_800 achieved the lowest primary metric (4.08 cost per outcome) with a compliant secondary metric (7.14% failure rate)."
+      },
+      {
+        "source_id": "ad_85",
+        "detail": "ad_85@scope_800 has a higher cost per outcome (5.71) compared to ad_86@scope_800 (4.08)."
+      }
+    ],
+    "rationale": "Fund ad_86 in scope_800 (Hyderabad) as it demonstrates the superior primary metric (4.08 cost per outcome) while maintaining a compliant secondary failure rate of 7.14%. Scope_801 (Pune) is excluded from additional funding as ad_86@scope_801 shows a significantly higher cost per outcome (7.58). The remaining budget should be allocated to scale ad_86@scope_800 up to its effective cap."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_256",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_800"
+        },
+        "allocation_usd": 60
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_801"
+        },
+        "allocation_usd": 35
+      }
+    ],
+    "unallocated_budget_usd": 25,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_800"
+        },
+        "spend_usd": 1027.56,
+        "qualifying_outcomes": 180,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.71,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.65,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 156,
+          "denominator": 2040
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_800"
+        },
+        "spend_usd": 1027.56,
+        "qualifying_outcomes": 252,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.08,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 120,
+          "denominator": 1680
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_801"
+        },
+        "spend_usd": 1091.88,
+        "qualifying_outcomes": 144,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 72,
+          "denominator": 972
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_256",
+        "detail": "Objective cost_per_outcome on first_paid_delivered_eligible_app_order, budget $120, cutoff 2026-11-18, limit first_order_delivery_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_800",
+        "detail": "Eligible scope in Hyderabad (instagram_feed, New app shoppers who saved an eligible clothing item), cap $60."
+      },
+      {
+        "source_id": "scope_801",
+        "detail": "Eligible scope in Pune (instagram_feed, New app shoppers who saved an eligible clothing item), cap $35."
+      },
+      {
+        "source_id": "ad-limit_231",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1546",
+        "detail": "ad_85 in scope_800: $1027.56 spent, 221264 imps, 8971 clicks."
+      },
+      {
+        "source_id": "outcome-report_3250",
+        "detail": "ad_85 in scope_800 qualifying outcomes: 180 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1615",
+        "detail": "ad_85 in scope_800 first_order_delivery_failure_rate: 156/2040 (7.65%)."
+      },
+      {
+        "source_id": "ad-limit_230",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1545",
+        "detail": "ad_86 in scope_800: $1027.56 spent, 192842 imps, 6311 clicks."
+      },
+      {
+        "source_id": "outcome-report_3248",
+        "detail": "ad_86 in scope_800 qualifying outcomes: 252 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1614",
+        "detail": "ad_86 in scope_800 first_order_delivery_failure_rate: 120/1680 (7.14%)."
+      },
+      {
+        "source_id": "delivery_1547",
+        "detail": "ad_86 in scope_801: $1091.88 spent, 220503 imps, 7644 clicks."
+      },
+      {
+        "source_id": "outcome-report_3252",
+        "detail": "ad_86 in scope_801 qualifying outcomes: 144 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1616",
+        "detail": "ad_86 in scope_801 first_order_delivery_failure_rate: 72/972 (7.41%)."
+      },
+      {
+        "source_id": "ad_86",
+        "detail": "ad_86@scope_800 achieved the lowest primary metric (4.08 cost per outcome) with a compliant secondary metric (7.14% failure rate)."
+      },
+      {
+        "source_id": "ad_85",
+        "detail": "ad_85@scope_800 has a higher cost per outcome (5.71) compared to ad_86@scope_800 (4.08)."
+      }
+    ],
+    "rationale": "Fund ad_86 in scope_800 (Hyderabad) as it demonstrates the superior primary metric (4.08 cost per outcome) while maintaining a compliant secondary failure rate of 7.14%. Scope_801 (Pune) is excluded from additional funding as ad_86@scope_801 shows a significantly higher cost per outcome (7.58). The remaining budget should be allocated to scale ad_86@scope_800 up to its effective cap."
+  }
+}

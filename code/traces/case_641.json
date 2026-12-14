@@ -1,0 +1,204 @@
+{
+  "case_id": "case_641",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-20",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_641"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_641"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_641",
+        "as_of": "2026-11-20"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_19"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"ad_190\", \"detail\": \"Telugu ad variant in Hyderabad with cost per outcome of $3.23.\"},\n    {\"source_id\": \"ad_85\", \"detail\": \"English ad variant in Hyderabad with cost per outcome of $6.46.\"}\n  ],\n  \"rationale\": \"The Telugu version (ad_190) earned significantly better first-order results in Hyderabad, achieving a cost per outcome of $3.23 compared to $6.46 for the English control (ad_85), while meeting the secondary failure rate limit. Therefore, the budget should be fully allocated to ad_190 in scope_1460. The team can credit the translation and localized CTA for doubling the qualifying outcomes and improving click-through rates.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_190",
+        "detail": "Telugu ad variant in Hyderabad with cost per outcome of $3.23."
+      },
+      {
+        "source_id": "ad_85",
+        "detail": "English ad variant in Hyderabad with cost per outcome of $6.46."
+      }
+    ],
+    "rationale": "The Telugu version (ad_190) earned significantly better first-order results in Hyderabad, achieving a cost per outcome of $3.23 compared to $6.46 for the English control (ad_85), while meeting the secondary failure rate limit. Therefore, the budget should be fully allocated to ad_190 in scope_1460. The team can credit the translation and localized CTA for doubling the qualifying outcomes and improving click-through rates."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_641",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_190",
+        "scope": {
+          "scope_id": "scope_1460"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_190",
+        "scope": {
+          "scope_id": "scope_1460"
+        },
+        "spend_usd": 723.84,
+        "qualifying_outcomes": 224,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 8.85,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 80,
+          "denominator": 904
+        }
+      },
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1460"
+        },
+        "spend_usd": 723.84,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.46,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 72,
+          "denominator": 792
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_641",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Primary ad copy language from English to Telugu. The CTA changed from “Shop Now” to “Learn More”"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "destination",
+          "total arm spend"
+        ],
+        "finding": "arm_01 (ad_85, delivery_2479): $723.84 spent, 112 outcomes ($6.46/outcome), 9.09% (72/792, passed <= 10%); arm_02 (ad_190, delivery_2480): $723.84 spent, 224 outcomes ($3.23/outcome), 8.85% (80/904, passed <= 10%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_641",
+        "detail": "Objective cost_per_outcome on first_paid_delivered_eligible_app_order, budget $120, cutoff 2026-11-20, limit first_order_delivery_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1460",
+        "detail": "Eligible scope in Hyderabad (instagram_feed, New Flipkart app shoppers checking PIN-code delivery (Telugu preferred)), cap $120."
+      },
+      {
+        "source_id": "scope_1461",
+        "detail": "Ineligible scope in Pune (instagram_feed, New Flipkart app shoppers checking PIN-code delivery)."
+      },
+      {
+        "source_id": "ab-test_641",
+        "detail": "Completed A/B comparison reported 2026-11-04."
+      },
+      {
+        "source_id": "delivery_2480",
+        "detail": "ad_190 in scope_1460: $723.84 spent, 117773 imps, 3607 clicks."
+      },
+      {
+        "source_id": "outcome-report_5196",
+        "detail": "ad_190 in scope_1460 qualifying outcomes: 224 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2491",
+        "detail": "ad_190 in scope_1460 first_order_delivery_failure_rate: 80/904 (8.85%)."
+      },
+      {
+        "source_id": "delivery_2479",
+        "detail": "ad_85 in scope_1460: $723.84 spent, 117773 imps, 3176 clicks."
+      },
+      {
+        "source_id": "outcome-report_5194",
+        "detail": "ad_85 in scope_1460 qualifying outcomes: 112 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2490",
+        "detail": "ad_85 in scope_1460 first_order_delivery_failure_rate: 72/792 (9.09%)."
+      },
+      {
+        "source_id": "ad_190",
+        "detail": "Telugu ad variant in Hyderabad with cost per outcome of $3.23."
+      },
+      {
+        "source_id": "ad_85",
+        "detail": "English ad variant in Hyderabad with cost per outcome of $6.46."
+      }
+    ],
+    "rationale": "The Telugu version (ad_190) earned significantly better first-order results in Hyderabad, achieving a cost per outcome of $3.23 compared to $6.46 for the English control (ad_85), while meeting the secondary failure rate limit. Therefore, the budget should be fully allocated to ad_190 in scope_1460. The team can credit the translation and localized CTA for doubling the qualifying outcomes and improving click-through rates."
+  }
+}

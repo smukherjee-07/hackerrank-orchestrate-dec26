@@ -1,0 +1,221 @@
+{
+  "case_id": "case_124",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-04",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_124"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_124"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_124",
+        "as_of": "2026-02-04"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_24"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: ad_113 with original copy\",\n        \"Arm B: ad_113 with revised copy focused on verified first published working project workflow\"\n      ],\n      \"varied\": [\n        \"ad copy\"\n      ],\n      \"held_fixed\": [\n        \"media\",\n        \"target audience\",\n        \"placement\"\n      ],\n      \"decision_rule\": \"Switch if ad_113 achieves a settled count greater than zero verified first published working projects.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_113\",\n      \"detail\": \"Settled count of outcomes is zero for ad_113 on scope_381 ($383.05 spend, 0 outcomes).\"\n    },\n    {\n      \"source_id\": \"ad_114\",\n      \"detail\": \"Funded ad_114 on scope_381 generated 50 outcomes with $454.85 spend and meets the secondary rule (7.48% <= 10.0%).\"\n    }\n  ],\n  \"rationale\": \"Fund ad_114 on scope_381 up to its current ceiling of USD 72, as it successfully generated 50 verified first published projects while meeting the secondary rule constraint of 7.48%. Exclude ad_113 from active funding since its current cohort has a settled count of zero outcomes. Propose a follow-up creative test for ad_113 to evaluate copy variations given its zero-outcome launch.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: ad_113 with original copy",
+          "Arm B: ad_113 with revised copy focused on verified first published working project workflow"
+        ],
+        "varied": [
+          "ad copy"
+        ],
+        "held_fixed": [
+          "media",
+          "target audience",
+          "placement"
+        ],
+        "decision_rule": "Switch if ad_113 achieves a settled count greater than zero verified first published working projects.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_113",
+        "detail": "Settled count of outcomes is zero for ad_113 on scope_381 ($383.05 spend, 0 outcomes)."
+      },
+      {
+        "source_id": "ad_114",
+        "detail": "Funded ad_114 on scope_381 generated 50 outcomes with $454.85 spend and meets the secondary rule (7.48% <= 10.0%)."
+      }
+    ],
+    "rationale": "Fund ad_114 on scope_381 up to its current ceiling of USD 72, as it successfully generated 50 verified first published projects while meeting the secondary rule constraint of 7.48%. Exclude ad_113 from active funding since its current cohort has a settled count of zero outcomes. Propose a follow-up creative test for ad_113 to evaluate copy variations given its zero-outcome launch."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_124",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_381"
+        },
+        "allocation_usd": 72
+      }
+    ],
+    "unallocated_budget_usd": 73,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_381"
+        },
+        "spend_usd": 383.05,
+        "qualifying_outcomes": 0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 648
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_381"
+        },
+        "spend_usd": 454.85,
+        "qualifying_outcomes": 50,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.48,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 535
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_113 with original copy",
+          "Arm B: ad_113 with revised copy focused on verified first published working project workflow"
+        ],
+        "varied": [
+          "ad copy"
+        ],
+        "held_fixed": [
+          "media",
+          "target audience",
+          "placement"
+        ],
+        "decision_rule": "Switch if ad_113 achieves a settled count greater than zero verified first published working projects."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_124",
+        "detail": "Objective cost_per_outcome on verified_first_published_working_project, budget $145, cutoff 2026-02-04, limit post_publish_verification_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_381",
+        "detail": "Eligible scope in Northeast (linkedin_feed, New builders who opened the starter project), cap $145."
+      },
+      {
+        "source_id": "scope_382",
+        "detail": "Ineligible scope in West Coast (linkedin_feed, New builders who opened the starter project)."
+      },
+      {
+        "source_id": "delivery_893",
+        "detail": "ad_113 in scope_381: $383.05 spent, 31440 imps, 1075 clicks."
+      },
+      {
+        "source_id": "outcome-report_1813",
+        "detail": "ad_113 in scope_381 qualifying outcomes: 0 (unavailable)."
+      },
+      {
+        "source_id": "secondary-report_962",
+        "detail": "ad_113 in scope_381 post_publish_verification_failure_rate: 48/648 (7.41%)."
+      },
+      {
+        "source_id": "ad-limit_83",
+        "detail": "Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "delivery_894",
+        "detail": "ad_114 in scope_381: $454.85 spent, 28955 imps, 914 clicks."
+      },
+      {
+        "source_id": "outcome-report_1811",
+        "detail": "ad_114 in scope_381 qualifying outcomes: 50 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_963",
+        "detail": "ad_114 in scope_381 post_publish_verification_failure_rate: 40/535 (7.48%)."
+      },
+      {
+        "source_id": "ad_113",
+        "detail": "Settled count of outcomes is zero for ad_113 on scope_381 ($383.05 spend, 0 outcomes)."
+      },
+      {
+        "source_id": "ad_114",
+        "detail": "Funded ad_114 on scope_381 generated 50 outcomes with $454.85 spend and meets the secondary rule (7.48% <= 10.0%)."
+      }
+    ],
+    "rationale": "Fund ad_114 on scope_381 up to its current ceiling of USD 72, as it successfully generated 50 verified first published projects while meeting the secondary rule constraint of 7.48%. Exclude ad_113 from active funding since its current cohort has a settled count of zero outcomes. Propose a follow-up creative test for ad_113 to evaluate copy variations given its zero-outcome launch."
+  }
+}

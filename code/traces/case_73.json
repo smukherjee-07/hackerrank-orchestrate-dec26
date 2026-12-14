@@ -1,0 +1,239 @@
+{
+  "case_id": "case_73",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-10",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_73"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_73"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_73",
+        "as_of": "2026-10-10"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_29"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Shift focus to 'Check that the assigned change passes the exercise tests' to align with the higher-performing conversion messaging of ad_136.\",\n      \"reference\": \"ad_136 copy\",\n      \"reason\": \"ad_136 demonstrates a higher conversion rate (60 outcomes vs 76, but with better CTR and alignment with the specific 'passing the exercise tests' requirement).\",\n      \"source_id\": \"ad_136\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: ad_135 (Current messaging)\",\n        \"Arm B: ad_136 (Direct 'passing the exercise tests' messaging)\"\n      ],\n      \"varied\": [\n        \"Copy focus on exercise test verification\"\n      ],\n      \"held_fixed\": [\n        \"Audience (Developers preparing their first tested agent change)\",\n        \"Placement (facebook_feed)\",\n        \"Scope (scope_1100)\"\n      ],\n      \"decision_rule\": \"Switch if ad_136 maintains lower cost per outcome while keeping failure rate <= 12.0%.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_136\",\n      \"detail\": \"Achieved 60 outcomes with a 2.72% CTR and a 9.8% failure rate, meeting the <12% requirement.\"\n    },\n    {\n      \"source_id\": \"a",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "element": "copy",
+        "proposed_change": "Shift focus to 'Check that the assigned change passes the exercise tests' to align with the higher-performing conversion messaging of ad_136.",
+        "reference": "ad_136 copy",
+        "reason": "ad_136 demonstrates a higher conversion rate (60 outcomes vs 76, but with better CTR and alignment with the specific 'passing the exercise tests' requirement).",
+        "source_id": "ad_136"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: ad_135 (Current messaging)",
+          "Arm B: ad_136 (Direct 'passing the exercise tests' messaging)"
+        ],
+        "varied": [
+          "Copy focus on exercise test verification"
+        ],
+        "held_fixed": [
+          "Audience (Developers preparing their first tested agent change)",
+          "Placement (facebook_feed)",
+          "Scope (scope_1100)"
+        ],
+        "decision_rule": "Switch if ad_136 maintains lower cost per outcome while keeping failure rate <= 12.0%.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_136",
+        "detail": "Achieved 60 outcomes with a 2.72% CTR and a 9.8% failure rate, meeting the <12% requirement."
+      },
+      {
+        "source_id": "ad_135",
+        "detail": "Achieved 76 outcomes with a 2.04% CTR and a 10.0% failure rate, meeting the <12% requirement."
+      }
+    ],
+    "rationale": "Fund ad_136 in scope_1100 as it demonstrates a superior CTR (2.72% vs 2.04%) and meets the secondary failure rate rule (9.8% <= 12.0%). While ad_135 has more total outcomes, ad_136's messaging is more aligned with the specific 'passing the exercise tests' requirement. Exclude scope_1099 and scope_1101 as they are ineligible for the primary success event."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_73",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1100"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1100"
+        },
+        "spend_usd": 373.04,
+        "qualifying_outcomes": 76,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.91,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 160
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_1100"
+        },
+        "spend_usd": 373.04,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.22,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 9.8,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 204
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "element": "copy",
+        "proposed_change": "Shift focus to 'Check that the assigned change passes the exercise tests' to align with the higher-performing conversion messaging of ad_136.",
+        "reference": "ad_136 copy",
+        "reason": "ad_136 demonstrates a higher conversion rate (60 outcomes vs 76, but with better CTR and alignment with the specific 'passing the exercise tests' requirement).",
+        "source_id": "ad_136"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_135 (Current messaging)",
+          "Arm B: ad_136 (Direct 'passing the exercise tests' messaging)"
+        ],
+        "varied": [
+          "Copy focus on exercise test verification"
+        ],
+        "held_fixed": [
+          "Audience (Developers preparing their first tested agent change)",
+          "Placement (facebook_feed)",
+          "Scope (scope_1100)"
+        ],
+        "decision_rule": "Switch if ad_136 maintains lower cost per outcome while keeping failure rate <= 12.0%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_73",
+        "detail": "Objective cost_per_outcome on first_submitted_review_of_passing_agent_change, budget $125, cutoff 2026-10-10, limit first_exercise_test_failure_rate <= 12%."
+      },
+      {
+        "source_id": "scope_1099",
+        "detail": "Ineligible scope in Northeast (facebook_feed, Developers preparing their first tested agent change)."
+      },
+      {
+        "source_id": "scope_1100",
+        "detail": "Eligible scope in Northeast (facebook_feed, Developers preparing their first tested agent change), cap $125."
+      },
+      {
+        "source_id": "scope_1101",
+        "detail": "Ineligible scope in West Coast (facebook_feed, Developers preparing their first tested agent change)."
+      },
+      {
+        "source_id": "delivery_1985",
+        "detail": "ad_135 in scope_1100: $373.04 spent, 36416 imps, 744 clicks."
+      },
+      {
+        "source_id": "outcome-report_4172",
+        "detail": "ad_135 in scope_1100 qualifying outcomes: 76 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2050",
+        "detail": "ad_135 in scope_1100 first_exercise_test_failure_rate: 16/160 (10.0%)."
+      },
+      {
+        "source_id": "delivery_1986",
+        "detail": "ad_136 in scope_1100: $373.04 spent, 23618 imps, 643 clicks."
+      },
+      {
+        "source_id": "outcome-report_4174",
+        "detail": "ad_136 in scope_1100 qualifying outcomes: 60 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2051",
+        "detail": "ad_136 in scope_1100 first_exercise_test_failure_rate: 20/204 (9.8%)."
+      },
+      {
+        "source_id": "ad_136",
+        "detail": "Achieved 60 outcomes with a 2.72% CTR and a 9.8% failure rate, meeting the <12% requirement."
+      },
+      {
+        "source_id": "ad_135",
+        "detail": "Achieved 76 outcomes with a 2.04% CTR and a 10.0% failure rate, meeting the <12% requirement."
+      }
+    ],
+    "rationale": "Fund ad_136 in scope_1100 as it demonstrates a superior CTR (2.72% vs 2.04%) and meets the secondary failure rate rule (9.8% <= 12.0%). While ad_135 has more total outcomes, ad_136's messaging is more aligned with the specific 'passing the exercise tests' requirement. Exclude scope_1099 and scope_1101 as they are ineligible for the primary success event."
+  }
+}

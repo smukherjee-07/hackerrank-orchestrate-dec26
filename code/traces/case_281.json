@@ -1,0 +1,229 @@
+{
+  "case_id": "case_281",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-06",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_281"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_281"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_281",
+        "as_of": "2026-10-06"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_29"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_135\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Shift focus from 'Review demos, not diffs' to 'Verify agent changes against exercise tests' to align with the specific conversion event.\",\n      \"reference\": \"Copy line: 'Review demos, not diffs.'\",\n      \"reason\": \"The current copy emphasizes review speed over the specific requirement of passing exercise tests, which is the primary friction point for the target audience.\",\n      \"source_id\": \"ad_135\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Control (ad_135 original copy)\",\n        \"Arm B: Test (ad_135 with 'Verify agent changes' copy)\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"media\",\n        \"cta\"\n      ],\n      \"decision_rule\": \"Switch if Arm B achieves a lower cost per first verified agent-change review with a failure rate <= 12.0%.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_135\",\n      \"detail\": \"ad_135 has zero outcomes (out=0) in scope_469, meeting the criteria for a follow-up test.\"\n    }\n  ],\n  \"rationale\": \"Ad_135 is eligible for a creative test because it has zero outcomes in scope_469. We recommend testing a copy revision t",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "element": "copy",
+        "proposed_change": "Shift focus from 'Review demos, not diffs' to 'Verify agent changes against exercise tests' to align with the specific conversion event.",
+        "reference": "Copy line: 'Review demos, not diffs.'",
+        "reason": "The current copy emphasizes review speed over the specific requirement of passing exercise tests, which is the primary friction point for the target audience.",
+        "source_id": "ad_135"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Control (ad_135 original copy)",
+          "Arm B: Test (ad_135 with 'Verify agent changes' copy)"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "media",
+          "cta"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per first verified agent-change review with a failure rate <= 12.0%.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_135",
+        "detail": "ad_135 has zero outcomes (out=0) in scope_469, meeting the criteria for a follow-up test."
+      }
+    ],
+    "rationale": "Ad_135 is eligible for a creative test because it has zero outcomes in scope_469. We recommend testing a copy revision that emphasizes the 'passing exercise tests' requirement, as the current messaging fails to drive the specific conversion event. Ad_136 remains the primary performer with 44 outcomes and should continue to be funded up to its current ceiling."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_281",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_469"
+        },
+        "allocation_usd": 62
+      }
+    ],
+    "unallocated_budget_usd": 63,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_469"
+        },
+        "spend_usd": 440.28,
+        "qualifying_outcomes": 0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.16,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 52,
+          "denominator": 512
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_469"
+        },
+        "spend_usd": 522.84,
+        "qualifying_outcomes": 44,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.47,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 344
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "element": "copy",
+        "proposed_change": "Shift focus from 'Review demos, not diffs' to 'Verify agent changes against exercise tests' to align with the specific conversion event.",
+        "reference": "Copy line: 'Review demos, not diffs.'",
+        "reason": "The current copy emphasizes review speed over the specific requirement of passing exercise tests, which is the primary friction point for the target audience.",
+        "source_id": "ad_135"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Control (ad_135 original copy)",
+          "Arm B: Test (ad_135 with 'Verify agent changes' copy)"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "media",
+          "cta"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per first verified agent-change review with a failure rate <= 12.0%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_281",
+        "detail": "Objective cost_per_outcome on first_submitted_review_of_passing_agent_change, budget $125, cutoff 2026-10-06, limit first_exercise_test_failure_rate <= 12%."
+      },
+      {
+        "source_id": "scope_469",
+        "detail": "Eligible scope in Northeast (youtube_in_feed, Developers who cloned the starter repo and opened setup)."
+      },
+      {
+        "source_id": "scope_470",
+        "detail": "Ineligible scope in West Coast (youtube_in_feed, Developers who cloned the starter repo and opened setup)."
+      },
+      {
+        "source_id": "delivery_1028",
+        "detail": "ad_135 in scope_469: $440.28 spent, 36623 imps, 1080 clicks."
+      },
+      {
+        "source_id": "outcome-report_2125",
+        "detail": "ad_135 in scope_469 qualifying outcomes: 0 (unavailable)."
+      },
+      {
+        "source_id": "secondary-report_1097",
+        "detail": "ad_135 in scope_469 first_exercise_test_failure_rate: 52/512 (10.16%)."
+      },
+      {
+        "source_id": "ad-limit_100",
+        "detail": "Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "delivery_1029",
+        "detail": "ad_136 in scope_469: $522.84 spent, 30261 imps, 1105 clicks."
+      },
+      {
+        "source_id": "outcome-report_2123",
+        "detail": "ad_136 in scope_469 qualifying outcomes: 44 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1098",
+        "detail": "ad_136 in scope_469 first_exercise_test_failure_rate: 36/344 (10.47%)."
+      },
+      {
+        "source_id": "ad_135",
+        "detail": "ad_135 has zero outcomes (out=0) in scope_469, meeting the criteria for a follow-up test."
+      }
+    ],
+    "rationale": "Ad_135 is eligible for a creative test because it has zero outcomes in scope_469. We recommend testing a copy revision that emphasizes the 'passing exercise tests' requirement, as the current messaging fails to drive the specific conversion event. Ad_136 remains the primary performer with 44 outcomes and should continue to be funded up to its current ceiling."
+  }
+}

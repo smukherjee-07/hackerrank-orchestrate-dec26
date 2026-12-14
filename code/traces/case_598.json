@@ -1,0 +1,286 @@
+{
+  "case_id": "case_598",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-13",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_598"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_598"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_598",
+        "as_of": "2026-05-13"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_07"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Lead explicitly with phone model compatibility checking before colour selection.\",\n      \"reference\": \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\",\n      \"reason\": \"Aligns with the test objective to determine whether leading with compatibility improves retained eligible order outcomes.\",\n      \"source_id\": \"ad_33\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Standard copy focusing on case fit and colour selection\",\n        \"Arm B: Explicitly leading with phone model compatibility check before colour selection\"\n      ],\n      \"varied\": [\n        \"Primary copy framing (compatibility-first vs standard fit-and-finish)\"\n      ],\n      \"held_fixed\": [\n        \"Audience (shoppers with compatible iPhones)\",\n        \"Placements (Mumbai/Delhi NCR)\",\n        \"Media assets\"\n      ],\n      \"decision_rule\": \"Switch if Arm B achieves a lower cost per retained eligible case order meeting the secondary rule (<= 10.0% return rate).\",\n      \"test_arm_cost_usd\": 20.0,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 16.0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": \"2026-05-15\"\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_33\",\n      \"detail\": \"Approved placement in Mumbai (scope_303) funde",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "element": "copy",
+        "proposed_change": "Lead explicitly with phone model compatibility checking before colour selection.",
+        "reference": "Find the Stack Leatherette case for your phone model and pick the colour that suits you.",
+        "reason": "Aligns with the test objective to determine whether leading with compatibility improves retained eligible order outcomes.",
+        "source_id": "ad_33"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Standard copy focusing on case fit and colour selection",
+          "Arm B: Explicitly leading with phone model compatibility check before colour selection"
+        ],
+        "varied": [
+          "Primary copy framing (compatibility-first vs standard fit-and-finish)"
+        ],
+        "held_fixed": [
+          "Audience (shoppers with compatible iPhones)",
+          "Placements (Mumbai/Delhi NCR)",
+          "Media assets"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per retained eligible case order meeting the secondary rule (<= 10.0% return rate).",
+        "test_arm_cost_usd": 20.0,
+        "num_arms": 2,
+        "one_time_fee_usd": 16.0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": "2026-05-15"
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_33",
+        "detail": "Approved placement in Mumbai (scope_303) funded up to its cap of $60.0."
+      },
+      {
+        "source_id": "ad_34",
+        "detail": "Approved placement in Delhi NCR (scope_304) funded up to its cap of $82.0."
+      }
+    ],
+    "rationale": "Fund approved rollout placements ad_33 in Mumbai ($60.0) and ad_34 in Delhi NCR ($82.0) up to their caps using mature evidence. The remaining unallocated balance supports a test slot with two arms at $20.0 per arm plus a $16.0 one-time setup fee ($56.0 total), which fits within the available budget. The proposed A/B test compares compatibility-first messaging against standard copy with a deadline of 2026-05-15."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_598",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_303"
+        },
+        "allocation_usd": 60
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_304"
+        },
+        "allocation_usd": 82
+      }
+    ],
+    "unallocated_budget_usd": 65,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_303"
+        },
+        "spend_usd": 100.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 6.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 3,
+          "denominator": 47
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_303"
+        },
+        "spend_usd": 100.0,
+        "qualifying_outcomes": 27,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.7,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 12.73,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": false,
+          "numerator": 7,
+          "denominator": 55
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_304"
+        },
+        "spend_usd": 100.0,
+        "qualifying_outcomes": 14,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.14,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 6.82,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 3,
+          "denominator": 44
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "element": "copy",
+        "proposed_change": "Lead explicitly with phone model compatibility checking before colour selection.",
+        "reference": "Find the Stack Leatherette case for your phone model and pick the colour that suits you.",
+        "reason": "Aligns with the test objective to determine whether leading with compatibility improves retained eligible order outcomes.",
+        "source_id": "ad_33"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Standard copy focusing on case fit and colour selection",
+          "Arm B: Explicitly leading with phone model compatibility check before colour selection"
+        ],
+        "varied": [
+          "Primary copy framing (compatibility-first vs standard fit-and-finish)"
+        ],
+        "held_fixed": [
+          "Audience (shoppers with compatible iPhones)",
+          "Placements (Mumbai/Delhi NCR)",
+          "Media assets"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per retained eligible case order meeting the secondary rule (<= 10.0% return rate).",
+        "estimated_cost_usd": 56,
+        "available_for_test_usd": 65,
+        "fits_budget": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_598",
+        "detail": "Objective cost_per_outcome on retained_eligible_stack_case_order, budget $207, cutoff 2026-05-13, limit eligible_case_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_303",
+        "detail": "Eligible scope in Mumbai (facebook_feed, shoppers with compatible iPhones), cap $106."
+      },
+      {
+        "source_id": "scope_304",
+        "detail": "Eligible scope in Delhi NCR (facebook_feed, shoppers with compatible iPhones), cap $82."
+      },
+      {
+        "source_id": "ad-limit_34",
+        "detail": "Signed placement clearance for the current rollout."
+      },
+      {
+        "source_id": "delivery_774",
+        "detail": "ad_33 in scope_303: $100.0 spent, 6655 imps, 198 clicks."
+      },
+      {
+        "source_id": "outcome-report_1547",
+        "detail": "ad_33 in scope_303 qualifying outcomes: 20 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_843",
+        "detail": "ad_33 in scope_303 eligible_case_return_rate: 3/47 (6.38%)."
+      },
+      {
+        "source_id": "delivery_776",
+        "detail": "ad_34 in scope_303: $100.0 spent, 7475 imps, 276 clicks."
+      },
+      {
+        "source_id": "outcome-report_1551",
+        "detail": "ad_34 in scope_303 qualifying outcomes: 27 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_845",
+        "detail": "ad_34 in scope_303 eligible_case_return_rate: 7/55 (12.73%)."
+      },
+      {
+        "source_id": "delivery_775",
+        "detail": "ad_34 in scope_304: $100.0 spent, 7065 imps, 237 clicks."
+      },
+      {
+        "source_id": "outcome-report_1549",
+        "detail": "ad_34 in scope_304 qualifying outcomes: 14 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_844",
+        "detail": "ad_34 in scope_304 eligible_case_return_rate: 3/44 (6.82%)."
+      },
+      {
+        "source_id": "ad_33",
+        "detail": "Approved placement in Mumbai (scope_303) funded up to its cap of $60.0."
+      },
+      {
+        "source_id": "ad_34",
+        "detail": "Approved placement in Delhi NCR (scope_304) funded up to its cap of $82.0."
+      }
+    ],
+    "rationale": "Fund approved rollout placements ad_33 in Mumbai ($60.0) and ad_34 in Delhi NCR ($82.0) up to their caps using mature evidence. The remaining unallocated balance supports a test slot with two arms at $20.0 per arm plus a $16.0 one-time setup fee ($56.0 total), which fits within the available budget. The proposed A/B test compares compatibility-first messaging against standard copy with a deadline of 2026-05-15."
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "case_id": "case_435",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-03",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_435"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_435"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_435",
+        "as_of": "2026-07-03"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_18"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 6
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": [
+          [
+            "ad_221",
+            "scope_1289"
+          ]
+        ]
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [\n    {\n      \"ad_variant_id\": \"ad_221\",\n      \"scope_id\": \"scope_1289\",\n      \"reason\": \"The pantry-restock placement requires the solo kitchen-counter sequence; ad_221 features the family table version which is booked separately and cannot substitute.\"\n    }\n  ],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2250\",\n      \"detail\": \"Delivered ad_220 in scope_1289 achieving lower cost per outcome of $6.04 compared to ad_221.\"\n    },\n    {\n      \"source_id\": \"video-segment_625\",\n      \"detail\": \"Demonstrates peak cta_clicks of 83 between 00:06.70 and 00:08.89.\"\n    }\n  ],\n  \"rationale\": \"Fund ad_220 for the Atlanta grocery account in scope_1289 as it achieved a superior cost per outcome of $6.04 (vs $8.10 for ad_221) while meeting secondary substitution rate limits. Ad_221 is excluded due to placement requirements specifying the solo kitchen-counter sequence rather than the family table version. No further tests are proposed as the trial successfully identified the winning variant.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [
+      {
+        "ad_variant_id": "ad_221",
+        "scope_id": "scope_1289",
+        "reason": "The pantry-restock placement requires the solo kitchen-counter sequence; ad_221 features the family table version which is booked separately and cannot substitute."
+      }
+    ],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_2250",
+        "detail": "Delivered ad_220 in scope_1289 achieving lower cost per outcome of $6.04 compared to ad_221."
+      },
+      {
+        "source_id": "video-segment_625",
+        "detail": "Demonstrates peak cta_clicks of 83 between 00:06.70 and 00:08.89."
+      }
+    ],
+    "rationale": "Fund ad_220 for the Atlanta grocery account in scope_1289 as it achieved a superior cost per outcome of $6.04 (vs $8.10 for ad_221) while meeting secondary substitution rate limits. Ad_221 is excluded due to placement requirements specifying the solo kitchen-counter sequence rather than the family table version. No further tests are proposed as the trial successfully identified the winning variant."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_435",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_220",
+        "scope": {
+          "scope_id": "scope_1289"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_220",
+        "scope": {
+          "scope_id": "scope_1289"
+        },
+        "spend_usd": 664.08,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 432
+        }
+      },
+      {
+        "ad_variant_id": "ad_221",
+        "scope": {
+          "scope_id": "scope_1289"
+        },
+        "spend_usd": 664.08,
+        "qualifying_outcomes": 82,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 6.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 376
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_435",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "arm_01 (ad_221, delivery_2249): $664.08 spent, 82 outcomes ($8.1/outcome), 6.38% (24/376, passed <= 10%); arm_02 (ad_220, delivery_2250): $664.08 spent, 110 outcomes ($6.04/outcome), 7.41% (32/432, passed <= 10%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_435",
+        "detail": "Objective cost_per_outcome on fulfilled_eligible_first_grocery_order, budget $160, cutoff 2026-07-03, limit substitution_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1289",
+        "detail": "Eligible scope in Atlanta (instagram_feed, Shoppers checking available slots for a first grocery order), cap $160."
+      },
+      {
+        "source_id": "scope_1290",
+        "detail": "Ineligible scope in Chicago (instagram_feed, Shoppers checking available slots for a first grocery order)."
+      },
+      {
+        "source_id": "ab-test_435",
+        "detail": "Completed A/B comparison reported 2026-07-02."
+      },
+      {
+        "source_id": "ad-limit_946",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The pantry-restock placement requires the solo kitchen-counter sequence. The family table"
+      },
+      {
+        "source_id": "delivery_2250",
+        "detail": "ad_220 in scope_1289: $664.08 spent, 47400 imps, 1671 clicks."
+      },
+      {
+        "source_id": "outcome-report_5277",
+        "detail": "ad_220 in scope_1289 qualifying outcomes: 110 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2276",
+        "detail": "ad_220 in scope_1289 substitution_rate: 32/432 (7.41%)."
+      },
+      {
+        "source_id": "ad-limit_945",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The pantry-restock placement requires the solo kitchen-counter sequence. The family table"
+      },
+      {
+        "source_id": "delivery_2249",
+        "detail": "ad_221 in scope_1289: $664.08 spent, 48383 imps, 1415 clicks."
+      },
+      {
+        "source_id": "outcome-report_5276",
+        "detail": "ad_221 in scope_1289 qualifying outcomes: 82 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2275",
+        "detail": "ad_221 in scope_1289 substitution_rate: 24/376 (6.38%)."
+      },
+      {
+        "source_id": "video-segment_621",
+        "detail": "Video segment 00:04.90–00:06.70 on delivery_2249: 11128->8791 playbacks, 42 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_622",
+        "detail": "Video segment 00:06.70–00:08.89 on delivery_2249: 8791->6899 playbacks, 70 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_623",
+        "detail": "Video segment 00:08.89–00:10.50 on delivery_2249: 6899->6120 playbacks, 56 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_624",
+        "detail": "Video segment 00:04.90–00:06.70 on delivery_2250: 10902->8612 playbacks, 50 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_625",
+        "detail": "Video segment 00:06.70–00:08.89 on delivery_2250: 8612->6759 playbacks, 83 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_626",
+        "detail": "Video segment 00:08.89–00:10.50 on delivery_2250: 6759->5996 playbacks, 66 CTA clicks."
+      }
+    ],
+    "rationale": "Fund ad_220 for the Atlanta grocery account in scope_1289 as it achieved a superior cost per outcome of $6.04 (vs $8.10 for ad_221) while meeting secondary substitution rate limits. Ad_221 is excluded due to placement requirements specifying the solo kitchen-counter sequence rather than the family table version. No further tests are proposed as the trial successfully identified the winning variant."
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "case_id": "case_386",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-21",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_386"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_386"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_386",
+        "as_of": "2026-10-21"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_23"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"copy\",\n      \"proposed_change\": \"Incorporate test mode prompt before the first payment interaction to address the draft creative question.\",\n      \"reference\": \"ad_107 and ad_108 copy\",\n      \"reason\": \"Address whether test mode should be shown before the first payment interaction.\",\n      \"source_id\": \"ad_107\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Show test mode prompt before the first payment interaction\",\n        \"Arm B: Show test mode prompt after the first payment interaction\"\n      ],\n      \"varied\": [\n        \"Timing of test mode prompt relative to the first payment interaction\"\n      ],\n      \"held_fixed\": [\n        \"Target audience, placement, and core Payment Link messaging\"\n      ],\n      \"decision_rule\": \"Switch to the variant yielding a lower cost per completed test checkout.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_107\",\n      \"detail\": \"Baseline allocation is $80.\"\n    },\n    {\n      \"source_id\": \"ad_108\",\n      \"detail\": \"Baseline allocation is $60.\"\n    }\n  ],\n  \"rationale\": \"The client has $140 left, allocated as $80 to ad_107 and $60 to ad_108 based on the current shared cap of $140. A f",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "copy",
+        "proposed_change": "Incorporate test mode prompt before the first payment interaction to address the draft creative question.",
+        "reference": "ad_107 and ad_108 copy",
+        "reason": "Address whether test mode should be shown before the first payment interaction.",
+        "source_id": "ad_107"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Show test mode prompt before the first payment interaction",
+          "Arm B: Show test mode prompt after the first payment interaction"
+        ],
+        "varied": [
+          "Timing of test mode prompt relative to the first payment interaction"
+        ],
+        "held_fixed": [
+          "Target audience, placement, and core Payment Link messaging"
+        ],
+        "decision_rule": "Switch to the variant yielding a lower cost per completed test checkout.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_107",
+        "detail": "Baseline allocation is $80."
+      },
+      {
+        "source_id": "ad_108",
+        "detail": "Baseline allocation is $60."
+      }
+    ],
+    "rationale": "The client has $140 left, allocated as $80 to ad_107 and $60 to ad_108 based on the current shared cap of $140. A follow-up test is proposed to evaluate whether test mode should be shown before the first payment interaction, comparing the two variants to optimize cost per completed test checkout."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_386",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_1419"
+        },
+        "allocation_usd": 80
+      },
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_1420"
+        },
+        "allocation_usd": 60
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_1419"
+        },
+        "spend_usd": 434.05,
+        "qualifying_outcomes": 125,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2,
+          "meets_limit": true,
+          "numerator": 0,
+          "denominator": 655
+        }
+      },
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_1420"
+        },
+        "spend_usd": 434.05,
+        "qualifying_outcomes": 95,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2,
+          "meets_limit": true,
+          "numerator": 0,
+          "denominator": 545
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "copy",
+        "proposed_change": "Incorporate test mode prompt before the first payment interaction to address the draft creative question.",
+        "reference": "ad_107 and ad_108 copy",
+        "reason": "Address whether test mode should be shown before the first payment interaction.",
+        "source_id": "ad_107"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Show test mode prompt before the first payment interaction",
+          "Arm B: Show test mode prompt after the first payment interaction"
+        ],
+        "varied": [
+          "Timing of test mode prompt relative to the first payment interaction"
+        ],
+        "held_fixed": [
+          "Target audience, placement, and core Payment Link messaging"
+        ],
+        "decision_rule": "Switch to the variant yielding a lower cost per completed test checkout."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_386",
+        "detail": "Objective cost_per_outcome on first_completed_assigned_test_mode_checkout, budget $140, cutoff 2026-10-21, limit live_mode_misrouting_rate <= 2%."
+      },
+      {
+        "source_id": "scope_1419",
+        "detail": "Eligible scope in US Eastern (facebook_feed, Merchant teams preparing a first checkout in test mode)."
+      },
+      {
+        "source_id": "scope_1420",
+        "detail": "Eligible scope in US Pacific (facebook_feed, Merchant teams preparing a first checkout in test mode)."
+      },
+      {
+        "source_id": "ad-limit_562",
+        "detail": "Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "delivery_2424",
+        "detail": "ad_107 in scope_1419: $434.05 spent, 51982 imps, 1378 clicks."
+      },
+      {
+        "source_id": "outcome-report_5084",
+        "detail": "ad_107 in scope_1419 qualifying outcomes: 125 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2435",
+        "detail": "ad_107 in scope_1419 live_mode_misrouting_rate: 0/655 (0.0%)."
+      },
+      {
+        "source_id": "ad-limit_563",
+        "detail": "Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "delivery_2425",
+        "detail": "ad_108 in scope_1420: $434.05 spent, 46942 imps, 1484 clicks."
+      },
+      {
+        "source_id": "outcome-report_5086",
+        "detail": "ad_108 in scope_1420 qualifying outcomes: 95 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2436",
+        "detail": "ad_108 in scope_1420 live_mode_misrouting_rate: 0/545 (0.0%)."
+      },
+      {
+        "source_id": "ad_107",
+        "detail": "Baseline allocation is $80."
+      },
+      {
+        "source_id": "ad_108",
+        "detail": "Baseline allocation is $60."
+      }
+    ],
+    "rationale": "The client has $140 left, allocated as $80 to ad_107 and $60 to ad_108 based on the current shared cap of $140. A follow-up test is proposed to evaluate whether test mode should be shown before the first payment interaction, comparing the two variants to optimize cost per completed test checkout."
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "case_id": "case_574",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-14",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_574"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_574"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_574",
+        "as_of": "2026-05-14"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_07"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_33\",\n      \"detail\": \"Ad 33 in scope_1027 has an effective cap of 150.0 USD and a baseline allocation of 150.0 USD.\"\n    },\n    {\n      \"source_id\": \"ad_34\",\n      \"detail\": \"Ad 34 in scope_1028 has an effective cap of 75.0 USD and is constrained by local backup capacity.\"\n    }\n  ],\n  \"rationale\": \"The baseline budget allocation of USD 150.0 is fully assigned to ad_33 in scope_1027, matching its effective spend cap of USD 150.0. No additional spend can be utilized for retained eligible case orders in scope_1027 or scope_1028 because effective caps and local availability constraints prevent further funding.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_33",
+        "detail": "Ad 33 in scope_1027 has an effective cap of 150.0 USD and a baseline allocation of 150.0 USD."
+      },
+      {
+        "source_id": "ad_34",
+        "detail": "Ad 34 in scope_1028 has an effective cap of 75.0 USD and is constrained by local backup capacity."
+      }
+    ],
+    "rationale": "The baseline budget allocation of USD 150.0 is fully assigned to ad_33 in scope_1027, matching its effective spend cap of USD 150.0. No additional spend can be utilized for retained eligible case orders in scope_1027 or scope_1028 because effective caps and local availability constraints prevent further funding."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_574",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_1027"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_1027"
+        },
+        "spend_usd": 618.48,
+        "qualifying_outcomes": 136,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 5.71,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 280
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_1028"
+        },
+        "spend_usd": 618.48,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.03,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 560
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_574",
+        "detail": "Objective cost_per_outcome on retained_eligible_stack_case_order, budget $150, cutoff 2026-05-14, limit eligible_case_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1027",
+        "detail": "Eligible scope in Mumbai (facebook_feed, Compatible iPhone owners checking delivery by PIN code), cap $150."
+      },
+      {
+        "source_id": "scope_1028",
+        "detail": "Eligible scope in Delhi NCR (facebook_feed, Compatible iPhone owners checking delivery by PIN code), cap $150."
+      },
+      {
+        "source_id": "ad-limit_447",
+        "detail": "Updated operations approval for compatible case models in serviceable pin codes. Availability is local and cannot be transferred."
+      },
+      {
+        "source_id": "delivery_1875",
+        "detail": "ad_33 in scope_1027: $618.48 spent, 111717 imps, 2000 clicks."
+      },
+      {
+        "source_id": "outcome-report_3942",
+        "detail": "ad_33 in scope_1027 qualifying outcomes: 136 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1944",
+        "detail": "ad_33 in scope_1027 eligible_case_return_rate: 16/280 (5.71%)."
+      },
+      {
+        "source_id": "ad-limit_449",
+        "detail": "Approved local backup capacity."
+      },
+      {
+        "source_id": "delivery_1876",
+        "detail": "ad_34 in scope_1028: $618.48 spent, 140777 imps, 2867 clicks."
+      },
+      {
+        "source_id": "outcome-report_3944",
+        "detail": "ad_34 in scope_1028 qualifying outcomes: 88 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1945",
+        "detail": "ad_34 in scope_1028 eligible_case_return_rate: 40/560 (7.14%)."
+      },
+      {
+        "source_id": "ad_33",
+        "detail": "Ad 33 in scope_1027 has an effective cap of 150.0 USD and a baseline allocation of 150.0 USD."
+      },
+      {
+        "source_id": "ad_34",
+        "detail": "Ad 34 in scope_1028 has an effective cap of 75.0 USD and is constrained by local backup capacity."
+      }
+    ],
+    "rationale": "The baseline budget allocation of USD 150.0 is fully assigned to ad_33 in scope_1027, matching its effective spend cap of USD 150.0. No additional spend can be utilized for retained eligible case orders in scope_1027 or scope_1028 because effective caps and local availability constraints prevent further funding."
+  }
+}

@@ -1,0 +1,265 @@
+{
+  "case_id": "case_208",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-14",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_208"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_208"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_208",
+        "as_of": "2026-03-14"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_06"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_29\",\n      \"element\": \"media\",\n      \"proposed_change\": \"Retain video format; ensure the 'Learn More' CTA leads directly to the compatibility checker tool.\",\n      \"reference\": \"media/att/bring-your-phone-video-1001434886017838.mp4\",\n      \"reason\": \"ad_29 consistently outperforms ad_28 in CTR and primary efficiency across all eligible scopes, suggesting the video format and 'Learn More' messaging resonate better with the target audience.\",\n      \"source_id\": \"ad_29\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_29\",\n      \"detail\": \"ad_29@scope_766 achieved a primary metric of 8.78, while ad_28@scope_766 achieved 5.58. However, ad_28@scope_766 is the only eligible, fundable placement within the current scope constraints.\"\n    }\n  ],\n  \"rationale\": \"Allocate the remaining $145.00 budget to ad_28@scope_766. While ad_29 demonstrates higher CTR and volume, ad_28@scope_766 is the only placement currently eligible and fundable within the Dallas–Fort Worth scope constraints that meets the secondary number transfer failure rate requirement (5.71% <= 10.0%).\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_29",
+        "element": "media",
+        "proposed_change": "Retain video format; ensure the 'Learn More' CTA leads directly to the compatibility checker tool.",
+        "reference": "media/att/bring-your-phone-video-1001434886017838.mp4",
+        "reason": "ad_29 consistently outperforms ad_28 in CTR and primary efficiency across all eligible scopes, suggesting the video format and 'Learn More' messaging resonate better with the target audience.",
+        "source_id": "ad_29"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_29",
+        "detail": "ad_29@scope_766 achieved a primary metric of 8.78, while ad_28@scope_766 achieved 5.58. However, ad_28@scope_766 is the only eligible, fundable placement within the current scope constraints."
+      }
+    ],
+    "rationale": "Allocate the remaining $145.00 budget to ad_28@scope_766. While ad_29 demonstrates higher CTR and volume, ad_28@scope_766 is the only placement currently eligible and fundable within the Dallas–Fort Worth scope constraints that meets the secondary number transfer failure rate requirement (5.71% <= 10.0%)."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_208",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_766"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_766"
+        },
+        "spend_usd": 737.16,
+        "qualifying_outcomes": 132,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 5.71,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 10,
+          "denominator": 175
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_766"
+        },
+        "spend_usd": 737.16,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.78,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 25,
+          "denominator": 345
+        }
+      },
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_767"
+        },
+        "spend_usd": 737.16,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.45,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 135
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_767"
+        },
+        "spend_usd": 737.16,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.73,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.47,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 39,
+          "denominator": 522
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_29",
+        "element": "media",
+        "proposed_change": "Retain video format; ensure the 'Learn More' CTA leads directly to the compatibility checker tool.",
+        "reference": "media/att/bring-your-phone-video-1001434886017838.mp4",
+        "reason": "ad_29 consistently outperforms ad_28 in CTR and primary efficiency across all eligible scopes, suggesting the video format and 'Learn More' messaging resonate better with the target audience.",
+        "source_id": "ad_29"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_208",
+        "detail": "Objective cost_per_outcome on four_distinct_lines_active_and_ports_complete, budget $145, cutoff 2026-03-14, limit number_transfer_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_766",
+        "detail": "Eligible scope in Dallas–Fort Worth (facebook_feed, Households pricing a switch while keeping their four phones), cap $145."
+      },
+      {
+        "source_id": "scope_767",
+        "detail": "Eligible scope in Dallas–Fort Worth (facebook_feed, Households pricing a switch while keeping their four phones), cap $0."
+      },
+      {
+        "source_id": "scope_768",
+        "detail": "Ineligible scope in Houston (facebook_feed, Households pricing a switch while keeping their four phones)."
+      },
+      {
+        "source_id": "delivery_1484",
+        "detail": "ad_28 in scope_766: $737.16 spent, 33601 imps, 546 clicks."
+      },
+      {
+        "source_id": "outcome-report_3123",
+        "detail": "ad_28 in scope_766 qualifying outcomes: 132 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1553",
+        "detail": "ad_28 in scope_766 number_transfer_failure_rate: 10/175 (5.71%)."
+      },
+      {
+        "source_id": "delivery_1485",
+        "detail": "ad_29 in scope_766: $737.16 spent, 57677 imps, 1435 clicks."
+      },
+      {
+        "source_id": "outcome-report_3125",
+        "detail": "ad_29 in scope_766 qualifying outcomes: 84 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1554",
+        "detail": "ad_29 in scope_766 number_transfer_failure_rate: 25/345 (7.25%)."
+      },
+      {
+        "source_id": "delivery_1486",
+        "detail": "ad_28 in scope_767: $737.16 spent, 30672 imps, 590 clicks."
+      },
+      {
+        "source_id": "outcome-report_3127",
+        "detail": "ad_28 in scope_767 qualifying outcomes: 78 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1555",
+        "detail": "ad_28 in scope_767 number_transfer_failure_rate: 9/135 (6.67%)."
+      },
+      {
+        "source_id": "delivery_1487",
+        "detail": "ad_29 in scope_767: $737.16 spent, 60764 imps, 2231 clicks."
+      },
+      {
+        "source_id": "outcome-report_3129",
+        "detail": "ad_29 in scope_767 qualifying outcomes: 156 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1556",
+        "detail": "ad_29 in scope_767 number_transfer_failure_rate: 39/522 (7.47%)."
+      },
+      {
+        "source_id": "ad_29",
+        "detail": "ad_29@scope_766 achieved a primary metric of 8.78, while ad_28@scope_766 achieved 5.58. However, ad_28@scope_766 is the only eligible, fundable placement within the current scope constraints."
+      }
+    ],
+    "rationale": "Allocate the remaining $145.00 budget to ad_28@scope_766. While ad_29 demonstrates higher CTR and volume, ad_28@scope_766 is the only placement currently eligible and fundable within the Dallas–Fort Worth scope constraints that meets the secondary number transfer failure rate requirement (5.71% <= 10.0%)."
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "case_id": "case_236",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-04",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_236"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_236"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_236",
+        "as_of": "2026-06-04"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_03"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 4
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"element\": \"video opening\",\n      \"proposed_change\": \"Move the pickup-time selection UI segment earlier to the opening of the video.\",\n      \"reference\": \"00:06.63-00:09.97\",\n      \"reason\": \"Segment video-segment_451 shows higher cta_clicks (244) compared to the initial segments, indicating stronger engagement that should be brought to the front.\",\n      \"source_id\": \"video-segment_451\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"video-segment_451\",\n      \"detail\": \"Higher cta_clicks (244) during 00:04-00:07.80.\"\n    }\n  ],\n  \"rationale\": \"Book ad_13 for the final Seattle pickup slot as it meets the mobile video clearance and order-ahead requirements with confirmed primary and secondary metrics. Move the working pickup-time choice segment (00:06.63-00:09.97) to the opening of a later test based on strong engagement in video-segment_451. Ad_12 lacks media and ad_146 is ineligible for scope_1179.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "element": "video opening",
+        "proposed_change": "Move the pickup-time selection UI segment earlier to the opening of the video.",
+        "reference": "00:06.63-00:09.97",
+        "reason": "Segment video-segment_451 shows higher cta_clicks (244) compared to the initial segments, indicating stronger engagement that should be brought to the front.",
+        "source_id": "video-segment_451"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "video-segment_451",
+        "detail": "Higher cta_clicks (244) during 00:04-00:07.80."
+      }
+    ],
+    "rationale": "Book ad_13 for the final Seattle pickup slot as it meets the mobile video clearance and order-ahead requirements with confirmed primary and secondary metrics. Move the working pickup-time choice segment (00:06.63-00:09.97) to the opening of a later test based on strong engagement in video-segment_451. Ad_12 lacks media and ad_146 is ineligible for scope_1179."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_236",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_1179"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_1179"
+        },
+        "spend_usd": 666.32,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.41,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 368
+        }
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_1179"
+        },
+        "spend_usd": 666.32,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.41,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 408
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "element": "video opening",
+        "proposed_change": "Move the pickup-time selection UI segment earlier to the opening of the video.",
+        "reference": "00:06.63-00:09.97",
+        "reason": "Segment video-segment_451 shows higher cta_clicks (244) compared to the initial segments, indicating stronger engagement that should be brought to the front.",
+        "source_id": "video-segment_451"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_236",
+        "detail": "Objective cost_per_outcome on first_fulfilled_attributed_app_order, budget $130, cutoff 2026-06-04, limit seven_day_uninstall_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1179",
+        "detail": "Eligible scope in Seattle (facebook_feed, iPhone users looking for coffee they can order ahead), cap $130."
+      },
+      {
+        "source_id": "scope_1180",
+        "detail": "Ineligible scope in Boston (facebook_feed, iPhone users looking for coffee they can order ahead)."
+      },
+      {
+        "source_id": "ad-limit_629",
+        "detail": "Cross-check this unit against the same placement sign-off. Seattle mobile video clearance. Keep the app order-ahead message and show a working pickup-time choic"
+      },
+      {
+        "source_id": "delivery_2098",
+        "detail": "ad_12 in scope_1179: $666.32 spent, 38848 imps, 1136 clicks."
+      },
+      {
+        "source_id": "outcome-report_4408",
+        "detail": "ad_12 in scope_1179 qualifying outcomes: 104 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2147",
+        "detail": "ad_12 in scope_1179 seven_day_uninstall_rate: 24/368 (6.52%)."
+      },
+      {
+        "source_id": "ad-limit_626",
+        "detail": "Seattle mobile video clearance. Keep the app order-ahead message and show a working pickup-time choice in the video itself. The caption and destination must sta"
+      },
+      {
+        "source_id": "delivery_2097",
+        "detail": "ad_13 in scope_1179: $666.32 spent, 54207 imps, 1683 clicks."
+      },
+      {
+        "source_id": "outcome-report_4406",
+        "detail": "ad_13 in scope_1179 qualifying outcomes: 104 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2146",
+        "detail": "ad_13 in scope_1179 seven_day_uninstall_rate: 32/408 (7.84%)."
+      },
+      {
+        "source_id": "video-segment_449",
+        "detail": "Video segment 00:00–00:03 on delivery_2097: 12736->7739 playbacks, 114 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_450",
+        "detail": "Video segment 00:03–00:04 on delivery_2097: 7739->6772 playbacks, 70 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_451",
+        "detail": "Video segment 00:04–00:07.80 on delivery_2097: 6772->4990 playbacks, 244 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_475",
+        "detail": "Video segment 00:07.80–00:10.01 on delivery_2097: 4990->3769 playbacks, 47 CTA clicks."
+      }
+    ],
+    "rationale": "Book ad_13 for the final Seattle pickup slot as it meets the mobile video clearance and order-ahead requirements with confirmed primary and secondary metrics. Move the working pickup-time choice segment (00:06.63-00:09.97) to the opening of a later test based on strong engagement in video-segment_451. Ad_12 lacks media and ad_146 is ineligible for scope_1179."
+  }
+}

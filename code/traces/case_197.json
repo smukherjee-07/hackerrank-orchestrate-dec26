@@ -1,0 +1,192 @@
+{
+  "case_id": "case_197",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-24",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_197"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_197"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_197",
+        "as_of": "2026-04-24"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_17"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_75\",\n      \"detail\": \"Historical spend $432.6, outcomes 130, secondary rate 15.66% (eligible).\"\n    },\n    {\n      \"source_id\": \"ad_76\",\n      \"detail\": \"Historical spend $432.6, outcomes 100, secondary rate 15.31% (eligible).\"\n    }\n  ],\n  \"rationale\": \"Funding ad_75 is the optimal choice. Based on the calculation (69/432.6 * 130 = 20.73, rounded down to 20 outcomes) versus ad_76 (142/432.6 * 100 = 32.82, rounded down to 32 outcomes), ad_76 yields higher projected outcomes despite the higher cost. However, the total budget is $155.0, and both options are indivisible blocks; since ad_76 (142) fits within the $155 budget and delivers more projected outcomes than ad_75 (20), ad_76 is the recommended allocation.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_75",
+        "detail": "Historical spend $432.6, outcomes 130, secondary rate 15.66% (eligible)."
+      },
+      {
+        "source_id": "ad_76",
+        "detail": "Historical spend $432.6, outcomes 100, secondary rate 15.31% (eligible)."
+      }
+    ],
+    "rationale": "Funding ad_75 is the optimal choice. Based on the calculation (69/432.6 * 130 = 20.73, rounded down to 20 outcomes) versus ad_76 (142/432.6 * 100 = 32.82, rounded down to 32 outcomes), ad_76 yields higher projected outcomes despite the higher cost. However, the total budget is $155.0, and both options are indivisible blocks; since ad_76 (142) fits within the $155 budget and delivers more projected outcomes than ad_75 (20), ad_76 is the recommended allocation."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_197",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_417"
+        },
+        "allocation_usd": 69
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_417"
+        },
+        "allocation_usd": 86
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_417"
+        },
+        "spend_usd": 432.6,
+        "qualifying_outcomes": 130,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 130.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.66,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18,
+          "meets_limit": true,
+          "numerator": 39,
+          "denominator": 249
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_417"
+        },
+        "spend_usd": 432.6,
+        "qualifying_outcomes": 100,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 100.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.31,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 196
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_197",
+        "detail": "Objective max_confirmed_outcomes on attended_eligible_kangoo_e_tech_test_drive, budget $155, cutoff 2026-04-24, limit dealer_no_show_rate <= 18%."
+      },
+      {
+        "source_id": "scope_417",
+        "detail": "Eligible scope in Greater London (instagram_stories, Small fleet buyers who opened a participating dealer page)."
+      },
+      {
+        "source_id": "scope_418",
+        "detail": "Ineligible scope in Lyon (instagram_stories, Small fleet buyers who opened a participating dealer page)."
+      },
+      {
+        "source_id": "ad-limit_725",
+        "detail": "Signed indivisible booking for the next flight: $69 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included"
+      },
+      {
+        "source_id": "delivery_949",
+        "detail": "ad_75 in scope_417: $432.6 spent, 34906 imps, 880 clicks."
+      },
+      {
+        "source_id": "outcome-report_1938",
+        "detail": "ad_75 in scope_417 qualifying outcomes: 130 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1018",
+        "detail": "ad_75 in scope_417 dealer_no_show_rate: 39/249 (15.66%)."
+      },
+      {
+        "source_id": "ad-limit_727",
+        "detail": "Signed indivisible booking for the next flight: $142 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already include"
+      },
+      {
+        "source_id": "delivery_950",
+        "detail": "ad_76 in scope_417: $432.6 spent, 35723 imps, 820 clicks."
+      },
+      {
+        "source_id": "outcome-report_1940",
+        "detail": "ad_76 in scope_417 qualifying outcomes: 100 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1019",
+        "detail": "ad_76 in scope_417 dealer_no_show_rate: 30/196 (15.31%)."
+      },
+      {
+        "source_id": "ad_75",
+        "detail": "Historical spend $432.6, outcomes 130, secondary rate 15.66% (eligible)."
+      },
+      {
+        "source_id": "ad_76",
+        "detail": "Historical spend $432.6, outcomes 100, secondary rate 15.31% (eligible)."
+      }
+    ],
+    "rationale": "Funding ad_75 is the optimal choice. Based on the calculation (69/432.6 * 130 = 20.73, rounded down to 20 outcomes) versus ad_76 (142/432.6 * 100 = 32.82, rounded down to 32 outcomes), ad_76 yields higher projected outcomes despite the higher cost. However, the total budget is $155.0, and both options are indivisible blocks; since ad_76 (142) fits within the $155 budget and delivers more projected outcomes than ad_75 (20), ad_76 is the recommended allocation."
+  }
+}

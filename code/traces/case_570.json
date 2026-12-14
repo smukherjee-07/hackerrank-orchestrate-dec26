@@ -1,0 +1,230 @@
+{
+  "case_id": "case_570",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-04",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_570"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_570"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_570",
+        "as_of": "2026-06-04"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_03"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 4
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": [
+          [
+            "ad_13",
+            "scope_1335"
+          ]
+        ]
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"scope_id\": \"scope_1335\",\n      \"reason\": \"Inventory confirmed a caption-only placement. Ad 13 includes attached video media violating the caption-only placement sign-off.\"\n    }\n  ],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_12\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Prepend the pickup-time promise and keep CTA as Install Now without any attached media.\",\n      \"reference\": \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\",\n      \"reason\": \"Meets the signed caption-only placement note for Seattle pickup inventory.\",\n      \"source_id\": \"ad_12\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_12\",\n      \"detail\": \"ad_12@scope_1335 meets the caption-only placement limit note without attached media.\"\n    },\n    {\n      \"source_id\": \"ad_13\",\n      \"detail\": \"ad_13@scope_1335 includes video media violating the caption-only requirement.\"\n    }\n  ],\n  \"rationale\": \"Fund ad_12 for Seattle's scope_1335 within the $130 budget cap as it complies with the caption-only placement note. Exclude ad_13 because its attached video violates the caption-only inventory sign-off. Ad 12 successfully fulfills the placement requirement without needing a new asset.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope_id": "scope_1335",
+        "reason": "Inventory confirmed a caption-only placement. Ad 13 includes attached video media violating the caption-only placement sign-off."
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_12",
+        "element": "copy",
+        "proposed_change": "Prepend the pickup-time promise and keep CTA as Install Now without any attached media.",
+        "reference": "On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.",
+        "reason": "Meets the signed caption-only placement note for Seattle pickup inventory.",
+        "source_id": "ad_12"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_12",
+        "detail": "ad_12@scope_1335 meets the caption-only placement limit note without attached media."
+      },
+      {
+        "source_id": "ad_13",
+        "detail": "ad_13@scope_1335 includes video media violating the caption-only requirement."
+      }
+    ],
+    "rationale": "Fund ad_12 for Seattle's scope_1335 within the $130 budget cap as it complies with the caption-only placement note. Exclude ad_13 because its attached video violates the caption-only inventory sign-off. Ad 12 successfully fulfills the placement requirement without needing a new asset."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_570",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_1335"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_1335"
+        },
+        "spend_usd": 732.08,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 322
+        }
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_1335"
+        },
+        "spend_usd": 732.08,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 306
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_12",
+        "element": "copy",
+        "proposed_change": "Prepend the pickup-time promise and keep CTA as Install Now without any attached media.",
+        "reference": "On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.",
+        "reason": "Meets the signed caption-only placement note for Seattle pickup inventory.",
+        "source_id": "ad_12"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_570",
+        "detail": "Objective cost_per_outcome on first_fulfilled_attributed_app_order, budget $130, cutoff 2026-06-04, limit seven_day_uninstall_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1335",
+        "detail": "Eligible scope in Seattle (facebook_feed, iPhone users looking for coffee they can order ahead), cap $130."
+      },
+      {
+        "source_id": "scope_1336",
+        "detail": "Ineligible scope in Boston (facebook_feed, iPhone users looking for coffee they can order ahead)."
+      },
+      {
+        "source_id": "ad-limit_632",
+        "detail": "Inventory confirmed a caption-only placement. Show the pickup-time promise in copy with Install Now and send no attached image or video."
+      },
+      {
+        "source_id": "delivery_2313",
+        "detail": "ad_12 in scope_1335: $732.08 spent, 56746 imps, 1266 clicks."
+      },
+      {
+        "source_id": "outcome-report_4859",
+        "detail": "ad_12 in scope_1335 qualifying outcomes: 104 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2330",
+        "detail": "ad_12 in scope_1335 seven_day_uninstall_rate: 21/322 (6.52%)."
+      },
+      {
+        "source_id": "ad-limit_635",
+        "detail": "Cross-check this unit against the same placement sign-off. Inventory confirmed a caption-only placement. Show the pickup-time promise in copy with Install Now a"
+      },
+      {
+        "source_id": "delivery_2312",
+        "detail": "ad_13 in scope_1335: $732.08 spent, 53830 imps, 1345 clicks."
+      },
+      {
+        "source_id": "outcome-report_4857",
+        "detail": "ad_13 in scope_1335 qualifying outcomes: 104 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2329",
+        "detail": "ad_13 in scope_1335 seven_day_uninstall_rate: 24/306 (7.84%)."
+      },
+      {
+        "source_id": "video-segment_460",
+        "detail": "Video segment 00:00–00:03 on delivery_2312: 12736->7911 playbacks, 54 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_461",
+        "detail": "Video segment 00:03–00:04 on delivery_2312: 7911->7231 playbacks, 83 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_462",
+        "detail": "Video segment 00:04–00:07.80 on delivery_2312: 7231->4583 playbacks, 149 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_499",
+        "detail": "Video segment 00:07.80–00:10.01 on delivery_2312: 4583->3907 playbacks, 40 CTA clicks."
+      },
+      {
+        "source_id": "ad_12",
+        "detail": "ad_12@scope_1335 meets the caption-only placement limit note without attached media."
+      },
+      {
+        "source_id": "ad_13",
+        "detail": "ad_13@scope_1335 includes video media violating the caption-only requirement."
+      }
+    ],
+    "rationale": "Fund ad_12 for Seattle's scope_1335 within the $130 budget cap as it complies with the caption-only placement note. Exclude ad_13 because its attached video violates the caption-only inventory sign-off. Ad 12 successfully fulfills the placement requirement without needing a new asset."
+  }
+}

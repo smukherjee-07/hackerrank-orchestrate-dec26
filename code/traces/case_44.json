@@ -1,0 +1,148 @@
+{
+  "case_id": "case_44",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-16",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_44"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_44"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_44",
+        "as_of": "2026-12-16"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_11"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [],\n  \"rationale\": \"Ad_51 yields a signed contribution of $25 per qualifying unit compared to $22 for ad_50, providing higher net value while maintaining compliance with the late gift delivery rate limit of 8.0%. Therefore, ad_51 should lead the final $125 block allocation for Barnes & Noble.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [],
+    "rationale": "Ad_51 yields a signed contribution of $25 per qualifying unit compared to $22 for ad_50, providing higher net value while maintaining compliance with the late gift delivery rate limit of 8.0%. Therefore, ad_51 should lead the final $125 block allocation for Barnes & Noble."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_44",
+    "allocations_json": [],
+    "unallocated_budget_usd": 125,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_1380"
+        },
+        "spend_usd": 775.1,
+        "qualifying_outcomes": 200,
+        "primary": {
+          "name": "net_value",
+          "value": null,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 4.29,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 420
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_1380"
+        },
+        "spend_usd": 775.1,
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "net_value",
+          "value": null,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 4.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 496
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_44",
+        "detail": "Objective net_value on retained_eligible_playset_order, budget $125, cutoff 2026-12-16, limit late_gift_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1380",
+        "detail": "Eligible scope in Northeast (instagram_feed, Gift shoppers browsing the Calico Critters playsets), cap $125."
+      },
+      {
+        "source_id": "delivery_2374",
+        "detail": "ad_50 in scope_1380: $775.1 spent, 61271 imps, 1947 clicks."
+      },
+      {
+        "source_id": "outcome-report_4984",
+        "detail": "ad_50 in scope_1380 qualifying outcomes: 200 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2385",
+        "detail": "ad_50 in scope_1380 late_gift_delivery_rate: 18/420 (4.29%)."
+      },
+      {
+        "source_id": "delivery_2375",
+        "detail": "ad_51 in scope_1380: $775.1 spent, 58277 imps, 1984 clicks."
+      },
+      {
+        "source_id": "outcome-report_4986",
+        "detail": "ad_51 in scope_1380 qualifying outcomes: 160 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2386",
+        "detail": "ad_51 in scope_1380 late_gift_delivery_rate: 24/496 (4.84%)."
+      }
+    ],
+    "rationale": "Ad_51 yields a signed contribution of $25 per qualifying unit compared to $22 for ad_50, providing higher net value while maintaining compliance with the late gift delivery rate limit of 8.0%. Therefore, ad_51 should lead the final $125 block allocation for Barnes & Noble."
+  }
+}

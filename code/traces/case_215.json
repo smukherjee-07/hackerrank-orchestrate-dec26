@@ -1,0 +1,173 @@
+{
+  "case_id": "case_215",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-04",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_215"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_215"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_215",
+        "as_of": "2026-07-04"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_18"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"ad_82\", \"detail\": \"ad_82 at scope_781 achieved 115 outcomes with a primary metric (pri) of 4.17 USD per fulfilled first grocery order.\"}\n  ],\n  \"rationale\": \"Funding should be allocated to ad_82 at scope_781, which delivered the most efficient qualified outcome with a primary cost per outcome of 4.17 USD. Scope eligibility and spend caps restrict funding to scope_781, where ad_82 outperformed ad_81 (pri 9.6). The breakdown of eligible audience reach and primary cost efficiency strictly determines this allocation.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_82",
+        "detail": "ad_82 at scope_781 achieved 115 outcomes with a primary metric (pri) of 4.17 USD per fulfilled first grocery order."
+      }
+    ],
+    "rationale": "Funding should be allocated to ad_82 at scope_781, which delivered the most efficient qualified outcome with a primary cost per outcome of 4.17 USD. Scope eligibility and spend caps restrict funding to scope_781, where ad_82 outperformed ad_81 (pri 9.6). The breakdown of eligible audience reach and primary cost efficiency strictly determines this allocation."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_215",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_781"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_781"
+        },
+        "spend_usd": 479.75,
+        "qualifying_outcomes": 50,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.6,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.32,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 15,
+          "denominator": 205
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_781"
+        },
+        "spend_usd": 479.75,
+        "qualifying_outcomes": 115,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 265
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_215",
+        "detail": "Objective cost_per_outcome on fulfilled_eligible_first_grocery_order, budget $160, cutoff 2026-07-04, limit substitution_rate <= 10%."
+      },
+      {
+        "source_id": "scope_780",
+        "detail": "Ineligible scope in Atlanta (facebook_feed, Shoppers checking available slots for a first grocery order)."
+      },
+      {
+        "source_id": "scope_781",
+        "detail": "Eligible scope in Atlanta (facebook_feed, Shoppers checking available slots for a first grocery order), cap $160."
+      },
+      {
+        "source_id": "scope_782",
+        "detail": "Ineligible scope in Chicago (facebook_feed, Shoppers checking available slots for a first grocery order)."
+      },
+      {
+        "source_id": "delivery_1513",
+        "detail": "ad_81 in scope_781: $479.75 spent, 31869 imps, 1090 clicks."
+      },
+      {
+        "source_id": "outcome-report_3182",
+        "detail": "ad_81 in scope_781 qualifying outcomes: 50 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1582",
+        "detail": "ad_81 in scope_781 substitution_rate: 15/205 (7.32%)."
+      },
+      {
+        "source_id": "delivery_1514",
+        "detail": "ad_82 in scope_781: $479.75 spent, 41321 imps, 1170 clicks."
+      },
+      {
+        "source_id": "outcome-report_3184",
+        "detail": "ad_82 in scope_781 qualifying outcomes: 115 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1583",
+        "detail": "ad_82 in scope_781 substitution_rate: 20/265 (7.55%)."
+      },
+      {
+        "source_id": "ad_82",
+        "detail": "ad_82 at scope_781 achieved 115 outcomes with a primary metric (pri) of 4.17 USD per fulfilled first grocery order."
+      }
+    ],
+    "rationale": "Funding should be allocated to ad_82 at scope_781, which delivered the most efficient qualified outcome with a primary cost per outcome of 4.17 USD. Scope eligibility and spend caps restrict funding to scope_781, where ad_82 outperformed ad_81 (pri 9.6). The breakdown of eligible audience reach and primary cost efficiency strictly determines this allocation."
+  }
+}

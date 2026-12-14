@@ -1,0 +1,192 @@
+{
+  "case_id": "case_477",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-04",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_477"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_477"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_477",
+        "as_of": "2026-06-04"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_03"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"delivery_12\", \"detail\": \"ad_12@scope_568 quote is $116 with spend $1183.49 and 187 outcomes.\"},\n    {\"source_id\": \"delivery_13\", \"detail\": \"ad_13@scope_568 quote is $57 with spend $1183.49 and 253 outcomes.\"}\n  ],\n  \"rationale\": \"For ad_13 at scope_568, dividing the quoted budget of $57 by historical spend ($1183.49) and multiplying by qualifying outcomes (253) yields 12 projected outcomes, meeting the secondary uninstall rate ceiling of 7.89% <= 10.0%. For ad_12 at scope_568, the quote of $116 yields 18 projected outcomes with a secondary uninstall rate of 7.14%. Ad_13 delivers higher cost efficiency and is selected as the optimal block within the budget.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_12",
+        "detail": "ad_12@scope_568 quote is $116 with spend $1183.49 and 187 outcomes."
+      },
+      {
+        "source_id": "delivery_13",
+        "detail": "ad_13@scope_568 quote is $57 with spend $1183.49 and 253 outcomes."
+      }
+    ],
+    "rationale": "For ad_13 at scope_568, dividing the quoted budget of $57 by historical spend ($1183.49) and multiplying by qualifying outcomes (253) yields 12 projected outcomes, meeting the secondary uninstall rate ceiling of 7.89% <= 10.0%. For ad_12 at scope_568, the quote of $116 yields 18 projected outcomes with a secondary uninstall rate of 7.14%. Ad_13 delivers higher cost efficiency and is selected as the optimal block within the budget."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_477",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_568"
+        },
+        "allocation_usd": 57
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_568"
+        },
+        "allocation_usd": 73
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_568"
+        },
+        "spend_usd": 1183.49,
+        "qualifying_outcomes": 187,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 187.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 55,
+          "denominator": 770
+        }
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_568"
+        },
+        "spend_usd": 1183.49,
+        "qualifying_outcomes": 253,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 253.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 99,
+          "denominator": 1254
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_477",
+        "detail": "Objective max_confirmed_outcomes on first_fulfilled_attributed_app_order, budget $130, cutoff 2026-06-04, limit seven_day_uninstall_rate <= 10%."
+      },
+      {
+        "source_id": "scope_568",
+        "detail": "Eligible scope in Seattle (facebook_feed, New iPhone customers checking the Starbucks Rewards offer)."
+      },
+      {
+        "source_id": "scope_569",
+        "detail": "Ineligible scope in Vancouver (facebook_feed, New iPhone customers checking the Starbucks Rewards offer)."
+      },
+      {
+        "source_id": "ad-limit_719",
+        "detail": "Signed indivisible booking for the next flight: $116 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already include"
+      },
+      {
+        "source_id": "delivery_1179",
+        "detail": "ad_12 in scope_568: $1183.49 spent, 86355 imps, 4379 clicks."
+      },
+      {
+        "source_id": "outcome-report_2464",
+        "detail": "ad_12 in scope_568 qualifying outcomes: 187 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1248",
+        "detail": "ad_12 in scope_568 seven_day_uninstall_rate: 55/770 (7.14%)."
+      },
+      {
+        "source_id": "ad-limit_721",
+        "detail": "Signed indivisible booking for the next flight: $57 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included"
+      },
+      {
+        "source_id": "delivery_1178",
+        "detail": "ad_13 in scope_568: $1183.49 spent, 79243 imps, 3149 clicks."
+      },
+      {
+        "source_id": "outcome-report_2462",
+        "detail": "ad_13 in scope_568 qualifying outcomes: 253 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1247",
+        "detail": "ad_13 in scope_568 seven_day_uninstall_rate: 99/1254 (7.89%)."
+      },
+      {
+        "source_id": "delivery_12",
+        "detail": "ad_12@scope_568 quote is $116 with spend $1183.49 and 187 outcomes."
+      },
+      {
+        "source_id": "delivery_13",
+        "detail": "ad_13@scope_568 quote is $57 with spend $1183.49 and 253 outcomes."
+      }
+    ],
+    "rationale": "For ad_13 at scope_568, dividing the quoted budget of $57 by historical spend ($1183.49) and multiplying by qualifying outcomes (253) yields 12 projected outcomes, meeting the secondary uninstall rate ceiling of 7.89% <= 10.0%. For ad_12 at scope_568, the quote of $116 yields 18 projected outcomes with a secondary uninstall rate of 7.14%. Ad_13 delivers higher cost efficiency and is selected as the optimal block within the budget."
+  }
+}

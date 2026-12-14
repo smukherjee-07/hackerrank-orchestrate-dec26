@@ -1,0 +1,187 @@
+{
+  "case_id": "case_377",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-06",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_377"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_377"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_377",
+        "as_of": "2026-06-06"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_03"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Incorporate a specific value bundle or meal deal hook similar to Dunkin's app-linked breakfast bundle ($6 Meal Deal)\",\n      \"reference\": \"ad_17\",\n      \"reason\": \"Dunkin' peer delivery_2218 achieved strong engagement and conversion efficiency (80 first fulfilled orders on $555.20 spend) by highlighting a clear, bundle-specific offer.\",\n      \"source_id\": \"delivery_2218\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2218\",\n      \"detail\": \"Dunkin' peer reference delivering 80 first fulfilled orders with $555.20 spend in Seattle for matching audience.\"\n    }\n  ],\n  \"rationale\": \"Fund baseline allocation ad_13 in scope_1266 with the $130.0 budget as specified. Dunkin' peer delivery_2218 sets a benchmark engagement and conversion rate with 80 first fulfilled orders on $555.20 spend, inspiring a value bundle copy test for future iterations. No other scopes are eligible for funding.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "element": "ad_copy",
+        "proposed_change": "Incorporate a specific value bundle or meal deal hook similar to Dunkin's app-linked breakfast bundle ($6 Meal Deal)",
+        "reference": "ad_17",
+        "reason": "Dunkin' peer delivery_2218 achieved strong engagement and conversion efficiency (80 first fulfilled orders on $555.20 spend) by highlighting a clear, bundle-specific offer.",
+        "source_id": "delivery_2218"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_2218",
+        "detail": "Dunkin' peer reference delivering 80 first fulfilled orders with $555.20 spend in Seattle for matching audience."
+      }
+    ],
+    "rationale": "Fund baseline allocation ad_13 in scope_1266 with the $130.0 budget as specified. Dunkin' peer delivery_2218 sets a benchmark engagement and conversion rate with 80 first fulfilled orders on $555.20 spend, inspiring a value bundle copy test for future iterations. No other scopes are eligible for funding."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_377",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_1266"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_1266"
+        },
+        "spend_usd": 1414.72,
+        "qualifying_outcomes": 256,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.53,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 780
+        }
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_1266"
+        },
+        "spend_usd": 1414.72,
+        "qualifying_outcomes": 320,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.42,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 39,
+          "denominator": 598
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "element": "ad_copy",
+        "proposed_change": "Incorporate a specific value bundle or meal deal hook similar to Dunkin's app-linked breakfast bundle ($6 Meal Deal)",
+        "reference": "ad_17",
+        "reason": "Dunkin' peer delivery_2218 achieved strong engagement and conversion efficiency (80 first fulfilled orders on $555.20 spend) by highlighting a clear, bundle-specific offer.",
+        "source_id": "delivery_2218"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_377",
+        "detail": "Objective cost_per_outcome on first_fulfilled_attributed_app_order, budget $130, cutoff 2026-06-06, limit seven_day_uninstall_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1266",
+        "detail": "Eligible scope in Seattle (facebook_feed, New iPhone customers checking the Starbucks Rewards offer), cap $130."
+      },
+      {
+        "source_id": "scope_1267",
+        "detail": "Ineligible scope in Boston (facebook_feed, New iPhone customers checking the Starbucks Rewards offer)."
+      },
+      {
+        "source_id": "delivery_2216",
+        "detail": "ad_12 in scope_1266: $1414.72 spent, 100717 imps, 2694 clicks."
+      },
+      {
+        "source_id": "outcome-report_4657",
+        "detail": "ad_12 in scope_1266 qualifying outcomes: 256 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2246",
+        "detail": "ad_12 in scope_1266 seven_day_uninstall_rate: 60/780 (7.69%)."
+      },
+      {
+        "source_id": "delivery_2215",
+        "detail": "ad_13 in scope_1266: $1414.72 spent, 127728 imps, 1888 clicks."
+      },
+      {
+        "source_id": "outcome-report_4655",
+        "detail": "ad_13 in scope_1266 qualifying outcomes: 320 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2245",
+        "detail": "ad_13 in scope_1266 seven_day_uninstall_rate: 39/598 (6.52%)."
+      },
+      {
+        "source_id": "delivery_2218",
+        "detail": "Dunkin' peer reference delivering 80 first fulfilled orders with $555.20 spend in Seattle for matching audience."
+      }
+    ],
+    "rationale": "Fund baseline allocation ad_13 in scope_1266 with the $130.0 budget as specified. Dunkin' peer delivery_2218 sets a benchmark engagement and conversion rate with 80 first fulfilled orders on $555.20 spend, inspiring a value bundle copy test for future iterations. No other scopes are eligible for funding."
+  }
+}

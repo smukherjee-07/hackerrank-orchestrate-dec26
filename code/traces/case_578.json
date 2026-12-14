@@ -1,0 +1,221 @@
+{
+  "case_id": "case_578",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-21",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_578"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_578"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_578",
+        "as_of": "2026-10-21"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_23"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: ad_107 original copy\",\n        \"Arm B: ad_107 revised copy focusing on test mode setup\"\n      ],\n      \"varied\": [\"ad_copy\"],\n      \"held_fixed\": [\"media\", \"placement\", \"audience\"],\n      \"decision_rule\": \"Switch if Arm B outperforms Arm E in cost per completed test checkout.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_107\",\n      \"detail\": \"Spent $223.68 with 0 outcomes on scope_632.\"\n    },\n    {\n      \"source_id\": \"ad_108\",\n      \"detail\": \"Spent $265.64 with 52 outcomes on scope_632.\"\n    }\n  ],\n  \"rationale\": \"Fund ad_108 up to its current approved ceiling of $70.00 since it generated 52 outcomes, while ad_107 is excluded from further funding on scope_632 due to a settled outcome count of zero. A follow-up creative test is recommended for ad_107 since its current cohort has a settled count of zero.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: ad_107 original copy",
+          "Arm B: ad_107 revised copy focusing on test mode setup"
+        ],
+        "varied": [
+          "ad_copy"
+        ],
+        "held_fixed": [
+          "media",
+          "placement",
+          "audience"
+        ],
+        "decision_rule": "Switch if Arm B outperforms Arm E in cost per completed test checkout.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_107",
+        "detail": "Spent $223.68 with 0 outcomes on scope_632."
+      },
+      {
+        "source_id": "ad_108",
+        "detail": "Spent $265.64 with 52 outcomes on scope_632."
+      }
+    ],
+    "rationale": "Fund ad_108 up to its current approved ceiling of $70.00 since it generated 52 outcomes, while ad_107 is excluded from further funding on scope_632 due to a settled outcome count of zero. A follow-up creative test is recommended for ad_107 since its current cohort has a settled count of zero."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_578",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_632"
+        },
+        "allocation_usd": 70
+      }
+    ],
+    "unallocated_budget_usd": 70,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_632"
+        },
+        "spend_usd": 223.68,
+        "qualifying_outcomes": 0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2,
+          "meets_limit": true,
+          "numerator": 0,
+          "denominator": 564
+        }
+      },
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_632"
+        },
+        "spend_usd": 265.64,
+        "qualifying_outcomes": 52,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.11,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2,
+          "meets_limit": true,
+          "numerator": 0,
+          "denominator": 380
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_107 original copy",
+          "Arm B: ad_107 revised copy focusing on test mode setup"
+        ],
+        "varied": [
+          "ad_copy"
+        ],
+        "held_fixed": [
+          "media",
+          "placement",
+          "audience"
+        ],
+        "decision_rule": "Switch if Arm B outperforms Arm E in cost per completed test checkout."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_578",
+        "detail": "Objective cost_per_outcome on first_completed_assigned_test_mode_checkout, budget $140, cutoff 2026-10-21, limit live_mode_misrouting_rate <= 2%."
+      },
+      {
+        "source_id": "scope_632",
+        "detail": "Eligible scope in US Eastern (youtube_in_feed, Small merchants who opened the Payment Links setup guide), cap $140."
+      },
+      {
+        "source_id": "scope_633",
+        "detail": "Ineligible scope in US Pacific (youtube_in_feed, Small merchants who opened the Payment Links setup guide)."
+      },
+      {
+        "source_id": "delivery_1278",
+        "detail": "ad_107 in scope_632: $223.68 spent, 30922 imps, 1274 clicks."
+      },
+      {
+        "source_id": "outcome-report_2688",
+        "detail": "ad_107 in scope_632 qualifying outcomes: 0 (unavailable)."
+      },
+      {
+        "source_id": "secondary-report_1347",
+        "detail": "ad_107 in scope_632 live_mode_misrouting_rate: 0/564 (0.0%)."
+      },
+      {
+        "source_id": "ad-limit_124",
+        "detail": "Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "delivery_1279",
+        "detail": "ad_108 in scope_632: $265.64 spent, 27125 imps, 1063 clicks."
+      },
+      {
+        "source_id": "outcome-report_2686",
+        "detail": "ad_108 in scope_632 qualifying outcomes: 52 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1348",
+        "detail": "ad_108 in scope_632 live_mode_misrouting_rate: 0/380 (0.0%)."
+      },
+      {
+        "source_id": "ad_107",
+        "detail": "Spent $223.68 with 0 outcomes on scope_632."
+      },
+      {
+        "source_id": "ad_108",
+        "detail": "Spent $265.64 with 52 outcomes on scope_632."
+      }
+    ],
+    "rationale": "Fund ad_108 up to its current approved ceiling of $70.00 since it generated 52 outcomes, while ad_107 is excluded from further funding on scope_632 due to a settled outcome count of zero. A follow-up creative test is recommended for ad_107 since its current cohort has a settled count of zero."
+  }
+}

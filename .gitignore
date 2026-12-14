@@ -1,0 +1,11 @@
+.env*
+*.zip
+log.txt
+agent-trace/
+code/cache/
+code/traces_samples/
+__pycache__/
+venv/
+.venv/
+node_modules/
+dataset/

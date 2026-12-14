@@ -1,0 +1,231 @@
+{
+  "case_id": "case_276",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-21",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_276"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_276"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_276",
+        "as_of": "2026-08-21"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_10"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_47\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Update to: 'Sizing your next AI deployment? Engineering teams: Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure.'\",\n      \"reference\": \"Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\",\n      \"reason\": \"The current copy is generic; explicitly calling out 'Engineering teams' aligns with the target audience for scope_1204 and addresses the request to show the audience more explicitly.\",\n      \"source_id\": \"ad_47\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Original copy (Sizing your next AI deployment...)\",\n        \"Arm B: Audience-explicit copy (Sizing your next AI deployment? Engineering teams...)\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"media\",\n        \"cta\",\n        \"scope_1204\"\n      ],\n      \"decision_rule\": \"Switch if Arm B achieves a lower cost per unique confirmed AI factory guide download with a failed_guide_delivery_rate <= 8.0%.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": \"2026-08-24\"\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_46\",\n      \"de",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_47",
+        "element": "copy",
+        "proposed_change": "Update to: 'Sizing your next AI deployment? Engineering teams: Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure.'",
+        "reference": "Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.",
+        "reason": "The current copy is generic; explicitly calling out 'Engineering teams' aligns with the target audience for scope_1204 and addresses the request to show the audience more explicitly.",
+        "source_id": "ad_47"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Original copy (Sizing your next AI deployment...)",
+          "Arm B: Audience-explicit copy (Sizing your next AI deployment? Engineering teams...)"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "media",
+          "cta",
+          "scope_1204"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per unique confirmed AI factory guide download with a failed_guide_delivery_rate <= 8.0%.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": "2026-08-24"
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_46",
+        "detail": "Primary metric (4.45) matches ad_47, but ad_46 has a higher CTR (3.2% vs 2.11%) and lower secondary failure rate (5.0% vs 6.12%)."
+      },
+      {
+        "source_id": "delivery_1204",
+        "detail": "Scope 1204 is the only eligible scope for funding; ad_49 is ineligible (elig_scope=0)."
+      }
+    ],
+    "rationale": "Fund ad_46 as it currently outperforms ad_47 in both CTR (3.2% vs 2.11%) and secondary guide delivery reliability (5.0% vs 6.12%). Ad_47 is recommended for a copy test to explicitly target 'Engineering teams' to improve its performance, as requested. Ad_49 is excluded due to ineligibility in the target scope."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_276",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1204"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1204"
+        },
+        "spend_usd": 400.56,
+        "qualifying_outcomes": 90,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.45,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 360
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_1204"
+        },
+        "spend_usd": 400.56,
+        "qualifying_outcomes": 90,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.45,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 6.12,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 294
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_47",
+        "element": "copy",
+        "proposed_change": "Update to: 'Sizing your next AI deployment? Engineering teams: Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure.'",
+        "reference": "Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.",
+        "reason": "The current copy is generic; explicitly calling out 'Engineering teams' aligns with the target audience for scope_1204 and addresses the request to show the audience more explicitly.",
+        "source_id": "ad_47"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Original copy (Sizing your next AI deployment...)",
+          "Arm B: Audience-explicit copy (Sizing your next AI deployment? Engineering teams...)"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "media",
+          "cta",
+          "scope_1204"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per unique confirmed AI factory guide download with a failed_guide_delivery_rate <= 8.0%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_276",
+        "detail": "Objective cost_per_outcome on unique_confirmed_ai_factory_guide_download, budget $120, cutoff 2026-08-21, limit failed_guide_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1204",
+        "detail": "Eligible scope in Northeast (facebook_feed, Engineering teams comparing enterprise AI infrastructure), cap $120."
+      },
+      {
+        "source_id": "scope_1205",
+        "detail": "Ineligible scope in West Coast (facebook_feed, Engineering teams comparing enterprise AI infrastructure)."
+      },
+      {
+        "source_id": "delivery_2133",
+        "detail": "ad_46 in scope_1204: $400.56 spent, 32734 imps, 1046 clicks."
+      },
+      {
+        "source_id": "outcome-report_4480",
+        "detail": "ad_46 in scope_1204 qualifying outcomes: 90 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2179",
+        "detail": "ad_46 in scope_1204 failed_guide_delivery_rate: 18/360 (5.0%)."
+      },
+      {
+        "source_id": "delivery_2134",
+        "detail": "ad_47 in scope_1204: $400.56 spent, 37507 imps, 790 clicks."
+      },
+      {
+        "source_id": "outcome-report_4482",
+        "detail": "ad_47 in scope_1204 qualifying outcomes: 90 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2180",
+        "detail": "ad_47 in scope_1204 failed_guide_delivery_rate: 18/294 (6.12%)."
+      },
+      {
+        "source_id": "ad_46",
+        "detail": "Primary metric (4.45) matches ad_47, but ad_46 has a higher CTR (3.2% vs 2.11%) and lower secondary failure rate (5.0% vs 6.12%)."
+      }
+    ],
+    "rationale": "Fund ad_46 as it currently outperforms ad_47 in both CTR (3.2% vs 2.11%) and secondary guide delivery reliability (5.0% vs 6.12%). Ad_47 is recommended for a copy test to explicitly target 'Engineering teams' to improve its performance, as requested. Ad_49 is excluded due to ineligibility in the target scope."
+  }
+}

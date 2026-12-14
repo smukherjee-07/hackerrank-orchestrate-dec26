@@ -1,0 +1,235 @@
+{
+  "case_id": "case_118",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-04",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_118"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_118"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_118",
+        "as_of": "2026-11-04"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_08"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_38\",\n      \"element\": \"CTA\",\n      \"proposed_change\": \"Update CTA to 'Check trade-in value' to match the high-performing intent of ad_37's copy/CTA alignment.\",\n      \"reference\": \"ad_37 CTA: 'Check trade-in value'\",\n      \"reason\": \"ad_38 is the only eligible performer but uses a generic 'Shop Now' CTA; aligning with the specific trade-in value proposition may improve conversion efficiency.\",\n      \"source_id\": \"ad_38\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: ad_38 with original 'Shop Now' CTA\",\n        \"Arm B: ad_38 with updated 'Check trade-in value' CTA\"\n      ],\n      \"varied\": [\n        \"CTA text\"\n      ],\n      \"held_fixed\": [\n        \"Creative media\",\n        \"Copy\",\n        \"Audience (scope_376)\"\n      ],\n      \"decision_rule\": \"Switch if Arm B demonstrates a lower cost per completed eligible trade-in estimate.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_38\",\n      \"detail\": \"Confirmed 10 outcomes at $10.39/out, meeting the >8 outcome threshold for funding.\"\n    },\n    {\n      \"source_id\": \"ad_37\",\n      \"detail\": \"Invalid estimate rate of 6.19% meets the <8.0% rule, but ad_37 has 0 outcomes, making ad_38 the only viable f",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_38",
+        "element": "CTA",
+        "proposed_change": "Update CTA to 'Check trade-in value' to match the high-performing intent of ad_37's copy/CTA alignment.",
+        "reference": "ad_37 CTA: 'Check trade-in value'",
+        "reason": "ad_38 is the only eligible performer but uses a generic 'Shop Now' CTA; aligning with the specific trade-in value proposition may improve conversion efficiency.",
+        "source_id": "ad_38"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: ad_38 with original 'Shop Now' CTA",
+          "Arm B: ad_38 with updated 'Check trade-in value' CTA"
+        ],
+        "varied": [
+          "CTA text"
+        ],
+        "held_fixed": [
+          "Creative media",
+          "Copy",
+          "Audience (scope_376)"
+        ],
+        "decision_rule": "Switch if Arm B demonstrates a lower cost per completed eligible trade-in estimate.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_38",
+        "detail": "Confirmed 10 outcomes at $10.39/out, meeting the >8 outcome threshold for funding."
+      },
+      {
+        "source_id": "ad_37",
+        "detail": "Invalid estimate rate of 6.19% meets the <8.0% rule, but ad_37 has 0 outcomes, making ad_38 the only viable funding candidate."
+      }
+    ],
+    "rationale": "Fund ad_38 with the remaining $155 as it is the only variant with confirmed outcomes (10) exceeding the 8-outcome threshold. ad_37 is excluded from funding due to zero outcomes. A CTA test is recommended for ad_38 to align its 'Shop Now' button with the more specific 'Check trade-in value' CTA used by ad_37."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_118",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_376"
+        },
+        "allocation_usd": 77
+      }
+    ],
+    "unallocated_budget_usd": 78,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_376"
+        },
+        "spend_usd": 103.95,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 6.19,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 6,
+          "denominator": 97
+        }
+      },
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_376"
+        },
+        "spend_usd": 103.95,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.39,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 5.49,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 5,
+          "denominator": 91
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_38",
+        "element": "CTA",
+        "proposed_change": "Update CTA to 'Check trade-in value' to match the high-performing intent of ad_37's copy/CTA alignment.",
+        "reference": "ad_37 CTA: 'Check trade-in value'",
+        "reason": "ad_38 is the only eligible performer but uses a generic 'Shop Now' CTA; aligning with the specific trade-in value proposition may improve conversion efficiency.",
+        "source_id": "ad_38"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_38 with original 'Shop Now' CTA",
+          "Arm B: ad_38 with updated 'Check trade-in value' CTA"
+        ],
+        "varied": [
+          "CTA text"
+        ],
+        "held_fixed": [
+          "Creative media",
+          "Copy",
+          "Audience (scope_376)"
+        ],
+        "decision_rule": "Switch if Arm B demonstrates a lower cost per completed eligible trade-in estimate."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_118",
+        "detail": "Objective cost_per_outcome on first_completed_eligible_trade_in_estimate, budget $155, cutoff 2026-11-04, limit invalid_estimate_rate <= 8%."
+      },
+      {
+        "source_id": "scope_376",
+        "detail": "Eligible scope in California (google_display, iPhone shoppers who opened a trade-in quote)."
+      },
+      {
+        "source_id": "delivery_885",
+        "detail": "ad_37 in scope_376: $103.95 spent, 8456 imps, 261 clicks."
+      },
+      {
+        "source_id": "outcome-report_1793",
+        "detail": "ad_37 in scope_376 qualifying outcomes: None (pending)."
+      },
+      {
+        "source_id": "secondary-report_954",
+        "detail": "ad_37 in scope_376 invalid_estimate_rate: 6/97 (6.19%)."
+      },
+      {
+        "source_id": "ad-limit_81",
+        "detail": "Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "delivery_886",
+        "detail": "ad_38 in scope_376: $103.95 spent, 8840 imps, 234 clicks."
+      },
+      {
+        "source_id": "outcome-report_1792",
+        "detail": "ad_38 in scope_376 qualifying outcomes: 10 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_955",
+        "detail": "ad_38 in scope_376 invalid_estimate_rate: 5/91 (5.49%)."
+      },
+      {
+        "source_id": "ad_38",
+        "detail": "Confirmed 10 outcomes at $10.39/out, meeting the >8 outcome threshold for funding."
+      },
+      {
+        "source_id": "ad_37",
+        "detail": "Invalid estimate rate of 6.19% meets the <8.0% rule, but ad_37 has 0 outcomes, making ad_38 the only viable funding candidate."
+      }
+    ],
+    "rationale": "Fund ad_38 with the remaining $155 as it is the only variant with confirmed outcomes (10) exceeding the 8-outcome threshold. ad_37 is excluded from funding due to zero outcomes. A CTA test is recommended for ad_38 to align its 'Shop Now' button with the more specific 'Check trade-in value' CTA used by ad_37."
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "case_id": "case_437",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-08",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_437"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_437"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_437",
+        "as_of": "2026-05-08"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_27"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"delivery_690\", \"detail\": \"Arm A control delivery and performance in Northeast.\"},\n    {\"source_id\": \"delivery_691\", \"detail\": \"Arm B treatment delivery and performance in Northeast, pending secondary settlement.\"}\n  ],\n  \"rationale\": \"The team cannot apply the proposed creative edit in Northeast before the next flight because ad_183's secondary limit status is pending settlement until 2026-05-13, which is past the deadline of 2026-05-12. Therefore, only ad_127 is funded within the baseline allocation of $160.0. All numbers and constraints reflect the provided evidence.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_690",
+        "detail": "Arm A control delivery and performance in Northeast."
+      },
+      {
+        "source_id": "delivery_691",
+        "detail": "Arm B treatment delivery and performance in Northeast, pending secondary settlement."
+      }
+    ],
+    "rationale": "The team cannot apply the proposed creative edit in Northeast before the next flight because ad_183's secondary limit status is pending settlement until 2026-05-13, which is past the deadline of 2026-05-12. Therefore, only ad_127 is funded within the baseline allocation of $160.0. All numbers and constraints reflect the provided evidence."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_437",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_237"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_237"
+        },
+        "spend_usd": 652.88,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.83,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 8.79,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 64,
+          "denominator": 728
+        }
+      },
+      {
+        "ad_variant_id": "ad_183",
+        "scope": {
+          "scope_id": "scope_237"
+        },
+        "spend_usd": 652.88,
+        "qualifying_outcomes": 184,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_437",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy. The caption opens with “Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a…” The button reads “Shop Now”"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "arm_01 (ad_127, delivery_690): $652.88 spent, 112 outcomes ($5.83/outcome), 8.79% (64/728, passed <= 10%); arm_02 (ad_183, delivery_691): $652.88 spent, 184 outcomes ($3.55/outcome), secondary pending."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_437",
+        "detail": "Objective cost_per_outcome on retained_order_with_featured_creme_bar, budget $160, cutoff 2026-05-08, limit featured_bar_substitution_rate <= 10%."
+      },
+      {
+        "source_id": "scope_237",
+        "detail": "Eligible scope in Northeast (facebook_feed, Shoppers looking for Creme Bars at participating retailers), cap $160."
+      },
+      {
+        "source_id": "scope_238",
+        "detail": "Ineligible scope in Midwest (facebook_feed, Shoppers looking for Creme Bars at participating retailers)."
+      },
+      {
+        "source_id": "ab-test_437",
+        "detail": "Completed A/B comparison reported 2026-05-06."
+      },
+      {
+        "source_id": "delivery_690",
+        "detail": "ad_127 in scope_237: $652.88 spent, 48101 imps, 2118 clicks."
+      },
+      {
+        "source_id": "outcome-report_1436",
+        "detail": "ad_127 in scope_237 qualifying outcomes: 112 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_787",
+        "detail": "ad_127 in scope_237 featured_bar_substitution_rate: 64/728 (8.79%)."
+      },
+      {
+        "source_id": "delivery_691",
+        "detail": "ad_183 in scope_237: $652.88 spent, 48101 imps, 2563 clicks."
+      },
+      {
+        "source_id": "outcome-report_1438",
+        "detail": "ad_183 in scope_237 qualifying outcomes: 184 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_788",
+        "detail": "ad_183 in scope_237 featured_bar_substitution_rate: pending (settles 2026-05-13)."
+      }
+    ],
+    "rationale": "The team cannot apply the proposed creative edit in Northeast before the next flight because ad_183's secondary limit status is pending settlement until 2026-05-13, which is past the deadline of 2026-05-12. Therefore, only ad_127 is funded within the baseline allocation of $160.0. All numbers and constraints reflect the provided evidence."
+  }
+}

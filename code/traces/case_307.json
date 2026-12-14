@@ -1,0 +1,192 @@
+{
+  "case_id": "case_307",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-26",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_307"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_307"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_307",
+        "as_of": "2026-03-26"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_09"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_41\",\n      \"detail\": \"Historical performance: $1041.5 spend, 190 outcomes. Secondary rate 7.63% (meets <10% rule).\"\n    },\n    {\n      \"source_id\": \"ad_42\",\n      \"detail\": \"Historical performance: $1041.5 spend, 130 outcomes. Secondary rate 7.41% (meets <10% rule).\"\n    }\n  ],\n  \"rationale\": \"Ad 41 is the optimal choice, projecting 13 outcomes (calculated as $75 budget / $1041.5 historical spend * 190 outcomes = 13.67, rounded down) compared to Ad 42's projected 9 outcomes ($151 budget / $1041.5 historical spend * 130 outcomes = 18.85, but limited by the $151 block price vs $160 total budget, and lower efficiency). Ad 41 delivers higher volume per dollar while maintaining a compliant secondary return rate of 7.63%.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_41",
+        "detail": "Historical performance: $1041.5 spend, 190 outcomes. Secondary rate 7.63% (meets <10% rule)."
+      },
+      {
+        "source_id": "ad_42",
+        "detail": "Historical performance: $1041.5 spend, 130 outcomes. Secondary rate 7.41% (meets <10% rule)."
+      }
+    ],
+    "rationale": "Ad 41 is the optimal choice, projecting 13 outcomes (calculated as $75 budget / $1041.5 historical spend * 190 outcomes = 13.67, rounded down) compared to Ad 42's projected 9 outcomes ($151 budget / $1041.5 historical spend * 130 outcomes = 18.85, but limited by the $151 block price vs $160 total budget, and lower efficiency). Ad 41 delivers higher volume per dollar while maintaining a compliant secondary return rate of 7.63%."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_307",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_480"
+        },
+        "allocation_usd": 75
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_480"
+        },
+        "allocation_usd": 85
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_480"
+        },
+        "spend_usd": 1041.5,
+        "qualifying_outcomes": 190,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 190.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.63,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 81,
+          "denominator": 1062
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_480"
+        },
+        "spend_usd": 1041.5,
+        "qualifying_outcomes": 130,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 130.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 810
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_307",
+        "detail": "Objective max_confirmed_outcomes on retained_eligible_fold8_switcher_order, budget $160, cutoff 2026-03-26, limit eligible_fold8_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_480",
+        "detail": "Eligible scope in California (youtube_in_feed, Phone switchers checking whether their chats and photos will transfer), cap $160."
+      },
+      {
+        "source_id": "scope_481",
+        "detail": "Ineligible scope in Seoul (youtube_in_feed, Phone switchers checking whether their chats and photos will transfer)."
+      },
+      {
+        "source_id": "ad-limit_716",
+        "detail": "Signed indivisible booking for the next flight: $75 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included"
+      },
+      {
+        "source_id": "delivery_1045",
+        "detail": "ad_41 in scope_480: $1041.5 spent, 98907 imps, 2633 clicks."
+      },
+      {
+        "source_id": "outcome-report_2161",
+        "detail": "ad_41 in scope_480 qualifying outcomes: 190 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1114",
+        "detail": "ad_41 in scope_480 eligible_fold8_return_rate: 81/1062 (7.63%)."
+      },
+      {
+        "source_id": "ad-limit_718",
+        "detail": "Signed indivisible booking for the next flight: $151 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already include"
+      },
+      {
+        "source_id": "delivery_1046",
+        "detail": "ad_42 in scope_480: $1041.5 spent, 94006 imps, 3290 clicks."
+      },
+      {
+        "source_id": "outcome-report_2163",
+        "detail": "ad_42 in scope_480 qualifying outcomes: 130 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1115",
+        "detail": "ad_42 in scope_480 eligible_fold8_return_rate: 60/810 (7.41%)."
+      },
+      {
+        "source_id": "ad_41",
+        "detail": "Historical performance: $1041.5 spend, 190 outcomes. Secondary rate 7.63% (meets <10% rule)."
+      },
+      {
+        "source_id": "ad_42",
+        "detail": "Historical performance: $1041.5 spend, 130 outcomes. Secondary rate 7.41% (meets <10% rule)."
+      }
+    ],
+    "rationale": "Ad 41 is the optimal choice, projecting 13 outcomes (calculated as $75 budget / $1041.5 historical spend * 190 outcomes = 13.67, rounded down) compared to Ad 42's projected 9 outcomes ($151 budget / $1041.5 historical spend * 130 outcomes = 18.85, but limited by the $151 block price vs $160 total budget, and lower efficiency). Ad 41 delivers higher volume per dollar while maintaining a compliant secondary return rate of 7.63%."
+  }
+}

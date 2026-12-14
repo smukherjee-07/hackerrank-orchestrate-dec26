@@ -1,0 +1,231 @@
+{
+  "case_id": "case_607",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-08",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_607"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_607"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_607",
+        "as_of": "2026-11-08"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_08"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_37\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Update copy to emphasize the 'Check trade-in value' CTA and specific device condition benefits, similar to the higher-performing ad_38 structure.\",\n      \"reference\": \"ad_37 copy: 'Save on a new iPhone 18 Pro by trading in your Android phone.'\",\n      \"reason\": \"ad_37 is currently outperforming ad_38 in cost-per-outcome (5.47 vs 7.46) within the eligible scope_1367, suggesting the value-focused messaging is more effective for this audience.\",\n      \"source_id\": \"ad_37\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: ad_37 (Value-focused copy)\",\n        \"Arm B: ad_38 (Upgrade-focused copy)\"\n      ],\n      \"varied\": [\n        \"copy_angle\"\n      ],\n      \"held_fixed\": [\n        \"placement\",\n        \"audience\",\n        \"budget\"\n      ],\n      \"decision_rule\": \"Switch if ad_38 achieves a cost-per-outcome below 5.47 in a controlled test environment.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_37\",\n      \"detail\": \"ad_37@scope_1367 achieved a primary metric of 5.47 cost-per-outcome, outperforming ad_38@scope_1367 (7.46).\"\n    }\n  ],\n  \"rationale\": \"Fund ad_37 in scope_1367 as it is the only",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_37",
+        "element": "copy",
+        "proposed_change": "Update copy to emphasize the 'Check trade-in value' CTA and specific device condition benefits, similar to the higher-performing ad_38 structure.",
+        "reference": "ad_37 copy: 'Save on a new iPhone 18 Pro by trading in your Android phone.'",
+        "reason": "ad_37 is currently outperforming ad_38 in cost-per-outcome (5.47 vs 7.46) within the eligible scope_1367, suggesting the value-focused messaging is more effective for this audience.",
+        "source_id": "ad_37"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: ad_37 (Value-focused copy)",
+          "Arm B: ad_38 (Upgrade-focused copy)"
+        ],
+        "varied": [
+          "copy_angle"
+        ],
+        "held_fixed": [
+          "placement",
+          "audience",
+          "budget"
+        ],
+        "decision_rule": "Switch if ad_38 achieves a cost-per-outcome below 5.47 in a controlled test environment.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_37",
+        "detail": "ad_37@scope_1367 achieved a primary metric of 5.47 cost-per-outcome, outperforming ad_38@scope_1367 (7.46)."
+      }
+    ],
+    "rationale": "Fund ad_37 in scope_1367 as it is the only eligible placement meeting the secondary rule (invalid_estimate_rate <= 8.0%) with a superior cost-per-outcome of 5.47 compared to ad_38's 7.46. Other placements (scope_1366, scope_1368) are ineligible for the primary objective. The past campaign data is not a usable benchmark due to lack of direct alignment with current campaign constraints."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_607",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_1367"
+        },
+        "allocation_usd": 155
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_1367"
+        },
+        "spend_usd": 903.21,
+        "qualifying_outcomes": 165,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 5.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 22,
+          "denominator": 407
+        }
+      },
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_1367"
+        },
+        "spend_usd": 903.21,
+        "qualifying_outcomes": 121,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.46,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 33,
+          "denominator": 561
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_37",
+        "element": "copy",
+        "proposed_change": "Update copy to emphasize the 'Check trade-in value' CTA and specific device condition benefits, similar to the higher-performing ad_38 structure.",
+        "reference": "ad_37 copy: 'Save on a new iPhone 18 Pro by trading in your Android phone.'",
+        "reason": "ad_37 is currently outperforming ad_38 in cost-per-outcome (5.47 vs 7.46) within the eligible scope_1367, suggesting the value-focused messaging is more effective for this audience.",
+        "source_id": "ad_37"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_37 (Value-focused copy)",
+          "Arm B: ad_38 (Upgrade-focused copy)"
+        ],
+        "varied": [
+          "copy_angle"
+        ],
+        "held_fixed": [
+          "placement",
+          "audience",
+          "budget"
+        ],
+        "decision_rule": "Switch if ad_38 achieves a cost-per-outcome below 5.47 in a controlled test environment."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_607",
+        "detail": "Objective cost_per_outcome on first_completed_eligible_trade_in_estimate, budget $155, cutoff 2026-11-08, limit invalid_estimate_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1366",
+        "detail": "Ineligible scope in California (facebook_feed, iPhone shoppers comparing trade-in values for an upgrade)."
+      },
+      {
+        "source_id": "scope_1367",
+        "detail": "Eligible scope in California (facebook_feed, iPhone shoppers comparing trade-in values for an upgrade), cap $155."
+      },
+      {
+        "source_id": "scope_1368",
+        "detail": "Ineligible scope in New York (facebook_feed, iPhone shoppers comparing trade-in values for an upgrade)."
+      },
+      {
+        "source_id": "delivery_2353",
+        "detail": "ad_37 in scope_1367: $903.21 spent, 70136 imps, 1727 clicks."
+      },
+      {
+        "source_id": "outcome-report_4941",
+        "detail": "ad_37 in scope_1367 qualifying outcomes: 165 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2365",
+        "detail": "ad_37 in scope_1367 invalid_estimate_rate: 22/407 (5.41%)."
+      },
+      {
+        "source_id": "delivery_2354",
+        "detail": "ad_38 in scope_1367: $903.21 spent, 85910 imps, 1860 clicks."
+      },
+      {
+        "source_id": "outcome-report_4943",
+        "detail": "ad_38 in scope_1367 qualifying outcomes: 121 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2366",
+        "detail": "ad_38 in scope_1367 invalid_estimate_rate: 33/561 (5.88%)."
+      },
+      {
+        "source_id": "ad_37",
+        "detail": "ad_37@scope_1367 achieved a primary metric of 5.47 cost-per-outcome, outperforming ad_38@scope_1367 (7.46)."
+      }
+    ],
+    "rationale": "Fund ad_37 in scope_1367 as it is the only eligible placement meeting the secondary rule (invalid_estimate_rate <= 8.0%) with a superior cost-per-outcome of 5.47 compared to ad_38's 7.46. Other placements (scope_1366, scope_1368) are ineligible for the primary objective. The past campaign data is not a usable benchmark due to lack of direct alignment with current campaign constraints."
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "case_id": "case_411",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-20",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_411"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_411"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_411",
+        "as_of": "2026-11-20"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_19"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_171\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Prepend the opening line: 'Check delivery for your PIN code before browsing the first-order offer.'\",\n      \"reference\": \"ad_171 copy\",\n      \"reason\": \"Adding this opening line improved primary value (cost per completed first app order) from 7.63 (ad_85) to 3.81 (ad_171) in Hyderabad.\",\n      \"source_id\": \"ad_171\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_171\",\n      \"detail\": \"ad_171 achieved a primary value of 3.81 with spend=$640.8 and 168 outcomes.\"\n    },\n    {\n      \"source_id\": \"ad_85\",\n      \"detail\": \"ad_85 achieved a primary value of 7.63 with spend=$640.8 and 84 outcomes.\"\n    }\n  ],\n  \"rationale\": \"We can claim that adding the opening line 'Check delivery for your PIN code before browsing the first-order offer.' to the caption (as seen in ad_171) doubled qualifying outcomes from 84 to 168 and improved the cost per outcome from 7.63 to 3.81 compared to the control (ad_85). This creative edit can be repeated in matching Google Display scopes targeting new Flipkart app shoppers checking PIN-code delivery with english language (en-IN). No new test is proposed as no follow-up test was requested.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_171",
+        "element": "ad_copy",
+        "proposed_change": "Prepend the opening line: 'Check delivery for your PIN code before browsing the first-order offer.'",
+        "reference": "ad_171 copy",
+        "reason": "Adding this opening line improved primary value (cost per completed first app order) from 7.63 (ad_85) to 3.81 (ad_171) in Hyderabad.",
+        "source_id": "ad_171"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_171",
+        "detail": "ad_171 achieved a primary value of 3.81 with spend=$640.8 and 168 outcomes."
+      },
+      {
+        "source_id": "ad_85",
+        "detail": "ad_85 achieved a primary value of 7.63 with spend=$640.8 and 84 outcomes."
+      }
+    ],
+    "rationale": "We can claim that adding the opening line 'Check delivery for your PIN code before browsing the first-order offer.' to the caption (as seen in ad_171) doubled qualifying outcomes from 84 to 168 and improved the cost per outcome from 7.63 to 3.81 compared to the control (ad_85). This creative edit can be repeated in matching Google Display scopes targeting new Flipkart app shoppers checking PIN-code delivery with english language (en-IN). No new test is proposed as no follow-up test was requested."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_411",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_171",
+        "scope": {
+          "scope_id": "scope_202"
+        },
+        "allocation_usd": 120
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_171",
+        "scope": {
+          "scope_id": "scope_202"
+        },
+        "spend_usd": 640.8,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.81,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 66,
+          "denominator": 726
+        }
+      },
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_202"
+        },
+        "spend_usd": 640.8,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.63,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 660
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_171",
+        "element": "ad_copy",
+        "proposed_change": "Prepend the opening line: 'Check delivery for your PIN code before browsing the first-order offer.'",
+        "reference": "ad_171 copy",
+        "reason": "Adding this opening line improved primary value (cost per completed first app order) from 7.63 (ad_85) to 3.81 (ad_171) in Hyderabad.",
+        "source_id": "ad_171"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_411",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "arm_01 (ad_85, delivery_637): $640.8 spent, 84 outcomes ($7.63/outcome), 9.09% (60/660, passed <= 10%); arm_02 (ad_171, delivery_638): $640.8 spent, 168 outcomes ($3.81/outcome), 9.09% (66/726, passed <= 10%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_411",
+        "detail": "Objective cost_per_outcome on first_paid_delivered_eligible_app_order, budget $120, cutoff 2026-11-20, limit first_order_delivery_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_202",
+        "detail": "Eligible scope in Hyderabad (google_display, New Flipkart app shoppers checking PIN-code delivery), cap $120."
+      },
+      {
+        "source_id": "scope_203",
+        "detail": "Ineligible scope in Pune (google_display, New Flipkart app shoppers checking PIN-code delivery)."
+      },
+      {
+        "source_id": "ab-test_411",
+        "detail": "Completed A/B comparison reported 2026-07-26."
+      },
+      {
+        "source_id": "delivery_638",
+        "detail": "ad_171 in scope_202: $640.8 spent, 122936 imps, 3044 clicks."
+      },
+      {
+        "source_id": "outcome-report_1332",
+        "detail": "ad_171 in scope_202 qualifying outcomes: 168 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_732",
+        "detail": "ad_171 in scope_202 first_order_delivery_failure_rate: 66/726 (9.09%)."
+      },
+      {
+        "source_id": "delivery_637",
+        "detail": "ad_85 in scope_202: $640.8 spent, 122936 imps, 2675 clicks."
+      },
+      {
+        "source_id": "outcome-report_1330",
+        "detail": "ad_85 in scope_202 qualifying outcomes: 84 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_731",
+        "detail": "ad_85 in scope_202 first_order_delivery_failure_rate: 60/660 (9.09%)."
+      },
+      {
+        "source_id": "ad_171",
+        "detail": "ad_171 achieved a primary value of 3.81 with spend=$640.8 and 168 outcomes."
+      },
+      {
+        "source_id": "ad_85",
+        "detail": "ad_85 achieved a primary value of 7.63 with spend=$640.8 and 84 outcomes."
+      }
+    ],
+    "rationale": "We can claim that adding the opening line 'Check delivery for your PIN code before browsing the first-order offer.' to the caption (as seen in ad_171) doubled qualifying outcomes from 84 to 168 and improved the cost per outcome from 7.63 to 3.81 compared to the control (ad_85). This creative edit can be repeated in matching Google Display scopes targeting new Flipkart app shoppers checking PIN-code delivery with english language (en-IN). No new test is proposed as no follow-up test was requested."
+  }
+}

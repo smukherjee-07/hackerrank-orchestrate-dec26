@@ -1,0 +1,278 @@
+{
+  "case_id": "case_192",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-16",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_192"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_192"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_192",
+        "as_of": "2026-07-16"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_25"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 6
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_201\",\n      \"element\": \"Video Sequence\",\n      \"proposed_change\": \"Move the high-performing segment (00:33.01–00:34.61) to the front of the creative.\",\n      \"reference\": \"00:33.01–00:34.61\",\n      \"reason\": \"Video segment 562 in ad_201 generated the highest CTA clicks (78) compared to other segments in that delivery, indicating stronger viewer intent.\",\n      \"source_id\": \"video-segment_562\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Control (Current ad_201 edit)\",\n        \"Arm B: Test (ad_201 with 00:33.01–00:34.61 moved to 00:00.00)\"\n      ],\n      \"varied\": [\n        \"Video sequence/hook\"\n      ],\n      \"held_fixed\": [\n        \"Audience (California Shoppers)\",\n        \"Placement (Instagram Feed)\",\n        \"Offer\",\n        \"Destination\",\n        \"CTA\"\n      ],\n      \"decision_rule\": \"Switch if Arm B achieves a lower cost per retained order while maintaining a return rate <= 10%.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2073\",\n      \"detail\": \"ad_201 achieved a primary value of 9.94 (cost per retained order) and a secondary return rate of 6.35%, outperforming ad_200 (13.45 primary, 6.67% secondary).\"\n    }\n  ],\n  \"rational",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_201",
+        "element": "Video Sequence",
+        "proposed_change": "Move the high-performing segment (00:33.01–00:34.61) to the front of the creative.",
+        "reference": "00:33.01–00:34.61",
+        "reason": "Video segment 562 in ad_201 generated the highest CTA clicks (78) compared to other segments in that delivery, indicating stronger viewer intent.",
+        "source_id": "video-segment_562"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Control (Current ad_201 edit)",
+          "Arm B: Test (ad_201 with 00:33.01–00:34.61 moved to 00:00.00)"
+        ],
+        "varied": [
+          "Video sequence/hook"
+        ],
+        "held_fixed": [
+          "Audience (California Shoppers)",
+          "Placement (Instagram Feed)",
+          "Offer",
+          "Destination",
+          "CTA"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per retained order while maintaining a return rate <= 10%.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_2073",
+        "detail": "ad_201 achieved a primary value of 9.94 (cost per retained order) and a secondary return rate of 6.35%, outperforming ad_200 (13.45 primary, 6.67% secondary)."
+      }
+    ],
+    "rationale": "Ad_201 is the clear winner with a superior cost per retained order of $9.94 compared to ad_200's $13.45, both meeting the <10% return rate threshold. Ad_201 should be funded for the California scope. The proposed test focuses on optimizing the hook of ad_201 by moving the high-intent segment (00:33.01–00:34.61) to the front to improve click-through efficiency."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_192",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_201",
+        "scope": {
+          "scope_id": "scope_1161"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_200",
+        "scope": {
+          "scope_id": "scope_1161"
+        },
+        "spend_usd": 685.71,
+        "qualifying_outcomes": 51,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 13.45,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 300
+        }
+      },
+      {
+        "ad_variant_id": "ad_201",
+        "scope": {
+          "scope_id": "scope_1161"
+        },
+        "spend_usd": 685.71,
+        "qualifying_outcomes": 69,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.94,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 6.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 315
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_201",
+        "element": "Video Sequence",
+        "proposed_change": "Move the high-performing segment (00:33.01–00:34.61) to the front of the creative.",
+        "reference": "00:33.01–00:34.61",
+        "reason": "Video segment 562 in ad_201 generated the highest CTA clicks (78) compared to other segments in that delivery, indicating stronger viewer intent.",
+        "source_id": "video-segment_562"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_192",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "arm_01 (ad_201, delivery_2073): $685.71 spent, 69 outcomes ($9.94/outcome), 6.35% (20/315, passed <= 10%); arm_02 (ad_200, delivery_2072): $685.71 spent, 51 outcomes ($13.45/outcome), 6.67% (20/300, passed <= 10%)."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Control (Current ad_201 edit)",
+          "Arm B: Test (ad_201 with 00:33.01–00:34.61 moved to 00:00.00)"
+        ],
+        "varied": [
+          "Video sequence/hook"
+        ],
+        "held_fixed": [
+          "Audience (California Shoppers)",
+          "Placement (Instagram Feed)",
+          "Offer",
+          "Destination",
+          "CTA"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per retained order while maintaining a return rate <= 10%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_192",
+        "detail": "Objective cost_per_outcome on retained_eligible_soundgear_clips_order, budget $150, cutoff 2026-07-16, limit eligible_soundgear_clips_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1161",
+        "detail": "Eligible scope in California (instagram_feed, Shoppers comparing open-ear earbuds for calls), cap $150."
+      },
+      {
+        "source_id": "scope_1162",
+        "detail": "Ineligible scope in Florida (instagram_feed, Shoppers comparing open-ear earbuds for calls)."
+      },
+      {
+        "source_id": "ab-test_192",
+        "detail": "Completed A/B comparison reported 2026-07-15."
+      },
+      {
+        "source_id": "ad-limit_825",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The fit placement requires a side-on view that makes the position of the blue open-ear cli"
+      },
+      {
+        "source_id": "delivery_2072",
+        "detail": "ad_200 in scope_1161: $685.71 spent, 58936 imps, 1659 clicks."
+      },
+      {
+        "source_id": "outcome-report_5236",
+        "detail": "ad_200 in scope_1161 qualifying outcomes: 51 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2125",
+        "detail": "ad_200 in scope_1161 eligible_soundgear_clips_return_rate: 20/300 (6.67%)."
+      },
+      {
+        "source_id": "ad-limit_826",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The fit placement requires a side-on view that makes the position of the blue open-ear cli"
+      },
+      {
+        "source_id": "delivery_2073",
+        "detail": "ad_201 in scope_1161: $685.71 spent, 64839 imps, 1576 clicks."
+      },
+      {
+        "source_id": "outcome-report_5237",
+        "detail": "ad_201 in scope_1161 qualifying outcomes: 69 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2126",
+        "detail": "ad_201 in scope_1161 eligible_soundgear_clips_return_rate: 20/315 (6.35%)."
+      },
+      {
+        "source_id": "video-segment_564",
+        "detail": "Video segment 00:00.40–00:01.68 on delivery_2072: 13555->10708 playbacks, 49 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_565",
+        "detail": "Video segment 00:01.68–00:03.24 on delivery_2072: 10708->8404 playbacks, 82 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_566",
+        "detail": "Video segment 00:03.24–00:04.40 on delivery_2072: 8404->7455 playbacks, 66 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_561",
+        "detail": "Video segment 00:31.70–00:33.01 on delivery_2073: 14913->11781 playbacks, 47 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_562",
+        "detail": "Video segment 00:33.01–00:34.61 on delivery_2073: 11781->9246 playbacks, 78 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_563",
+        "detail": "Video segment 00:34.61–00:35.80 on delivery_2073: 9246->8202 playbacks, 63 CTA clicks."
+      }
+    ],
+    "rationale": "Ad_201 is the clear winner with a superior cost per retained order of $9.94 compared to ad_200's $13.45, both meeting the <10% return rate threshold. Ad_201 should be funded for the California scope. The proposed test focuses on optimizing the hook of ad_201 by moving the high-intent segment (00:33.01–00:34.61) to the front to improve click-through efficiency."
+  }
+}

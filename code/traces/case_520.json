@@ -1,0 +1,192 @@
+{
+  "case_id": "case_520",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-04",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_520"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_520"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_520",
+        "as_of": "2026-06-04"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_03"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"ad_12\", \"detail\": \"Spend $811.3, outcomes 119, secondary 7.14% uninstall rate.\"},\n    {\"source_id\": \"ad_13\", \"detail\": \"Spend $811.3, outcomes 91, secondary 7.89% uninstall rate.\"}\n  ],\n  \"rationale\": \"Fund ad_12 with its signed indivisible block of $60 (quoted budget $60 / historical spend $811.3 * 119 outcomes = 8 projected outcomes, rounded down), meeting the secondary rule of <= 10.0% uninstall rate (7.14%). Ad_13 requires $123 which exceeds the remaining budget capacity given the $130 total budget constraint and baseline allocations. Vancouver placement ad_13@scope_597 is ineligible (elig_scope=0).\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_12",
+        "detail": "Spend $811.3, outcomes 119, secondary 7.14% uninstall rate."
+      },
+      {
+        "source_id": "ad_13",
+        "detail": "Spend $811.3, outcomes 91, secondary 7.89% uninstall rate."
+      }
+    ],
+    "rationale": "Fund ad_12 with its signed indivisible block of $60 (quoted budget $60 / historical spend $811.3 * 119 outcomes = 8 projected outcomes, rounded down), meeting the secondary rule of <= 10.0% uninstall rate (7.14%). Ad_13 requires $123 which exceeds the remaining budget capacity given the $130 total budget constraint and baseline allocations. Vancouver placement ad_13@scope_597 is ineligible (elig_scope=0)."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_520",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_596"
+        },
+        "allocation_usd": 60
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_596"
+        },
+        "allocation_usd": 70
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_596"
+        },
+        "spend_usd": 811.3,
+        "qualifying_outcomes": 119,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 119.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 490
+        }
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_596"
+        },
+        "spend_usd": 811.3,
+        "qualifying_outcomes": 91,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 91.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 63,
+          "denominator": 798
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_520",
+        "detail": "Objective max_confirmed_outcomes on first_fulfilled_attributed_app_order, budget $130, cutoff 2026-06-04, limit seven_day_uninstall_rate <= 10%."
+      },
+      {
+        "source_id": "scope_596",
+        "detail": "Eligible scope in Seattle (facebook_feed, New iPhone customers checking the Starbucks Rewards offer)."
+      },
+      {
+        "source_id": "scope_597",
+        "detail": "Ineligible scope in Vancouver (facebook_feed, New iPhone customers checking the Starbucks Rewards offer)."
+      },
+      {
+        "source_id": "ad-limit_722",
+        "detail": "Signed indivisible booking for the next flight: $60 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included"
+      },
+      {
+        "source_id": "delivery_1222",
+        "detail": "ad_12 in scope_596: $811.3 spent, 71629 imps, 2990 clicks."
+      },
+      {
+        "source_id": "outcome-report_2557",
+        "detail": "ad_12 in scope_596 qualifying outcomes: 119 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1291",
+        "detail": "ad_12 in scope_596 seven_day_uninstall_rate: 35/490 (7.14%)."
+      },
+      {
+        "source_id": "ad-limit_724",
+        "detail": "Signed indivisible booking for the next flight: $123 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already include"
+      },
+      {
+        "source_id": "delivery_1221",
+        "detail": "ad_13 in scope_596: $811.3 spent, 72430 imps, 2107 clicks."
+      },
+      {
+        "source_id": "outcome-report_2558",
+        "detail": "ad_13 in scope_596 qualifying outcomes: 91 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1290",
+        "detail": "ad_13 in scope_596 seven_day_uninstall_rate: 63/798 (7.89%)."
+      },
+      {
+        "source_id": "ad_12",
+        "detail": "Spend $811.3, outcomes 119, secondary 7.14% uninstall rate."
+      },
+      {
+        "source_id": "ad_13",
+        "detail": "Spend $811.3, outcomes 91, secondary 7.89% uninstall rate."
+      }
+    ],
+    "rationale": "Fund ad_12 with its signed indivisible block of $60 (quoted budget $60 / historical spend $811.3 * 119 outcomes = 8 projected outcomes, rounded down), meeting the secondary rule of <= 10.0% uninstall rate (7.14%). Ad_13 requires $123 which exceeds the remaining budget capacity given the $130 total budget constraint and baseline allocations. Vancouver placement ad_13@scope_597 is ineligible (elig_scope=0)."
+  }
+}

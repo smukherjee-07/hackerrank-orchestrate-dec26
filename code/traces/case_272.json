@@ -1,0 +1,187 @@
+{
+  "case_id": "case_272",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-18",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_272"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_272"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_272",
+        "as_of": "2026-12-18"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_02"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_11\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Emphasize 'Same-day pickup' in the headline to align with the audience intent.\",\n      \"reference\": \"Listening. Remastered. Shop AirPods Max 2...\",\n      \"reason\": \"ad_11 is outperforming ad_09 in CTR (3.38% vs 2.36%) and conversion volume (195 vs 143), suggesting the product focus is stronger; adding pickup urgency may further improve conversion.\",\n      \"source_id\": \"ad_11\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_11\",\n      \"detail\": \"ad_11 achieved 195 confirmed outcomes with a 4.17% late fulfillment rate, outperforming ad_09 (143 outcomes, 3.85% rate).\"\n    }\n  ],\n  \"rationale\": \"Allocate the remaining $125 to ad_11, as it demonstrates superior performance with 195 confirmed outcomes and a 3.38% CTR compared to ad_09's 143 outcomes. The discrepancy between checkout starts and final results is due to the deduction of cancellations and returns from gross orders to arrive at the 'net fulfilled' metric. ad_11 remains well within the 6.0% late fulfillment threshold (4.17%), making it the most efficient vehicle for maximizing net units.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_11",
+        "element": "copy",
+        "proposed_change": "Emphasize 'Same-day pickup' in the headline to align with the audience intent.",
+        "reference": "Listening. Remastered. Shop AirPods Max 2...",
+        "reason": "ad_11 is outperforming ad_09 in CTR (3.38% vs 2.36%) and conversion volume (195 vs 143), suggesting the product focus is stronger; adding pickup urgency may further improve conversion.",
+        "source_id": "ad_11"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_11",
+        "detail": "ad_11 achieved 195 confirmed outcomes with a 4.17% late fulfillment rate, outperforming ad_09 (143 outcomes, 3.85% rate)."
+      }
+    ],
+    "rationale": "Allocate the remaining $125 to ad_11, as it demonstrates superior performance with 195 confirmed outcomes and a 3.38% CTR compared to ad_09's 143 outcomes. The discrepancy between checkout starts and final results is due to the deduction of cancellations and returns from gross orders to arrive at the 'net fulfilled' metric. ad_11 remains well within the 6.0% late fulfillment threshold (4.17%), making it the most efficient vehicle for maximizing net units."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_272",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_463"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_463"
+        },
+        "spend_usd": 1718.73,
+        "qualifying_outcomes": 143,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 143.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.85,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 624
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_463"
+        },
+        "spend_usd": 1718.73,
+        "qualifying_outcomes": 195,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 195.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 4.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6,
+          "meets_limit": true,
+          "numerator": 39,
+          "denominator": 936
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_11",
+        "element": "copy",
+        "proposed_change": "Emphasize 'Same-day pickup' in the headline to align with the audience intent.",
+        "reference": "Listening. Remastered. Shop AirPods Max 2...",
+        "reason": "ad_11 is outperforming ad_09 in CTR (3.38% vs 2.36%) and conversion volume (195 vs 143), suggesting the product focus is stronger; adding pickup urgency may further improve conversion.",
+        "source_id": "ad_11"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_272",
+        "detail": "Objective max_confirmed_outcomes on net_fulfilled_featured_apple_unit, budget $125, cutoff 2026-12-18, limit late_gift_fulfillment_rate <= 6%."
+      },
+      {
+        "source_id": "scope_463",
+        "detail": "Eligible scope in Twin Cities (instagram_feed, Gift shoppers checking stock for same-day Apple pickup), cap $125."
+      },
+      {
+        "source_id": "scope_464",
+        "detail": "Ineligible scope in Monterrey (instagram_feed, Gift shoppers checking stock for same-day Apple pickup)."
+      },
+      {
+        "source_id": "delivery_1019",
+        "detail": "ad_09 in scope_463: $1718.73 spent, 108180 imps, 2552 clicks."
+      },
+      {
+        "source_id": "outcome-report_2105",
+        "detail": "ad_09 in scope_463 qualifying outcomes: 143 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1088",
+        "detail": "ad_09 in scope_463 late_gift_fulfillment_rate: 24/624 (3.85%)."
+      },
+      {
+        "source_id": "delivery_1020",
+        "detail": "ad_11 in scope_463: $1718.73 spent, 111066 imps, 3755 clicks."
+      },
+      {
+        "source_id": "outcome-report_2104",
+        "detail": "ad_11 in scope_463 qualifying outcomes: 195 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1089",
+        "detail": "ad_11 in scope_463 late_gift_fulfillment_rate: 39/936 (4.17%)."
+      },
+      {
+        "source_id": "ad_11",
+        "detail": "ad_11 achieved 195 confirmed outcomes with a 4.17% late fulfillment rate, outperforming ad_09 (143 outcomes, 3.85% rate)."
+      }
+    ],
+    "rationale": "Allocate the remaining $125 to ad_11, as it demonstrates superior performance with 195 confirmed outcomes and a 3.38% CTR compared to ad_09's 143 outcomes. The discrepancy between checkout starts and final results is due to the deduction of cancellations and returns from gross orders to arrive at the 'net fulfilled' metric. ad_11 remains well within the 6.0% late fulfillment threshold (4.17%), making it the most efficient vehicle for maximizing net units."
+  }
+}

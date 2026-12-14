@@ -1,0 +1,255 @@
+{
+  "case_id": "case_183",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-19",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_183"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_183"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_183",
+        "as_of": "2026-12-19"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_11"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_51\",\n      \"detail\": \"ad_51@scope_750 shows the highest primary metric (3449.58) and meets the secondary delivery rate constraint (4.55%), but scope_750 is currently capped at 0.0.\"\n    },\n    {\n      \"source_id\": \"ad_50\",\n      \"detail\": \"ad_50@scope_749 is the only eligible, fundable option with remaining capacity, delivering a primary metric of 2825.58 and a secondary delivery rate of 3.57%.\"\n    }\n  ],\n  \"rationale\": \"The next spend should be allocated to ad_50@scope_749, as it is the only eligible, fundable placement with remaining capacity that meets the late gift delivery constraint (3.57% <= 8.0%). While ad_51@scope_750 demonstrates higher net contribution (3449.58), its scope cap is 0.0, rendering it ineligible for current funding. Therefore, ad_50@scope_749 remains the most efficient viable option for the $125.00 budget.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_51",
+        "detail": "ad_51@scope_750 shows the highest primary metric (3449.58) and meets the secondary delivery rate constraint (4.55%), but scope_750 is currently capped at 0.0."
+      },
+      {
+        "source_id": "ad_50",
+        "detail": "ad_50@scope_749 is the only eligible, fundable option with remaining capacity, delivering a primary metric of 2825.58 and a secondary delivery rate of 3.57%."
+      }
+    ],
+    "rationale": "The next spend should be allocated to ad_50@scope_749, as it is the only eligible, fundable placement with remaining capacity that meets the late gift delivery constraint (3.57% <= 8.0%). While ad_51@scope_750 demonstrates higher net contribution (3449.58), its scope cap is 0.0, rendering it ineligible for current funding. Therefore, ad_50@scope_749 remains the most efficient viable option for the $125.00 budget."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_183",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_749"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_749"
+        },
+        "spend_usd": 606.42,
+        "qualifying_outcomes": 132,
+        "primary": {
+          "name": "net_value",
+          "value": 2825.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 3.57,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 336
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_749"
+        },
+        "spend_usd": 606.42,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "net_value",
+          "value": 1577.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 306
+        }
+      },
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_750"
+        },
+        "spend_usd": 606.42,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "net_value",
+          "value": 1421.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 6.02,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 996
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_750"
+        },
+        "spend_usd": 606.42,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "net_value",
+          "value": 3449.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 4.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 396
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_183",
+        "detail": "Objective net_value on retained_eligible_playset_order, budget $125, cutoff 2026-12-19, limit late_gift_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_749",
+        "detail": "Eligible scope in Northeast (facebook_feed, Gift buyers who saved a Calico Critters playset), cap $125."
+      },
+      {
+        "source_id": "scope_750",
+        "detail": "Eligible scope in Northeast (facebook_feed, Gift buyers who saved a Calico Critters playset), cap $0."
+      },
+      {
+        "source_id": "scope_751",
+        "detail": "Ineligible scope in Midwest (facebook_feed, Gift buyers who saved a Calico Critters playset)."
+      },
+      {
+        "source_id": "delivery_1461",
+        "detail": "ad_50 in scope_749: $606.42 spent, 32420 imps, 1064 clicks."
+      },
+      {
+        "source_id": "outcome-report_3074",
+        "detail": "ad_50 in scope_749 qualifying outcomes: 132 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1530",
+        "detail": "ad_50 in scope_749 late_gift_delivery_rate: 12/336 (3.57%)."
+      },
+      {
+        "source_id": "delivery_1462",
+        "detail": "ad_51 in scope_749: $606.42 spent, 27127 imps, 1132 clicks."
+      },
+      {
+        "source_id": "outcome-report_3076",
+        "detail": "ad_51 in scope_749 qualifying outcomes: 84 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1531",
+        "detail": "ad_51 in scope_749 late_gift_delivery_rate: 18/306 (5.88%)."
+      },
+      {
+        "source_id": "delivery_1463",
+        "detail": "ad_50 in scope_750: $606.42 spent, 44769 imps, 3016 clicks."
+      },
+      {
+        "source_id": "outcome-report_3078",
+        "detail": "ad_50 in scope_750 qualifying outcomes: 78 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1532",
+        "detail": "ad_50 in scope_750 late_gift_delivery_rate: 60/996 (6.02%)."
+      },
+      {
+        "source_id": "delivery_1464",
+        "detail": "ad_51 in scope_750: $606.42 spent, 35169 imps, 1915 clicks."
+      },
+      {
+        "source_id": "outcome-report_3080",
+        "detail": "ad_51 in scope_750 qualifying outcomes: 156 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1533",
+        "detail": "ad_51 in scope_750 late_gift_delivery_rate: 18/396 (4.55%)."
+      },
+      {
+        "source_id": "ad_51",
+        "detail": "ad_51@scope_750 shows the highest primary metric (3449.58) and meets the secondary delivery rate constraint (4.55%), but scope_750 is currently capped at 0.0."
+      },
+      {
+        "source_id": "ad_50",
+        "detail": "ad_50@scope_749 is the only eligible, fundable option with remaining capacity, delivering a primary metric of 2825.58 and a secondary delivery rate of 3.57%."
+      }
+    ],
+    "rationale": "The next spend should be allocated to ad_50@scope_749, as it is the only eligible, fundable placement with remaining capacity that meets the late gift delivery constraint (3.57% <= 8.0%). While ad_51@scope_750 demonstrates higher net contribution (3449.58), its scope cap is 0.0, rendering it ineligible for current funding. Therefore, ad_50@scope_749 remains the most efficient viable option for the $125.00 budget."
+  }
+}

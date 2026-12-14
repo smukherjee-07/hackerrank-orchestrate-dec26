@@ -1,0 +1,180 @@
+{
+  "case_id": "case_453",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-18",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_453"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_453"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_453",
+        "as_of": "2026-10-18"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_21"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": [
+          [
+            "ad_97",
+            "scope_558"
+          ]
+        ]
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"scope_id\": \"scope_558\",\n      \"reason\": \"Exceeded seven-day uninstall rate cap of 10.0% with 11.0%.\"\n    }\n  ],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_98\",\n      \"detail\": \"ad_98@scope_558 meets the secondary uninstall rate rule of 8.0% (<= 10.0%) and is funded.\"\n    }\n  ],\n  \"rationale\": \"Ad variant ad_98 earns the next $130 because it meets the seven-day uninstall rate cap at 8.0% (below the 10.0% maximum). Ad_97 is excluded from funding due to violating the secondary uninstall rate constraint with an 11.0% rate. Scope 559 is ineligible (elig=0), leaving scope 558 as the active target scope.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope_id": "scope_558",
+        "reason": "Exceeded seven-day uninstall rate cap of 10.0% with 11.0%."
+      }
+    ],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_98",
+        "detail": "ad_98@scope_558 meets the secondary uninstall rate rule of 8.0% (<= 10.0%) and is funded."
+      }
+    ],
+    "rationale": "Ad variant ad_98 earns the next $130 because it meets the seven-day uninstall rate cap at 8.0% (below the 10.0% maximum). Ad_97 is excluded from funding due to violating the secondary uninstall rate constraint with an 11.0% rate. Scope 559 is ineligible (elig=0), leaving scope 558 as the active target scope."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_453",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_558"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_558"
+        },
+        "spend_usd": 652.8,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.89,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 11.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": false,
+          "numerator": 66,
+          "denominator": 600
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_558"
+        },
+        "spend_usd": 652.8,
+        "qualifying_outcomes": 128,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 46,
+          "denominator": 575
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_453",
+        "detail": "Objective cost_per_outcome on fulfilled_first_app_order_from_new_install, budget $130, cutoff 2026-10-18, limit seven_day_uninstall_rate <= 10%."
+      },
+      {
+        "source_id": "scope_558",
+        "detail": "Eligible scope in Colorado (google_display, Mobile shoppers checking early access in the PUMA app)."
+      },
+      {
+        "source_id": "scope_559",
+        "detail": "Ineligible scope in Texas (google_display, Mobile shoppers checking early access in the PUMA app)."
+      },
+      {
+        "source_id": "delivery_1163",
+        "detail": "ad_97 in scope_558: $652.8 spent, 49126 imps, 1934 clicks."
+      },
+      {
+        "source_id": "outcome-report_2431",
+        "detail": "ad_97 in scope_558 qualifying outcomes: 168 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1232",
+        "detail": "ad_97 in scope_558 seven_day_uninstall_rate: 66/600 (11.0%)."
+      },
+      {
+        "source_id": "delivery_1164",
+        "detail": "ad_98 in scope_558: $652.8 spent, 62252 imps, 1809 clicks."
+      },
+      {
+        "source_id": "outcome-report_2433",
+        "detail": "ad_98 in scope_558 qualifying outcomes: 128 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1233",
+        "detail": "ad_98 in scope_558 seven_day_uninstall_rate: 46/575 (8.0%)."
+      },
+      {
+        "source_id": "ad_98",
+        "detail": "ad_98@scope_558 meets the secondary uninstall rate rule of 8.0% (<= 10.0%) and is funded."
+      }
+    ],
+    "rationale": "Ad variant ad_98 earns the next $130 because it meets the seven-day uninstall rate cap at 8.0% (below the 10.0% maximum). Ad_97 is excluded from funding due to violating the secondary uninstall rate constraint with an 11.0% rate. Scope 559 is ineligible (elig=0), leaving scope 558 as the active target scope."
+  }
+}

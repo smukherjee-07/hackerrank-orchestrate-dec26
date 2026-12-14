@@ -1,0 +1,229 @@
+{
+  "case_id": "case_618",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-24",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_618"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_618"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_618",
+        "as_of": "2026-03-24"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_09"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"ad_41\", \"detail\": \"ad_41@scope_1447 spend=$1671.74, clicks=2141, ctr=1.91%, out=308, pri=5.43, sec=5.56\"},\n    {\"source_id\": \"ad_42\", \"detail\": \"ad_42@scope_1448 spend=$1671.74, clicks=3011, ctr=2.09%, out=210, pri=7.96, sec=6.67\"}\n  ],\n  \"rationale\": \"Fund scope_1447 (ad_41) with $95.0 and scope_1448 (ad_42) with $65.0 to fully allocate the $160 budget across the two approved markets. The proposed creative comparison is awaiting approval and should not affect today's spend. Both placements meet the secondary rule threshold of return rate <= 10.0%.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_41",
+        "detail": "ad_41@scope_1447 spend=$1671.74, clicks=2141, ctr=1.91%, out=308, pri=5.43, sec=5.56"
+      },
+      {
+        "source_id": "ad_42",
+        "detail": "ad_42@scope_1448 spend=$1671.74, clicks=3011, ctr=2.09%, out=210, pri=7.96, sec=6.67"
+      }
+    ],
+    "rationale": "Fund scope_1447 (ad_41) with $95.0 and scope_1448 (ad_42) with $65.0 to fully allocate the $160 budget across the two approved markets. The proposed creative comparison is awaiting approval and should not affect today's spend. Both placements meet the secondary rule threshold of return rate <= 10.0%."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_618",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_1447"
+        },
+        "allocation_usd": 95
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1448"
+        },
+        "allocation_usd": 65
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_1447"
+        },
+        "spend_usd": 1671.74,
+        "qualifying_outcomes": 308,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.43,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 504
+        }
+      },
+      {
+        "ad_variant_id": "ad_45",
+        "scope": {
+          "scope_id": "scope_1447"
+        },
+        "spend_usd": 1671.74,
+        "qualifying_outcomes": 420,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.98,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 15.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": false,
+          "numerator": 168,
+          "denominator": 1120
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1448"
+        },
+        "spend_usd": 1671.74,
+        "qualifying_outcomes": 210,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.96,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 70,
+          "denominator": 1050
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_618",
+        "detail": "Objective cost_per_outcome on retained_eligible_fold8_switcher_order, budget $160, cutoff 2026-03-24, limit eligible_fold8_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1447",
+        "detail": "Eligible scope in California (instagram_stories, People switching to Fold8 who want to keep their chats)."
+      },
+      {
+        "source_id": "scope_1448",
+        "detail": "Eligible scope in Texas (instagram_stories, People switching to Fold8 who want to keep their chats), cap $135."
+      },
+      {
+        "source_id": "ad-limit_614",
+        "detail": "Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "delivery_2459",
+        "detail": "ad_41 in scope_1447: $1671.74 spent, 111826 imps, 2141 clicks."
+      },
+      {
+        "source_id": "outcome-report_5154",
+        "detail": "ad_41 in scope_1447 qualifying outcomes: 308 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2470",
+        "detail": "ad_41 in scope_1447 eligible_fold8_return_rate: 28/504 (5.56%)."
+      },
+      {
+        "source_id": "delivery_2461",
+        "detail": "ad_45 in scope_1447: $1671.74 spent, 153053 imps, 4703 clicks."
+      },
+      {
+        "source_id": "outcome-report_5158",
+        "detail": "ad_45 in scope_1447 qualifying outcomes: 420 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2472",
+        "detail": "ad_45 in scope_1447 eligible_fold8_return_rate: 168/1120 (15.0%)."
+      },
+      {
+        "source_id": "ad-limit_615",
+        "detail": "Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "delivery_2460",
+        "detail": "ad_42 in scope_1448: $1671.74 spent, 144197 imps, 3011 clicks."
+      },
+      {
+        "source_id": "outcome-report_5156",
+        "detail": "ad_42 in scope_1448 qualifying outcomes: 210 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2471",
+        "detail": "ad_42 in scope_1448 eligible_fold8_return_rate: 70/1050 (6.67%)."
+      },
+      {
+        "source_id": "ad_41",
+        "detail": "ad_41@scope_1447 spend=$1671.74, clicks=2141, ctr=1.91%, out=308, pri=5.43, sec=5.56"
+      },
+      {
+        "source_id": "ad_42",
+        "detail": "ad_42@scope_1448 spend=$1671.74, clicks=3011, ctr=2.09%, out=210, pri=7.96, sec=6.67"
+      }
+    ],
+    "rationale": "Fund scope_1447 (ad_41) with $95.0 and scope_1448 (ad_42) with $65.0 to fully allocate the $160 budget across the two approved markets. The proposed creative comparison is awaiting approval and should not affect today's spend. Both placements meet the secondary rule threshold of return rate <= 10.0%."
+  }
+}

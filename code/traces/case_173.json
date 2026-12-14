@@ -1,0 +1,181 @@
+{
+  "case_id": "case_173",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-19",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_173"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_173"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_173",
+        "as_of": "2026-12-19"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_15"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_68\",\n      \"detail\": \"ad_68@scope_736 achieved a primary metric of 4.43 cost per outcome, significantly outperforming ad_67@scope_736 (11.62) within the only eligible scope.\"\n    },\n    {\n      \"source_id\": \"delivery_736\",\n      \"detail\": \"scope_736 is the only eligible scope (elig=1) with a cap of 145.0, making it the sole viable target for the remaining budget.\"\n    }\n  ],\n  \"rationale\": \"The next spend should be allocated entirely to ad_68 within scope_736, as it is the only eligible scope and ad_68 demonstrates superior efficiency with a 4.43 cost per outcome compared to 11.62 for ad_67. Both ads meet the secondary stock-related cancellation rate requirement (5.38% and 5.56% respectively, both < 8.0%). No other scopes are eligible for funding.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_68",
+        "detail": "ad_68@scope_736 achieved a primary metric of 4.43 cost per outcome, significantly outperforming ad_67@scope_736 (11.62) within the only eligible scope."
+      },
+      {
+        "source_id": "delivery_736",
+        "detail": "scope_736 is the only eligible scope (elig=1) with a cap of 145.0, making it the sole viable target for the remaining budget."
+      }
+    ],
+    "rationale": "The next spend should be allocated entirely to ad_68 within scope_736, as it is the only eligible scope and ad_68 demonstrates superior efficiency with a 4.43 cost per outcome compared to 11.62 for ad_67. Both ads meet the secondary stock-related cancellation rate requirement (5.38% and 5.56% respectively, both < 8.0%). No other scopes are eligible for funding."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_173",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_736"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_736"
+        },
+        "spend_usd": 929.6,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 34,
+          "denominator": 612
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_736"
+        },
+        "spend_usd": 929.6,
+        "qualifying_outcomes": 210,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.43,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 744
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_173",
+        "detail": "Objective cost_per_outcome on fulfilled_featured_multipack_order, budget $145, cutoff 2026-12-19, limit stock_related_cancellation_rate <= 8%."
+      },
+      {
+        "source_id": "scope_735",
+        "detail": "Ineligible scope in Greater London (facebook_feed, Holiday hosts checking Red Bull multipack availability)."
+      },
+      {
+        "source_id": "scope_736",
+        "detail": "Eligible scope in Greater London (facebook_feed, Holiday hosts checking Red Bull multipack availability), cap $145."
+      },
+      {
+        "source_id": "scope_737",
+        "detail": "Ineligible scope in West Midlands (facebook_feed, Holiday hosts checking Red Bull multipack availability)."
+      },
+      {
+        "source_id": "delivery_1436",
+        "detail": "ad_67 in scope_736: $929.6 spent, 68799 imps, 1983 clicks."
+      },
+      {
+        "source_id": "outcome-report_3023",
+        "detail": "ad_67 in scope_736 qualifying outcomes: 80 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1505",
+        "detail": "ad_67 in scope_736 stock_related_cancellation_rate: 34/612 (5.56%)."
+      },
+      {
+        "source_id": "delivery_1437",
+        "detail": "ad_68 in scope_736: $929.6 spent, 54163 imps, 2193 clicks."
+      },
+      {
+        "source_id": "outcome-report_3025",
+        "detail": "ad_68 in scope_736 qualifying outcomes: 210 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1506",
+        "detail": "ad_68 in scope_736 stock_related_cancellation_rate: 40/744 (5.38%)."
+      },
+      {
+        "source_id": "ad_68",
+        "detail": "ad_68@scope_736 achieved a primary metric of 4.43 cost per outcome, significantly outperforming ad_67@scope_736 (11.62) within the only eligible scope."
+      },
+      {
+        "source_id": "delivery_736",
+        "detail": "scope_736 is the only eligible scope (elig=1) with a cap of 145.0, making it the sole viable target for the remaining budget."
+      }
+    ],
+    "rationale": "The next spend should be allocated entirely to ad_68 within scope_736, as it is the only eligible scope and ad_68 demonstrates superior efficiency with a 4.43 cost per outcome compared to 11.62 for ad_67. Both ads meet the secondary stock-related cancellation rate requirement (5.38% and 5.56% respectively, both < 8.0%). No other scopes are eligible for funding."
+  }
+}

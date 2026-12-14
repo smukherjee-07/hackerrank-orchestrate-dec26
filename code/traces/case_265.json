@@ -1,0 +1,229 @@
+{
+  "case_id": "case_265",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-14",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_265"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_265"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_265",
+        "as_of": "2026-05-14"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_07"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"ad_33\", \"detail\": \"Funded in scope_808 up to its $75.0 cap.\"},\n    {\"source_id\": \"ad_34\", \"detail\": \"Funded in scope_809 up to its $35.0 cap, utilizing remaining baseline unallocated budget.\"}\n  ],\n  \"rationale\": \"Fund ad_33 in scope_808 for $75.0 and ad_34 in scope_809 for $35.0, fully exhausting their respective caps. The remaining $40.0 unallocated budget is applied to ad_34 in scope_809 up to its $35.0 cap limit (with remaining unallocated funds left unspent as caps are reached). Both variants meet the primary and secondary return rate constraints.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_33",
+        "detail": "Funded in scope_808 up to its $75.0 cap."
+      },
+      {
+        "source_id": "ad_34",
+        "detail": "Funded in scope_809 up to its $35.0 cap, utilizing remaining baseline unallocated budget."
+      }
+    ],
+    "rationale": "Fund ad_33 in scope_808 for $75.0 and ad_34 in scope_809 for $35.0, fully exhausting their respective caps. The remaining $40.0 unallocated budget is applied to ad_34 in scope_809 up to its $35.0 cap limit (with remaining unallocated funds left unspent as caps are reached). Both variants meet the primary and secondary return rate constraints."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_265",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_808"
+        },
+        "allocation_usd": 75
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_809"
+        },
+        "allocation_usd": 35
+      }
+    ],
+    "unallocated_budget_usd": 40,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_808"
+        },
+        "spend_usd": 554.58,
+        "qualifying_outcomes": 180,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.08,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 108,
+          "denominator": 1431
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_808"
+        },
+        "spend_usd": 554.58,
+        "qualifying_outcomes": 126,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 8.51,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 423
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_809"
+        },
+        "spend_usd": 589.23,
+        "qualifying_outcomes": 99,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.95,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 162,
+          "denominator": 2088
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_265",
+        "detail": "Objective cost_per_outcome on retained_eligible_stack_case_order, budget $150, cutoff 2026-05-14, limit eligible_case_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_808",
+        "detail": "Eligible scope in Mumbai (instagram_feed, iPhone owners who opened the Stack case fit guide), cap $75."
+      },
+      {
+        "source_id": "scope_809",
+        "detail": "Eligible scope in Delhi NCR (instagram_feed, iPhone owners who opened the Stack case fit guide), cap $35."
+      },
+      {
+        "source_id": "ad-limit_239",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1558",
+        "detail": "ad_33 in scope_808: $554.58 spent, 159884 imps, 5857 clicks."
+      },
+      {
+        "source_id": "outcome-report_3278",
+        "detail": "ad_33 in scope_808 qualifying outcomes: 180 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1627",
+        "detail": "ad_33 in scope_808 eligible_case_return_rate: 108/1431 (7.55%)."
+      },
+      {
+        "source_id": "ad-limit_238",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1557",
+        "detail": "ad_34 in scope_808: $554.58 spent, 81510 imps, 2178 clicks."
+      },
+      {
+        "source_id": "outcome-report_3276",
+        "detail": "ad_34 in scope_808 qualifying outcomes: 126 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1626",
+        "detail": "ad_34 in scope_808 eligible_case_return_rate: 36/423 (8.51%)."
+      },
+      {
+        "source_id": "delivery_1559",
+        "detail": "ad_34 in scope_809: $589.23 spent, 116825 imps, 6197 clicks."
+      },
+      {
+        "source_id": "outcome-report_3280",
+        "detail": "ad_34 in scope_809 qualifying outcomes: 99 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1628",
+        "detail": "ad_34 in scope_809 eligible_case_return_rate: 162/2088 (7.76%)."
+      },
+      {
+        "source_id": "ad_33",
+        "detail": "Funded in scope_808 up to its $75.0 cap."
+      },
+      {
+        "source_id": "ad_34",
+        "detail": "Funded in scope_809 up to its $35.0 cap, utilizing remaining baseline unallocated budget."
+      }
+    ],
+    "rationale": "Fund ad_33 in scope_808 for $75.0 and ad_34 in scope_809 for $35.0, fully exhausting their respective caps. The remaining $40.0 unallocated budget is applied to ad_34 in scope_809 up to its $35.0 cap limit (with remaining unallocated funds left unspent as caps are reached). Both variants meet the primary and secondary return rate constraints."
+  }
+}

@@ -1,0 +1,286 @@
+{
+  "case_id": "case_91",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-07",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_91"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_91"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_91",
+        "as_of": "2026-04-07"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_13"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"workspace_prompt_copy\",\n      \"proposed_change\": \"Test a simplified, action-oriented prompt vs. the current checklist-heavy prompt.\",\n      \"reference\": \"ad_58 copy vs ad_61 copy\",\n      \"reason\": \"ad_58 (simpler) shows better secondary metric performance (9.43% failure rate) compared to ad_61 (14.75% failure rate) in US Eastern, suggesting brevity improves compliance.\",\n      \"source_id\": \"ad_58\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: 'Schedule a test post / Open on the calendar' (Control)\",\n        \"Arm B: 'Schedule a test post / Open on the scheduled post preview' (Variant)\"\n      ],\n      \"varied\": [\n        \"Prompt copy\"\n      ],\n      \"held_fixed\": [\n        \"Placement\",\n        \"Audience\",\n        \"CTA\"\n      ],\n      \"decision_rule\": \"Switch if Arm B achieves a lower cost per first confirmed cross-post while maintaining a two-channel publication failure rate <= 12.0%.\",\n      \"test_arm_cost_usd\": 24,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": \"2026-04-10\"\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_58\",\n      \"detail\": \"Performance in US Eastern (scope_313) shows a 9.43% failure rate, meeting the <12% security rule.\"\n    },\n    {\n      \"source_id\": \"ad_61\",\n      \"detail\": \"Performan",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "workspace_prompt_copy",
+        "proposed_change": "Test a simplified, action-oriented prompt vs. the current checklist-heavy prompt.",
+        "reference": "ad_58 copy vs ad_61 copy",
+        "reason": "ad_58 (simpler) shows better secondary metric performance (9.43% failure rate) compared to ad_61 (14.75% failure rate) in US Eastern, suggesting brevity improves compliance.",
+        "source_id": "ad_58"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: 'Schedule a test post / Open on the calendar' (Control)",
+          "Arm B: 'Schedule a test post / Open on the scheduled post preview' (Variant)"
+        ],
+        "varied": [
+          "Prompt copy"
+        ],
+        "held_fixed": [
+          "Placement",
+          "Audience",
+          "CTA"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per first confirmed cross-post while maintaining a two-channel publication failure rate <= 12.0%.",
+        "test_arm_cost_usd": 24,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": "2026-04-10"
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_58",
+        "detail": "Performance in US Eastern (scope_313) shows a 9.43% failure rate, meeting the <12% security rule."
+      },
+      {
+        "source_id": "ad_61",
+        "detail": "Performance in US Eastern (scope_313) shows a 14.75% failure rate, failing the security rule."
+      }
+    ],
+    "rationale": "Fund the rollout of ad_58 in US Eastern ($83) and ad_61 in US Pacific ($64) as they meet the security rule. With $27 unallocated and remaining budget, allocate $48 to the proposed A/B test in US Eastern to optimize the workspace prompt, as ad_58's simpler copy currently outperforms ad_61's checklist approach in compliance."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_91",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_313"
+        },
+        "allocation_usd": 83
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_314"
+        },
+        "allocation_usd": 64
+      }
+    ],
+    "unallocated_budget_usd": 27,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_313"
+        },
+        "spend_usd": 109.0,
+        "qualifying_outcomes": 26,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.43,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 5,
+          "denominator": 53
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_313"
+        },
+        "spend_usd": 109.0,
+        "qualifying_outcomes": 33,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.3,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 14.75,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": false,
+          "numerator": 9,
+          "denominator": 61
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_314"
+        },
+        "spend_usd": 109.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.45,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 5,
+          "denominator": 50
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "workspace_prompt_copy",
+        "proposed_change": "Test a simplified, action-oriented prompt vs. the current checklist-heavy prompt.",
+        "reference": "ad_58 copy vs ad_61 copy",
+        "reason": "ad_58 (simpler) shows better secondary metric performance (9.43% failure rate) compared to ad_61 (14.75% failure rate) in US Eastern, suggesting brevity improves compliance.",
+        "source_id": "ad_58"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: 'Schedule a test post / Open on the calendar' (Control)",
+          "Arm B: 'Schedule a test post / Open on the scheduled post preview' (Variant)"
+        ],
+        "varied": [
+          "Prompt copy"
+        ],
+        "held_fixed": [
+          "Placement",
+          "Audience",
+          "CTA"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per first confirmed cross-post while maintaining a two-channel publication failure rate <= 12.0%.",
+        "estimated_cost_usd": 48,
+        "available_for_test_usd": 27,
+        "fits_budget": false
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_91",
+        "detail": "Objective cost_per_outcome on first_confirmed_two_channel_cross_post, budget $174, cutoff 2026-04-07, limit two_channel_publication_failure_rate <= 12%."
+      },
+      {
+        "source_id": "scope_313",
+        "detail": "Eligible scope in US Eastern (workspace_prompt, eligible small marketing workspaces), cap $101."
+      },
+      {
+        "source_id": "scope_314",
+        "detail": "Eligible scope in US Pacific (workspace_prompt, eligible small marketing workspaces), cap $64."
+      },
+      {
+        "source_id": "ad-limit_49",
+        "detail": "Signed placement clearance for the current rollout."
+      },
+      {
+        "source_id": "delivery_789",
+        "detail": "ad_58 in scope_313: $109.0 spent, 7945 imps, 222 clicks."
+      },
+      {
+        "source_id": "outcome-report_1577",
+        "detail": "ad_58 in scope_313 qualifying outcomes: 26 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_858",
+        "detail": "ad_58 in scope_313 two_channel_publication_failure_rate: 5/53 (9.43%)."
+      },
+      {
+        "source_id": "delivery_791",
+        "detail": "ad_61 in scope_313: $109.0 spent, 8765 imps, 300 clicks."
+      },
+      {
+        "source_id": "outcome-report_1581",
+        "detail": "ad_61 in scope_313 qualifying outcomes: 33 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_860",
+        "detail": "ad_61 in scope_313 two_channel_publication_failure_rate: 9/61 (14.75%)."
+      },
+      {
+        "source_id": "delivery_790",
+        "detail": "ad_61 in scope_314: $109.0 spent, 8355 imps, 261 clicks."
+      },
+      {
+        "source_id": "outcome-report_1579",
+        "detail": "ad_61 in scope_314 qualifying outcomes: 20 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_859",
+        "detail": "ad_61 in scope_314 two_channel_publication_failure_rate: 5/50 (10.0%)."
+      },
+      {
+        "source_id": "ad_58",
+        "detail": "Performance in US Eastern (scope_313) shows a 9.43% failure rate, meeting the <12% security rule."
+      },
+      {
+        "source_id": "ad_61",
+        "detail": "Performance in US Eastern (scope_313) shows a 14.75% failure rate, failing the security rule."
+      }
+    ],
+    "rationale": "Fund the rollout of ad_58 in US Eastern ($83) and ad_61 in US Pacific ($64) as they meet the security rule. With $27 unallocated and remaining budget, allocate $48 to the proposed A/B test in US Eastern to optimize the workspace prompt, as ad_58's simpler copy currently outperforms ad_61's checklist approach in compliance."
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "case_id": "case_134",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-12",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_134"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_134"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_134",
+        "as_of": "2026-12-12"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_04"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"delivery_546\", \"detail\": \"Control arm delivery details for ad_21 in Greater London.\"},\n    {\"source_id\": \"delivery_547\", \"detail\": \"Treatment arm delivery details for ad_148 in Greater London.\"}\n  ],\n  \"rationale\": \"We can claim that adding the opening line 'Find a participating Secret Santa poster to start your gift claim.' and changing the CTA from 'Learn More' to 'See Details' improved confirmed free-gift claims from 66 to 150, reducing cost per outcome from $7.67 to $3.37 in Greater London (scope_142). This creative edit can be repeated in other eligible poster areas matching the Greater London audience and placement conditions. ad_23 in scope_143 is excluded due to zero audience eligibility.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_546",
+        "detail": "Control arm delivery details for ad_21 in Greater London."
+      },
+      {
+        "source_id": "delivery_547",
+        "detail": "Treatment arm delivery details for ad_148 in Greater London."
+      }
+    ],
+    "rationale": "We can claim that adding the opening line 'Find a participating Secret Santa poster to start your gift claim.' and changing the CTA from 'Learn More' to 'See Details' improved confirmed free-gift claims from 66 to 150, reducing cost per outcome from $7.67 to $3.37 in Greater London (scope_142). This creative edit can be repeated in other eligible poster areas matching the Greater London audience and placement conditions. ad_23 in scope_143 is excluded due to zero audience eligibility."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_134",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_148",
+        "scope": {
+          "scope_id": "scope_142"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_148",
+        "scope": {
+          "scope_id": "scope_142"
+        },
+        "spend_usd": 506.16,
+        "qualifying_outcomes": 150,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.37,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 6.54,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 642
+        }
+      },
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_142"
+        },
+        "spend_usd": 506.16,
+        "qualifying_outcomes": 66,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 7.27,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 660
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_134",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy. The CTA changed from “Learn More” to “See Details”"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "total arm spend"
+        ],
+        "finding": "arm_01 (ad_21, delivery_546): $506.16 spent, 66 outcomes ($7.67/outcome), 7.27% (48/660, passed <= 8%); arm_02 (ad_148, delivery_547): $506.16 spent, 150 outcomes ($3.37/outcome), 6.54% (42/642, passed <= 8%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_134",
+        "detail": "Objective cost_per_outcome on confirmed_eligible_gift_claim, budget $135, cutoff 2026-12-12, limit rejected_eligible_area_claim_rate <= 8%."
+      },
+      {
+        "source_id": "scope_142",
+        "detail": "Eligible scope in Greater London (facebook_feed, Adults near participating Secret Santa posters), cap $135."
+      },
+      {
+        "source_id": "scope_143",
+        "detail": "Ineligible scope in West Midlands (facebook_feed, Adults near participating Secret Santa posters)."
+      },
+      {
+        "source_id": "ab-test_134",
+        "detail": "Completed A/B comparison reported 2026-12-04."
+      },
+      {
+        "source_id": "delivery_547",
+        "detail": "ad_148 in scope_142: $506.16 spent, 41060 imps, 1739 clicks."
+      },
+      {
+        "source_id": "outcome-report_1150",
+        "detail": "ad_148 in scope_142 qualifying outcomes: 150 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_637",
+        "detail": "ad_148 in scope_142 rejected_eligible_area_claim_rate: 42/642 (6.54%)."
+      },
+      {
+        "source_id": "delivery_546",
+        "detail": "ad_21 in scope_142: $506.16 spent, 41060 imps, 1626 clicks."
+      },
+      {
+        "source_id": "outcome-report_1148",
+        "detail": "ad_21 in scope_142 qualifying outcomes: 66 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_636",
+        "detail": "ad_21 in scope_142 rejected_eligible_area_claim_rate: 48/660 (7.27%)."
+      }
+    ],
+    "rationale": "We can claim that adding the opening line 'Find a participating Secret Santa poster to start your gift claim.' and changing the CTA from 'Learn More' to 'See Details' improved confirmed free-gift claims from 66 to 150, reducing cost per outcome from $7.67 to $3.37 in Greater London (scope_142). This creative edit can be repeated in other eligible poster areas matching the Greater London audience and placement conditions. ad_23 in scope_143 is excluded due to zero audience eligibility."
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "case_id": "case_513",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-24",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_513"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_513"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_513",
+        "as_of": "2026-07-24"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_22"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": [
+          [
+            "ad_101",
+            "scope_1323"
+          ]
+        ]
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [\n    {\n      \"ad_variant_id\": \"ad_101\",\n      \"scope_id\": \"scope_1323\",\n      \"reason\": \"Placement limit note requires showing both matcha presentations together; ad_101 media (media/chagee/tiramisu-teas-1-1714832280077078-02.jpg) is restricted by the placement sign-off.\"\n    }\n  ],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_102\",\n      \"element\": \"media\",\n      \"proposed_change\": \"Ensure media/chagee/tiramisu-teas-1-1714832280077078-01.jpg explicitly displays both matcha presentations, including the green-topped cup, to comply with placement sign-off.\",\n      \"reference\": \"media/chagee/tiramisu-teas-1-1714832280077078-01.jpg\",\n      \"reason\": \"ad_102 is the only eligible ad meeting the cancellation rate requirement (5.88% <= 8.0%), but must be verified against the specific visual requirement for the Los Angeles placement.\",\n      \"source_id\": \"ad_102\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_102\",\n      \"detail\": \"Confirmed cancellation rate of 5.88% (18/306) meets the <8.0% security rule, unlike ad_101 (8.91%).\"\n    }\n  ],\n  \"rationale\": \"Fund ad_102 for the Los Angeles scope (scope_1323) as it is the only eligible creative meeting the <8.0% cancellation rate security rule (5.88%). ad_101 is excluded due to failing the cancellation rate threshold (8.91%). The creative for ad_102 must be verified to ensure it displays both matcha presentations, including the green",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope_id": "scope_1323",
+        "reason": "Placement limit note requires showing both matcha presentations together; ad_101 media (media/chagee/tiramisu-teas-1-1714832280077078-02.jpg) is restricted by the placement sign-off."
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "element": "media",
+        "proposed_change": "Ensure media/chagee/tiramisu-teas-1-1714832280077078-01.jpg explicitly displays both matcha presentations, including the green-topped cup, to comply with placement sign-off.",
+        "reference": "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+        "reason": "ad_102 is the only eligible ad meeting the cancellation rate requirement (5.88% <= 8.0%), but must be verified against the specific visual requirement for the Los Angeles placement.",
+        "source_id": "ad_102"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_102",
+        "detail": "Confirmed cancellation rate of 5.88% (18/306) meets the <8.0% security rule, unlike ad_101 (8.91%)."
+      }
+    ],
+    "rationale": "Fund ad_102 for the Los Angeles scope (scope_1323) as it is the only eligible creative meeting the <8.0% cancellation rate security rule (5.88%). ad_101 is excluded due to failing the cancellation rate threshold (8.91%). The creative for ad_102 must be verified to ensure it displays both matcha presentations, including the green-topped cup, per placement sign-off requirements."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_513",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_1323"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_1323"
+        },
+        "spend_usd": 736.08,
+        "qualifying_outcomes": 138,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 8.91,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": false,
+          "numerator": 31,
+          "denominator": 348
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_1323"
+        },
+        "spend_usd": 736.08,
+        "qualifying_outcomes": 138,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 306
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "element": "media",
+        "proposed_change": "Ensure media/chagee/tiramisu-teas-1-1714832280077078-01.jpg explicitly displays both matcha presentations, including the green-topped cup, to comply with placement sign-off.",
+        "reference": "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+        "reason": "ad_102 is the only eligible ad meeting the cancellation rate requirement (5.88% <= 8.0%), but must be verified against the specific visual requirement for the Los Angeles placement.",
+        "source_id": "ad_102"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_513",
+        "detail": "Objective cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order, budget $135, cutoff 2026-07-24, limit paid_pickup_cancellation_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1323",
+        "detail": "Eligible scope in Los Angeles (facebook_feed, Local tea shoppers checking what they can order for pickup), cap $135."
+      },
+      {
+        "source_id": "scope_1324",
+        "detail": "Ineligible scope in Orange County (facebook_feed, Local tea shoppers checking what they can order for pickup)."
+      },
+      {
+        "source_id": "ad-limit_656",
+        "detail": "The current pickup card must show both matcha presentations together, including the green-topped cup. Single-serve oolong artwork is excluded from this placemen"
+      },
+      {
+        "source_id": "delivery_2296",
+        "detail": "ad_101 in scope_1323: $736.08 spent, 44007 imps, 1308 clicks."
+      },
+      {
+        "source_id": "outcome-report_4823",
+        "detail": "ad_101 in scope_1323 qualifying outcomes: 138 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2499",
+        "detail": "ad_101 in scope_1323 paid_pickup_cancellation_rate: 31/348 (8.91%)."
+      },
+      {
+        "source_id": "ad-limit_659",
+        "detail": "Cross-check this unit against the same placement sign-off. The current pickup card must show both matcha presentations together, including the green-topped cup."
+      },
+      {
+        "source_id": "delivery_2295",
+        "detail": "ad_102 in scope_1323: $736.08 spent, 51846 imps, 1290 clicks."
+      },
+      {
+        "source_id": "outcome-report_4821",
+        "detail": "ad_102 in scope_1323 qualifying outcomes: 138 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2314",
+        "detail": "ad_102 in scope_1323 paid_pickup_cancellation_rate: 18/306 (5.88%)."
+      },
+      {
+        "source_id": "ad_102",
+        "detail": "Confirmed cancellation rate of 5.88% (18/306) meets the <8.0% security rule, unlike ad_101 (8.91%)."
+      }
+    ],
+    "rationale": "Fund ad_102 for the Los Angeles scope (scope_1323) as it is the only eligible creative meeting the <8.0% cancellation rate security rule (5.88%). ad_101 is excluded due to failing the cancellation rate threshold (8.91%). The creative for ad_102 must be verified to ensure it displays both matcha presentations, including the green-topped cup, per placement sign-off requirements."
+  }
+}

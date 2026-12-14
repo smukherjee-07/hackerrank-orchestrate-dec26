@@ -1,0 +1,286 @@
+{
+  "case_id": "case_352",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-11",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_352"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_352"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_352",
+        "as_of": "2026-03-11"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_06"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Copy/Messaging\",\n      \"proposed_change\": \"Shift messaging from 'Bring four eligible phones' to 'Check eligibility for 1-4 lines' to capture households with fewer than four lines.\",\n      \"reference\": \"ad_28 copy: 'Bring four eligible phones...'\",\n      \"reason\": \"The current copy explicitly requires four phones, creating friction for households with fewer lines. Testing a broader eligibility check may increase top-of-funnel interest.\",\n      \"source_id\": \"ad_28\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Control (Current 4-line requirement messaging)\",\n        \"Arm B: Test (Messaging focused on 1-4 line eligibility check)\"\n      ],\n      \"varied\": [\n        \"Ad copy messaging regarding line count requirements\"\n      ],\n      \"held_fixed\": [\n        \"Placement (Facebook Feed)\",\n        \"Audience (Eligible households)\",\n        \"Offer terms\"\n      ],\n      \"decision_rule\": \"Switch if Arm B demonstrates a lower cost-per-outcome or higher conversion rate for households with <4 lines while maintaining a number transfer failure rate <= 10.0%.\",\n      \"test_arm_cost_usd\": 35.5,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": \"2026-03-15\"\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_28\",\n      \"detail\": \"Con",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Copy/Messaging",
+        "proposed_change": "Shift messaging from 'Bring four eligible phones' to 'Check eligibility for 1-4 lines' to capture households with fewer than four lines.",
+        "reference": "ad_28 copy: 'Bring four eligible phones...'",
+        "reason": "The current copy explicitly requires four phones, creating friction for households with fewer lines. Testing a broader eligibility check may increase top-of-funnel interest.",
+        "source_id": "ad_28"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Control (Current 4-line requirement messaging)",
+          "Arm B: Test (Messaging focused on 1-4 line eligibility check)"
+        ],
+        "varied": [
+          "Ad copy messaging regarding line count requirements"
+        ],
+        "held_fixed": [
+          "Placement (Facebook Feed)",
+          "Audience (Eligible households)",
+          "Offer terms"
+        ],
+        "decision_rule": "Switch if Arm B demonstrates a lower cost-per-outcome or higher conversion rate for households with <4 lines while maintaining a number transfer failure rate <= 10.0%.",
+        "test_arm_cost_usd": 35.5,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": "2026-03-15"
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_28",
+        "detail": "Confirmed performance in DFW (pri=3.58, sec=7.55) meets secondary rule."
+      },
+      {
+        "source_id": "ad_29",
+        "detail": "Confirmed performance in Houston (pri=4.43, sec=7.84) meets secondary rule."
+      }
+    ],
+    "rationale": "Fund the rollout in DFW (ad_28, $69 cap) and Houston (ad_29, $75 cap) as both meet secondary success criteria. The remaining $71 budget allows for a test in DFW with two arms at $35.50 each, satisfying the $32 minimum per arm requirement. The test will evaluate if broadening messaging to include households with fewer than four lines improves conversion efficiency."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_352",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_299"
+        },
+        "allocation_usd": 69
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_300"
+        },
+        "allocation_usd": 75
+      }
+    ],
+    "unallocated_budget_usd": 71,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_299"
+        },
+        "spend_usd": 93.0,
+        "qualifying_outcomes": 26,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 53
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_299"
+        },
+        "spend_usd": 93.0,
+        "qualifying_outcomes": 33,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.82,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 13.11,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": false,
+          "numerator": 8,
+          "denominator": 61
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_300"
+        },
+        "spend_usd": 93.0,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.43,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 51
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Copy/Messaging",
+        "proposed_change": "Shift messaging from 'Bring four eligible phones' to 'Check eligibility for 1-4 lines' to capture households with fewer than four lines.",
+        "reference": "ad_28 copy: 'Bring four eligible phones...'",
+        "reason": "The current copy explicitly requires four phones, creating friction for households with fewer lines. Testing a broader eligibility check may increase top-of-funnel interest.",
+        "source_id": "ad_28"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Control (Current 4-line requirement messaging)",
+          "Arm B: Test (Messaging focused on 1-4 line eligibility check)"
+        ],
+        "varied": [
+          "Ad copy messaging regarding line count requirements"
+        ],
+        "held_fixed": [
+          "Placement (Facebook Feed)",
+          "Audience (Eligible households)",
+          "Offer terms"
+        ],
+        "decision_rule": "Switch if Arm B demonstrates a lower cost-per-outcome or higher conversion rate for households with <4 lines while maintaining a number transfer failure rate <= 10.0%.",
+        "estimated_cost_usd": 71,
+        "available_for_test_usd": 71,
+        "fits_budget": true
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_352",
+        "detail": "Objective cost_per_outcome on four_distinct_lines_active_and_ports_complete, budget $215, cutoff 2026-03-11, limit number_transfer_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_299",
+        "detail": "Eligible scope in Dallas–Fort Worth (facebook_feed, eligible four-line households), cap $114."
+      },
+      {
+        "source_id": "scope_300",
+        "detail": "Eligible scope in Houston (facebook_feed, eligible four-line households), cap $75."
+      },
+      {
+        "source_id": "ad-limit_28",
+        "detail": "Signed placement clearance for the current rollout."
+      },
+      {
+        "source_id": "delivery_768",
+        "detail": "ad_28 in scope_299: $93.0 spent, 6440 imps, 194 clicks."
+      },
+      {
+        "source_id": "outcome-report_1535",
+        "detail": "ad_28 in scope_299 qualifying outcomes: 26 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_837",
+        "detail": "ad_28 in scope_299 number_transfer_failure_rate: 4/53 (7.55%)."
+      },
+      {
+        "source_id": "delivery_770",
+        "detail": "ad_29 in scope_299: $93.0 spent, 7260 imps, 272 clicks."
+      },
+      {
+        "source_id": "outcome-report_1539",
+        "detail": "ad_29 in scope_299 qualifying outcomes: 33 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_839",
+        "detail": "ad_29 in scope_299 number_transfer_failure_rate: 8/61 (13.11%)."
+      },
+      {
+        "source_id": "delivery_769",
+        "detail": "ad_29 in scope_300: $93.0 spent, 6850 imps, 233 clicks."
+      },
+      {
+        "source_id": "outcome-report_1537",
+        "detail": "ad_29 in scope_300 qualifying outcomes: 21 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_838",
+        "detail": "ad_29 in scope_300 number_transfer_failure_rate: 4/51 (7.84%)."
+      },
+      {
+        "source_id": "ad_28",
+        "detail": "Confirmed performance in DFW (pri=3.58, sec=7.55) meets secondary rule."
+      },
+      {
+        "source_id": "ad_29",
+        "detail": "Confirmed performance in Houston (pri=4.43, sec=7.84) meets secondary rule."
+      }
+    ],
+    "rationale": "Fund the rollout in DFW (ad_28, $69 cap) and Houston (ad_29, $75 cap) as both meet secondary success criteria. The remaining $71 budget allows for a test in DFW with two arms at $35.50 each, satisfying the $32 minimum per arm requirement. The test will evaluate if broadening messaging to include households with fewer than four lines improves conversion efficiency."
+  }
+}

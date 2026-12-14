@@ -1,0 +1,177 @@
+{
+  "case_id": "case_514",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-24",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_514"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_514"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_514",
+        "as_of": "2026-09-24"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_20"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_93\",\n      \"detail\": \"Approved local backup capacity with effective spend cap of USD 62.0 and baseline allocation of USD 62.\"\n    }\n  ],\n  \"rationale\": \"No additional spend can be used because the eligible baseline allocation for ad_93 has already reached its effective cap of USD 62.0, and ad_92 is ineligible for funding (fund_ok=False) due to local availability constraints. The remaining unallocated budget of USD 63 cannot be deployed without violating scope caps or funding rules.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_93",
+        "detail": "Approved local backup capacity with effective spend cap of USD 62.0 and baseline allocation of USD 62."
+      }
+    ],
+    "rationale": "No additional spend can be used because the eligible baseline allocation for ad_93 has already reached its effective cap of USD 62.0, and ad_92 is ineligible for funding (fund_ok=False) due to local availability constraints. The remaining unallocated budget of USD 63 cannot be deployed without violating scope caps or funding rules."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_514",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_983"
+        },
+        "allocation_usd": 62
+      }
+    ],
+    "unallocated_budget_usd": 63,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_982"
+        },
+        "spend_usd": 811.25,
+        "qualifying_outcomes": 198,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 66,
+          "denominator": 891
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_983"
+        },
+        "spend_usd": 811.25,
+        "qualifying_outcomes": 132,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.64,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 72,
+          "denominator": 942
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_514",
+        "detail": "Objective cost_per_outcome on retained_eligible_air_monarch_iv_order, budget $125, cutoff 2026-09-24, limit eligible_air_monarch_iv_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_982",
+        "detail": "Eligible scope in California (instagram_feed, Shoppers comparing everyday trainers for long shifts)."
+      },
+      {
+        "source_id": "scope_983",
+        "detail": "Eligible scope in New York (instagram_feed, Shoppers comparing everyday trainers for long shifts), cap $80."
+      },
+      {
+        "source_id": "ad-limit_401",
+        "detail": "Updated operations approval for approved colorway and sizes available to ship. Availability is local and cannot be transferred."
+      },
+      {
+        "source_id": "delivery_1812",
+        "detail": "ad_92 in scope_982: $811.25 spent, 71297 imps, 4008 clicks."
+      },
+      {
+        "source_id": "outcome-report_3807",
+        "detail": "ad_92 in scope_982 qualifying outcomes: 198 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1881",
+        "detail": "ad_92 in scope_982 eligible_air_monarch_iv_return_rate: 66/891 (7.41%)."
+      },
+      {
+        "source_id": "ad-limit_403",
+        "detail": "Approved local backup capacity."
+      },
+      {
+        "source_id": "delivery_1813",
+        "detail": "ad_93 in scope_983: $811.25 spent, 54308 imps, 4082 clicks."
+      },
+      {
+        "source_id": "outcome-report_3809",
+        "detail": "ad_93 in scope_983 qualifying outcomes: 132 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1882",
+        "detail": "ad_93 in scope_983 eligible_air_monarch_iv_return_rate: 72/942 (7.64%)."
+      },
+      {
+        "source_id": "ad_93",
+        "detail": "Approved local backup capacity with effective spend cap of USD 62.0 and baseline allocation of USD 62."
+      }
+    ],
+    "rationale": "No additional spend can be used because the eligible baseline allocation for ad_93 has already reached its effective cap of USD 62.0, and ad_92 is ineligible for funding (fund_ok=False) due to local availability constraints. The remaining unallocated budget of USD 63 cannot be deployed without violating scope caps or funding rules."
+  }
+}

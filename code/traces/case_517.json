@@ -1,0 +1,191 @@
+{
+  "case_id": "case_517",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-17",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_517"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_517"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_517",
+        "as_of": "2026-05-17"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_07"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_33\",\n      \"element\": \"media\",\n      \"proposed_change\": \"Replace carousel with single image from ad_34\",\n      \"reference\": \"media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg\",\n      \"reason\": \"ad_34 (single image) achieved a 2.57% CTR compared to ad_33's 1.52% CTR in the same scope (scope_1328), suggesting the single image format is more effective for this audience.\",\n      \"source_id\": \"ad_34\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_34\",\n      \"detail\": \"ad_34@scope_1328 shows superior performance with a 2.57% CTR and 144 outcomes, outperforming ad_33 (1.52% CTR, 180 outcomes but higher cost per outcome).\"\n    }\n  ],\n  \"rationale\": \"Focus spend on ad_34 within scope_1328, as it demonstrates higher engagement (2.57% CTR) and meets the return rate requirement (6.82% <= 10.0%). ad_33 is less efficient; its carousel format should be replaced with the single image asset from ad_34 to improve CTR. The past campaign data is a valid benchmark for audience targeting, but ad_34 is the clear winner for current allocation.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "element": "media",
+        "proposed_change": "Replace carousel with single image from ad_34",
+        "reference": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+        "reason": "ad_34 (single image) achieved a 2.57% CTR compared to ad_33's 1.52% CTR in the same scope (scope_1328), suggesting the single image format is more effective for this audience.",
+        "source_id": "ad_34"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_34",
+        "detail": "ad_34@scope_1328 shows superior performance with a 2.57% CTR and 144 outcomes, outperforming ad_33 (1.52% CTR, 180 outcomes but higher cost per outcome)."
+      }
+    ],
+    "rationale": "Focus spend on ad_34 within scope_1328, as it demonstrates higher engagement (2.57% CTR) and meets the return rate requirement (6.82% <= 10.0%). ad_33 is less efficient; its carousel format should be replaced with the single image asset from ad_34 to improve CTR. The past campaign data is a valid benchmark for audience targeting, but ad_34 is the clear winner for current allocation."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_517",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_1328"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_1328"
+        },
+        "spend_usd": 658.62,
+        "qualifying_outcomes": 180,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.66,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 6.06,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 297
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_1328"
+        },
+        "spend_usd": 658.62,
+        "qualifying_outcomes": 144,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 6.82,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 27,
+          "denominator": 396
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "element": "media",
+        "proposed_change": "Replace carousel with single image from ad_34",
+        "reference": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+        "reason": "ad_34 (single image) achieved a 2.57% CTR compared to ad_33's 1.52% CTR in the same scope (scope_1328), suggesting the single image format is more effective for this audience.",
+        "source_id": "ad_34"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_517",
+        "detail": "Objective cost_per_outcome on retained_eligible_stack_case_order, budget $150, cutoff 2026-05-17, limit eligible_case_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1327",
+        "detail": "Ineligible scope in Mumbai (facebook_feed, Compatible iPhone owners checking delivery by PIN code)."
+      },
+      {
+        "source_id": "scope_1328",
+        "detail": "Eligible scope in Mumbai (facebook_feed, Compatible iPhone owners checking delivery by PIN code), cap $150."
+      },
+      {
+        "source_id": "scope_1329",
+        "detail": "Ineligible scope in Delhi NCR (facebook_feed, Compatible iPhone owners checking delivery by PIN code)."
+      },
+      {
+        "source_id": "delivery_2301",
+        "detail": "ad_33 in scope_1328: $658.62 spent, 137574 imps, 2088 clicks."
+      },
+      {
+        "source_id": "outcome-report_4833",
+        "detail": "ad_33 in scope_1328 qualifying outcomes: 180 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2320",
+        "detail": "ad_33 in scope_1328 eligible_case_return_rate: 18/297 (6.06%)."
+      },
+      {
+        "source_id": "delivery_2302",
+        "detail": "ad_34 in scope_1328: $658.62 spent, 116596 imps, 2996 clicks."
+      },
+      {
+        "source_id": "outcome-report_4835",
+        "detail": "ad_34 in scope_1328 qualifying outcomes: 144 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2321",
+        "detail": "ad_34 in scope_1328 eligible_case_return_rate: 27/396 (6.82%)."
+      },
+      {
+        "source_id": "ad_34",
+        "detail": "ad_34@scope_1328 shows superior performance with a 2.57% CTR and 144 outcomes, outperforming ad_33 (1.52% CTR, 180 outcomes but higher cost per outcome)."
+      }
+    ],
+    "rationale": "Focus spend on ad_34 within scope_1328, as it demonstrates higher engagement (2.57% CTR) and meets the return rate requirement (6.82% <= 10.0%). ad_33 is less efficient; its carousel format should be replaced with the single image asset from ad_34 to improve CTR. The past campaign data is a valid benchmark for audience targeting, but ad_34 is the clear winner for current allocation."
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "case_id": "case_596",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-27",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_596"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_596"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_596",
+        "as_of": "2026-03-27"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_09"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"delivery_577\", \"detail\": \"Control delivery for ad_41 in scope_162.\"},\n    {\"source_id\": \"delivery_578\", \"detail\": \"Treatment delivery for ad_156 in scope_162.\"}\n  ],\n  \"rationale\": \"Ad 156 achieved a superior primary cost per outcome of 3.47 compared to Ad 41 at 7.28 within scope_162 while meeting the secondary return rate limit. Therefore, next funding is allocated to ad_156 to capture the primary gain in California. No further tests are required as the completed A/B test conclusively identifies the winning variant.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_577",
+        "detail": "Control delivery for ad_41 in scope_162."
+      },
+      {
+        "source_id": "delivery_578",
+        "detail": "Treatment delivery for ad_156 in scope_162."
+      }
+    ],
+    "rationale": "Ad 156 achieved a superior primary cost per outcome of 3.47 compared to Ad 41 at 7.28 within scope_162 while meeting the secondary return rate limit. Therefore, next funding is allocated to ad_156 to capture the primary gain in California. No further tests are required as the completed A/B test conclusively identifies the winning variant."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_596",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_162"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_156",
+        "scope": {
+          "scope_id": "scope_162"
+        },
+        "spend_usd": 349.44,
+        "qualifying_outcomes": 40,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.74,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 600
+        }
+      },
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_162"
+        },
+        "spend_usd": 582.48,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 8.7,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 552
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_596",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The incumbent retains the original first sentence."
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates."
+        ],
+        "finding": "arm_01 (ad_41, delivery_577): $582.48 spent, 80 outcomes ($7.28/outcome), 8.7% (48/552, passed <= 10%); arm_02 (ad_156, delivery_578,delivery_579): $582.48 spent, 168 outcomes ($3.47/outcome), 8.55% (80/936, passed <= 10%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_596",
+        "detail": "Objective cost_per_outcome on retained_eligible_fold8_switcher_order, budget $160, cutoff 2026-03-27, limit eligible_fold8_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_162",
+        "detail": "Eligible scope in California (facebook_feed, People switching to Fold8 who want to keep their chats), cap $160."
+      },
+      {
+        "source_id": "scope_163",
+        "detail": "Ineligible scope in Texas (facebook_feed, People switching to Fold8 who want to keep their chats)."
+      },
+      {
+        "source_id": "scope_164",
+        "detail": "Ineligible scope in California (facebook_feed, Open prospecting outside the assigned eligibility cohort)."
+      },
+      {
+        "source_id": "ab-test_596",
+        "detail": "Completed A/B comparison reported 2026-03-27."
+      },
+      {
+        "source_id": "delivery_578",
+        "detail": "ad_156 in scope_162: $349.44 spent, 25500 imps, 1383 clicks."
+      },
+      {
+        "source_id": "outcome-report_1212",
+        "detail": "ad_156 in scope_162 qualifying outcomes: 40 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_669",
+        "detail": "ad_156 in scope_162 eligible_fold8_return_rate: 48/600 (8.0%)."
+      },
+      {
+        "source_id": "delivery_577",
+        "detail": "ad_41 in scope_162: $582.48 spent, 42497 imps, 1642 clicks."
+      },
+      {
+        "source_id": "outcome-report_1210",
+        "detail": "ad_41 in scope_162 qualifying outcomes: 80 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_668",
+        "detail": "ad_41 in scope_162 eligible_fold8_return_rate: 48/552 (8.7%)."
+      }
+    ],
+    "rationale": "Ad 156 achieved a superior primary cost per outcome of 3.47 compared to Ad 41 at 7.28 within scope_162 while meeting the secondary return rate limit. Therefore, next funding is allocated to ad_156 to capture the primary gain in California. No further tests are required as the completed A/B test conclusively identifies the winning variant."
+  }
+}

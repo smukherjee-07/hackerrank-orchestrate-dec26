@@ -1,0 +1,219 @@
+{
+  "case_id": "case_378",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-25",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_378"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_378"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_378",
+        "as_of": "2026-07-25"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_22"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_175\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Retain the opening hook: 'Picking up one tiramisu tea? Check which drinks your shop has available.'\",\n      \"reference\": \"ad_175 copy\",\n      \"reason\": \"This specific copy addition reduced the cost per fulfilled order from 8.17 (ad_102) to 3.93 (ad_175) while maintaining a safe cancellation rate of 7.41% (below the 8.0% limit).\",\n      \"source_id\": \"ad_175\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_175\",\n      \"detail\": \"Achieved a 3.93 cost per outcome vs 8.17 for the control (ad_102), a significant improvement in efficiency.\"\n    },\n    {\n      \"source_id\": \"delivery_658\",\n      \"detail\": \"Confirmed secondary metric (cancellation rate) of 7.41%, which satisfies the <= 8.0% requirement.\"\n    }\n  ],\n  \"rationale\": \"The creative edit in ad_175, which added the hook 'Picking up one tiramisu tea? Check which drinks your shop has available.', is responsible for the performance improvement, reducing cost per fulfilled order to 3.93 compared to 8.17 for the control (ad_102). This variant remains compliant with the 8.0% cancellation rate limit (actual 7.41%). We recommend scaling this copy structure to other eligible scopes, as it successfully drove higher engagement and fulfillment.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_175",
+        "element": "copy",
+        "proposed_change": "Retain the opening hook: 'Picking up one tiramisu tea? Check which drinks your shop has available.'",
+        "reference": "ad_175 copy",
+        "reason": "This specific copy addition reduced the cost per fulfilled order from 8.17 (ad_102) to 3.93 (ad_175) while maintaining a safe cancellation rate of 7.41% (below the 8.0% limit).",
+        "source_id": "ad_175"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_175",
+        "detail": "Achieved a 3.93 cost per outcome vs 8.17 for the control (ad_102), a significant improvement in efficiency."
+      },
+      {
+        "source_id": "delivery_658",
+        "detail": "Confirmed secondary metric (cancellation rate) of 7.41%, which satisfies the <= 8.0% requirement."
+      }
+    ],
+    "rationale": "The creative edit in ad_175, which added the hook 'Picking up one tiramisu tea? Check which drinks your shop has available.', is responsible for the performance improvement, reducing cost per fulfilled order to 3.93 compared to 8.17 for the control (ad_102). This variant remains compliant with the 8.0% cancellation rate limit (actual 7.41%). We recommend scaling this copy structure to other eligible scopes, as it successfully drove higher engagement and fulfillment."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_378",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_175",
+        "scope": {
+          "scope_id": "scope_215"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_215"
+        },
+        "spend_usd": 637.14,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 6.6,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 530
+        }
+      },
+      {
+        "ad_variant_id": "ad_175",
+        "scope": {
+          "scope_id": "scope_215"
+        },
+        "spend_usd": 637.14,
+        "qualifying_outcomes": 162,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.93,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 540
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_175",
+        "element": "copy",
+        "proposed_change": "Retain the opening hook: 'Picking up one tiramisu tea? Check which drinks your shop has available.'",
+        "reference": "ad_175 copy",
+        "reason": "This specific copy addition reduced the cost per fulfilled order from 8.17 (ad_102) to 3.93 (ad_175) while maintaining a safe cancellation rate of 7.41% (below the 8.0% limit).",
+        "source_id": "ad_175"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_378",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "arm_01 (ad_102, delivery_657): $637.14 spent, 78 outcomes ($8.17/outcome), 6.6% (35/530, passed <= 8%); arm_02 (ad_175, delivery_658): $637.14 spent, 162 outcomes ($3.93/outcome), 7.41% (40/540, passed <= 8%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_378",
+        "detail": "Objective cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order, budget $135, cutoff 2026-07-25, limit paid_pickup_cancellation_rate <= 8%."
+      },
+      {
+        "source_id": "scope_215",
+        "detail": "Eligible scope in Los Angeles (instagram_feed, Customers near participating shops browsing tiramisu tea), cap $135."
+      },
+      {
+        "source_id": "scope_216",
+        "detail": "Ineligible scope in Orange County (instagram_feed, Customers near participating shops browsing tiramisu tea)."
+      },
+      {
+        "source_id": "ab-test_378",
+        "detail": "Completed A/B comparison reported 2026-07-21."
+      },
+      {
+        "source_id": "delivery_657",
+        "detail": "ad_102 in scope_215: $637.14 spent, 32753 imps, 1532 clicks."
+      },
+      {
+        "source_id": "outcome-report_1370",
+        "detail": "ad_102 in scope_215 qualifying outcomes: 78 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_752",
+        "detail": "ad_102 in scope_215 paid_pickup_cancellation_rate: 35/530 (6.6%)."
+      },
+      {
+        "source_id": "delivery_658",
+        "detail": "ad_175 in scope_215: $637.14 spent, 32753 imps, 1654 clicks."
+      },
+      {
+        "source_id": "outcome-report_1372",
+        "detail": "ad_175 in scope_215 qualifying outcomes: 162 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_753",
+        "detail": "ad_175 in scope_215 paid_pickup_cancellation_rate: 40/540 (7.41%)."
+      },
+      {
+        "source_id": "ad_175",
+        "detail": "Achieved a 3.93 cost per outcome vs 8.17 for the control (ad_102), a significant improvement in efficiency."
+      }
+    ],
+    "rationale": "The creative edit in ad_175, which added the hook 'Picking up one tiramisu tea? Check which drinks your shop has available.', is responsible for the performance improvement, reducing cost per fulfilled order to 3.93 compared to 8.17 for the control (ad_102). This variant remains compliant with the 8.0% cancellation rate limit (actual 7.41%). We recommend scaling this copy structure to other eligible scopes, as it successfully drove higher engagement and fulfillment."
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "case_id": "case_283",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-28",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_283"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_283"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_283",
+        "as_of": "2026-03-28"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_09"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Engagement Target\",\n      \"proposed_change\": \"Implement a 'next-step' engagement milestone similar to the Google Pixel peer benchmark.\",\n      \"reference\": \"delivery_2143 (4,140 clicks to 80 completed demos)\",\n      \"reason\": \"The peer benchmark (delivery_2143) demonstrates a clear conversion funnel from clicks to feature demo completion, which can serve as a proxy engagement target for Fold8 switcher orders.\",\n      \"source_id\": \"delivery_2143\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Current Fold8 messaging (ad_41)\",\n        \"Arm B: New creative incorporating 'next-step' engagement call-to-action (e.g., 'Start your switch demo')\"\n      ],\n      \"varied\": [\n        \"CTA and engagement hook\"\n      ],\n      \"held_fixed\": [\n        \"Audience (Fold8 shoppers)\",\n        \"Placement (Facebook Feed)\"\n      ],\n      \"decision_rule\": \"Switch if Arm B achieves a higher ratio of 'next-step' engagement to retained orders compared to Arm A.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2143\",\n      \"detail\": \"Peer benchmark shows 4,140 clicks resulting in 80 completed demos, establishing a measurable engagement-to-outcom",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Engagement Target",
+        "proposed_change": "Implement a 'next-step' engagement milestone similar to the Google Pixel peer benchmark.",
+        "reference": "delivery_2143 (4,140 clicks to 80 completed demos)",
+        "reason": "The peer benchmark (delivery_2143) demonstrates a clear conversion funnel from clicks to feature demo completion, which can serve as a proxy engagement target for Fold8 switcher orders.",
+        "source_id": "delivery_2143"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Current Fold8 messaging (ad_41)",
+          "Arm B: New creative incorporating 'next-step' engagement call-to-action (e.g., 'Start your switch demo')"
+        ],
+        "varied": [
+          "CTA and engagement hook"
+        ],
+        "held_fixed": [
+          "Audience (Fold8 shoppers)",
+          "Placement (Facebook Feed)"
+        ],
+        "decision_rule": "Switch if Arm B achieves a higher ratio of 'next-step' engagement to retained orders compared to Arm A.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_2143",
+        "detail": "Peer benchmark shows 4,140 clicks resulting in 80 completed demos, establishing a measurable engagement-to-outcome ratio."
+      }
+    ],
+    "rationale": "The current budget of $160.0 is fully allocated to ad_41, which is meeting the secondary return rate rule (7.69% <= 10.0%). We should maintain this spend while testing a new engagement target modeled after the Google Pixel peer benchmark (delivery_2143), which successfully tracks 'next-step' engagement to drive outcomes. No additional spend is recommended until the current test confirms if this engagement-first approach improves the cost per retained Fold8 switcher order."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_283",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_1210"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_1210"
+        },
+        "spend_usd": 1349.4,
+        "qualifying_outcomes": 195,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 39,
+          "denominator": 507
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1210"
+        },
+        "spend_usd": 1349.4,
+        "qualifying_outcomes": 143,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.44,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 45,
+          "denominator": 567
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Engagement Target",
+        "proposed_change": "Implement a 'next-step' engagement milestone similar to the Google Pixel peer benchmark.",
+        "reference": "delivery_2143 (4,140 clicks to 80 completed demos)",
+        "reason": "The peer benchmark (delivery_2143) demonstrates a clear conversion funnel from clicks to feature demo completion, which can serve as a proxy engagement target for Fold8 switcher orders.",
+        "source_id": "delivery_2143"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Current Fold8 messaging (ad_41)",
+          "Arm B: New creative incorporating 'next-step' engagement call-to-action (e.g., 'Start your switch demo')"
+        ],
+        "varied": [
+          "CTA and engagement hook"
+        ],
+        "held_fixed": [
+          "Audience (Fold8 shoppers)",
+          "Placement (Facebook Feed)"
+        ],
+        "decision_rule": "Switch if Arm B achieves a higher ratio of 'next-step' engagement to retained orders compared to Arm A."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_283",
+        "detail": "Objective cost_per_outcome on retained_eligible_fold8_switcher_order, budget $160, cutoff 2026-03-28, limit eligible_fold8_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1210",
+        "detail": "Eligible scope in California (facebook_feed, Fold8 shoppers checking how to move photos and files), cap $160."
+      },
+      {
+        "source_id": "scope_1211",
+        "detail": "Ineligible scope in Texas (facebook_feed, Fold8 shoppers checking how to move photos and files)."
+      },
+      {
+        "source_id": "delivery_2140",
+        "detail": "ad_41 in scope_1210: $1349.4 spent, 111917 imps, 2574 clicks."
+      },
+      {
+        "source_id": "outcome-report_4494",
+        "detail": "ad_41 in scope_1210 qualifying outcomes: 195 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2185",
+        "detail": "ad_41 in scope_1210 eligible_fold8_return_rate: 39/507 (7.69%)."
+      },
+      {
+        "source_id": "delivery_2141",
+        "detail": "ad_42 in scope_1210: $1349.4 spent, 94604 imps, 2751 clicks."
+      },
+      {
+        "source_id": "outcome-report_4496",
+        "detail": "ad_42 in scope_1210 qualifying outcomes: 143 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2186",
+        "detail": "ad_42 in scope_1210 eligible_fold8_return_rate: 45/567 (7.94%)."
+      },
+      {
+        "source_id": "delivery_2143",
+        "detail": "Peer benchmark shows 4,140 clicks resulting in 80 completed demos, establishing a measurable engagement-to-outcome ratio."
+      }
+    ],
+    "rationale": "The current budget of $160.0 is fully allocated to ad_41, which is meeting the secondary return rate rule (7.69% <= 10.0%). We should maintain this spend while testing a new engagement target modeled after the Google Pixel peer benchmark (delivery_2143), which successfully tracks 'next-step' engagement to drive outcomes. No additional spend is recommended until the current test confirms if this engagement-first approach improves the cost per retained Fold8 switcher order."
+  }
+}

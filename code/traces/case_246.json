@@ -1,0 +1,293 @@
+{
+  "case_id": "case_246",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-08",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_246"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_246"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_246",
+        "as_of": "2026-10-08"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_29"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 6
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": [
+          [
+            "ad_206",
+            "scope_1190"
+          ]
+        ]
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [\n    {\n      \"ad_variant_id\": \"ad_206\",\n      \"scope_id\": \"scope_1190\",\n      \"reason\": \"The dialogue teaser slot requires the green-sweater discussion shot with the laptop out of frame; ad_206 features a chalkboard background and does not meet the specific visual clearance requirement for this placement.\"\n    }\n  ],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_207\",\n      \"element\": \"CTA\",\n      \"proposed_change\": \"Update CTA to 'Open the starter exercise' to match the higher-performing ad_206's intent, while retaining the winning video creative of ad_207.\",\n      \"reference\": \"ad_206 CTA: 'Open the starter exercise'\",\n      \"reason\": \"ad_207 is the clear winner on primary metric (11.27 vs 15.26) and secondary metric (8.7% vs 8.96%), but ad_206's CTA is more specific to the user journey.\",\n      \"source_id\": \"ad_207\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: ad_207 with original 'Sign Up' CTA\",\n        \"Arm B: ad_207 with updated 'Open the starter exercise' CTA\"\n      ],\n      \"varied\": [\n        \"CTA text\"\n      ],\n      \"held_fixed\": [\n        \"Video creative (ad_207)\",\n        \"Audience (Developers)\",\n        \"Placement (LinkedIn Feed)\",\n        \"Offer\",\n        \"Destination\"\n      ],\n      \"decision_rule\": \"Switch if Arm B achieves a lower cost per first verified agent-change review while maintaining a failure rate <= 12.0%.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n  ",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [
+      {
+        "ad_variant_id": "ad_206",
+        "scope_id": "scope_1190",
+        "reason": "The dialogue teaser slot requires the green-sweater discussion shot with the laptop out of frame; ad_206 features a chalkboard background and does not meet the specific visual clearance requirement for this placement."
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_207",
+        "element": "CTA",
+        "proposed_change": "Update CTA to 'Open the starter exercise' to match the higher-performing ad_206's intent, while retaining the winning video creative of ad_207.",
+        "reference": "ad_206 CTA: 'Open the starter exercise'",
+        "reason": "ad_207 is the clear winner on primary metric (11.27 vs 15.26) and secondary metric (8.7% vs 8.96%), but ad_206's CTA is more specific to the user journey.",
+        "source_id": "ad_207"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: ad_207 with original 'Sign Up' CTA",
+          "Arm B: ad_207 with updated 'Open the starter exercise' CTA"
+        ],
+        "varied": [
+          "CTA text"
+        ],
+        "held_fixed": [
+          "Video creative (ad_207)",
+          "Audience (Developers)",
+          "Placement (LinkedIn Feed)",
+          "Offer",
+          "Destination"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per first verified agent-change review while maintaining a failure rate <= 12.0%.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_2114",
+        "detail": "ad_207 outperformed ad_206 with a primary metric of 11.27 vs 15.26 and a secondary failure rate of 8.7%."
+      },
+      {
+        "source_id": "video-segment_592",
+        "detail": "Highest CTA clicks (48) occurred in the 00:00.96–00:02.13 segment of ad_207, confirming the effectiveness of the current video pacing."
+      }
+    ],
+    "rationale": "ad_207 is the winning variant with a primary metric of 11.27 (vs 15.26 for ad_206) and a secondary failure rate of 8.7%, which meets the <12% requirement. ad_206 is excluded from further use due to visual clearance violations regarding the required green-sweater/laptop-out-of-frame shot. We recommend rolling out ad_207 while testing a CTA update to 'Open the starter exercise' to align with the higher-intent messaging found in the underperforming ad_206."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_246",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_207",
+        "scope": {
+          "scope_id": "scope_1190"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_206",
+        "scope": {
+          "scope_id": "scope_1190"
+        },
+        "spend_usd": 473.16,
+        "qualifying_outcomes": 31,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 15.26,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 8.96,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 402
+        }
+      },
+      {
+        "ad_variant_id": "ad_207",
+        "scope": {
+          "scope_id": "scope_1190"
+        },
+        "spend_usd": 473.16,
+        "qualifying_outcomes": 42,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.27,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 8.7,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 414
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_207",
+        "element": "CTA",
+        "proposed_change": "Update CTA to 'Open the starter exercise' to match the higher-performing ad_206's intent, while retaining the winning video creative of ad_207.",
+        "reference": "ad_206 CTA: 'Open the starter exercise'",
+        "reason": "ad_207 is the clear winner on primary metric (11.27 vs 15.26) and secondary metric (8.7% vs 8.96%), but ad_206's CTA is more specific to the user journey.",
+        "source_id": "ad_207"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_246",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. The traffic handoff also reports a CTA difference. Use the ad catalog and the delivery playback window to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "arm_01 (ad_207, delivery_2114): $473.16 spent, 42 outcomes ($11.27/outcome), 8.7% (36/414, passed <= 12%); arm_02 (ad_206, delivery_2113): $473.16 spent, 31 outcomes ($15.26/outcome), 8.96% (36/402, passed <= 12%)."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_207 with original 'Sign Up' CTA",
+          "Arm B: ad_207 with updated 'Open the starter exercise' CTA"
+        ],
+        "varied": [
+          "CTA text"
+        ],
+        "held_fixed": [
+          "Video creative (ad_207)",
+          "Audience (Developers)",
+          "Placement (LinkedIn Feed)",
+          "Offer",
+          "Destination"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per first verified agent-change review while maintaining a failure rate <= 12.0%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_246",
+        "detail": "Objective cost_per_outcome on first_submitted_review_of_passing_agent_change, budget $125, cutoff 2026-10-08, limit first_exercise_test_failure_rate <= 12%."
+      },
+      {
+        "source_id": "scope_1190",
+        "detail": "Eligible scope in Northeast (linkedin_feed, Developers reviewing their first passing change in the starter repo), cap $125."
+      },
+      {
+        "source_id": "scope_1191",
+        "detail": "Ineligible scope in West Coast (linkedin_feed, Developers reviewing their first passing change in the starter repo)."
+      },
+      {
+        "source_id": "ab-test_246",
+        "detail": "Completed A/B comparison reported 2026-10-07."
+      },
+      {
+        "source_id": "ad-limit_855",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The dialogue teaser slot requires the green-sweater discussion shot with the laptop out of"
+      },
+      {
+        "source_id": "delivery_2113",
+        "detail": "ad_206 in scope_1190: $473.16 spent, 32013 imps, 710 clicks."
+      },
+      {
+        "source_id": "outcome-report_5246",
+        "detail": "ad_206 in scope_1190 qualifying outcomes: 31 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2161",
+        "detail": "ad_206 in scope_1190 first_exercise_test_failure_rate: 36/402 (8.96%)."
+      },
+      {
+        "source_id": "ad-limit_856",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The dialogue teaser slot requires the green-sweater discussion shot with the laptop out of"
+      },
+      {
+        "source_id": "delivery_2114",
+        "detail": "ad_207 in scope_1190: $473.16 spent, 36415 imps, 960 clicks."
+      },
+      {
+        "source_id": "outcome-report_5247",
+        "detail": "ad_207 in scope_1190 qualifying outcomes: 42 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2162",
+        "detail": "ad_207 in scope_1190 first_exercise_test_failure_rate: 36/414 (8.7%)."
+      },
+      {
+        "source_id": "video-segment_594",
+        "detail": "Video segment 00:00–00:00.93 on delivery_2113: 7363->5816 playbacks, 21 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_595",
+        "detail": "Video segment 00:00.93–00:02.07 on delivery_2113: 5816->4565 playbacks, 35 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_596",
+        "detail": "Video segment 00:02.07–00:02.90 on delivery_2113: 4565->4049 playbacks, 28 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_591",
+        "detail": "Video segment 00:00–00:00.96 on delivery_2114: 8375->6616 playbacks, 28 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_592",
+        "detail": "Video segment 00:00.96–00:02.13 on delivery_2114: 6616->5192 playbacks, 48 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_593",
+        "detail": "Video segment 00:02.13–00:03 on delivery_2114: 5192->4606 playbacks, 38 CTA clicks."
+      }
+    ],
+    "rationale": "ad_207 is the winning variant with a primary metric of 11.27 (vs 15.26 for ad_206) and a secondary failure rate of 8.7%, which meets the <12% requirement. ad_206 is excluded from further use due to visual clearance violations regarding the required green-sweater/laptop-out-of-frame shot. We recommend rolling out ad_207 while testing a CTA update to 'Open the starter exercise' to align with the higher-intent messaging found in the underperforming ad_206."
+  }
+}

@@ -1,0 +1,267 @@
+{
+  "case_id": "case_454",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-06",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_454"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_454"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_454",
+        "as_of": "2026-11-06"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_08"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": [
+          [
+            "ad_214",
+            "scope_1299"
+          ]
+        ]
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [\n    {\n      \"ad_variant_id\": \"ad_214\",\n      \"scope_id\": \"scope_1299\",\n      \"reason\": \"Ad ad_214 shows a matte black finish, violating the trafficking requirement for the light silver device hero.\"\n    }\n  ],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Light silver device hero with standard benefit copy\",\n        \"Arm B: Light silver device hero with alternate action-oriented copy\"\n      ],\n      \"varied\": [\"Copy variant\"],\n      \"held_fixed\": [\"Cue\", \"Audience\", \"Placement\", \"Offer\", \"Destination\", \"CTA\", \"Visual asset (ad_215)\"],\n      \"decision_rule\": \"Switch if secondary error rate remains within limits and cost per outcome improves by at least 5%.\",\n      \"test_arm_cost_usd\": 155.0,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": 4,\n      \"test_reporting_days\": 1,\n      \"test_result_deadline\": \"2026-11-10\"\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"ad_215\", \"detail\": \"Matte white finish with silver metallic edges and camera rings matching the light silver device hero requirement.\"},\n    {\"source_id\": \"delivery_2263\", \"detail\": \"Delivered payload for winning arm_01 using ad_215 with primary value 7.04.\"},\n    {\"source_id\": \"delivery_2262\", \"detail\": \"Delivered payload for arm_02 using ad_214 with primary value 9.51.\"}\n  ],\n  \"rationale\": \"Fund ad_215 for scope_1299 as it won the completed A/B test with a superior cost per outcome of 7.04",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [
+      {
+        "ad_variant_id": "ad_214",
+        "scope_id": "scope_1299",
+        "reason": "Ad ad_214 shows a matte black finish, violating the trafficking requirement for the light silver device hero."
+      }
+    ],
+    "creative_recommendations_json": [],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Light silver device hero with standard benefit copy",
+          "Arm B: Light silver device hero with alternate action-oriented copy"
+        ],
+        "varied": [
+          "Copy variant"
+        ],
+        "held_fixed": [
+          "Cue",
+          "Audience",
+          "Placement",
+          "Offer",
+          "Destination",
+          "CTA",
+          "Visual asset (ad_215)"
+        ],
+        "decision_rule": "Switch if secondary error rate remains within limits and cost per outcome improves by at least 5%.",
+        "test_arm_cost_usd": 155.0,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": 4,
+        "test_reporting_days": 1,
+        "test_result_deadline": "2026-11-10"
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_215",
+        "detail": "Matte white finish with silver metallic edges and camera rings matching the light silver device hero requirement."
+      },
+      {
+        "source_id": "delivery_2263",
+        "detail": "Delivered payload for winning arm_01 using ad_215 with primary value 7.04."
+      },
+      {
+        "source_id": "delivery_2262",
+        "detail": "Delivered payload for arm_02 using ad_214 with primary value 9.51."
+      }
+    ],
+    "rationale": "Fund ad_215 for scope_1299 as it won the completed A/B test with a superior cost per outcome of 7.04 USD compared to ad_214's 9.51 USD while meeting secondary limits. Ad_214 is excluded due to violating the light silver device hero finish requirement. A follow-up A/B test is proposed on the rollout-ready creative ad_215 holding all cues, audience, and placement fixed."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_454",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_215",
+        "scope": {
+          "scope_id": "scope_1299"
+        },
+        "allocation_usd": 155
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_214",
+        "scope": {
+          "scope_id": "scope_1299"
+        },
+        "spend_usd": 703.52,
+        "qualifying_outcomes": 74,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.51,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 4.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 504
+        }
+      },
+      {
+        "ad_variant_id": "ad_215",
+        "scope": {
+          "scope_id": "scope_1299"
+        },
+        "spend_usd": 703.52,
+        "qualifying_outcomes": 100,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 5.97,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 536
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_454",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. Use the served ad catalog and export to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "arm_01 (ad_215, delivery_2263): $703.52 spent, 100 outcomes ($7.04/outcome), 5.97% (32/536, passed <= 8%); arm_02 (ad_214, delivery_2262): $703.52 spent, 74 outcomes ($9.51/outcome), 4.76% (24/504, passed <= 8%)."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Light silver device hero with standard benefit copy",
+          "Arm B: Light silver device hero with alternate action-oriented copy"
+        ],
+        "varied": [
+          "Copy variant"
+        ],
+        "held_fixed": [
+          "Cue",
+          "Audience",
+          "Placement",
+          "Offer",
+          "Destination",
+          "CTA",
+          "Visual asset (ad_215)"
+        ],
+        "decision_rule": "Switch if secondary error rate remains within limits and cost per outcome improves by at least 5%.",
+        "estimated_cost_usd": 310,
+        "available_for_test_usd": 0,
+        "fits_budget": false,
+        "fits_deadline": false
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_454",
+        "detail": "Objective cost_per_outcome on first_completed_eligible_trade_in_estimate, budget $155, cutoff 2026-11-06, limit invalid_estimate_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1299",
+        "detail": "Eligible scope in California (facebook_feed, Android owners looking up which phones qualify for trade-in), cap $155."
+      },
+      {
+        "source_id": "scope_1300",
+        "detail": "Ineligible scope in New York (facebook_feed, Android owners looking up which phones qualify for trade-in)."
+      },
+      {
+        "source_id": "ab-test_454",
+        "detail": "Completed A/B comparison reported 2026-11-05."
+      },
+      {
+        "source_id": "ad-limit_909",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The trade-in slot is cleared for the light silver device hero. Match the visible finish, n"
+      },
+      {
+        "source_id": "delivery_2262",
+        "detail": "ad_214 in scope_1299: $703.52 spent, 42016 imps, 1372 clicks."
+      },
+      {
+        "source_id": "outcome-report_5264",
+        "detail": "ad_214 in scope_1299 qualifying outcomes: 74 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2287",
+        "detail": "ad_214 in scope_1299 invalid_estimate_rate: 24/504 (4.76%)."
+      },
+      {
+        "source_id": "ad-limit_910",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The trade-in slot is cleared for the light silver device hero. Match the visible finish, n"
+      },
+      {
+        "source_id": "delivery_2263",
+        "detail": "ad_215 in scope_1299: $703.52 spent, 55334 imps, 1615 clicks."
+      },
+      {
+        "source_id": "outcome-report_5265",
+        "detail": "ad_215 in scope_1299 qualifying outcomes: 100 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2288",
+        "detail": "ad_215 in scope_1299 invalid_estimate_rate: 32/536 (5.97%)."
+      },
+      {
+        "source_id": "ad_215",
+        "detail": "Matte white finish with silver metallic edges and camera rings matching the light silver device hero requirement."
+      }
+    ],
+    "rationale": "Fund ad_215 for scope_1299 as it won the completed A/B test with a superior cost per outcome of 7.04 USD compared to ad_214's 9.51 USD while meeting secondary limits. Ad_214 is excluded due to violating the light silver device hero finish requirement. A follow-up A/B test is proposed on the rollout-ready creative ad_215 holding all cues, audience, and placement fixed."
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "case_id": "case_103",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-15",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_103"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_103"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_103",
+        "as_of": "2026-01-15"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_12"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": [
+          [
+            "ad_54",
+            "scope_1115"
+          ]
+        ]
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"scope_id\": \"scope_1115\",\n      \"reason\": \"The limit note and request state that the artwork must explicitly use provider and model as dimensions for tracing AI spend, and the CTA must require 'Request a demo'. Ad 54 uses CTA 'Learn More' and lacks the explicit provider and model dimensions in its visual, whereas ad_55 matches the provider-monitoring follow-up requirements.\"\n    }\n  ],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"delivery_ad_55@scope_1115\",\n      \"detail\": \"ad_55@scope_1115 is eligible, fund-ok, meets secondary criteria (sec=16.98%), and matches the required CTA 'Request a demo'.\"\n    }\n  ],\n  \"rationale\": \"Ad 54 is excluded because its CTA ('Learn More') and visual artwork do not meet the strict follow-up requirements of using 'Request a demo' and explicitly displaying provider and model dimensions for tracing AI spend. Ad 55 satisfies all criteria, including the secondary qualified demo no-show rate of 16.98% (meeting the <= 20.0% rule) and the required CTA 'Request a demo'.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope_id": "scope_1115",
+        "reason": "The limit note and request state that the artwork must explicitly use provider and model as dimensions for tracing AI spend, and the CTA must require 'Request a demo'. Ad 54 uses CTA 'Learn More' and lacks the explicit provider and model dimensions in its visual, whereas ad_55 matches the provider-monitoring follow-up requirements."
+      }
+    ],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_ad_55@scope_1115",
+        "detail": "ad_55@scope_1115 is eligible, fund-ok, meets secondary criteria (sec=16.98%), and matches the required CTA 'Request a demo'."
+      }
+    ],
+    "rationale": "Ad 54 is excluded because its CTA ('Learn More') and visual artwork do not meet the strict follow-up requirements of using 'Request a demo' and explicitly displaying provider and model dimensions for tracing AI spend. Ad 55 satisfies all criteria, including the secondary qualified demo no-show rate of 16.98% (meeting the <= 20.0% rule) and the required CTA 'Request a demo'."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_103",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_1115"
+        },
+        "allocation_usd": 108
+      }
+    ],
+    "unallocated_budget_usd": 22,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1115"
+        },
+        "spend_usd": 315.6,
+        "qualifying_outcomes": 24,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 13.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 17.74,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20,
+          "meets_limit": true,
+          "numerator": 11,
+          "denominator": 62
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_1115"
+        },
+        "spend_usd": 315.6,
+        "qualifying_outcomes": 24,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 13.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 16.98,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 106
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_103",
+        "detail": "Objective cost_per_outcome on attended_qualified_token_spend_demo, budget $130, cutoff 2026-01-15, limit qualified_demo_no_show_rate <= 20%."
+      },
+      {
+        "source_id": "scope_1115",
+        "detail": "Eligible scope in Northeast (linkedin_feed, Finance teams looking for a demo before their next spend review), cap $130."
+      },
+      {
+        "source_id": "scope_1116",
+        "detail": "Ineligible scope in West Coast (linkedin_feed, Finance teams looking for a demo before their next spend review)."
+      },
+      {
+        "source_id": "ad-limit_647",
+        "detail": "Cross-check this unit against the same placement sign-off. Provider-monitoring follow-up only. The artwork must explicitly use provider and model as the dimensi"
+      },
+      {
+        "source_id": "delivery_2008",
+        "detail": "ad_54 in scope_1115: $315.6 spent, 19118 imps, 399 clicks."
+      },
+      {
+        "source_id": "outcome-report_4219",
+        "detail": "ad_54 in scope_1115 qualifying outcomes: 24 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2071",
+        "detail": "ad_54 in scope_1115 qualified_demo_no_show_rate: 11/62 (17.74%)."
+      },
+      {
+        "source_id": "ad-limit_644",
+        "detail": "Provider-monitoring follow-up only. The artwork must explicitly use provider and model as the dimensions for tracing AI spend. The reserved destination requires"
+      },
+      {
+        "source_id": "delivery_2009",
+        "detail": "ad_55 in scope_1115: $315.6 spent, 19078 imps, 500 clicks."
+      },
+      {
+        "source_id": "outcome-report_4221",
+        "detail": "ad_55 in scope_1115 qualifying outcomes: 24 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2072",
+        "detail": "ad_55 in scope_1115 qualified_demo_no_show_rate: 18/106 (16.98%)."
+      }
+    ],
+    "rationale": "Ad 54 is excluded because its CTA ('Learn More') and visual artwork do not meet the strict follow-up requirements of using 'Request a demo' and explicitly displaying provider and model dimensions for tracing AI spend. Ad 55 satisfies all criteria, including the secondary qualified demo no-show rate of 16.98% (meeting the <= 20.0% rule) and the required CTA 'Request a demo'."
+  }
+}

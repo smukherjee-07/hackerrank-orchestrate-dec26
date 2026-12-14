@@ -1,0 +1,286 @@
+{
+  "case_id": "case_376",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-23",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_376"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_376"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_376",
+        "as_of": "2026-10-23"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_23"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 6
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_205\",\n      \"element\": \"Video Pacing\",\n      \"proposed_change\": \"Move the high-performing checkout demonstration segment (00:22.55–00:24.43) to the 00:06 mark.\",\n      \"reference\": \"00:22.55–00:24.43\",\n      \"reason\": \"This segment generated the highest CTA clicks (26) in the winning ad variant (ad_205), indicating strong user intent when viewing the checkout flow.\",\n      \"source_id\": \"video-segment_583\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Original ad_205 (Control)\",\n        \"Arm B: ad_205 with checkout demo segment moved to 00:06 (Treatment)\"\n      ],\n      \"varied\": [\n        \"Video segment order\"\n      ],\n      \"held_fixed\": [\n        \"Audience (US Eastern)\",\n        \"Placement (LinkedIn Feed)\",\n        \"CTA (Sign Up)\",\n        \"Offer\",\n        \"Destination\"\n      ],\n      \"decision_rule\": \"Switch if Arm B achieves a lower cost per completed test checkout than Arm A.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_205\",\n      \"detail\": \"Achieved a lower cost per outcome ($7.87) compared to ad_204 ($10.65).\"\n    },\n    {\n      \"source_id\": \"video-segment_583\",\n      \"detail\": \"Highest CTA click volume (26) observed in the winni",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_205",
+        "element": "Video Pacing",
+        "proposed_change": "Move the high-performing checkout demonstration segment (00:22.55–00:24.43) to the 00:06 mark.",
+        "reference": "00:22.55–00:24.43",
+        "reason": "This segment generated the highest CTA clicks (26) in the winning ad variant (ad_205), indicating strong user intent when viewing the checkout flow.",
+        "source_id": "video-segment_583"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Original ad_205 (Control)",
+          "Arm B: ad_205 with checkout demo segment moved to 00:06 (Treatment)"
+        ],
+        "varied": [
+          "Video segment order"
+        ],
+        "held_fixed": [
+          "Audience (US Eastern)",
+          "Placement (LinkedIn Feed)",
+          "CTA (Sign Up)",
+          "Offer",
+          "Destination"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per completed test checkout than Arm A.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_205",
+        "detail": "Achieved a lower cost per outcome ($7.87) compared to ad_204 ($10.65)."
+      },
+      {
+        "source_id": "video-segment_583",
+        "detail": "Highest CTA click volume (26) observed in the winning variant."
+      }
+    ],
+    "rationale": "Ad_205 is the clear winner with a cost per outcome of $7.87 compared to $10.65 for ad_204, meeting all secondary safety rules. I recommend moving the high-intent checkout demonstration segment (00:22.55–00:24.43) earlier in the video to capitalize on the observed CTA click density. A follow-up test will validate if this structural change improves conversion efficiency while keeping all other variables fixed."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_376",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_205",
+        "scope": {
+          "scope_id": "scope_1263"
+        },
+        "allocation_usd": 140
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_204",
+        "scope": {
+          "scope_id": "scope_1263"
+        },
+        "spend_usd": 362.2,
+        "qualifying_outcomes": 34,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.65,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2,
+          "meets_limit": true,
+          "numerator": 0,
+          "denominator": 275
+        }
+      },
+      {
+        "ad_variant_id": "ad_205",
+        "scope": {
+          "scope_id": "scope_1263"
+        },
+        "spend_usd": 362.2,
+        "qualifying_outcomes": 46,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.87,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2,
+          "meets_limit": true,
+          "numerator": 0,
+          "denominator": 220
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_205",
+        "element": "Video Pacing",
+        "proposed_change": "Move the high-performing checkout demonstration segment (00:22.55–00:24.43) to the 00:06 mark.",
+        "reference": "00:22.55–00:24.43",
+        "reason": "This segment generated the highest CTA clicks (26) in the winning ad variant (ad_205), indicating strong user intent when viewing the checkout flow.",
+        "source_id": "video-segment_583"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_376",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. The traffic handoff also reports a CTA difference. Use the ad catalog and the delivery playback window to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "arm_01 (ad_204, delivery_2213): $362.2 spent, 34 outcomes ($10.65/outcome), 0.0% (0/275, passed <= 2%); arm_02 (ad_205, delivery_2212): $362.2 spent, 46 outcomes ($7.87/outcome), 0.0% (0/220, passed <= 2%)."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Original ad_205 (Control)",
+          "Arm B: ad_205 with checkout demo segment moved to 00:06 (Treatment)"
+        ],
+        "varied": [
+          "Video segment order"
+        ],
+        "held_fixed": [
+          "Audience (US Eastern)",
+          "Placement (LinkedIn Feed)",
+          "CTA (Sign Up)",
+          "Offer",
+          "Destination"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per completed test checkout than Arm A."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_376",
+        "detail": "Objective cost_per_outcome on first_completed_assigned_test_mode_checkout, budget $140, cutoff 2026-10-23, limit live_mode_misrouting_rate <= 2%."
+      },
+      {
+        "source_id": "scope_1263",
+        "detail": "Eligible scope in US Eastern (linkedin_feed, Small merchants trying Payment Links with a test customer), cap $140."
+      },
+      {
+        "source_id": "scope_1264",
+        "detail": "Ineligible scope in US Pacific (linkedin_feed, Small merchants trying Payment Links with a test customer)."
+      },
+      {
+        "source_id": "ab-test_376",
+        "detail": "Completed A/B comparison reported 2026-10-22."
+      },
+      {
+        "source_id": "ad-limit_844",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The test-flow explainer slot needs a readable example checkout and a visible payment-metho"
+      },
+      {
+        "source_id": "delivery_2213",
+        "detail": "ad_204 in scope_1263: $362.2 spent, 23628 imps, 520 clicks."
+      },
+      {
+        "source_id": "outcome-report_5243",
+        "detail": "ad_204 in scope_1263 qualifying outcomes: 34 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2243",
+        "detail": "ad_204 in scope_1263 live_mode_misrouting_rate: 0/275 (0.0%)."
+      },
+      {
+        "source_id": "ad-limit_843",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The test-flow explainer slot needs a readable example checkout and a visible payment-metho"
+      },
+      {
+        "source_id": "delivery_2212",
+        "detail": "ad_205 in scope_1263: $362.2 spent, 28350 imps, 525 clicks."
+      },
+      {
+        "source_id": "outcome-report_5242",
+        "detail": "ad_205 in scope_1263 qualifying outcomes: 46 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2242",
+        "detail": "ad_205 in scope_1263 live_mode_misrouting_rate: 0/220 (0.0%)."
+      },
+      {
+        "source_id": "video-segment_582",
+        "detail": "Video segment 00:21–00:22.55 on delivery_2212: 6520->5150 playbacks, 15 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_583",
+        "detail": "Video segment 00:22.55–00:24.43 on delivery_2212: 5150->4042 playbacks, 26 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_584",
+        "detail": "Video segment 00:24.43–00:25.80 on delivery_2212: 4042->3586 playbacks, 21 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_579",
+        "detail": "Video segment 00:20.70–00:21.91 on delivery_2213: 5434->4292 playbacks, 15 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_580",
+        "detail": "Video segment 00:21.91–00:23.40 on delivery_2213: 4292->3369 playbacks, 26 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_581",
+        "detail": "Video segment 00:23.40–00:24.50 on delivery_2213: 3369->2988 playbacks, 20 CTA clicks."
+      },
+      {
+        "source_id": "ad_205",
+        "detail": "Achieved a lower cost per outcome ($7.87) compared to ad_204 ($10.65)."
+      }
+    ],
+    "rationale": "Ad_205 is the clear winner with a cost per outcome of $7.87 compared to $10.65 for ad_204, meeting all secondary safety rules. I recommend moving the high-intent checkout demonstration segment (00:22.55–00:24.43) earlier in the video to capitalize on the observed CTA click density. A follow-up test will validate if this structural change improves conversion efficiency while keeping all other variables fixed."
+  }
+}

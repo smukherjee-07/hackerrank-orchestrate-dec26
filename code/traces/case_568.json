@@ -1,0 +1,177 @@
+{
+  "case_id": "case_568",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-16",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_568"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_568"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_568",
+        "as_of": "2026-12-16"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_02"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_09\",\n      \"detail\": \"Generated 21 confirmed outcomes with $95.06 spend, meeting the primary success event requirement.\"\n    },\n    {\n      \"source_id\": \"ad_11\",\n      \"detail\": \"Capped at $62.0eff_cap, generating 12 confirmed outcomes.\"\n    }\n  ],\n  \"rationale\": \"We can commit the remaining $125.0 to ad_09 within scope_627, as it has proven performance with 21 confirmed outcomes and meets the requirement of at least 10 confirmed outcomes before funding. Ad_11 is restricted by its current approved ceiling of $62.0. The allocation fully utilizes the $125.0 budget toward the max confirmed outcomes objective.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_09",
+        "detail": "Generated 21 confirmed outcomes with $95.06 spend, meeting the primary success event requirement."
+      },
+      {
+        "source_id": "ad_11",
+        "detail": "Capped at $62.0eff_cap, generating 12 confirmed outcomes."
+      }
+    ],
+    "rationale": "We can commit the remaining $125.0 to ad_09 within scope_627, as it has proven performance with 21 confirmed outcomes and meets the requirement of at least 10 confirmed outcomes before funding. Ad_11 is restricted by its current approved ceiling of $62.0. The allocation fully utilizes the $125.0 budget toward the max confirmed outcomes objective."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_568",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_627"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_627"
+        },
+        "spend_usd": 95.06,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 21.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 2.96,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6,
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 135
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_627"
+        },
+        "spend_usd": 95.06,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 12.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.54,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6,
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 113
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_568",
+        "detail": "Objective max_confirmed_outcomes on net_fulfilled_featured_apple_unit, budget $125, cutoff 2026-12-16, limit late_gift_fulfillment_rate <= 6%."
+      },
+      {
+        "source_id": "scope_627",
+        "detail": "Eligible scope in Twin Cities (instagram_feed, Target Circle members who saved an Apple item for later), cap $125."
+      },
+      {
+        "source_id": "delivery_1270",
+        "detail": "ad_09 in scope_627: $95.06 spent, 8789 imps, 344 clicks."
+      },
+      {
+        "source_id": "outcome-report_2669",
+        "detail": "ad_09 in scope_627 qualifying outcomes: 21 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1339",
+        "detail": "ad_09 in scope_627 late_gift_fulfillment_rate: 4/135 (2.96%)."
+      },
+      {
+        "source_id": "ad-limit_122",
+        "detail": "Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "delivery_1271",
+        "detail": "ad_11 in scope_627: $95.06 spent, 6704 imps, 206 clicks."
+      },
+      {
+        "source_id": "outcome-report_2667",
+        "detail": "ad_11 in scope_627 qualifying outcomes: 12 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1340",
+        "detail": "ad_11 in scope_627 late_gift_fulfillment_rate: 4/113 (3.54%)."
+      },
+      {
+        "source_id": "ad_09",
+        "detail": "Generated 21 confirmed outcomes with $95.06 spend, meeting the primary success event requirement."
+      },
+      {
+        "source_id": "ad_11",
+        "detail": "Capped at $62.0eff_cap, generating 12 confirmed outcomes."
+      }
+    ],
+    "rationale": "We can commit the remaining $125.0 to ad_09 within scope_627, as it has proven performance with 21 confirmed outcomes and meets the requirement of at least 10 confirmed outcomes before funding. Ad_11 is restricted by its current approved ceiling of $62.0. The allocation fully utilizes the $125.0 budget toward the max confirmed outcomes objective."
+  }
+}

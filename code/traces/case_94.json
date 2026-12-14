@@ -1,0 +1,177 @@
+{
+  "case_id": "case_94",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-22",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_94"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_94"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_94",
+        "as_of": "2026-05-22"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_16"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_71@scope_692\",\n      \"detail\": \"Primary metric (cost per verified purchase) is 7.04, which is the most efficient among eligible scopes (12.32 for ad_72@scope_690).\"\n    },\n    {\n      \"source_id\": \"ad_72@scope_690\",\n      \"detail\": \"Secondary metric (invalid campaign code rate) is 8.14%, meeting the <= 10.0% requirement, but primary efficiency is significantly lower than ad_71@scope_692.\"\n    }\n  ],\n  \"rationale\": \"Allocate the remaining $150.0 budget to ad_71@scope_692 (Nashik), as it demonstrates the most efficient primary metric (cost per verified in-store purchase) at 7.04, compared to 12.32 for the Parbhani scope. Both eligible scopes (ad_71@scope_692 and ad_72@scope_690) satisfy the secondary invalid campaign code rate rule of <= 10.0%. Scopes 689 and 691 are excluded from funding as they are ineligible for the verified purchase outcome.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_71@scope_692",
+        "detail": "Primary metric (cost per verified purchase) is 7.04, which is the most efficient among eligible scopes (12.32 for ad_72@scope_690)."
+      },
+      {
+        "source_id": "ad_72@scope_690",
+        "detail": "Secondary metric (invalid campaign code rate) is 8.14%, meeting the <= 10.0% requirement, but primary efficiency is significantly lower than ad_71@scope_692."
+      }
+    ],
+    "rationale": "Allocate the remaining $150.0 budget to ad_71@scope_692 (Nashik), as it demonstrates the most efficient primary metric (cost per verified in-store purchase) at 7.04, compared to 12.32 for the Parbhani scope. Both eligible scopes (ad_71@scope_692 and ad_72@scope_690) satisfy the secondary invalid campaign code rate rule of <= 10.0%. Scopes 689 and 691 are excluded from funding as they are ineligible for the verified purchase outcome."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_94",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_692"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_690"
+        },
+        "spend_usd": 492.75,
+        "qualifying_outcomes": 40,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 12.32,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 430
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_692"
+        },
+        "spend_usd": 492.75,
+        "qualifying_outcomes": 70,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 765
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_94",
+        "detail": "Objective cost_per_outcome on verified_eligible_in_store_purchase, budget $150, cutoff 2026-05-22, limit invalid_campaign_code_rate <= 10%."
+      },
+      {
+        "source_id": "scope_689",
+        "detail": "Ineligible scope in Parbhani (facebook_feed, Nearby customers who opened the Amul parlour menu)."
+      },
+      {
+        "source_id": "scope_690",
+        "detail": "Eligible scope in Parbhani (facebook_feed, Nearby customers who opened the Amul parlour menu), cap $150."
+      },
+      {
+        "source_id": "scope_691",
+        "detail": "Ineligible scope in Nashik (facebook_feed, Nearby customers who opened the Amul parlour menu)."
+      },
+      {
+        "source_id": "scope_692",
+        "detail": "Eligible scope in Nashik (facebook_feed, Nearby customers who opened the Amul parlour menu), cap $150."
+      },
+      {
+        "source_id": "delivery_1371",
+        "detail": "ad_72 in scope_690: $492.75 spent, 88484 imps, 2171 clicks."
+      },
+      {
+        "source_id": "outcome-report_2887",
+        "detail": "ad_72 in scope_690 qualifying outcomes: 40 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1440",
+        "detail": "ad_72 in scope_690 invalid_campaign_code_rate: 35/430 (8.14%)."
+      },
+      {
+        "source_id": "delivery_1373",
+        "detail": "ad_71 in scope_692: $492.75 spent, 123024 imps, 3556 clicks."
+      },
+      {
+        "source_id": "outcome-report_2891",
+        "detail": "ad_71 in scope_692 qualifying outcomes: 70 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1442",
+        "detail": "ad_71 in scope_692 invalid_campaign_code_rate: 60/765 (7.84%)."
+      }
+    ],
+    "rationale": "Allocate the remaining $150.0 budget to ad_71@scope_692 (Nashik), as it demonstrates the most efficient primary metric (cost per verified in-store purchase) at 7.04, compared to 12.32 for the Parbhani scope. Both eligible scopes (ad_71@scope_692 and ad_72@scope_690) satisfy the secondary invalid campaign code rate rule of <= 10.0%. Scopes 689 and 691 are excluded from funding as they are ineligible for the verified purchase outcome."
+  }
+}

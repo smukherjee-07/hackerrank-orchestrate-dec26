@@ -1,0 +1,265 @@
+{
+  "case_id": "case_547",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-20",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_547"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_547"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_547",
+        "as_of": "2026-06-20"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_26"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_124\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Remove redundant 'Limited-edition Coastal Collection' phrase to improve clarity and reduce friction.\",\n      \"reference\": \"copy line: 'QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection'\",\n      \"reason\": \"The current copy contains a repetitive error that likely contributes to the significantly lower CTR (2.79%) compared to ad_123 (5.03%) in the same scope.\",\n      \"source_id\": \"ad_124\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_123\",\n      \"detail\": \"ad_123@scope_1011 demonstrates superior efficiency with a 5.03% CTR and $3,694.72 in net contribution, compared to ad_124@scope_1011 which has a 2.79% CTR and $8,062.72 net contribution but significantly lower volume and efficiency.\"\n    }\n  ],\n  \"rationale\": \"The next spend should be allocated to ad_123 within scope_1011. While ad_124@scope_1011 shows a higher absolute net contribution ($8,062.72), ad_123 is the more efficient driver of qualified delivery with a 5.03% CTR versus 2.79% for ad_124. Scope_1012 is ineligible for funding, and scope_1010 is capped at $0.0, making scope_1011 the only viable target for the $155.0 budget.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_124",
+        "element": "copy",
+        "proposed_change": "Remove redundant 'Limited-edition Coastal Collection' phrase to improve clarity and reduce friction.",
+        "reference": "copy line: 'QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection'",
+        "reason": "The current copy contains a repetitive error that likely contributes to the significantly lower CTR (2.79%) compared to ad_123 (5.03%) in the same scope.",
+        "source_id": "ad_124"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_123",
+        "detail": "ad_123@scope_1011 demonstrates superior efficiency with a 5.03% CTR and $3,694.72 in net contribution, compared to ad_124@scope_1011 which has a 2.79% CTR and $8,062.72 net contribution but significantly lower volume and efficiency."
+      }
+    ],
+    "rationale": "The next spend should be allocated to ad_123 within scope_1011. While ad_124@scope_1011 shows a higher absolute net contribution ($8,062.72), ad_123 is the more efficient driver of qualified delivery with a 5.03% CTR versus 2.79% for ad_124. Scope_1012 is ineligible for funding, and scope_1010 is capped at $0.0, making scope_1011 the only viable target for the $155.0 budget."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_547",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_1011"
+        },
+        "allocation_usd": 155
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1010"
+        },
+        "spend_usd": 673.28,
+        "qualifying_outcomes": 176,
+        "primary": {
+          "name": "net_value",
+          "value": 6718.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.77,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 51,
+          "denominator": 884
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_1010"
+        },
+        "spend_usd": 673.28,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "net_value",
+          "value": 4030.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 4.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 544
+        }
+      },
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1011"
+        },
+        "spend_usd": 673.28,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "net_value",
+          "value": 3694.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 695
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_1011"
+        },
+        "spend_usd": 673.28,
+        "qualifying_outcomes": 208,
+        "primary": {
+          "name": "net_value",
+          "value": 8062.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 320
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_124",
+        "element": "copy",
+        "proposed_change": "Remove redundant 'Limited-edition Coastal Collection' phrase to improve clarity and reduce friction.",
+        "reference": "copy line: 'QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection'",
+        "reason": "The current copy contains a repetitive error that likely contributes to the significantly lower CTR (2.79%) compared to ad_123 (5.03%) in the same scope.",
+        "source_id": "ad_124"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_547",
+        "detail": "Objective net_value on retained_eligible_coastal_collection_order, budget $155, cutoff 2026-06-20, limit coastal_collection_return_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1010",
+        "detail": "Eligible scope in New York (facebook_feed, Bose shoppers who saved a Coastal Collection color), cap $0."
+      },
+      {
+        "source_id": "scope_1011",
+        "detail": "Eligible scope in New York (facebook_feed, Bose shoppers who saved a Coastal Collection color), cap $155."
+      },
+      {
+        "source_id": "scope_1012",
+        "detail": "Ineligible scope in Massachusetts (facebook_feed, Bose shoppers who saved a Coastal Collection color)."
+      },
+      {
+        "source_id": "delivery_1852",
+        "detail": "ad_123 in scope_1010: $673.28 spent, 58981 imps, 3252 clicks."
+      },
+      {
+        "source_id": "outcome-report_3893",
+        "detail": "ad_123 in scope_1010 qualifying outcomes: 176 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1921",
+        "detail": "ad_123 in scope_1010 coastal_collection_return_rate: 51/884 (5.77%)."
+      },
+      {
+        "source_id": "delivery_1853",
+        "detail": "ad_124 in scope_1010: $673.28 spent, 53500 imps, 2510 clicks."
+      },
+      {
+        "source_id": "outcome-report_3895",
+        "detail": "ad_124 in scope_1010 qualifying outcomes: 112 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1922",
+        "detail": "ad_124 in scope_1010 coastal_collection_return_rate: 24/544 (4.41%)."
+      },
+      {
+        "source_id": "delivery_1854",
+        "detail": "ad_123 in scope_1011: $673.28 spent, 56946 imps, 2866 clicks."
+      },
+      {
+        "source_id": "outcome-report_3897",
+        "detail": "ad_123 in scope_1011 qualifying outcomes: 104 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1923",
+        "detail": "ad_123 in scope_1011 coastal_collection_return_rate: 40/695 (5.76%)."
+      },
+      {
+        "source_id": "delivery_1855",
+        "detail": "ad_124 in scope_1011: $673.28 spent, 50209 imps, 1402 clicks."
+      },
+      {
+        "source_id": "outcome-report_3899",
+        "detail": "ad_124 in scope_1011 qualifying outcomes: 208 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1924",
+        "detail": "ad_124 in scope_1011 coastal_collection_return_rate: 16/320 (5.0%)."
+      },
+      {
+        "source_id": "ad_123",
+        "detail": "ad_123@scope_1011 demonstrates superior efficiency with a 5.03% CTR and $3,694.72 in net contribution, compared to ad_124@scope_1011 which has a 2.79% CTR and $8,062.72 net contribution but significantly lower volume and efficiency."
+      }
+    ],
+    "rationale": "The next spend should be allocated to ad_123 within scope_1011. While ad_124@scope_1011 shows a higher absolute net contribution ($8,062.72), ad_123 is the more efficient driver of qualified delivery with a 5.03% CTR versus 2.79% for ad_124. Scope_1012 is ineligible for funding, and scope_1010 is capped at $0.0, making scope_1011 the only viable target for the $155.0 budget."
+  }
+}

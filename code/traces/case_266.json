@@ -1,0 +1,229 @@
+{
+  "case_id": "case_266",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-14",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_266"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_266"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_266",
+        "as_of": "2026-01-14"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_12"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_54\",\n      \"detail\": \"ad_54@scope_810 achieved a primary metric (cost per attended qualified demo) of $7.02, significantly outperforming ad_55@scope_810 ($13.04) and ad_55@scope_811 ($24.25).\"\n    },\n    {\n      \"source_id\": \"delivery_810\",\n      \"detail\": \"scope_810 (Northeast) shows strong performance for ad_54 with a 5.8% CTR and 52 outcomes, meeting the secondary no-show rate requirement (17.97%).\"\n    }\n  ],\n  \"rationale\": \"Fund ad_54 in scope_810 with the full $130.0 budget, as it demonstrates superior efficiency with a primary metric of $7.02 per attended qualified demo compared to ad_55's higher costs. Both ad_54 and ad_55 meet the secondary no-show rate requirement (<= 20.0%), but ad_54 is the clear performance leader. Ad_55 is excluded from further funding due to higher cost-per-outcome metrics in both tested scopes.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_54",
+        "detail": "ad_54@scope_810 achieved a primary metric (cost per attended qualified demo) of $7.02, significantly outperforming ad_55@scope_810 ($13.04) and ad_55@scope_811 ($24.25)."
+      },
+      {
+        "source_id": "delivery_810",
+        "detail": "scope_810 (Northeast) shows strong performance for ad_54 with a 5.8% CTR and 52 outcomes, meeting the secondary no-show rate requirement (17.97%)."
+      }
+    ],
+    "rationale": "Fund ad_54 in scope_810 with the full $130.0 budget, as it demonstrates superior efficiency with a primary metric of $7.02 per attended qualified demo compared to ad_55's higher costs. Both ad_54 and ad_55 meet the secondary no-show rate requirement (<= 20.0%), but ad_54 is the clear performance leader. Ad_55 is excluded from further funding due to higher cost-per-outcome metrics in both tested scopes."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_266",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_810"
+        },
+        "allocation_usd": 65
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_811"
+        },
+        "allocation_usd": 35
+      }
+    ],
+    "unallocated_budget_usd": 30,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_810"
+        },
+        "spend_usd": 365.16,
+        "qualifying_outcomes": 52,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.02,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 17.97,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20,
+          "meets_limit": true,
+          "numerator": 46,
+          "denominator": 256
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_810"
+        },
+        "spend_usd": 365.16,
+        "qualifying_outcomes": 28,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 13.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 15.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20,
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 135
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_811"
+        },
+        "spend_usd": 388.0,
+        "qualifying_outcomes": 16,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 24.25,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 17.71,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20,
+          "meets_limit": true,
+          "numerator": 51,
+          "denominator": 288
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_266",
+        "detail": "Objective cost_per_outcome on attended_qualified_token_spend_demo, budget $130, cutoff 2026-01-14, limit qualified_demo_no_show_rate <= 20%."
+      },
+      {
+        "source_id": "scope_810",
+        "detail": "Eligible scope in Northeast (linkedin_feed, Finance teams reviewing AI vendor bills this month), cap $65."
+      },
+      {
+        "source_id": "scope_811",
+        "detail": "Eligible scope in West Coast (linkedin_feed, Finance teams reviewing AI vendor bills this month), cap $35."
+      },
+      {
+        "source_id": "ad-limit_240",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1560",
+        "detail": "ad_54 in scope_810: $365.16 spent, 19791 imps, 1147 clicks."
+      },
+      {
+        "source_id": "outcome-report_3283",
+        "detail": "ad_54 in scope_810 qualifying outcomes: 52 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1629",
+        "detail": "ad_54 in scope_810 qualified_demo_no_show_rate: 46/256 (17.97%)."
+      },
+      {
+        "source_id": "ad-limit_241",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1561",
+        "detail": "ad_55 in scope_810: $365.16 spent, 20246 imps, 572 clicks."
+      },
+      {
+        "source_id": "outcome-report_3285",
+        "detail": "ad_55 in scope_810 qualifying outcomes: 28 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1630",
+        "detail": "ad_55 in scope_810 qualified_demo_no_show_rate: 21/135 (15.56%)."
+      },
+      {
+        "source_id": "delivery_1562",
+        "detail": "ad_55 in scope_811: $388.0 spent, 33847 imps, 1081 clicks."
+      },
+      {
+        "source_id": "outcome-report_3287",
+        "detail": "ad_55 in scope_811 qualifying outcomes: 16 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1631",
+        "detail": "ad_55 in scope_811 qualified_demo_no_show_rate: 51/288 (17.71%)."
+      },
+      {
+        "source_id": "ad_54",
+        "detail": "ad_54@scope_810 achieved a primary metric (cost per attended qualified demo) of $7.02, significantly outperforming ad_55@scope_810 ($13.04) and ad_55@scope_811 ($24.25)."
+      },
+      {
+        "source_id": "delivery_810",
+        "detail": "scope_810 (Northeast) shows strong performance for ad_54 with a 5.8% CTR and 52 outcomes, meeting the secondary no-show rate requirement (17.97%)."
+      }
+    ],
+    "rationale": "Fund ad_54 in scope_810 with the full $130.0 budget, as it demonstrates superior efficiency with a primary metric of $7.02 per attended qualified demo compared to ad_55's higher costs. Both ad_54 and ad_55 meet the secondary no-show rate requirement (<= 20.0%), but ad_54 is the clear performance leader. Ad_55 is excluded from further funding due to higher cost-per-outcome metrics in both tested scopes."
+  }
+}

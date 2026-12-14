@@ -1,0 +1,203 @@
+{
+  "case_id": "case_561",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-19",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_561"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_561"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_561",
+        "as_of": "2026-12-19"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_15"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"ad_166\", \"detail\": \"Treatment ad with pending secondary status settling on 2026-12-23.\"},\n    {\"source_id\": \"ad_67\", \"detail\": \"Control ad meeting secondary limits with confirmed primary value of 6.54.\"}\n  ],\n  \"rationale\": \"The team cannot apply the proposed creative edit (ad_166) in Greater London before the next flight because its secondary metric status is pending and will not settle until 2026-12-23, which is after the 2026-12-22 deadline. Therefore, funding remains allocated to baseline ad_67 in scope_187 up to the USD 145.0 cap.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_166",
+        "detail": "Treatment ad with pending secondary status settling on 2026-12-23."
+      },
+      {
+        "source_id": "ad_67",
+        "detail": "Control ad meeting secondary limits with confirmed primary value of 6.54."
+      }
+    ],
+    "rationale": "The team cannot apply the proposed creative edit (ad_166) in Greater London before the next flight because its secondary metric status is pending and will not settle until 2026-12-23, which is after the 2026-12-22 deadline. Therefore, funding remains allocated to baseline ad_67 in scope_187 up to the USD 145.0 cap."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_561",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_187"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_166",
+        "scope": {
+          "scope_id": "scope_187"
+        },
+        "spend_usd": 641.41,
+        "qualifying_outcomes": 161,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.98,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_187"
+        },
+        "spend_usd": 641.41,
+        "qualifying_outcomes": 98,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.54,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 7.29,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 49,
+          "denominator": 672
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_561",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy. The caption opens with “Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.” The button reads “Learn more”"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "arm_01 (ad_67, delivery_614): $641.41 spent, 98 outcomes ($6.54/outcome), 7.29% (49/672, passed <= 8%); arm_02 (ad_166, delivery_615): $641.41 spent, 161 outcomes ($3.98/outcome), secondary pending."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_561",
+        "detail": "Objective cost_per_outcome on fulfilled_featured_multipack_order, budget $145, cutoff 2026-12-19, limit stock_related_cancellation_rate <= 8%."
+      },
+      {
+        "source_id": "scope_187",
+        "detail": "Eligible scope in Greater London (instagram_feed, Shoppers adding drinks to a festive grocery order), cap $145."
+      },
+      {
+        "source_id": "scope_188",
+        "detail": "Ineligible scope in West Midlands (instagram_feed, Shoppers adding drinks to a festive grocery order)."
+      },
+      {
+        "source_id": "ab-test_561",
+        "detail": "Completed A/B comparison reported 2026-12-17."
+      },
+      {
+        "source_id": "delivery_615",
+        "detail": "ad_166 in scope_187: $641.41 spent, 53365 imps, 2525 clicks."
+      },
+      {
+        "source_id": "outcome-report_1286",
+        "detail": "ad_166 in scope_187 qualifying outcomes: 161 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_707",
+        "detail": "ad_166 in scope_187 stock_related_cancellation_rate: pending (settles 2026-12-23)."
+      },
+      {
+        "source_id": "delivery_614",
+        "detail": "ad_67 in scope_187: $641.41 spent, 53365 imps, 2048 clicks."
+      },
+      {
+        "source_id": "outcome-report_1284",
+        "detail": "ad_67 in scope_187 qualifying outcomes: 98 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_706",
+        "detail": "ad_67 in scope_187 stock_related_cancellation_rate: 49/672 (7.29%)."
+      },
+      {
+        "source_id": "ad_166",
+        "detail": "Treatment ad with pending secondary status settling on 2026-12-23."
+      },
+      {
+        "source_id": "ad_67",
+        "detail": "Control ad meeting secondary limits with confirmed primary value of 6.54."
+      }
+    ],
+    "rationale": "The team cannot apply the proposed creative edit (ad_166) in Greater London before the next flight because its secondary metric status is pending and will not settle until 2026-12-23, which is after the 2026-12-22 deadline. Therefore, funding remains allocated to baseline ad_67 in scope_187 up to the USD 145.0 cap."
+  }
+}

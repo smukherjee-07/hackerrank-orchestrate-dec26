@@ -1,0 +1,177 @@
+{
+  "case_id": "case_115",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-17",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_115"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_115"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_115",
+        "as_of": "2026-12-17"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_02"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"ad_09\", \"detail\": \"Baseline allocation of $125.00 funded on ad_09 at scope_704 generating 128 confirmed outcomes.\"}\n  ],\n  \"rationale\": \"We allocate the entire $125.00 budget to ad_09 at scope_704, which is fully eligible and successfully met all secondary compliance rules with 128 confirmed outcomes. Ad_11 at scope_705 is excluded from additional funding due to the strict $125.00 campaign budget cap and local availability constraints. No further creative edits or tests were requested or needed.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_09",
+        "detail": "Baseline allocation of $125.00 funded on ad_09 at scope_704 generating 128 confirmed outcomes."
+      }
+    ],
+    "rationale": "We allocate the entire $125.00 budget to ad_09 at scope_704, which is fully eligible and successfully met all secondary compliance rules with 128 confirmed outcomes. Ad_11 at scope_705 is excluded from additional funding due to the strict $125.00 campaign budget cap and local availability constraints. No further creative edits or tests were requested or needed."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_115",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_704"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_704"
+        },
+        "spend_usd": 801.44,
+        "qualifying_outcomes": 128,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 128.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 1.96,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6,
+          "meets_limit": true,
+          "numerator": 8,
+          "denominator": 408
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_705"
+        },
+        "spend_usd": 801.44,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 80.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 2.53,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6,
+          "meets_limit": true,
+          "numerator": 14,
+          "denominator": 553
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_115",
+        "detail": "Objective max_confirmed_outcomes on net_fulfilled_featured_apple_unit, budget $125, cutoff 2026-12-17, limit late_gift_fulfillment_rate <= 6%."
+      },
+      {
+        "source_id": "scope_704",
+        "detail": "Eligible scope in Twin Cities (instagram_feed, Gift buyers checking local pickup dates for Apple products)."
+      },
+      {
+        "source_id": "scope_705",
+        "detail": "Eligible scope in Chicago (instagram_feed, Gift buyers checking local pickup dates for Apple products)."
+      },
+      {
+        "source_id": "ad-limit_155",
+        "detail": "Updated operations approval for eligible SKU units with a holiday pickup promise. Availability is local and cannot be transferred."
+      },
+      {
+        "source_id": "delivery_1391",
+        "detail": "ad_09 in scope_704: $801.44 spent, 47949 imps, 1340 clicks."
+      },
+      {
+        "source_id": "outcome-report_2930",
+        "detail": "ad_09 in scope_704 qualifying outcomes: 128 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1460",
+        "detail": "ad_09 in scope_704 late_gift_fulfillment_rate: 8/408 (1.96%)."
+      },
+      {
+        "source_id": "ad-limit_157",
+        "detail": "Approved local backup capacity."
+      },
+      {
+        "source_id": "delivery_1392",
+        "detail": "ad_11 in scope_705: $801.44 spent, 72870 imps, 1217 clicks."
+      },
+      {
+        "source_id": "outcome-report_2932",
+        "detail": "ad_11 in scope_705 qualifying outcomes: 80 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1461",
+        "detail": "ad_11 in scope_705 late_gift_fulfillment_rate: 14/553 (2.53%)."
+      },
+      {
+        "source_id": "ad_09",
+        "detail": "Baseline allocation of $125.00 funded on ad_09 at scope_704 generating 128 confirmed outcomes."
+      }
+    ],
+    "rationale": "We allocate the entire $125.00 budget to ad_09 at scope_704, which is fully eligible and successfully met all secondary compliance rules with 128 confirmed outcomes. Ad_11 at scope_705 is excluded from additional funding due to the strict $125.00 campaign budget cap and local availability constraints. No further creative edits or tests were requested or needed."
+  }
+}

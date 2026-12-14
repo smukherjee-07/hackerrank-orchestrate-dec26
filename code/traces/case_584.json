@@ -1,0 +1,243 @@
+{
+  "case_id": "case_584",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-25",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_584"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_584"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_584",
+        "as_of": "2026-03-25"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_09"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_42\",\n      \"element\": \"Creative Strategy\",\n      \"proposed_change\": \"Prioritize ad_42 over ad_41 for all remaining budget allocation.\",\n      \"reference\": \"ad_42 performance metrics\",\n      \"reason\": \"ad_42 demonstrates superior efficiency with a primary cost per outcome of $6.16 in scope_1033 compared to ad_41's $10.77, while maintaining a compliant return rate of 6.25%.\",\n      \"source_id\": \"ad_42\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_42\",\n      \"detail\": \"Primary cost per outcome of $6.16 in scope_1033 is significantly lower than ad_41 ($10.77).\"\n    },\n    {\n      \"source_id\": \"ad_42\",\n      \"detail\": \"Return rate of 6.25% in scope_1033 and 7.25% in scope_1034 both meet the <10.0% eligibility rule.\"\n    }\n  ],\n  \"rationale\": \"Fund ad_42 exclusively as it outperforms ad_41 with a primary cost per outcome of $6.16 in scope_1033 and meets all return rate compliance rules. Allocate the remaining $160 budget to scope_1033 and scope_1034 for ad_42, as these markets show validated performance and capacity. ad_41 is excluded from further funding due to higher acquisition costs.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_42",
+        "element": "Creative Strategy",
+        "proposed_change": "Prioritize ad_42 over ad_41 for all remaining budget allocation.",
+        "reference": "ad_42 performance metrics",
+        "reason": "ad_42 demonstrates superior efficiency with a primary cost per outcome of $6.16 in scope_1033 compared to ad_41's $10.77, while maintaining a compliant return rate of 6.25%.",
+        "source_id": "ad_42"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_42",
+        "detail": "Primary cost per outcome of $6.16 in scope_1033 is significantly lower than ad_41 ($10.77)."
+      },
+      {
+        "source_id": "ad_42",
+        "detail": "Return rate of 6.25% in scope_1033 and 7.25% in scope_1034 both meet the <10.0% eligibility rule."
+      }
+    ],
+    "rationale": "Fund ad_42 exclusively as it outperforms ad_41 with a primary cost per outcome of $6.16 in scope_1033 and meets all return rate compliance rules. Allocate the remaining $160 budget to scope_1033 and scope_1034 for ad_42, as these markets show validated performance and capacity. ad_41 is excluded from further funding due to higher acquisition costs."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_584",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1033"
+        },
+        "allocation_usd": 80
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1034"
+        },
+        "allocation_usd": 35
+      }
+    ],
+    "unallocated_budget_usd": 45,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_1033"
+        },
+        "spend_usd": 948.09,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.77,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.06,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 595
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1033"
+        },
+        "spend_usd": 948.09,
+        "qualifying_outcomes": 154,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.16,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 43,
+          "denominator": 688
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1034"
+        },
+        "spend_usd": 1007.38,
+        "qualifying_outcomes": 55,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 18.32,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 483
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_42",
+        "element": "Creative Strategy",
+        "proposed_change": "Prioritize ad_42 over ad_41 for all remaining budget allocation.",
+        "reference": "ad_42 performance metrics",
+        "reason": "ad_42 demonstrates superior efficiency with a primary cost per outcome of $6.16 in scope_1033 compared to ad_41's $10.77, while maintaining a compliant return rate of 6.25%.",
+        "source_id": "ad_42"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_584",
+        "detail": "Objective cost_per_outcome on retained_eligible_fold8_switcher_order, budget $160, cutoff 2026-03-25, limit eligible_fold8_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1033",
+        "detail": "Eligible scope in California (instagram_feed, Fold8 shoppers who opened the Smart Switch guide), cap $80."
+      },
+      {
+        "source_id": "scope_1034",
+        "detail": "Eligible scope in Texas (instagram_feed, Fold8 shoppers who opened the Smart Switch guide), cap $35."
+      },
+      {
+        "source_id": "ad-limit_456",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1882",
+        "detail": "ad_41 in scope_1033: $948.09 spent, 70131 imps, 3058 clicks."
+      },
+      {
+        "source_id": "outcome-report_3957",
+        "detail": "ad_41 in scope_1033 qualifying outcomes: 88 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1951",
+        "detail": "ad_41 in scope_1033 eligible_fold8_return_rate: 42/595 (7.06%)."
+      },
+      {
+        "source_id": "ad-limit_457",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1883",
+        "detail": "ad_42 in scope_1033: $948.09 spent, 66311 imps, 3091 clicks."
+      },
+      {
+        "source_id": "outcome-report_3959",
+        "detail": "ad_42 in scope_1033 qualifying outcomes: 154 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1952",
+        "detail": "ad_42 in scope_1033 eligible_fold8_return_rate: 43/688 (6.25%)."
+      },
+      {
+        "source_id": "delivery_1884",
+        "detail": "ad_42 in scope_1034: $1007.38 spent, 71946 imps, 2321 clicks."
+      },
+      {
+        "source_id": "outcome-report_3961",
+        "detail": "ad_42 in scope_1034 qualifying outcomes: 55 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1953",
+        "detail": "ad_42 in scope_1034 eligible_fold8_return_rate: 35/483 (7.25%)."
+      },
+      {
+        "source_id": "ad_42",
+        "detail": "Primary cost per outcome of $6.16 in scope_1033 is significantly lower than ad_41 ($10.77)."
+      }
+    ],
+    "rationale": "Fund ad_42 exclusively as it outperforms ad_41 with a primary cost per outcome of $6.16 in scope_1033 and meets all return rate compliance rules. Allocate the remaining $160 budget to scope_1033 and scope_1034 for ad_42, as these markets show validated performance and capacity. ad_41 is excluded from further funding due to higher acquisition costs."
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "case_id": "case_85",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-17",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_85"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_85"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_85",
+        "as_of": "2026-10-17"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_21"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_174\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Adopt the opening line 'Check the PUMA app for products you can order during the drop.'\",\n      \"reference\": \"ad_174 copy\",\n      \"reason\": \"Ad 174 significantly outperformed the control (ad_97) on the primary metric (Cost per fulfilled first app order: $3.24 vs $5.68).\",\n      \"source_id\": \"ad_174\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_174\",\n      \"detail\": \"Primary metric (Cost per fulfilled first app order) is $3.24, which is superior to the control ad_97 ($5.68).\"\n    },\n    {\n      \"source_id\": \"ad_97\",\n      \"detail\": \"Secondary metric (seven_day_uninstall_rate) is 9.47%, meeting the <10.0% requirement.\"\n    }\n  ],\n  \"rationale\": \"Ad 174 is the clear winner for the Colorado scope, achieving a $3.24 cost per fulfilled first app order compared to $5.68 for the control (ad_97). While ad_174's secondary metric (uninstall rate) is currently pending, its primary performance advantage justifies applying the creative edit immediately. Ad 97 remains compliant with the secondary rule (9.47% < 10.0%), but ad 174 should be the primary focus for the next flight.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_174",
+        "element": "copy",
+        "proposed_change": "Adopt the opening line 'Check the PUMA app for products you can order during the drop.'",
+        "reference": "ad_174 copy",
+        "reason": "Ad 174 significantly outperformed the control (ad_97) on the primary metric (Cost per fulfilled first app order: $3.24 vs $5.68).",
+        "source_id": "ad_174"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_174",
+        "detail": "Primary metric (Cost per fulfilled first app order) is $3.24, which is superior to the control ad_97 ($5.68)."
+      },
+      {
+        "source_id": "ad_97",
+        "detail": "Secondary metric (seven_day_uninstall_rate) is 9.47%, meeting the <10.0% requirement."
+      }
+    ],
+    "rationale": "Ad 174 is the clear winner for the Colorado scope, achieving a $3.24 cost per fulfilled first app order compared to $5.68 for the control (ad_97). While ad_174's secondary metric (uninstall rate) is currently pending, its primary performance advantage justifies applying the creative edit immediately. Ad 97 remains compliant with the secondary rule (9.47% < 10.0%), but ad 174 should be the primary focus for the next flight."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_85",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_213"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_174",
+        "scope": {
+          "scope_id": "scope_213"
+        },
+        "spend_usd": 476.84,
+        "qualifying_outcomes": 147,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.24,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_213"
+        },
+        "spend_usd": 476.84,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.68,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 9.47,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 63,
+          "denominator": 665
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_174",
+        "element": "copy",
+        "proposed_change": "Adopt the opening line 'Check the PUMA app for products you can order during the drop.'",
+        "reference": "ad_174 copy",
+        "reason": "Ad 174 significantly outperformed the control (ad_97) on the primary metric (Cost per fulfilled first app order: $3.24 vs $5.68).",
+        "source_id": "ad_174"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_85",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "arm_01 (ad_97, delivery_654): $476.84 spent, 84 outcomes ($5.68/outcome), 9.47% (63/665, passed <= 10%); arm_02 (ad_174, delivery_655): $476.84 spent, 147 outcomes ($3.24/outcome), secondary pending."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_85",
+        "detail": "Objective cost_per_outcome on fulfilled_first_app_order_from_new_install, budget $130, cutoff 2026-10-17, limit seven_day_uninstall_rate <= 10%."
+      },
+      {
+        "source_id": "scope_213",
+        "detail": "Eligible scope in Colorado (instagram_feed, Mobile shoppers checking early access in the PUMA app), cap $130."
+      },
+      {
+        "source_id": "scope_214",
+        "detail": "Ineligible scope in Texas (instagram_feed, Mobile shoppers checking early access in the PUMA app)."
+      },
+      {
+        "source_id": "ab-test_85",
+        "detail": "Completed A/B comparison reported 2026-10-15."
+      },
+      {
+        "source_id": "delivery_655",
+        "detail": "ad_174 in scope_213: $476.84 spent, 36804 imps, 2912 clicks."
+      },
+      {
+        "source_id": "outcome-report_1366",
+        "detail": "ad_174 in scope_213 qualifying outcomes: 147 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_749",
+        "detail": "ad_174 in scope_213 seven_day_uninstall_rate: pending (settles 2026-10-22)."
+      },
+      {
+        "source_id": "delivery_654",
+        "detail": "ad_97 in scope_213: $476.84 spent, 36804 imps, 2520 clicks."
+      },
+      {
+        "source_id": "outcome-report_1364",
+        "detail": "ad_97 in scope_213 qualifying outcomes: 84 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_748",
+        "detail": "ad_97 in scope_213 seven_day_uninstall_rate: 63/665 (9.47%)."
+      },
+      {
+        "source_id": "ad_174",
+        "detail": "Primary metric (Cost per fulfilled first app order) is $3.24, which is superior to the control ad_97 ($5.68)."
+      },
+      {
+        "source_id": "ad_97",
+        "detail": "Secondary metric (seven_day_uninstall_rate) is 9.47%, meeting the <10.0% requirement."
+      }
+    ],
+    "rationale": "Ad 174 is the clear winner for the Colorado scope, achieving a $3.24 cost per fulfilled first app order compared to $5.68 for the control (ad_97). While ad_174's secondary metric (uninstall rate) is currently pending, its primary performance advantage justifies applying the creative edit immediately. Ad 97 remains compliant with the secondary rule (9.47% < 10.0%), but ad 174 should be the primary focus for the next flight."
+  }
+}

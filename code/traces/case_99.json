@@ -1,0 +1,181 @@
+{
+  "case_id": "case_99",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-20",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_99"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_99"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_99",
+        "as_of": "2026-12-20"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_15"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"ad_67\", \"detail\": \"Primary variant funded under scope_1111 with pri=5.58.\"},\n    {\"source_id\": \"ad_68\", \"detail\": \"Alternative variant with higher primary metric pri=7.18 on scope_1111 but ineligible/capped in baseline allocations.\"}\n  ],\n  \"rationale\": \"Fund ad_67 under scope_1111 up to the USD 145.0 budget cap to drive fulfilled featured multipack orders, meeting the secondary stock cancellation constraint (sec=4.44). Ad_68 is noted as a peer variant on scope_1111 with a higher primary outcome rate (pri=7.18), but baseline allocations restrict funding strictly to ad_67 within the specified USD 145.0 limit. No additional tests or creative edits are requested.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_67",
+        "detail": "Primary variant funded under scope_1111 with pri=5.58."
+      },
+      {
+        "source_id": "ad_68",
+        "detail": "Alternative variant with higher primary metric pri=7.18 on scope_1111 but ineligible/capped in baseline allocations."
+      }
+    ],
+    "rationale": "Fund ad_67 under scope_1111 up to the USD 145.0 budget cap to drive fulfilled featured multipack orders, meeting the secondary stock cancellation constraint (sec=4.44). Ad_68 is noted as a peer variant on scope_1111 with a higher primary outcome rate (pri=7.18), but baseline allocations restrict funding strictly to ad_67 within the specified USD 145.0 limit. No additional tests or creative edits are requested."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_99",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1111"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1111"
+        },
+        "spend_usd": 1406.72,
+        "qualifying_outcomes": 252,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 4.44,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 630
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_1111"
+        },
+        "spend_usd": 1406.72,
+        "qualifying_outcomes": 196,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 6.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 658
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_99",
+        "detail": "Objective cost_per_outcome on fulfilled_featured_multipack_order, budget $145, cutoff 2026-12-20, limit stock_related_cancellation_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1110",
+        "detail": "Ineligible scope in Greater London (facebook_feed, Hosts checking multipack stock at participating retailers)."
+      },
+      {
+        "source_id": "scope_1111",
+        "detail": "Eligible scope in Greater London (facebook_feed, Hosts checking multipack stock at participating retailers), cap $145."
+      },
+      {
+        "source_id": "scope_1112",
+        "detail": "Ineligible scope in West Midlands (facebook_feed, Hosts checking multipack stock at participating retailers)."
+      },
+      {
+        "source_id": "delivery_2001",
+        "detail": "ad_67 in scope_1111: $1406.72 spent, 108052 imps, 1988 clicks."
+      },
+      {
+        "source_id": "outcome-report_4204",
+        "detail": "ad_67 in scope_1111 qualifying outcomes: 252 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2065",
+        "detail": "ad_67 in scope_1111 stock_related_cancellation_rate: 28/630 (4.44%)."
+      },
+      {
+        "source_id": "delivery_2002",
+        "detail": "ad_68 in scope_1111: $1406.72 spent, 102842 imps, 2688 clicks."
+      },
+      {
+        "source_id": "outcome-report_4206",
+        "detail": "ad_68 in scope_1111 qualifying outcomes: 196 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2066",
+        "detail": "ad_68 in scope_1111 stock_related_cancellation_rate: 42/658 (6.38%)."
+      },
+      {
+        "source_id": "ad_67",
+        "detail": "Primary variant funded under scope_1111 with pri=5.58."
+      },
+      {
+        "source_id": "ad_68",
+        "detail": "Alternative variant with higher primary metric pri=7.18 on scope_1111 but ineligible/capped in baseline allocations."
+      }
+    ],
+    "rationale": "Fund ad_67 under scope_1111 up to the USD 145.0 budget cap to drive fulfilled featured multipack orders, meeting the secondary stock cancellation constraint (sec=4.44). Ad_68 is noted as a peer variant on scope_1111 with a higher primary outcome rate (pri=7.18), but baseline allocations restrict funding strictly to ad_67 within the specified USD 145.0 limit. No additional tests or creative edits are requested."
+  }
+}

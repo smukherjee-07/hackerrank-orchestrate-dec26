@@ -1,0 +1,235 @@
+{
+  "case_id": "case_387",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-04",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_387"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_387"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_387",
+        "as_of": "2026-07-04"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_18"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_81\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Shift focus to pantry restocking and staple availability, similar to ad_82, to test if this messaging improves conversion efficiency.\",\n      \"reference\": \"ad_82 copy: 'Restock the pantry with your first Amazon Grocery order. See which grocery staples are available for delivery where you live.'\",\n      \"reason\": \"ad_81 is currently the most efficient performer in the eligible scope (scope_892), but ad_82 shows stronger performance in other scopes (scope_894), suggesting a potential copy optimization.\",\n      \"source_id\": \"ad_81\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: ad_81 in scope_892 (Control)\",\n        \"Arm B: ad_82 in scope_892 (Test)\"\n      ],\n      \"varied\": [\n        \"ad_variant\"\n      ],\n      \"held_fixed\": [\n        \"scope_892\"\n      ],\n      \"decision_rule\": \"Switch to ad_82 if cost per fulfilled first grocery order drops below $4.57 while maintaining substitution rate <= 10.0%.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_81\",\n      \"detail\": \"ad_81@scope_892 is the most efficient eligible delivery with a primary metric of $4.57 and a substitution rate of 7.27%.\"\n ",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "element": "copy",
+        "proposed_change": "Shift focus to pantry restocking and staple availability, similar to ad_82, to test if this messaging improves conversion efficiency.",
+        "reference": "ad_82 copy: 'Restock the pantry with your first Amazon Grocery order. See which grocery staples are available for delivery where you live.'",
+        "reason": "ad_81 is currently the most efficient performer in the eligible scope (scope_892), but ad_82 shows stronger performance in other scopes (scope_894), suggesting a potential copy optimization.",
+        "source_id": "ad_81"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: ad_81 in scope_892 (Control)",
+          "Arm B: ad_82 in scope_892 (Test)"
+        ],
+        "varied": [
+          "ad_variant"
+        ],
+        "held_fixed": [
+          "scope_892"
+        ],
+        "decision_rule": "Switch to ad_82 if cost per fulfilled first grocery order drops below $4.57 while maintaining substitution rate <= 10.0%.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_81",
+        "detail": "ad_81@scope_892 is the most efficient eligible delivery with a primary metric of $4.57 and a substitution rate of 7.27%."
+      },
+      {
+        "source_id": "ad_82",
+        "detail": "ad_82@scope_894 shows a strong primary metric of $5.29, outperforming ad_81 in that specific scope."
+      }
+    ],
+    "rationale": "The next spend should be allocated to ad_81 within scope_892, as it currently delivers the most efficient cost per fulfilled first grocery order ($4.57) while meeting the substitution rate requirement (7.27%). Other scopes are ineligible for funding based on the current campaign constraints. A test is proposed to evaluate if ad_82's messaging can improve performance within the eligible scope."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_387",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_892"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_892"
+        },
+        "spend_usd": 694.16,
+        "qualifying_outcomes": 152,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.27,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 660
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_892"
+        },
+        "spend_usd": 694.16,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.89,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 756
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "element": "copy",
+        "proposed_change": "Shift focus to pantry restocking and staple availability, similar to ad_82, to test if this messaging improves conversion efficiency.",
+        "reference": "ad_82 copy: 'Restock the pantry with your first Amazon Grocery order. See which grocery staples are available for delivery where you live.'",
+        "reason": "ad_81 is currently the most efficient performer in the eligible scope (scope_892), but ad_82 shows stronger performance in other scopes (scope_894), suggesting a potential copy optimization.",
+        "source_id": "ad_81"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_81 in scope_892 (Control)",
+          "Arm B: ad_82 in scope_892 (Test)"
+        ],
+        "varied": [
+          "ad_variant"
+        ],
+        "held_fixed": [
+          "scope_892"
+        ],
+        "decision_rule": "Switch to ad_82 if cost per fulfilled first grocery order drops below $4.57 while maintaining substitution rate <= 10.0%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_387",
+        "detail": "Objective cost_per_outcome on fulfilled_eligible_first_grocery_order, budget $160, cutoff 2026-07-04, limit substitution_rate <= 10%."
+      },
+      {
+        "source_id": "scope_892",
+        "detail": "Eligible scope in Atlanta (facebook_feed, Shoppers checking available slots for a first grocery order), cap $160."
+      },
+      {
+        "source_id": "scope_893",
+        "detail": "Ineligible scope in Atlanta (facebook_feed, Shoppers checking available slots for a first grocery order)."
+      },
+      {
+        "source_id": "scope_894",
+        "detail": "Ineligible scope in Chicago (facebook_feed, Shoppers checking available slots for a first grocery order)."
+      },
+      {
+        "source_id": "delivery_1681",
+        "detail": "ad_81 in scope_892: $694.16 spent, 48428 imps, 1735 clicks."
+      },
+      {
+        "source_id": "outcome-report_3534",
+        "detail": "ad_81 in scope_892 qualifying outcomes: 152 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1750",
+        "detail": "ad_81 in scope_892 substitution_rate: 48/660 (7.27%)."
+      },
+      {
+        "source_id": "delivery_1682",
+        "detail": "ad_82 in scope_892: $694.16 spent, 69218 imps, 1699 clicks."
+      },
+      {
+        "source_id": "outcome-report_3536",
+        "detail": "ad_82 in scope_892 qualifying outcomes: 88 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1751",
+        "detail": "ad_82 in scope_892 substitution_rate: 60/756 (7.94%)."
+      },
+      {
+        "source_id": "ad_81",
+        "detail": "ad_81@scope_892 is the most efficient eligible delivery with a primary metric of $4.57 and a substitution rate of 7.27%."
+      },
+      {
+        "source_id": "ad_82",
+        "detail": "ad_82@scope_894 shows a strong primary metric of $5.29, outperforming ad_81 in that specific scope."
+      }
+    ],
+    "rationale": "The next spend should be allocated to ad_81 within scope_892, as it currently delivers the most efficient cost per fulfilled first grocery order ($4.57) while meeting the substitution rate requirement (7.27%). Other scopes are ineligible for funding based on the current campaign constraints. A test is proposed to evaluate if ad_82's messaging can improve performance within the eligible scope."
+  }
+}

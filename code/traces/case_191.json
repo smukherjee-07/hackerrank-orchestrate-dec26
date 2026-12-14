@@ -1,0 +1,185 @@
+{
+  "case_id": "case_191",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-15",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_191"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_191"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_191",
+        "as_of": "2026-07-15"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_25"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_117\",\n      \"detail\": \"spend=$971.3, clicks=2503, ctr=2.54%, out=231, pri=4.2, sec=7.41%\"\n    },\n    {\n      \"source_id\": \"ad_118\",\n      \"detail\": \"spend=$971.3, clicks=1381, ctr=2.11%, out=165, pri=5.89, sec=4.76%\"\n    }\n  ],\n  \"rationale\": \"With a total budget of USD 150.0 and baseline allocation of USD 75.0 for ad_118 at scope_757 alongside an unallocated USD 75.0, the remaining budget of USD 75.0 can be fully utilized for retained Soundgear Clips orders under the current cap.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_117",
+        "detail": "spend=$971.3, clicks=2503, ctr=2.54%, out=231, pri=4.2, sec=7.41%"
+      },
+      {
+        "source_id": "ad_118",
+        "detail": "spend=$971.3, clicks=1381, ctr=2.11%, out=165, pri=5.89, sec=4.76%"
+      }
+    ],
+    "rationale": "With a total budget of USD 150.0 and baseline allocation of USD 75.0 for ad_118 at scope_757 alongside an unallocated USD 75.0, the remaining budget of USD 75.0 can be fully utilized for retained Soundgear Clips orders under the current cap."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_191",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_757"
+        },
+        "allocation_usd": 75
+      }
+    ],
+    "unallocated_budget_usd": 75,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_756"
+        },
+        "spend_usd": 971.3,
+        "qualifying_outcomes": 231,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 64,
+          "denominator": 864
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_757"
+        },
+        "spend_usd": 971.3,
+        "qualifying_outcomes": 165,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.89,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 4.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 441
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_191",
+        "detail": "Objective cost_per_outcome on retained_eligible_soundgear_clips_order, budget $150, cutoff 2026-07-15, limit eligible_soundgear_clips_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_756",
+        "detail": "Eligible scope in California (instagram_reels, Open-ear shoppers comparing earbuds for work calls), cap $35."
+      },
+      {
+        "source_id": "scope_757",
+        "detail": "Eligible scope in Florida (instagram_reels, Open-ear shoppers comparing earbuds for work calls)."
+      },
+      {
+        "source_id": "ad-limit_201",
+        "detail": "Updated operations approval for Soundgear Clips stock in the eligible delivery zone. Availability is local and cannot be transferred."
+      },
+      {
+        "source_id": "delivery_1472",
+        "detail": "ad_117 in scope_756: $971.3 spent, 98569 imps, 2503 clicks."
+      },
+      {
+        "source_id": "outcome-report_3097",
+        "detail": "ad_117 in scope_756 qualifying outcomes: 231 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1541",
+        "detail": "ad_117 in scope_756 eligible_soundgear_clips_return_rate: 64/864 (7.41%)."
+      },
+      {
+        "source_id": "ad-limit_203",
+        "detail": "Approved local backup capacity."
+      },
+      {
+        "source_id": "delivery_1473",
+        "detail": "ad_118 in scope_757: $971.3 spent, 65363 imps, 1381 clicks."
+      },
+      {
+        "source_id": "outcome-report_3099",
+        "detail": "ad_118 in scope_757 qualifying outcomes: 165 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1542",
+        "detail": "ad_118 in scope_757 eligible_soundgear_clips_return_rate: 21/441 (4.76%)."
+      },
+      {
+        "source_id": "ad_117",
+        "detail": "spend=$971.3, clicks=2503, ctr=2.54%, out=231, pri=4.2, sec=7.41%"
+      },
+      {
+        "source_id": "ad_118",
+        "detail": "spend=$971.3, clicks=1381, ctr=2.11%, out=165, pri=5.89, sec=4.76%"
+      }
+    ],
+    "rationale": "With a total budget of USD 150.0 and baseline allocation of USD 75.0 for ad_118 at scope_757 alongside an unallocated USD 75.0, the remaining budget of USD 75.0 can be fully utilized for retained Soundgear Clips orders under the current cap."
+  }
+}

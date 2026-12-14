@@ -1,0 +1,188 @@
+{
+  "case_id": "case_231",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-22",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_231"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_231"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_231",
+        "as_of": "2026-02-22"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_05"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": [
+          [
+            "ad_24",
+            "scope_438"
+          ]
+        ]
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [\n    {\n      \"ad_variant_id\": \"ad_24\",\n      \"scope_id\": \"scope_438\",\n      \"reason\": \"Failed guide delivery rate of 9.0% exceeds the 8.0% maximum threshold.\"\n    }\n  ],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_25\",\n      \"detail\": \"Maintains a compliant failed guide delivery rate of 6.0% (below the 8.0% cap) with a cost per confirmed download of $5.23.\"\n    },\n    {\n      \"source_id\": \"ad_24\",\n      \"detail\": \"Excluded due to 9.0% failed guide delivery rate, violating the 8.0% security rule.\"\n    }\n  ],\n  \"rationale\": \"Allocate the next $140 to ad_25. While ad_24 has a lower cost per outcome ($3.99 vs $5.23), it is ineligible due to a 9.0% failed guide delivery rate, which violates the 8.0% cap. Ad_25 is the only eligible creative, maintaining a compliant 6.0% delivery failure rate.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope_id": "scope_438",
+        "reason": "Failed guide delivery rate of 9.0% exceeds the 8.0% maximum threshold."
+      }
+    ],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_25",
+        "detail": "Maintains a compliant failed guide delivery rate of 6.0% (below the 8.0% cap) with a cost per confirmed download of $5.23."
+      },
+      {
+        "source_id": "ad_24",
+        "detail": "Excluded due to 9.0% failed guide delivery rate, violating the 8.0% security rule."
+      }
+    ],
+    "rationale": "Allocate the next $140 to ad_25. While ad_24 has a lower cost per outcome ($3.99 vs $5.23), it is ineligible due to a 9.0% failed guide delivery rate, which violates the 8.0% cap. Ad_25 is the only eligible creative, maintaining a compliant 6.0% delivery failure rate."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_231",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_438"
+        },
+        "allocation_usd": 140
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_438"
+        },
+        "spend_usd": 251.19,
+        "qualifying_outcomes": 63,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.99,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 9.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": false,
+          "numerator": 18,
+          "denominator": 200
+        }
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_438"
+        },
+        "spend_usd": 251.19,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 200
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_231",
+        "detail": "Objective cost_per_outcome on unique_confirmed_intended_guide_download, budget $140, cutoff 2026-02-22, limit failed_guide_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_438",
+        "detail": "Eligible scope in United States (linkedin_feed, API owners who visited the governance guide page)."
+      },
+      {
+        "source_id": "scope_439",
+        "detail": "Ineligible scope in Canada (linkedin_feed, API owners who visited the governance guide page)."
+      },
+      {
+        "source_id": "delivery_980",
+        "detail": "ad_24 in scope_438: $251.19 spent, 12823 imps, 561 clicks."
+      },
+      {
+        "source_id": "outcome-report_2010",
+        "detail": "ad_24 in scope_438 qualifying outcomes: 63 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1049",
+        "detail": "ad_24 in scope_438 failed_guide_delivery_rate: 18/200 (9.0%)."
+      },
+      {
+        "source_id": "delivery_981",
+        "detail": "ad_25 in scope_438: $251.19 spent, 13434 imps, 433 clicks."
+      },
+      {
+        "source_id": "outcome-report_2012",
+        "detail": "ad_25 in scope_438 qualifying outcomes: 48 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1050",
+        "detail": "ad_25 in scope_438 failed_guide_delivery_rate: 12/200 (6.0%)."
+      },
+      {
+        "source_id": "ad_25",
+        "detail": "Maintains a compliant failed guide delivery rate of 6.0% (below the 8.0% cap) with a cost per confirmed download of $5.23."
+      },
+      {
+        "source_id": "ad_24",
+        "detail": "Excluded due to 9.0% failed guide delivery rate, violating the 8.0% security rule."
+      }
+    ],
+    "rationale": "Allocate the next $140 to ad_25. While ad_24 has a lower cost per outcome ($3.99 vs $5.23), it is ineligible due to a 9.0% failed guide delivery rate, which violates the 8.0% cap. Ad_25 is the only eligible creative, maintaining a compliant 6.0% delivery failure rate."
+  }
+}

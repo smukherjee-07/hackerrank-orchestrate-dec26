@@ -1,0 +1,215 @@
+{
+  "case_id": "case_501",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-18",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_501"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_501"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_501",
+        "as_of": "2026-09-18"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_14"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_164\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Prepend the opening line: 'Eligible adults can open the fantasy app to see the Battle Royale format.' to existing copy.\",\n      \"reference\": \"Eligible adults can open the fantasy app to see the Battle Royale format.\\nWant to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\",\n      \"reason\": \"Successfully improved primary outcome cost per eligible first app open from 6.63 (ad_63) to 3.19 (ad_164) in scope_181.\",\n      \"source_id\": \"ad_164\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"delivery_605\",\n      \"detail\": \"Arm A control delivery for ad_63 in scope_181.\"\n    },\n    {\n      \"source_id\": \"delivery_606\",\n      \"detail\": \"Arm B treatment delivery for ad_164 in scope_181.\"\n    }\n  ],\n  \"rationale\": \"We can claim that adding the opening line 'Eligible adults can open the fantasy app to see the Battle Royale format.' (ad_164) improved the primary cost per eligible first app open from 6.63 to 3.19 compared to the control (ad_63) in scope_181. We can repeat this creative edit across eligible English-language fantasy football campaigns targeting similar audiences on Facebook feed.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_164",
+        "element": "ad_copy",
+        "proposed_change": "Prepend the opening line: 'Eligible adults can open the fantasy app to see the Battle Royale format.' to existing copy.",
+        "reference": "Eligible adults can open the fantasy app to see the Battle Royale format.\nWant to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.",
+        "reason": "Successfully improved primary outcome cost per eligible first app open from 6.63 (ad_63) to 3.19 (ad_164) in scope_181.",
+        "source_id": "ad_164"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_605",
+        "detail": "Arm A control delivery for ad_63 in scope_181."
+      },
+      {
+        "source_id": "delivery_606",
+        "detail": "Arm B treatment delivery for ad_164 in scope_181."
+      }
+    ],
+    "rationale": "We can claim that adding the opening line 'Eligible adults can open the fantasy app to see the Battle Royale format.' (ad_164) improved the primary cost per eligible first app open from 6.63 to 3.19 compared to the control (ad_63) in scope_181. We can repeat this creative edit across eligible English-language fantasy football campaigns targeting similar audiences on Facebook feed."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_501",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_164",
+        "scope": {
+          "scope_id": "scope_181"
+        },
+        "allocation_usd": 140
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_164",
+        "scope": {
+          "scope_id": "scope_181"
+        },
+        "spend_usd": 516.84,
+        "qualifying_outcomes": 162,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 3.74,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 321
+        }
+      },
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_181"
+        },
+        "spend_usd": 516.84,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.63,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 3.66,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 328
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_164",
+        "element": "ad_copy",
+        "proposed_change": "Prepend the opening line: 'Eligible adults can open the fantasy app to see the Battle Royale format.' to existing copy.",
+        "reference": "Eligible adults can open the fantasy app to see the Battle Royale format.\nWant to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.",
+        "reason": "Successfully improved primary outcome cost per eligible first app open from 6.63 (ad_63) to 3.19 (ad_164) in scope_181.",
+        "source_id": "ad_164"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_501",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "arm_01 (ad_63, delivery_605): $516.84 spent, 78 outcomes ($6.63/outcome), 3.66% (12/328, passed <= 5%); arm_02 (ad_164, delivery_606): $516.84 spent, 162 outcomes ($3.19/outcome), 3.74% (12/321, passed <= 5%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_501",
+        "detail": "Objective cost_per_outcome on eligible_attributed_first_app_open, budget $140, cutoff 2026-09-18, limit install_eligibility_rejection_rate <= 5%."
+      },
+      {
+        "source_id": "scope_181",
+        "detail": "Eligible scope in designated area A (facebook_feed, Eligible adults exploring their first fantasy football app), cap $140."
+      },
+      {
+        "source_id": "scope_182",
+        "detail": "Ineligible scope in designated area B (facebook_feed, Eligible adults exploring their first fantasy football app)."
+      },
+      {
+        "source_id": "ab-test_501",
+        "detail": "Completed A/B comparison reported 2026-09-08."
+      },
+      {
+        "source_id": "delivery_606",
+        "detail": "ad_164 in scope_181: $516.84 spent, 32430 imps, 1500 clicks."
+      },
+      {
+        "source_id": "outcome-report_1268",
+        "detail": "ad_164 in scope_181 qualifying outcomes: 162 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_698",
+        "detail": "ad_164 in scope_181 install_eligibility_rejection_rate: 12/321 (3.74%)."
+      },
+      {
+        "source_id": "delivery_605",
+        "detail": "ad_63 in scope_181: $516.84 spent, 32430 imps, 1338 clicks."
+      },
+      {
+        "source_id": "outcome-report_1266",
+        "detail": "ad_63 in scope_181 qualifying outcomes: 78 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_697",
+        "detail": "ad_63 in scope_181 install_eligibility_rejection_rate: 12/328 (3.66%)."
+      }
+    ],
+    "rationale": "We can claim that adding the opening line 'Eligible adults can open the fantasy app to see the Battle Royale format.' (ad_164) improved the primary cost per eligible first app open from 6.63 to 3.19 compared to the control (ad_63) in scope_181. We can repeat this creative edit across eligible English-language fantasy football campaigns targeting similar audiences on Facebook feed."
+  }
+}

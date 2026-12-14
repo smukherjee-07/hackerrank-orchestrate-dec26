@@ -1,0 +1,225 @@
+{
+  "case_id": "case_627",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-13",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_627"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_627"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_627",
+        "as_of": "2026-11-13"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_30"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 6
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"ad_203\", \"detail\": \"Arm 2 using ad_203 achieved a superior cost per outcome of 6.55 compared to ad_202's 8.92.\"},\n    {\"source_id\": \"video-segment_577\", \"detail\": \"Peak engagement in ad_203 showing strong cta_clicks during the output display phase (00:09.63-00:10.76).\"}\n  ],\n  \"rationale\": \"Fund scope_1377 using ad_203 based on completed A/B test results showing a better primary value of 6.55 vs 8.92 for ad_202. Ad_141 is excluded due to ineligible scope placement. No new tests are proposed as the winning arm is clear and ready for deployment within the $130 budget cap.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_203",
+        "detail": "Arm 2 using ad_203 achieved a superior cost per outcome of 6.55 compared to ad_202's 8.92."
+      },
+      {
+        "source_id": "video-segment_577",
+        "detail": "Peak engagement in ad_203 showing strong cta_clicks during the output display phase (00:09.63-00:10.76)."
+      }
+    ],
+    "rationale": "Fund scope_1377 using ad_203 based on completed A/B test results showing a better primary value of 6.55 vs 8.92 for ad_202. Ad_141 is excluded due to ineligible scope placement. No new tests are proposed as the winning arm is clear and ready for deployment within the $130 budget cap."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_627",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_203",
+        "scope": {
+          "scope_id": "scope_1377"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_202",
+        "scope": {
+          "scope_id": "scope_1377"
+        },
+        "spend_usd": 419.46,
+        "qualifying_outcomes": 47,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 8.2,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 25,
+          "denominator": 305
+        }
+      },
+      {
+        "ad_variant_id": "ad_203",
+        "scope": {
+          "scope_id": "scope_1377"
+        },
+        "spend_usd": 419.46,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 8.16,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 294
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_627",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "arm_01 (ad_202, delivery_2369): $419.46 spent, 47 outcomes ($8.92/outcome), 8.2% (25/305, passed <= 12%); arm_02 (ad_203, delivery_2370): $419.46 spent, 64 outcomes ($6.55/outcome), 8.16% (24/294, passed <= 12%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_627",
+        "detail": "Objective cost_per_outcome on first_verified_assigned_workflow_after_install, budget $130, cutoff 2026-11-13, limit workflow_verification_failure_rate <= 12%."
+      },
+      {
+        "source_id": "scope_1377",
+        "detail": "Eligible scope in Northeast (youtube_in_feed, New Copilot app users checking their first workflow result), cap $130."
+      },
+      {
+        "source_id": "scope_1378",
+        "detail": "Ineligible scope in West Coast (youtube_in_feed, New Copilot app users checking their first workflow result)."
+      },
+      {
+        "source_id": "ab-test_627",
+        "detail": "Completed A/B comparison reported 2026-11-12."
+      },
+      {
+        "source_id": "ad-limit_837",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The output-verification slot requires the generated draft with its Highlights section visi"
+      },
+      {
+        "source_id": "delivery_2369",
+        "detail": "ad_202 in scope_1377: $419.46 spent, 28952 imps, 897 clicks."
+      },
+      {
+        "source_id": "outcome-report_5240",
+        "detail": "ad_202 in scope_1377 qualifying outcomes: 47 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2380",
+        "detail": "ad_202 in scope_1377 workflow_verification_failure_rate: 25/305 (8.2%)."
+      },
+      {
+        "source_id": "ad-limit_838",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The output-verification slot requires the generated draft with its Highlights section visi"
+      },
+      {
+        "source_id": "delivery_2370",
+        "detail": "ad_203 in scope_1377: $419.46 spent, 32470 imps, 1002 clicks."
+      },
+      {
+        "source_id": "outcome-report_5241",
+        "detail": "ad_203 in scope_1377 qualifying outcomes: 64 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2381",
+        "detail": "ad_203 in scope_1377 workflow_verification_failure_rate: 24/294 (8.16%)."
+      },
+      {
+        "source_id": "video-segment_573",
+        "detail": "Video segment 00:02.70–00:03.82 on delivery_2369: 6659->5260 playbacks, 26 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_574",
+        "detail": "Video segment 00:03.82–00:05.18 on delivery_2369: 5260->4128 playbacks, 44 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_575",
+        "detail": "Video segment 00:05.18–00:06.20 on delivery_2369: 4128->3662 playbacks, 35 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_576",
+        "detail": "Video segment 00:08.70–00:09.63 on delivery_2370: 7468->5899 playbacks, 30 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_577",
+        "detail": "Video segment 00:09.63–00:10.76 on delivery_2370: 5899->4630 playbacks, 50 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_578",
+        "detail": "Video segment 00:10.76–00:11.60 on delivery_2370: 4630->4107 playbacks, 40 CTA clicks."
+      },
+      {
+        "source_id": "ad_203",
+        "detail": "Arm 2 using ad_203 achieved a superior cost per outcome of 6.55 compared to ad_202's 8.92."
+      }
+    ],
+    "rationale": "Fund scope_1377 using ad_203 based on completed A/B test results showing a better primary value of 6.55 vs 8.92 for ad_202. Ad_141 is excluded due to ineligible scope placement. No new tests are proposed as the winning arm is clear and ready for deployment within the $130 budget cap."
+  }
+}

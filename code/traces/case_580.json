@@ -1,0 +1,169 @@
+{
+  "case_id": "case_580",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-05",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_580"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_580"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_580",
+        "as_of": "2026-07-05"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_18"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"ad_82\", \"detail\": \"ad_82@scope_634 meets the substitution rate requirement of 8.0% <= 10.0% with a primary metric cost of $8.32 per fulfilled first grocery order.\"}\n  ],\n  \"rationale\": \"Fund ad_82 for the next $160 as it operates within scope_634 and successfully meets the substitution rate cap at 8.0% (<= 10.0%) with a confirmed primary outcome cost of $8.32. Ad_81 is excluded due to failing the secondary substitution rate rule at 11.0%. Scope_635 is ineligible (elig=0).\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_82",
+        "detail": "ad_82@scope_634 meets the substitution rate requirement of 8.0% <= 10.0% with a primary metric cost of $8.32 per fulfilled first grocery order."
+      }
+    ],
+    "rationale": "Fund ad_82 for the next $160 as it operates within scope_634 and successfully meets the substitution rate cap at 8.0% (<= 10.0%) with a confirmed primary outcome cost of $8.32. Ad_81 is excluded due to failing the secondary substitution rate rule at 11.0%. Scope_635 is ineligible (elig=0)."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_580",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_634"
+        },
+        "allocation_usd": 160
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_634"
+        },
+        "spend_usd": 1198.68,
+        "qualifying_outcomes": 204,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 11.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": false,
+          "numerator": 121,
+          "denominator": 1100
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_634"
+        },
+        "spend_usd": 1198.68,
+        "qualifying_outcomes": 144,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.32,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 96,
+          "denominator": 1200
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_580",
+        "detail": "Objective cost_per_outcome on fulfilled_eligible_first_grocery_order, budget $160, cutoff 2026-07-05, limit substitution_rate <= 10%."
+      },
+      {
+        "source_id": "scope_634",
+        "detail": "Eligible scope in Atlanta (instagram_reels, First-order shoppers comparing evening delivery slots), cap $160."
+      },
+      {
+        "source_id": "scope_635",
+        "detail": "Ineligible scope in Chicago (instagram_reels, First-order shoppers comparing evening delivery slots)."
+      },
+      {
+        "source_id": "delivery_1281",
+        "detail": "ad_81 in scope_634: $1198.68 spent, 87215 imps, 2227 clicks."
+      },
+      {
+        "source_id": "outcome-report_2693",
+        "detail": "ad_81 in scope_634 qualifying outcomes: 204 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1350",
+        "detail": "ad_81 in scope_634 substitution_rate: 121/1100 (11.0%)."
+      },
+      {
+        "source_id": "delivery_1282",
+        "detail": "ad_82 in scope_634: $1198.68 spent, 95409 imps, 2945 clicks."
+      },
+      {
+        "source_id": "outcome-report_2695",
+        "detail": "ad_82 in scope_634 qualifying outcomes: 144 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1351",
+        "detail": "ad_82 in scope_634 substitution_rate: 96/1200 (8.0%)."
+      },
+      {
+        "source_id": "ad_82",
+        "detail": "ad_82@scope_634 meets the substitution rate requirement of 8.0% <= 10.0% with a primary metric cost of $8.32 per fulfilled first grocery order."
+      }
+    ],
+    "rationale": "Fund ad_82 for the next $160 as it operates within scope_634 and successfully meets the substitution rate cap at 8.0% (<= 10.0%) with a confirmed primary outcome cost of $8.32. Ad_81 is excluded due to failing the secondary substitution rate rule at 11.0%. Scope_635 is ineligible (elig=0)."
+  }
+}

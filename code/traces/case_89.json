@@ -1,0 +1,221 @@
+{
+  "case_id": "case_89",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-16",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_89"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_89"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_89",
+        "as_of": "2026-05-16"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_07"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_153\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Revert to ad_33 copy or remove the 'Check your iPhone model' opening line.\",\n      \"reference\": \"Check your iPhone model before choosing a Stack Leatherette color.\",\n      \"reason\": \"While ad_153 (the treatment) improved primary cost efficiency (4.97 vs 8.17), its secondary outcome (return rate) is pending and currently unverified, whereas ad_33 is confirmed to meet the <10% return rate requirement.\",\n      \"source_id\": \"ad_153\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_33\",\n      \"detail\": \"Confirmed secondary metric (return rate) of 8.74%, which satisfies the <10% eligibility rule.\"\n    },\n    {\n      \"source_id\": \"ad_153\",\n      \"detail\": \"Secondary metric (return rate) is pending/null; cannot be validated against the 10% return rate limit.\"\n    }\n  ],\n  \"rationale\": \"The team cannot apply the creative edit from ad_153 because its secondary metric (return rate) is pending, preventing verification against the 10% eligibility rule. Ad_33 remains the only compliant variant, as it is confirmed to meet the return rate limit (8.74%). Ad_153 should be excluded from the next flight until its return rate data settles and confirms compliance.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_153",
+        "element": "ad_copy",
+        "proposed_change": "Revert to ad_33 copy or remove the 'Check your iPhone model' opening line.",
+        "reference": "Check your iPhone model before choosing a Stack Leatherette color.",
+        "reason": "While ad_153 (the treatment) improved primary cost efficiency (4.97 vs 8.17), its secondary outcome (return rate) is pending and currently unverified, whereas ad_33 is confirmed to meet the <10% return rate requirement.",
+        "source_id": "ad_153"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_33",
+        "detail": "Confirmed secondary metric (return rate) of 8.74%, which satisfies the <10% eligibility rule."
+      },
+      {
+        "source_id": "ad_153",
+        "detail": "Secondary metric (return rate) is pending/null; cannot be validated against the 10% return rate limit."
+      }
+    ],
+    "rationale": "The team cannot apply the creative edit from ad_153 because its secondary metric (return rate) is pending, preventing verification against the 10% eligibility rule. Ad_33 remains the only compliant variant, as it is confirmed to meet the return rate limit (8.74%). Ad_153 should be excluded from the next flight until its return rate data settles and confirms compliance."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_89",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_154"
+        },
+        "allocation_usd": 150
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_153",
+        "scope": {
+          "scope_id": "scope_154"
+        },
+        "spend_usd": 686.16,
+        "qualifying_outcomes": 138,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.97,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_154"
+        },
+        "spend_usd": 686.16,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 8.74,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 54,
+          "denominator": 618
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_153",
+        "element": "ad_copy",
+        "proposed_change": "Revert to ad_33 copy or remove the 'Check your iPhone model' opening line.",
+        "reference": "Check your iPhone model before choosing a Stack Leatherette color.",
+        "reason": "While ad_153 (the treatment) improved primary cost efficiency (4.97 vs 8.17), its secondary outcome (return rate) is pending and currently unverified, whereas ad_33 is confirmed to meet the <10% return rate requirement.",
+        "source_id": "ad_153"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_89",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "arm_01 (ad_33, delivery_564): $686.16 spent, 84 outcomes ($8.17/outcome), 8.74% (54/618, passed <= 10%); arm_02 (ad_153, delivery_565): $686.16 spent, 138 outcomes ($4.97/outcome), secondary pending."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_89",
+        "detail": "Objective cost_per_outcome on retained_eligible_stack_case_order, budget $150, cutoff 2026-05-16, limit eligible_case_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_154",
+        "detail": "Eligible scope in Mumbai (instagram_feed, iPhone owners browsing Stack Leatherette colors), cap $150."
+      },
+      {
+        "source_id": "scope_155",
+        "detail": "Ineligible scope in Delhi NCR (instagram_feed, iPhone owners browsing Stack Leatherette colors)."
+      },
+      {
+        "source_id": "ab-test_89",
+        "detail": "Completed A/B comparison reported 2026-05-14."
+      },
+      {
+        "source_id": "delivery_565",
+        "detail": "ad_153 in scope_154: $686.16 spent, 81346 imps, 2873 clicks."
+      },
+      {
+        "source_id": "outcome-report_1186",
+        "detail": "ad_153 in scope_154 qualifying outcomes: 138 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_655",
+        "detail": "ad_153 in scope_154 eligible_case_return_rate: pending (settles 2026-05-19)."
+      },
+      {
+        "source_id": "delivery_564",
+        "detail": "ad_33 in scope_154: $686.16 spent, 81346 imps, 2816 clicks."
+      },
+      {
+        "source_id": "outcome-report_1184",
+        "detail": "ad_33 in scope_154 qualifying outcomes: 84 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_654",
+        "detail": "ad_33 in scope_154 eligible_case_return_rate: 54/618 (8.74%)."
+      },
+      {
+        "source_id": "ad_33",
+        "detail": "Confirmed secondary metric (return rate) of 8.74%, which satisfies the <10% eligibility rule."
+      },
+      {
+        "source_id": "ad_153",
+        "detail": "Secondary metric (return rate) is pending/null; cannot be validated against the 10% return rate limit."
+      }
+    ],
+    "rationale": "The team cannot apply the creative edit from ad_153 because its secondary metric (return rate) is pending, preventing verification against the 10% eligibility rule. Ad_33 remains the only compliant variant, as it is confirmed to meet the return rate limit (8.74%). Ad_153 should be excluded from the next flight until its return rate data settles and confirms compliance."
+  }
+}

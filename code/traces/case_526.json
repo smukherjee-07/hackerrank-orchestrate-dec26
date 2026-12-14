@@ -1,0 +1,247 @@
+{
+  "case_id": "case_526",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-15",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_526"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_526"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_526",
+        "as_of": "2026-10-15"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_21"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_97\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Retain current copy; it is driving the lowest CPA ($5.87) and meeting the secondary uninstall rate requirement.\",\n      \"reference\": \"Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.\",\n      \"reason\": \"ad_97 is the top performer with a CPA of $5.87 compared to ad_98's $10.27-$17.46 range.\",\n      \"source_id\": \"ad_97\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_97\",\n      \"detail\": \"Primary metric (CPA) is $5.87, significantly outperforming ad_98 ($10.27-$17.46).\"\n    },\n    {\n      \"source_id\": \"delivery_990\",\n      \"detail\": \"Scope 990 supports ad_97 with confirmed secondary metric (uninstall rate) of 5.88%, well within the 10% limit.\"\n    }\n  ],\n  \"rationale\": \"Fund ad_97 in scope_990 with the full $130.0 budget, as it is the only variant meeting efficiency targets with a CPA of $5.87 and a compliant 5.88% uninstall rate. ad_98 is excluded from further funding due to significantly higher CPAs ($10.27-$17.46) across all tested scopes. No additional tests are proposed as the performance gap between variants is definitive.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "element": "copy",
+        "proposed_change": "Retain current copy; it is driving the lowest CPA ($5.87) and meeting the secondary uninstall rate requirement.",
+        "reference": "Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.",
+        "reason": "ad_97 is the top performer with a CPA of $5.87 compared to ad_98's $10.27-$17.46 range.",
+        "source_id": "ad_97"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_97",
+        "detail": "Primary metric (CPA) is $5.87, significantly outperforming ad_98 ($10.27-$17.46)."
+      },
+      {
+        "source_id": "delivery_990",
+        "detail": "Scope 990 supports ad_97 with confirmed secondary metric (uninstall rate) of 5.88%, well within the 10% limit."
+      }
+    ],
+    "rationale": "Fund ad_97 in scope_990 with the full $130.0 budget, as it is the only variant meeting efficiency targets with a CPA of $5.87 and a compliant 5.88% uninstall rate. ad_98 is excluded from further funding due to significantly higher CPAs ($10.27-$17.46) across all tested scopes. No additional tests are proposed as the performance gap between variants is definitive."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_526",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_990"
+        },
+        "allocation_usd": 65
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_991"
+        },
+        "allocation_usd": 35
+      }
+    ],
+    "unallocated_budget_usd": 30,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_990"
+        },
+        "spend_usd": 903.87,
+        "qualifying_outcomes": 154,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.87,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 33,
+          "denominator": 561
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_990"
+        },
+        "spend_usd": 903.87,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.27,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.91,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 66,
+          "denominator": 834
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_991"
+        },
+        "spend_usd": 960.41,
+        "qualifying_outcomes": 55,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 17.46,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 22,
+          "denominator": 352
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "element": "copy",
+        "proposed_change": "Retain current copy; it is driving the lowest CPA ($5.87) and meeting the secondary uninstall rate requirement.",
+        "reference": "Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.",
+        "reason": "ad_97 is the top performer with a CPA of $5.87 compared to ad_98's $10.27-$17.46 range.",
+        "source_id": "ad_97"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_526",
+        "detail": "Objective cost_per_outcome on fulfilled_first_app_order_from_new_install, budget $130, cutoff 2026-10-15, limit seven_day_uninstall_rate <= 10%."
+      },
+      {
+        "source_id": "scope_990",
+        "detail": "Eligible scope in Colorado (facebook_feed, Early-access subscribers with no PUMA app purchase), cap $65."
+      },
+      {
+        "source_id": "scope_991",
+        "detail": "Eligible scope in Texas (facebook_feed, Early-access subscribers with no PUMA app purchase), cap $35."
+      },
+      {
+        "source_id": "ad-limit_407",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1822",
+        "detail": "ad_97 in scope_990: $903.87 spent, 63170 imps, 2361 clicks."
+      },
+      {
+        "source_id": "outcome-report_3828",
+        "detail": "ad_97 in scope_990 qualifying outcomes: 154 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1891",
+        "detail": "ad_97 in scope_990 seven_day_uninstall_rate: 33/561 (5.88%)."
+      },
+      {
+        "source_id": "ad-limit_406",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1821",
+        "detail": "ad_98 in scope_990: $903.87 spent, 65138 imps, 2708 clicks."
+      },
+      {
+        "source_id": "outcome-report_3826",
+        "detail": "ad_98 in scope_990 qualifying outcomes: 88 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1890",
+        "detail": "ad_98 in scope_990 seven_day_uninstall_rate: 66/834 (7.91%)."
+      },
+      {
+        "source_id": "delivery_1823",
+        "detail": "ad_98 in scope_991: $960.41 spent, 63847 imps, 1730 clicks."
+      },
+      {
+        "source_id": "outcome-report_3830",
+        "detail": "ad_98 in scope_991 qualifying outcomes: 55 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1892",
+        "detail": "ad_98 in scope_991 seven_day_uninstall_rate: 22/352 (6.25%)."
+      },
+      {
+        "source_id": "ad_97",
+        "detail": "Primary metric (CPA) is $5.87, significantly outperforming ad_98 ($10.27-$17.46)."
+      },
+      {
+        "source_id": "delivery_990",
+        "detail": "Scope 990 supports ad_97 with confirmed secondary metric (uninstall rate) of 5.88%, well within the 10% limit."
+      }
+    ],
+    "rationale": "Fund ad_97 in scope_990 with the full $130.0 budget, as it is the only variant meeting efficiency targets with a CPA of $5.87 and a compliant 5.88% uninstall rate. ad_98 is excluded from further funding due to significantly higher CPAs ($10.27-$17.46) across all tested scopes. No additional tests are proposed as the performance gap between variants is definitive."
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "case_id": "case_38",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-20",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_38"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_38"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_38",
+        "as_of": "2026-12-20"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_15"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_67\",\n      \"detail\": \"Primary metric (cost per outcome) is 2.62, secondary metric (cancellation rate) is 8.0%.\"\n    },\n    {\n      \"source_id\": \"ad_68\",\n      \"detail\": \"Primary metric (cost per outcome) is 3.31, secondary metric (cancellation rate) is 6.0%.\"\n    }\n  ],\n  \"rationale\": \"Allocate the $145 budget to ad_67 because it delivers a lower cost per fulfilled multipack order (2.62 vs 3.31) while remaining within the 8.0% stock-related cancellation rate threshold. Although ad_68 has a lower cancellation rate (6.0%), ad_67 is the more efficient performer for the primary objective of driving fulfilled orders.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_67",
+        "detail": "Primary metric (cost per outcome) is 2.62, secondary metric (cancellation rate) is 8.0%."
+      },
+      {
+        "source_id": "ad_68",
+        "detail": "Primary metric (cost per outcome) is 3.31, secondary metric (cancellation rate) is 6.0%."
+      }
+    ],
+    "rationale": "Allocate the $145 budget to ad_67 because it delivers a lower cost per fulfilled multipack order (2.62 vs 3.31) while remaining within the 8.0% stock-related cancellation rate threshold. Although ad_68 has a lower cancellation rate (6.0%), ad_67 is the more efficient performer for the primary objective of driving fulfilled orders."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_38",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_329"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_329"
+        },
+        "spend_usd": 1007.36,
+        "qualifying_outcomes": 384,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 82,
+          "denominator": 1025
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_329"
+        },
+        "spend_usd": 1007.36,
+        "qualifying_outcomes": 304,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.31,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 800
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_38",
+        "detail": "Objective cost_per_outcome on fulfilled_featured_multipack_order, budget $145, cutoff 2026-12-20, limit stock_related_cancellation_rate <= 8%."
+      },
+      {
+        "source_id": "scope_329",
+        "detail": "Eligible scope in Greater London (youtube_in_feed, Shoppers adding drinks to a festive grocery order)."
+      },
+      {
+        "source_id": "scope_330",
+        "detail": "Ineligible scope in West Midlands (youtube_in_feed, Shoppers adding drinks to a festive grocery order)."
+      },
+      {
+        "source_id": "delivery_814",
+        "detail": "ad_67 in scope_329: $1007.36 spent, 103468 imps, 2906 clicks."
+      },
+      {
+        "source_id": "outcome-report_1628",
+        "detail": "ad_67 in scope_329 qualifying outcomes: 384 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_883",
+        "detail": "ad_67 in scope_329 stock_related_cancellation_rate: 82/1025 (8.0%)."
+      },
+      {
+        "source_id": "delivery_815",
+        "detail": "ad_68 in scope_329: $1007.36 spent, 68019 imps, 2442 clicks."
+      },
+      {
+        "source_id": "outcome-report_1630",
+        "detail": "ad_68 in scope_329 qualifying outcomes: 304 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_884",
+        "detail": "ad_68 in scope_329 stock_related_cancellation_rate: 48/800 (6.0%)."
+      },
+      {
+        "source_id": "ad_67",
+        "detail": "Primary metric (cost per outcome) is 2.62, secondary metric (cancellation rate) is 8.0%."
+      },
+      {
+        "source_id": "ad_68",
+        "detail": "Primary metric (cost per outcome) is 3.31, secondary metric (cancellation rate) is 6.0%."
+      }
+    ],
+    "rationale": "Allocate the $145 budget to ad_67 because it delivers a lower cost per fulfilled multipack order (2.62 vs 3.31) while remaining within the 8.0% stock-related cancellation rate threshold. Although ad_68 has a lower cancellation rate (6.0%), ad_67 is the more efficient performer for the primary objective of driving fulfilled orders."
+  }
+}

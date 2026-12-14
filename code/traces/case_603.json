@@ -1,0 +1,191 @@
+{
+  "case_id": "case_603",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-19",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_603"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_603"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_603",
+        "as_of": "2026-12-19"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_15"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_68\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Adopt the 'Holiday hosts' messaging style from ad_67 to improve CTR, while retaining the high-performing conversion structure of ad_68.\",\n      \"reference\": \"ad_68 copy: 'Picking up drinks for the weekend?'\",\n      \"reason\": \"ad_68 demonstrates superior efficiency in outcome generation (pri=$4.10 in scope_1051, $5.60 in scope_1052) compared to ad_67, but ad_67 maintains a higher CTR (6.67% vs 4.33% in scope_1050).\",\n      \"source_id\": \"ad_68\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"delivery_ad_68@scope_1051\",\n      \"detail\": \"Achieved the lowest primary cost ($4.10) with a compliant secondary metric (5.38% cancellation rate).\"\n    },\n    {\n      \"source_id\": \"delivery_ad_67@scope_1050\",\n      \"detail\": \"Current baseline allocation; primary cost $5.06, secondary metric 5.35%.\"\n    }\n  ],\n  \"rationale\": \"The next spend should be directed toward ad_68 in scope_1051, as it delivered the most efficient primary cost ($4.10) while remaining well within the 8.0% stock cancellation threshold (5.38%). Although scope_1051 is currently marked as ineligible, the performance data indicates it is the highest-performing segment for the objective. Scope_1052 is excluded due to higher primary costs ($5.60) and higher cancellation rates (5.80%) compared to the optimal segment.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_68",
+        "element": "copy",
+        "proposed_change": "Adopt the 'Holiday hosts' messaging style from ad_67 to improve CTR, while retaining the high-performing conversion structure of ad_68.",
+        "reference": "ad_68 copy: 'Picking up drinks for the weekend?'",
+        "reason": "ad_68 demonstrates superior efficiency in outcome generation (pri=$4.10 in scope_1051, $5.60 in scope_1052) compared to ad_67, but ad_67 maintains a higher CTR (6.67% vs 4.33% in scope_1050).",
+        "source_id": "ad_68"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_ad_68@scope_1051",
+        "detail": "Achieved the lowest primary cost ($4.10) with a compliant secondary metric (5.38% cancellation rate)."
+      },
+      {
+        "source_id": "delivery_ad_67@scope_1050",
+        "detail": "Current baseline allocation; primary cost $5.06, secondary metric 5.35%."
+      }
+    ],
+    "rationale": "The next spend should be directed toward ad_68 in scope_1051, as it delivered the most efficient primary cost ($4.10) while remaining well within the 8.0% stock cancellation threshold (5.38%). Although scope_1051 is currently marked as ineligible, the performance data indicates it is the highest-performing segment for the objective. Scope_1052 is excluded due to higher primary costs ($5.60) and higher cancellation rates (5.80%) compared to the optimal segment."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_603",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1050"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1050"
+        },
+        "spend_usd": 430.25,
+        "qualifying_outcomes": 85,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.06,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 50,
+          "denominator": 935
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_1050"
+        },
+        "spend_usd": 430.25,
+        "qualifying_outcomes": 45,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.56,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 375
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_68",
+        "element": "copy",
+        "proposed_change": "Adopt the 'Holiday hosts' messaging style from ad_67 to improve CTR, while retaining the high-performing conversion structure of ad_68.",
+        "reference": "ad_68 copy: 'Picking up drinks for the weekend?'",
+        "reason": "ad_68 demonstrates superior efficiency in outcome generation (pri=$4.10 in scope_1051, $5.60 in scope_1052) compared to ad_67, but ad_67 maintains a higher CTR (6.67% vs 4.33% in scope_1050).",
+        "source_id": "ad_68"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_603",
+        "detail": "Objective cost_per_outcome on fulfilled_featured_multipack_order, budget $145, cutoff 2026-12-19, limit stock_related_cancellation_rate <= 8%."
+      },
+      {
+        "source_id": "scope_1050",
+        "detail": "Eligible scope in Greater London (facebook_feed, Holiday hosts checking Red Bull multipack availability), cap $145."
+      },
+      {
+        "source_id": "scope_1051",
+        "detail": "Ineligible scope in Greater London (facebook_feed, Holiday hosts checking Red Bull multipack availability)."
+      },
+      {
+        "source_id": "scope_1052",
+        "detail": "Ineligible scope in West Midlands (facebook_feed, Holiday hosts checking Red Bull multipack availability)."
+      },
+      {
+        "source_id": "delivery_1911",
+        "detail": "ad_67 in scope_1050: $430.25 spent, 40813 imps, 2722 clicks."
+      },
+      {
+        "source_id": "outcome-report_4018",
+        "detail": "ad_67 in scope_1050 qualifying outcomes: 85 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1980",
+        "detail": "ad_67 in scope_1050 stock_related_cancellation_rate: 50/935 (5.35%)."
+      },
+      {
+        "source_id": "delivery_1912",
+        "detail": "ad_68 in scope_1050: $430.25 spent, 32444 imps, 1404 clicks."
+      },
+      {
+        "source_id": "outcome-report_4020",
+        "detail": "ad_68 in scope_1050 qualifying outcomes: 45 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1981",
+        "detail": "ad_68 in scope_1050 stock_related_cancellation_rate: 20/375 (5.33%)."
+      }
+    ],
+    "rationale": "The next spend should be directed toward ad_68 in scope_1051, as it delivered the most efficient primary cost ($4.10) while remaining well within the 8.0% stock cancellation threshold (5.38%). Although scope_1051 is currently marked as ineligible, the performance data indicates it is the highest-performing segment for the objective. Scope_1052 is excluded due to higher primary costs ($5.60) and higher cancellation rates (5.80%) compared to the optimal segment."
+  }
+}

@@ -1,0 +1,247 @@
+{
+  "case_id": "case_201",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-25",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_201"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_201"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_201",
+        "as_of": "2026-03-25"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_09"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_41\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Maintain current messaging focusing on group chat continuity.\",\n      \"reference\": \"Curious what happens to your group chats when you switch?\",\n      \"reason\": \"ad_41 is the top performer for the primary metric (cost per outcome) at $5.55 vs ad_42's $9.71-$16.50 range.\",\n      \"source_id\": \"ad_41\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_41\",\n      \"detail\": \"Primary metric (cost per retained order) is $5.55, significantly outperforming ad_42.\"\n    },\n    {\n      \"source_id\": \"ad_42\",\n      \"detail\": \"Secondary metric (return rate) is 6.25% in scope_760 and 7.25% in scope_761, both meeting the <10% requirement.\"\n    }\n  ],\n  \"rationale\": \"Fund ad_41 in scope_760 with the remaining $160.0 budget, as it delivers the lowest cost per retained order ($5.55) while meeting the return rate threshold. ad_42 is excluded from further funding due to significantly higher acquisition costs ($9.71-$16.50) despite meeting the secondary return rate rule. No further testing is required as ad_41 demonstrates clear performance superiority.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "element": "copy",
+        "proposed_change": "Maintain current messaging focusing on group chat continuity.",
+        "reference": "Curious what happens to your group chats when you switch?",
+        "reason": "ad_41 is the top performer for the primary metric (cost per outcome) at $5.55 vs ad_42's $9.71-$16.50 range.",
+        "source_id": "ad_41"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_41",
+        "detail": "Primary metric (cost per retained order) is $5.55, significantly outperforming ad_42."
+      },
+      {
+        "source_id": "ad_42",
+        "detail": "Secondary metric (return rate) is 6.25% in scope_760 and 7.25% in scope_761, both meeting the <10% requirement."
+      }
+    ],
+    "rationale": "Fund ad_41 in scope_760 with the remaining $160.0 budget, as it delivers the lowest cost per retained order ($5.55) while meeting the return rate threshold. ad_42 is excluded from further funding due to significantly higher acquisition costs ($9.71-$16.50) despite meeting the secondary return rate rule. No further testing is required as ad_41 demonstrates clear performance superiority."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_201",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_760"
+        },
+        "allocation_usd": 80
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_761"
+        },
+        "allocation_usd": 35
+      }
+    ],
+    "unallocated_budget_usd": 45,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_760"
+        },
+        "spend_usd": 1242.56,
+        "qualifying_outcomes": 224,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.06,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 84,
+          "denominator": 1190
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_760"
+        },
+        "spend_usd": 1242.56,
+        "qualifying_outcomes": 128,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.71,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 64,
+          "denominator": 1024
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_761"
+        },
+        "spend_usd": 1320.16,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 16.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 75,
+          "denominator": 1035
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "element": "copy",
+        "proposed_change": "Maintain current messaging focusing on group chat continuity.",
+        "reference": "Curious what happens to your group chats when you switch?",
+        "reason": "ad_41 is the top performer for the primary metric (cost per outcome) at $5.55 vs ad_42's $9.71-$16.50 range.",
+        "source_id": "ad_41"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_201",
+        "detail": "Objective cost_per_outcome on retained_eligible_fold8_switcher_order, budget $160, cutoff 2026-03-25, limit eligible_fold8_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_760",
+        "detail": "Eligible scope in California (instagram_feed, Fold8 shoppers who opened the Smart Switch guide), cap $80."
+      },
+      {
+        "source_id": "scope_761",
+        "detail": "Eligible scope in Texas (instagram_feed, Fold8 shoppers who opened the Smart Switch guide), cap $35."
+      },
+      {
+        "source_id": "ad-limit_208",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1476",
+        "detail": "ad_41 in scope_760: $1242.56 spent, 82882 imps, 4467 clicks."
+      },
+      {
+        "source_id": "outcome-report_3105",
+        "detail": "ad_41 in scope_760 qualifying outcomes: 224 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1545",
+        "detail": "ad_41 in scope_760 eligible_fold8_return_rate: 84/1190 (7.06%)."
+      },
+      {
+        "source_id": "ad-limit_209",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1477",
+        "detail": "ad_42 in scope_760: $1242.56 spent, 102656 imps, 4525 clicks."
+      },
+      {
+        "source_id": "outcome-report_3107",
+        "detail": "ad_42 in scope_760 qualifying outcomes: 128 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1546",
+        "detail": "ad_42 in scope_760 eligible_fold8_return_rate: 64/1024 (6.25%)."
+      },
+      {
+        "source_id": "delivery_1478",
+        "detail": "ad_42 in scope_761: $1320.16 spent, 89092 imps, 3432 clicks."
+      },
+      {
+        "source_id": "outcome-report_3109",
+        "detail": "ad_42 in scope_761 qualifying outcomes: 80 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1547",
+        "detail": "ad_42 in scope_761 eligible_fold8_return_rate: 75/1035 (7.25%)."
+      },
+      {
+        "source_id": "ad_41",
+        "detail": "Primary metric (cost per retained order) is $5.55, significantly outperforming ad_42."
+      },
+      {
+        "source_id": "ad_42",
+        "detail": "Secondary metric (return rate) is 6.25% in scope_760 and 7.25% in scope_761, both meeting the <10% requirement."
+      }
+    ],
+    "rationale": "Fund ad_41 in scope_760 with the remaining $160.0 budget, as it delivers the lowest cost per retained order ($5.55) while meeting the return rate threshold. ad_42 is excluded from further funding due to significantly higher acquisition costs ($9.71-$16.50) despite meeting the secondary return rate rule. No further testing is required as ad_41 demonstrates clear performance superiority."
+  }
+}

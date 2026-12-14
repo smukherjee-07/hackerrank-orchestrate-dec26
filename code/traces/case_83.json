@@ -1,0 +1,181 @@
+{
+  "case_id": "case_83",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-22",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_83"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_83"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_83",
+        "as_of": "2026-04-22"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_17"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"ad_75\", \"detail\": \"Settled count of outcomes is currently None (pending), not zero.\"},\n    {\"source_id\": \"ad_76\", \"detail\": \"Funded with allocation_usd 77, outcome cost 11.59, 66 outcomes.\"}\n  ],\n  \"rationale\": \"We commit $77 to ad_76 in scope_356 based on its efficient performance and approved ceiling. Ad_75 is excluded from a follow-up creative test because its settled outcome count is currently pending (None), failing the zero-settled-count condition. Therefore, no new test is proposed at this time.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_75",
+        "detail": "Settled count of outcomes is currently None (pending), not zero."
+      },
+      {
+        "source_id": "ad_76",
+        "detail": "Funded with allocation_usd 77, outcome cost 11.59, 66 outcomes."
+      }
+    ],
+    "rationale": "We commit $77 to ad_76 in scope_356 based on its efficient performance and approved ceiling. Ad_75 is excluded from a follow-up creative test because its settled outcome count is currently pending (None), failing the zero-settled-count condition. Therefore, no new test is proposed at this time."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_83",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_356"
+        },
+        "allocation_usd": 77
+      }
+    ],
+    "unallocated_budget_usd": 78,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_356"
+        },
+        "spend_usd": 643.86,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.57,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18,
+          "meets_limit": true,
+          "numerator": 19,
+          "denominator": 122
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_356"
+        },
+        "spend_usd": 764.64,
+        "qualifying_outcomes": 66,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.59,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.93,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18,
+          "meets_limit": true,
+          "numerator": 72,
+          "denominator": 452
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_83",
+        "detail": "Objective cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive, budget $155, cutoff 2026-04-22, limit dealer_no_show_rate <= 18%."
+      },
+      {
+        "source_id": "scope_356",
+        "detail": "Eligible scope in Greater London (instagram_stories, Local tradespeople browsing electric vans for their next lease), cap $155."
+      },
+      {
+        "source_id": "scope_357",
+        "detail": "Ineligible scope in West Midlands (instagram_stories, Local tradespeople browsing electric vans for their next lease)."
+      },
+      {
+        "source_id": "delivery_855",
+        "detail": "ad_75 in scope_356: $643.86 spent, 42176 imps, 816 clicks."
+      },
+      {
+        "source_id": "outcome-report_1724",
+        "detail": "ad_75 in scope_356 qualifying outcomes: None (pending)."
+      },
+      {
+        "source_id": "secondary-report_924",
+        "detail": "ad_75 in scope_356 dealer_no_show_rate: 19/122 (15.57%)."
+      },
+      {
+        "source_id": "ad-limit_76",
+        "detail": "Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "delivery_856",
+        "detail": "ad_76 in scope_356: $764.64 spent, 55160 imps, 1860 clicks."
+      },
+      {
+        "source_id": "outcome-report_1723",
+        "detail": "ad_76 in scope_356 qualifying outcomes: 66 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_925",
+        "detail": "ad_76 in scope_356 dealer_no_show_rate: 72/452 (15.93%)."
+      },
+      {
+        "source_id": "ad_75",
+        "detail": "Settled count of outcomes is currently None (pending), not zero."
+      },
+      {
+        "source_id": "ad_76",
+        "detail": "Funded with allocation_usd 77, outcome cost 11.59, 66 outcomes."
+      }
+    ],
+    "rationale": "We commit $77 to ad_76 in scope_356 based on its efficient performance and approved ceiling. Ad_75 is excluded from a follow-up creative test because its settled outcome count is currently pending (None), failing the zero-settled-count condition. Therefore, no new test is proposed at this time."
+  }
+}

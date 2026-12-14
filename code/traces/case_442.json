@@ -1,0 +1,239 @@
+{
+  "case_id": "case_442",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-02",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_442"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_442"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_442",
+        "as_of": "2026-06-02"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_03"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 2
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_13\",\n      \"element\": \"cta_timing\",\n      \"proposed_change\": \"Move high-engagement CTA elements earlier to match video-segment_448 performance.\",\n      \"reference\": \"00:03-00:04\",\n      \"reason\": \"video-segment_448 shows higher cta_clicks (20) compared to earlier segments, indicating stronger conversion potential.\",\n      \"source_id\": \"video-segment_448\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"video-segment_448\",\n      \"detail\": \"Higher cta_clicks of 20 observed between 00:03 and 00:04.\"\n    }\n  ],\n  \"rationale\": \"Book the Seattle video booking option (spend $60 on ad_13) as it satisfies all secondary uninstall rate rules and delivers 12 qualifying orders efficiently within the $120 budget. The Boston text and two-market bundle options are excluded due to budget constraints or lower relative efficiency. Creative optimization is recommended by leveraging the stronger CTA performance identified in video-segment_448.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "element": "cta_timing",
+        "proposed_change": "Move high-engagement CTA elements earlier to match video-segment_448 performance.",
+        "reference": "00:03-00:04",
+        "reason": "video-segment_448 shows higher cta_clicks (20) compared to earlier segments, indicating stronger conversion potential.",
+        "source_id": "video-segment_448"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "video-segment_448",
+        "detail": "Higher cta_clicks of 20 observed between 00:03 and 00:04."
+      }
+    ],
+    "rationale": "Book the Seattle video booking option (spend $60 on ad_13) as it satisfies all secondary uninstall rate rules and delivers 12 qualifying orders efficiently within the $120 budget. The Boston text and two-market bundle options are excluded due to budget constraints or lower relative efficiency. Creative optimization is recommended by leveraging the stronger CTA performance identified in video-segment_448."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_442",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_293"
+        },
+        "allocation_usd": 62
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_294"
+        },
+        "allocation_usd": 58
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_293"
+        },
+        "spend_usd": 105.0,
+        "qualifying_outcomes": 30,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 30.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 12.07,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": false,
+          "numerator": 7,
+          "denominator": 58
+        }
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_293"
+        },
+        "spend_usd": 105.0,
+        "qualifying_outcomes": 23,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 23.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 50
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_294"
+        },
+        "spend_usd": 105.0,
+        "qualifying_outcomes": 18,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 18.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 48
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "element": "cta_timing",
+        "proposed_change": "Move high-engagement CTA elements earlier to match video-segment_448 performance.",
+        "reference": "00:03-00:04",
+        "reason": "video-segment_448 shows higher cta_clicks (20) compared to earlier segments, indicating stronger conversion potential.",
+        "source_id": "video-segment_448"
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_442",
+        "detail": "Objective max_confirmed_outcomes on first_fulfilled_attributed_app_order, budget $120, cutoff 2026-06-02, limit seven_day_uninstall_rate <= 10%."
+      },
+      {
+        "source_id": "scope_293",
+        "detail": "Eligible scope in Seattle (facebook_feed, new eligible iPhone customers), cap $80."
+      },
+      {
+        "source_id": "scope_294",
+        "detail": "Eligible scope in Boston (facebook_feed, new eligible iPhone customers), cap $64."
+      },
+      {
+        "source_id": "delivery_761",
+        "detail": "ad_12 in scope_293: $105.0 spent, 6615 imps, 260 clicks."
+      },
+      {
+        "source_id": "outcome-report_1521",
+        "detail": "ad_12 in scope_293 qualifying outcomes: 30 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_830",
+        "detail": "ad_12 in scope_293 seven_day_uninstall_rate: 7/58 (12.07%)."
+      },
+      {
+        "source_id": "ad-limit_19",
+        "detail": "Signed placement clearance for the current rollout."
+      },
+      {
+        "source_id": "delivery_759",
+        "detail": "ad_13 in scope_293: $105.0 spent, 5795 imps, 182 clicks."
+      },
+      {
+        "source_id": "outcome-report_1517",
+        "detail": "ad_13 in scope_293 qualifying outcomes: 23 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_828",
+        "detail": "ad_13 in scope_293 seven_day_uninstall_rate: 4/50 (8.0%)."
+      },
+      {
+        "source_id": "delivery_760",
+        "detail": "ad_12 in scope_294: $105.0 spent, 6205 imps, 221 clicks."
+      },
+      {
+        "source_id": "outcome-report_1519",
+        "detail": "ad_12 in scope_294 qualifying outcomes: 18 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_829",
+        "detail": "ad_12 in scope_294 seven_day_uninstall_rate: 4/48 (8.33%)."
+      },
+      {
+        "source_id": "video-segment_447",
+        "detail": "Video segment 00:00–00:03 on delivery_759: 651->377 playbacks, 10 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_448",
+        "detail": "Video segment 00:03–00:04 on delivery_759: 377->331 playbacks, 20 CTA clicks."
+      }
+    ],
+    "rationale": "Book the Seattle video booking option (spend $60 on ad_13) as it satisfies all secondary uninstall rate rules and delivers 12 qualifying orders efficiently within the $120 budget. The Boston text and two-market bundle options are excluded due to budget constraints or lower relative efficiency. Creative optimization is recommended by leveraging the stronger CTA performance identified in video-segment_448."
+  }
+}

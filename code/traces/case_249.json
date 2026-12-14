@@ -1,0 +1,286 @@
+{
+  "case_id": "case_249",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-05",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_249"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_249"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_249",
+        "as_of": "2026-06-05"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_03"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 6
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_193\",\n      \"element\": \"Video pacing\",\n      \"proposed_change\": \"Front-load the app interface demonstration (03:20-07:10) to the start of the 4-second slot.\",\n      \"reference\": \"03:20-07:10\",\n      \"reason\": \"Video segment 511 (03:20-07:10) in ad_193 generated the highest engagement (78 CTA clicks) compared to the initial segment, suggesting the app UI is the primary driver of conversion.\",\n      \"source_id\": \"video-segment_511\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Current ad_193 (original edit)\",\n        \"Arm B: ad_193 with front-loaded app UI (03:20-07:10 segment moved to 00:00)\"\n      ],\n      \"varied\": [\n        \"Video sequence/pacing\"\n      ],\n      \"held_fixed\": [\n        \"Audience\",\n        \"Placement\",\n        \"Offer\",\n        \"Destination\",\n        \"CTA (Install Now)\"\n      ],\n      \"decision_rule\": \"Switch if Arm B demonstrates a lower cost per first fulfilled in-app order.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"delivery_1532\",\n      \"detail\": \"ad_193 outperformed ad_192 with a lower cost per outcome ($15.62 vs $21.19) and higher CTR (3.42% vs 2.66%).\"\n    },\n    {\n      \"source_id\": \"video-segment_511\",\n      \"det",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_193",
+        "element": "Video pacing",
+        "proposed_change": "Front-load the app interface demonstration (03:20-07:10) to the start of the 4-second slot.",
+        "reference": "03:20-07:10",
+        "reason": "Video segment 511 (03:20-07:10) in ad_193 generated the highest engagement (78 CTA clicks) compared to the initial segment, suggesting the app UI is the primary driver of conversion.",
+        "source_id": "video-segment_511"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Current ad_193 (original edit)",
+          "Arm B: ad_193 with front-loaded app UI (03:20-07:10 segment moved to 00:00)"
+        ],
+        "varied": [
+          "Video sequence/pacing"
+        ],
+        "held_fixed": [
+          "Audience",
+          "Placement",
+          "Offer",
+          "Destination",
+          "CTA (Install Now)"
+        ],
+        "decision_rule": "Switch if Arm B demonstrates a lower cost per first fulfilled in-app order.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_1532",
+        "detail": "ad_193 outperformed ad_192 with a lower cost per outcome ($15.62 vs $21.19) and higher CTR (3.42% vs 2.66%)."
+      },
+      {
+        "source_id": "video-segment_511",
+        "detail": "Segment 511 (03:20-07:10) of ad_193 yielded 78 CTA clicks, the highest among all segments in the winning ad."
+      }
+    ],
+    "rationale": "Ad_193 is the clear winner, achieving a significantly lower cost per outcome ($15.62) compared to ad_192 ($21.19) while meeting the secondary uninstall rate limit. We will fund ad_193 for the Seattle placement. To optimize performance within the 4-second publisher limit, we recommend front-loading the high-performing app UI segment (03:20-07:10) and testing this edit against the original cut."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_249",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_193",
+        "scope": {
+          "scope_id": "scope_792"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_192",
+        "scope": {
+          "scope_id": "scope_792"
+        },
+        "spend_usd": 593.44,
+        "qualifying_outcomes": 28,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 21.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 5.13,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 312
+        }
+      },
+      {
+        "ad_variant_id": "ad_193",
+        "scope": {
+          "scope_id": "scope_792"
+        },
+        "spend_usd": 593.44,
+        "qualifying_outcomes": 38,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 15.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.54,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 535
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_193",
+        "element": "Video pacing",
+        "proposed_change": "Front-load the app interface demonstration (03:20-07:10) to the start of the 4-second slot.",
+        "reference": "03:20-07:10",
+        "reason": "Video segment 511 (03:20-07:10) in ad_193 generated the highest engagement (78 CTA clicks) compared to the initial segment, suggesting the app UI is the primary driver of conversion.",
+        "source_id": "video-segment_511"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_249",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. The traffic handoff also reports a CTA difference. Use the ad catalog and the delivery playback window to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "arm_01 (ad_192, delivery_1531): $593.44 spent, 28 outcomes ($21.19/outcome), 5.13% (16/312, passed <= 10%); arm_02 (ad_193, delivery_1532): $593.44 spent, 38 outcomes ($15.62/outcome), 6.54% (35/535, passed <= 10%)."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Current ad_193 (original edit)",
+          "Arm B: ad_193 with front-loaded app UI (03:20-07:10 segment moved to 00:00)"
+        ],
+        "varied": [
+          "Video sequence/pacing"
+        ],
+        "held_fixed": [
+          "Audience",
+          "Placement",
+          "Offer",
+          "Destination",
+          "CTA (Install Now)"
+        ],
+        "decision_rule": "Switch if Arm B demonstrates a lower cost per first fulfilled in-app order."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_249",
+        "detail": "Objective cost_per_outcome on first_fulfilled_attributed_app_order, budget $130, cutoff 2026-06-05, limit seven_day_uninstall_rate <= 10%."
+      },
+      {
+        "source_id": "scope_792",
+        "detail": "Eligible scope in Seattle (facebook_feed, iPhone users who viewed the pickup menu near work), cap $130."
+      },
+      {
+        "source_id": "scope_793",
+        "detail": "Ineligible scope in Seattle (instagram_feed, iPhone users who viewed the pickup menu near work)."
+      },
+      {
+        "source_id": "scope_794",
+        "detail": "Ineligible scope in Boston (facebook_feed, iPhone users who viewed the pickup menu near work)."
+      },
+      {
+        "source_id": "ab-test_249",
+        "detail": "Completed A/B comparison reported 2026-06-04."
+      },
+      {
+        "source_id": "ad-limit_771",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The publisher has sold a maximum 4-second video slot. The played portion must fit the slot"
+      },
+      {
+        "source_id": "delivery_1531",
+        "detail": "ad_192 in scope_792: $593.44 spent, 43178 imps, 1149 clicks."
+      },
+      {
+        "source_id": "outcome-report_5218",
+        "detail": "ad_192 in scope_792 qualifying outcomes: 28 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1600",
+        "detail": "ad_192 in scope_792 seven_day_uninstall_rate: 16/312 (5.13%)."
+      },
+      {
+        "source_id": "ad-limit_772",
+        "detail": "Signed trafficking handoff for both trial variants in this placement. The publisher has sold a maximum 4-second video slot. The played portion must fit the slot"
+      },
+      {
+        "source_id": "delivery_1532",
+        "detail": "ad_193 in scope_792: $593.44 spent, 45672 imps, 1561 clicks."
+      },
+      {
+        "source_id": "outcome-report_5219",
+        "detail": "ad_193 in scope_792 qualifying outcomes: 38 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1601",
+        "detail": "ad_193 in scope_792 seven_day_uninstall_rate: 35/535 (6.54%)."
+      },
+      {
+        "source_id": "video-segment_507",
+        "detail": "Video segment 00:00–00:01.25 on delivery_1531: 9931->7845 playbacks, 34 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_508",
+        "detail": "Video segment 00:01.25–00:02.77 on delivery_1531: 7845->6157 playbacks, 57 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_509",
+        "detail": "Video segment 00:02.77–00:03.90 on delivery_1531: 6157->5462 playbacks, 45 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_510",
+        "detail": "Video segment 00:00–00:03.20 on delivery_1532: 10505->8298 playbacks, 46 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_511",
+        "detail": "Video segment 00:03.20–00:07.10 on delivery_1532: 8298->6513 playbacks, 78 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_512",
+        "detail": "Video segment 00:07.10–00:10.01 on delivery_1532: 6513->5777 playbacks, 62 CTA clicks."
+      }
+    ],
+    "rationale": "Ad_193 is the clear winner, achieving a significantly lower cost per outcome ($15.62) compared to ad_192 ($21.19) while meeting the secondary uninstall rate limit. We will fund ad_193 for the Seattle placement. To optimize performance within the 4-second publisher limit, we recommend front-loading the high-performing app UI segment (03:20-07:10) and testing this edit against the original cut."
+  }
+}

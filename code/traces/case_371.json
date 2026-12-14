@@ -1,0 +1,227 @@
+{
+  "case_id": "case_371",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-26",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_371"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_371"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_371",
+        "as_of": "2026-04-26"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_17"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Value Proposition\",\n      \"proposed_change\": \"Incorporate a specific financial incentive or grant mention (e.g., 'Eligible for Government Plug-in Van Grant') into the Kangoo E-Tech ad copy.\",\n      \"reference\": \"ad_78 copy: 'Eligible for the £5,000 Gov Plug-in Van Grant'\",\n      \"reason\": \"Peer benchmark ad_78 (Ford Pro UK) successfully utilized specific grant eligibility to drive qualified enquiries, suggesting this specificity increases engagement for electrified commercial vehicles.\",\n      \"source_id\": \"ad_78\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Current Kangoo E-Tech copy (Control)\",\n        \"Arm B: Kangoo E-Tech copy with specific grant/financial incentive mention\"\n      ],\n      \"varied\": [\n        \"Ad Copy\"\n      ],\n      \"held_fixed\": [\n        \"Visuals\",\n        \"CTA\",\n        \"Audience\"\n      ],\n      \"decision_rule\": \"Switch if Arm B achieves a lower cost per attended test drive while maintaining a dealer no-show rate <= 18.0%.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"delivery_2211\",\n      \"detail\": \"Peer benchmark ad_78 (Ford Pro UK) achieved 8 qualified enquiries with a spend of 85.0 USD, demon",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Value Proposition",
+        "proposed_change": "Incorporate a specific financial incentive or grant mention (e.g., 'Eligible for Government Plug-in Van Grant') into the Kangoo E-Tech ad copy.",
+        "reference": "ad_78 copy: 'Eligible for the £5,000 Gov Plug-in Van Grant'",
+        "reason": "Peer benchmark ad_78 (Ford Pro UK) successfully utilized specific grant eligibility to drive qualified enquiries, suggesting this specificity increases engagement for electrified commercial vehicles.",
+        "source_id": "ad_78"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Current Kangoo E-Tech copy (Control)",
+          "Arm B: Kangoo E-Tech copy with specific grant/financial incentive mention"
+        ],
+        "varied": [
+          "Ad Copy"
+        ],
+        "held_fixed": [
+          "Visuals",
+          "CTA",
+          "Audience"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per attended test drive while maintaining a dealer no-show rate <= 18.0%.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_2211",
+        "detail": "Peer benchmark ad_78 (Ford Pro UK) achieved 8 qualified enquiries with a spend of 85.0 USD, demonstrating the effectiveness of grant-focused messaging."
+      }
+    ],
+    "rationale": "Ford Pro UK's strategy of highlighting specific financial incentives (e.g., the £5,000 Gov Plug-in Van Grant in ad_78) provides a viable engagement target for future creative tests. Given the current budget of 155.0 USD and the performance of ad_76 (which has a higher CTR of 2.19% compared to ad_75's 1.39%), we recommend allocating the remaining budget to test copy variations that incorporate similar financial incentives. Peer data from delivery_2211 confirms that specific grant messaging drives qualified outcomes, which should be the focus of the proposed A/B test."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_371",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_1261"
+        },
+        "allocation_usd": 155
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_1261"
+        },
+        "spend_usd": 600.88,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.01,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 14.29,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18,
+          "meets_limit": true,
+          "numerator": 25,
+          "denominator": 175
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_1261"
+        },
+        "spend_usd": 600.88,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.83,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 14.06,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18,
+          "meets_limit": true,
+          "numerator": 27,
+          "denominator": 192
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Value Proposition",
+        "proposed_change": "Incorporate a specific financial incentive or grant mention (e.g., 'Eligible for Government Plug-in Van Grant') into the Kangoo E-Tech ad copy.",
+        "reference": "ad_78 copy: 'Eligible for the £5,000 Gov Plug-in Van Grant'",
+        "reason": "Peer benchmark ad_78 (Ford Pro UK) successfully utilized specific grant eligibility to drive qualified enquiries, suggesting this specificity increases engagement for electrified commercial vehicles.",
+        "source_id": "ad_78"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Current Kangoo E-Tech copy (Control)",
+          "Arm B: Kangoo E-Tech copy with specific grant/financial incentive mention"
+        ],
+        "varied": [
+          "Ad Copy"
+        ],
+        "held_fixed": [
+          "Visuals",
+          "CTA",
+          "Audience"
+        ],
+        "decision_rule": "Switch if Arm B achieves a lower cost per attended test drive while maintaining a dealer no-show rate <= 18.0%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_371",
+        "detail": "Objective cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive, budget $155, cutoff 2026-04-26, limit dealer_no_show_rate <= 18%."
+      },
+      {
+        "source_id": "scope_1261",
+        "detail": "Eligible scope in Greater London (facebook_feed, Owner-operators looking up a participating Renault dealer), cap $155."
+      },
+      {
+        "source_id": "scope_1262",
+        "detail": "Ineligible scope in West Midlands (facebook_feed, Owner-operators looking up a participating Renault dealer)."
+      },
+      {
+        "source_id": "delivery_2208",
+        "detail": "ad_75 in scope_1261: $600.88 spent, 55760 imps, 776 clicks."
+      },
+      {
+        "source_id": "outcome-report_4640",
+        "detail": "ad_75 in scope_1261 qualifying outcomes: 120 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2239",
+        "detail": "ad_75 in scope_1261 dealer_no_show_rate: 25/175 (14.29%)."
+      },
+      {
+        "source_id": "delivery_2209",
+        "detail": "ad_76 in scope_1261: $600.88 spent, 43443 imps, 950 clicks."
+      },
+      {
+        "source_id": "outcome-report_4642",
+        "detail": "ad_76 in scope_1261 qualifying outcomes: 88 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2240",
+        "detail": "ad_76 in scope_1261 dealer_no_show_rate: 27/192 (14.06%)."
+      },
+      {
+        "source_id": "delivery_2211",
+        "detail": "Peer benchmark ad_78 (Ford Pro UK) achieved 8 qualified enquiries with a spend of 85.0 USD, demonstrating the effectiveness of grant-focused messaging."
+      }
+    ],
+    "rationale": "Ford Pro UK's strategy of highlighting specific financial incentives (e.g., the £5,000 Gov Plug-in Van Grant in ad_78) provides a viable engagement target for future creative tests. Given the current budget of 155.0 USD and the performance of ad_76 (which has a higher CTR of 2.19% compared to ad_75's 1.39%), we recommend allocating the remaining budget to test copy variations that incorporate similar financial incentives. Peer data from delivery_2211 confirms that specific grant messaging drives qualified outcomes, which should be the focus of the proposed A/B test."
+  }
+}

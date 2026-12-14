@@ -1,0 +1,235 @@
+{
+  "case_id": "case_487",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-27",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_487"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_487"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_487",
+        "as_of": "2026-01-27"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_01"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_01\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Update copy to match the high-performing, concise messaging of ad_05 ('Anchoring furniture keeps homes safer').\",\n      \"reference\": \"ad_05 copy\",\n      \"reason\": \"ad_01 has not yet met the 9-outcome threshold and currently has a lower CTR (3.53% vs 3.22% but higher engagement potential) and pending outcomes; aligning copy with the proven performer (ad_05) increases likelihood of conversion.\",\n      \"source_id\": \"ad_01\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: ad_05 (Current high performer)\",\n        \"Arm B: ad_01 (Optimized copy)\"\n      ],\n      \"varied\": [\n        \"copy\"\n      ],\n      \"held_fixed\": [\n        \"media\",\n        \"audience\",\n        \"placement\"\n      ],\n      \"decision_rule\": \"Switch if ad_01 achieves 9 confirmed outcomes with a rejection rate <= 12.0%.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": \"2026-01-30\"\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_05\",\n      \"detail\": \"Confirmed 11 outcomes with 8.12 cost-per-outcome, meeting the 9-outcome threshold.\"\n    },\n    {\n      \"source_id\": \"ad_01\",\n      \"detail\": \"Pending outcomes; currently has 9.52% rejection rate, which is within the 12.0% limit.\"\n    }\n  ],",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_01",
+        "element": "copy",
+        "proposed_change": "Update copy to match the high-performing, concise messaging of ad_05 ('Anchoring furniture keeps homes safer').",
+        "reference": "ad_05 copy",
+        "reason": "ad_01 has not yet met the 9-outcome threshold and currently has a lower CTR (3.53% vs 3.22% but higher engagement potential) and pending outcomes; aligning copy with the proven performer (ad_05) increases likelihood of conversion.",
+        "source_id": "ad_01"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: ad_05 (Current high performer)",
+          "Arm B: ad_01 (Optimized copy)"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "media",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Switch if ad_01 achieves 9 confirmed outcomes with a rejection rate <= 12.0%.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": "2026-01-30"
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_05",
+        "detail": "Confirmed 11 outcomes with 8.12 cost-per-outcome, meeting the 9-outcome threshold."
+      },
+      {
+        "source_id": "ad_01",
+        "detail": "Pending outcomes; currently has 9.52% rejection rate, which is within the 12.0% limit."
+      }
+    ],
+    "rationale": "Fund ad_05 with the remaining $60 as it is the only variant that has met the 9-outcome threshold (11 outcomes) with a compliant rejection rate. ad_01 is currently ineligible for full funding due to pending outcomes, but is retained for testing with updated copy to improve performance. The remaining $60 budget is allocated to ad_05 to maximize confirmed kit requests before the deadline."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_487",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_576"
+        },
+        "allocation_usd": 60
+      }
+    ],
+    "unallocated_budget_usd": 60,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_576"
+        },
+        "spend_usd": 89.35,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 10,
+          "denominator": 105
+        }
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_576"
+        },
+        "spend_usd": 89.35,
+        "qualifying_outcomes": 11,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.12,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 8,
+          "denominator": 81
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_01",
+        "element": "copy",
+        "proposed_change": "Update copy to match the high-performing, concise messaging of ad_05 ('Anchoring furniture keeps homes safer').",
+        "reference": "ad_05 copy",
+        "reason": "ad_01 has not yet met the 9-outcome threshold and currently has a lower CTR (3.53% vs 3.22% but higher engagement potential) and pending outcomes; aligning copy with the proven performer (ad_05) increases likelihood of conversion.",
+        "source_id": "ad_01"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: ad_05 (Current high performer)",
+          "Arm B: ad_01 (Optimized copy)"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "media",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Switch if ad_01 achieves 9 confirmed outcomes with a rejection rate <= 12.0%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_487",
+        "detail": "Objective cost_per_outcome on confirmed_eligible_kit_request, budget $120, cutoff 2026-01-27, limit kit_eligibility_rejection_rate <= 12%."
+      },
+      {
+        "source_id": "scope_576",
+        "detail": "Eligible scope in New York City (facebook_feed, Dresser owners who opened the model checker)."
+      },
+      {
+        "source_id": "delivery_1190",
+        "detail": "ad_01 in scope_576: $89.35 spent, 7204 imps, 254 clicks."
+      },
+      {
+        "source_id": "outcome-report_2491",
+        "detail": "ad_01 in scope_576 qualifying outcomes: None (pending)."
+      },
+      {
+        "source_id": "secondary-report_1259",
+        "detail": "ad_01 in scope_576 kit_eligibility_rejection_rate: 10/105 (9.52%)."
+      },
+      {
+        "source_id": "ad-limit_114",
+        "detail": "Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "delivery_1191",
+        "detail": "ad_05 in scope_576: $89.35 spent, 9420 imps, 303 clicks."
+      },
+      {
+        "source_id": "outcome-report_2490",
+        "detail": "ad_05 in scope_576 qualifying outcomes: 11 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1260",
+        "detail": "ad_05 in scope_576 kit_eligibility_rejection_rate: 8/81 (9.88%)."
+      },
+      {
+        "source_id": "ad_05",
+        "detail": "Confirmed 11 outcomes with 8.12 cost-per-outcome, meeting the 9-outcome threshold."
+      },
+      {
+        "source_id": "ad_01",
+        "detail": "Pending outcomes; currently has 9.52% rejection rate, which is within the 12.0% limit."
+      }
+    ],
+    "rationale": "Fund ad_05 with the remaining $60 as it is the only variant that has met the 9-outcome threshold (11 outcomes) with a compliant rejection rate. ad_01 is currently ineligible for full funding due to pending outcomes, but is retained for testing with updated copy to improve performance. The remaining $60 budget is allocated to ad_05 to maximize confirmed kit requests before the deadline."
+  }
+}

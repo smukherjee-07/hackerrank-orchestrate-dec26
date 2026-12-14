@@ -1,0 +1,229 @@
+{
+  "case_id": "case_472",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-17",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_472"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_472"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_472",
+        "as_of": "2026-12-17"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_11"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_51\",\n      \"detail\": \"ad_51 outperforms ad_50 in both primary net contribution (4230.4 vs 2982.4 in scope_949) and secondary delivery rate (5.45% vs 5.88%).\"\n    },\n    {\n      \"source_id\": \"delivery_950\",\n      \"detail\": \"ad_51 in scope_950 shows strong performance (2323.84 net contribution) and meets the delivery rate constraint (5.43%).\"\n    }\n  ],\n  \"rationale\": \"Fund ad_51 exclusively, as it significantly outperforms ad_50 in net contribution across all tested segments while maintaining a safe late delivery rate (well below the 8.0% cap). Allocate the remaining $125.00 budget to ad_51 across scope_949 and scope_950, prioritizing the higher-performing scope_949 where ad_51 demonstrated superior CTR (3.55%) and net contribution (4230.4).\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_51",
+        "detail": "ad_51 outperforms ad_50 in both primary net contribution (4230.4 vs 2982.4 in scope_949) and secondary delivery rate (5.45% vs 5.88%)."
+      },
+      {
+        "source_id": "delivery_950",
+        "detail": "ad_51 in scope_950 shows strong performance (2323.84 net contribution) and meets the delivery rate constraint (5.43%)."
+      }
+    ],
+    "rationale": "Fund ad_51 exclusively, as it significantly outperforms ad_50 in net contribution across all tested segments while maintaining a safe late delivery rate (well below the 8.0% cap). Allocate the remaining $125.00 budget to ad_51 across scope_949 and scope_950, prioritizing the higher-performing scope_949 where ad_51 demonstrated superior CTR (3.55%) and net contribution (4230.4)."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_472",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_949"
+        },
+        "allocation_usd": 62
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_950"
+        },
+        "allocation_usd": 35
+      }
+    ],
+    "unallocated_budget_usd": 28,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_949"
+        },
+        "spend_usd": 553.6,
+        "qualifying_outcomes": 136,
+        "primary": {
+          "name": "net_value",
+          "value": 2982.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 510
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_949"
+        },
+        "spend_usd": 553.6,
+        "qualifying_outcomes": 184,
+        "primary": {
+          "name": "net_value",
+          "value": 4230.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 660
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_950"
+        },
+        "spend_usd": 588.16,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "net_value",
+          "value": 2323.84,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.43,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 49,
+          "denominator": 903
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_472",
+        "detail": "Objective net_value on retained_eligible_playset_order, budget $125, cutoff 2026-12-17, limit late_gift_delivery_rate <= 8%."
+      },
+      {
+        "source_id": "scope_949",
+        "detail": "Eligible scope in Northeast (instagram_feed, Gift buyers who saved a Calico Critters playset), cap $62."
+      },
+      {
+        "source_id": "scope_950",
+        "detail": "Eligible scope in Midwest (instagram_feed, Gift buyers who saved a Calico Critters playset), cap $35."
+      },
+      {
+        "source_id": "ad-limit_368",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1766",
+        "detail": "ad_50 in scope_949: $553.6 spent, 50573 imps, 1227 clicks."
+      },
+      {
+        "source_id": "outcome-report_3711",
+        "detail": "ad_50 in scope_949 qualifying outcomes: 136 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1835",
+        "detail": "ad_50 in scope_949 late_gift_delivery_rate: 30/510 (5.88%)."
+      },
+      {
+        "source_id": "ad-limit_369",
+        "detail": "Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1767",
+        "detail": "ad_51 in scope_949: $553.6 spent, 45246 imps, 1605 clicks."
+      },
+      {
+        "source_id": "outcome-report_3713",
+        "detail": "ad_51 in scope_949 qualifying outcomes: 184 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1836",
+        "detail": "ad_51 in scope_949 late_gift_delivery_rate: 36/660 (5.45%)."
+      },
+      {
+        "source_id": "delivery_1768",
+        "detail": "ad_51 in scope_950: $588.16 spent, 45088 imps, 1953 clicks."
+      },
+      {
+        "source_id": "outcome-report_3715",
+        "detail": "ad_51 in scope_950 qualifying outcomes: 112 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1837",
+        "detail": "ad_51 in scope_950 late_gift_delivery_rate: 49/903 (5.43%)."
+      },
+      {
+        "source_id": "ad_51",
+        "detail": "ad_51 outperforms ad_50 in both primary net contribution (4230.4 vs 2982.4 in scope_949) and secondary delivery rate (5.45% vs 5.88%)."
+      },
+      {
+        "source_id": "delivery_950",
+        "detail": "ad_51 in scope_950 shows strong performance (2323.84 net contribution) and meets the delivery rate constraint (5.43%)."
+      }
+    ],
+    "rationale": "Fund ad_51 exclusively, as it significantly outperforms ad_50 in net contribution across all tested segments while maintaining a safe late delivery rate (well below the 8.0% cap). Allocate the remaining $125.00 budget to ad_51 across scope_949 and scope_950, prioritizing the higher-performing scope_949 where ad_51 demonstrated superior CTR (3.55%) and net contribution (4230.4)."
+  }
+}

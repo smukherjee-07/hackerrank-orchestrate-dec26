@@ -1,0 +1,223 @@
+{
+  "case_id": "case_41",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-12",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_41"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_41"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_41",
+        "as_of": "2026-12-12"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_04"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_147\",\n      \"element\": \"ad_copy\",\n      \"proposed_change\": \"Add the opening line 'Find a participating Secret Santa poster to start your gift claim.' to the beginning of the caption.\",\n      \"reference\": \"Find a participating Secret Santa poster to start your gift claim.\",\n      \"reason\": \"Adding this opening line successfully reduced the cost per confirmed free-gift claim from $8.64 (ad_21) down to $3.80 (ad_147).\",\n      \"source_id\": \"ad_147\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"ad_147\", \"detail\": \"Achieved a primary outcome value of $3.80 per confirmed claim with spend of $665.35 and 175 outcomes.\"},\n    {\"source_id\": \"ad_21\", \"detail\": \"Achieved a primary outcome value of $8.64 per confirmed claim with spend of $665.35 and 77 outcomes.\"}\n  ],\n  \"rationale\": \"The completed A/B test demonstrates that adding the opening caption 'Find a participating Secret Santa poster to start your gift claim.' (ad_147) significantly improved performance, dropping the cost per confirmed free-gift claim from $8.64 to $3.80 compared to the control (ad_21). We can claim a major improvement in cost efficiency and repeat this specific copy addition across eligible placements. Baseline budget allocation of $135.0 is maintained for ad_147 on scope_140.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_147",
+        "element": "ad_copy",
+        "proposed_change": "Add the opening line 'Find a participating Secret Santa poster to start your gift claim.' to the beginning of the caption.",
+        "reference": "Find a participating Secret Santa poster to start your gift claim.",
+        "reason": "Adding this opening line successfully reduced the cost per confirmed free-gift claim from $8.64 (ad_21) down to $3.80 (ad_147).",
+        "source_id": "ad_147"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_147",
+        "detail": "Achieved a primary outcome value of $3.80 per confirmed claim with spend of $665.35 and 175 outcomes."
+      },
+      {
+        "source_id": "ad_21",
+        "detail": "Achieved a primary outcome value of $8.64 per confirmed claim with spend of $665.35 and 77 outcomes."
+      }
+    ],
+    "rationale": "The completed A/B test demonstrates that adding the opening caption 'Find a participating Secret Santa poster to start your gift claim.' (ad_147) significantly improved performance, dropping the cost per confirmed free-gift claim from $8.64 to $3.80 compared to the control (ad_21). We can claim a major improvement in cost efficiency and repeat this specific copy addition across eligible placements. Baseline budget allocation of $135.0 is maintained for ad_147 on scope_140."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_41",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_147",
+        "scope": {
+          "scope_id": "scope_140"
+        },
+        "allocation_usd": 135
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_147",
+        "scope": {
+          "scope_id": "scope_140"
+        },
+        "spend_usd": 665.35,
+        "qualifying_outcomes": 175,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.8,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 6.86,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 49,
+          "denominator": 714
+        }
+      },
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_140"
+        },
+        "spend_usd": 665.35,
+        "qualifying_outcomes": 77,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.64,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 7.27,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 56,
+          "denominator": 770
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_147",
+        "element": "ad_copy",
+        "proposed_change": "Add the opening line 'Find a participating Secret Santa poster to start your gift claim.' to the beginning of the caption.",
+        "reference": "Find a participating Secret Santa poster to start your gift claim.",
+        "reason": "Adding this opening line successfully reduced the cost per confirmed free-gift claim from $8.64 (ad_21) down to $3.80 (ad_147).",
+        "source_id": "ad_147"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_41",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "arm_01 (ad_21, delivery_543): $665.35 spent, 77 outcomes ($8.64/outcome), 7.27% (56/770, passed <= 8%); arm_02 (ad_147, delivery_544): $665.35 spent, 175 outcomes ($3.8/outcome), 6.86% (49/714, passed <= 8%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_41",
+        "detail": "Objective cost_per_outcome on confirmed_eligible_gift_claim, budget $135, cutoff 2026-12-12, limit rejected_eligible_area_claim_rate <= 8%."
+      },
+      {
+        "source_id": "scope_140",
+        "detail": "Eligible scope in Greater London (facebook_feed, Adults near participating Secret Santa posters), cap $135."
+      },
+      {
+        "source_id": "scope_141",
+        "detail": "Ineligible scope in West Midlands (facebook_feed, Adults near participating Secret Santa posters)."
+      },
+      {
+        "source_id": "ab-test_41",
+        "detail": "Completed A/B comparison reported 2026-12-02."
+      },
+      {
+        "source_id": "delivery_544",
+        "detail": "ad_147 in scope_140: $665.35 spent, 54681 imps, 3533 clicks."
+      },
+      {
+        "source_id": "outcome-report_1144",
+        "detail": "ad_147 in scope_140 qualifying outcomes: 175 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_634",
+        "detail": "ad_147 in scope_140 rejected_eligible_area_claim_rate: 49/714 (6.86%)."
+      },
+      {
+        "source_id": "delivery_543",
+        "detail": "ad_21 in scope_140: $665.35 spent, 54681 imps, 3081 clicks."
+      },
+      {
+        "source_id": "outcome-report_1142",
+        "detail": "ad_21 in scope_140 qualifying outcomes: 77 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_633",
+        "detail": "ad_21 in scope_140 rejected_eligible_area_claim_rate: 56/770 (7.27%)."
+      },
+      {
+        "source_id": "ad_147",
+        "detail": "Achieved a primary outcome value of $3.80 per confirmed claim with spend of $665.35 and 175 outcomes."
+      },
+      {
+        "source_id": "ad_21",
+        "detail": "Achieved a primary outcome value of $8.64 per confirmed claim with spend of $665.35 and 77 outcomes."
+      }
+    ],
+    "rationale": "The completed A/B test demonstrates that adding the opening caption 'Find a participating Secret Santa poster to start your gift claim.' (ad_147) significantly improved performance, dropping the cost per confirmed free-gift claim from $8.64 to $3.80 compared to the control (ad_21). We can claim a major improvement in cost efficiency and repeat this specific copy addition across eligible placements. Baseline budget allocation of $135.0 is maintained for ad_147 on scope_140."
+  }
+}

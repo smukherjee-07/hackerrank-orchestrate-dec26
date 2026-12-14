@@ -1,0 +1,188 @@
+{
+  "case_id": "case_147",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-17",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_147"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_147"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_147",
+        "as_of": "2026-01-17"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_12"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": [
+          [
+            "ad_54",
+            "scope_391"
+          ]
+        ]
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [\n    {\n      \"ad_variant_id\": \"ad_54\",\n      \"scope_id\": \"scope_391\",\n      \"reason\": \"Failed secondary metric constraint: qualified_demo_no_show_rate is 21.0%, exceeding the 20.0% cap.\"\n    }\n  ],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_55\",\n      \"detail\": \"Achieved a 18.0% no-show rate, meeting the <20% constraint, with a primary metric of $5.49 cost per attended qualified demo.\"\n    },\n    {\n      \"source_id\": \"ad_54\",\n      \"detail\": \"Excluded due to 21.0% no-show rate, failing the secondary metric constraint.\"\n    }\n  ],\n  \"rationale\": \"Allocate the next $130 to ad_55 because it is the only eligible creative that meets the secondary metric constraint (18.0% no-show rate <= 20.0%). Ad_54 is excluded from funding due to a 21.0% no-show rate, which violates the campaign's quality threshold.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope_id": "scope_391",
+        "reason": "Failed secondary metric constraint: qualified_demo_no_show_rate is 21.0%, exceeding the 20.0% cap."
+      }
+    ],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_55",
+        "detail": "Achieved a 18.0% no-show rate, meeting the <20% constraint, with a primary metric of $5.49 cost per attended qualified demo."
+      },
+      {
+        "source_id": "ad_54",
+        "detail": "Excluded due to 21.0% no-show rate, failing the secondary metric constraint."
+      }
+    ],
+    "rationale": "Allocate the next $130 to ad_55 because it is the only eligible creative that meets the secondary metric constraint (18.0% no-show rate <= 20.0%). Ad_54 is excluded from funding due to a 21.0% no-show rate, which violates the campaign's quality threshold."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_147",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_391"
+        },
+        "allocation_usd": 130
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_391"
+        },
+        "spend_usd": 307.44,
+        "qualifying_outcomes": 76,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.05,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 21.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20,
+          "meets_limit": false,
+          "numerator": 42,
+          "denominator": 200
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_391"
+        },
+        "spend_usd": 307.44,
+        "qualifying_outcomes": 56,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.49,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 18.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 100
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_147",
+        "detail": "Objective cost_per_outcome on attended_qualified_token_spend_demo, budget $130, cutoff 2026-01-17, limit qualified_demo_no_show_rate <= 20%."
+      },
+      {
+        "source_id": "scope_391",
+        "detail": "Eligible scope in Northeast (linkedin_feed, Finance leads trying to trace AI charges to teams), cap $130."
+      },
+      {
+        "source_id": "scope_392",
+        "detail": "Ineligible scope in West Coast (linkedin_feed, Finance leads trying to trace AI charges to teams)."
+      },
+      {
+        "source_id": "delivery_909",
+        "detail": "ad_54 in scope_391: $307.44 spent, 27200 imps, 893 clicks."
+      },
+      {
+        "source_id": "outcome-report_1848",
+        "detail": "ad_54 in scope_391 qualifying outcomes: 76 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_978",
+        "detail": "ad_54 in scope_391 qualified_demo_no_show_rate: 42/200 (21.0%)."
+      },
+      {
+        "source_id": "delivery_910",
+        "detail": "ad_55 in scope_391: $307.44 spent, 16396 imps, 476 clicks."
+      },
+      {
+        "source_id": "outcome-report_1850",
+        "detail": "ad_55 in scope_391 qualifying outcomes: 56 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_979",
+        "detail": "ad_55 in scope_391 qualified_demo_no_show_rate: 18/100 (18.0%)."
+      },
+      {
+        "source_id": "ad_55",
+        "detail": "Achieved a 18.0% no-show rate, meeting the <20% constraint, with a primary metric of $5.49 cost per attended qualified demo."
+      },
+      {
+        "source_id": "ad_54",
+        "detail": "Excluded due to 21.0% no-show rate, failing the secondary metric constraint."
+      }
+    ],
+    "rationale": "Allocate the next $130 to ad_55 because it is the only eligible creative that meets the secondary metric constraint (18.0% no-show rate <= 20.0%). Ad_54 is excluded from funding due to a 21.0% no-show rate, which violates the campaign's quality threshold."
+  }
+}

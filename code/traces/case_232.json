@@ -1,0 +1,173 @@
+{
+  "case_id": "case_232",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-22",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_232"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_232"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_232",
+        "as_of": "2026-07-22"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_22"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\"source_id\": \"ad_102\", \"detail\": \"ad_102 has a settled outcome count of zero (out=None/pending for primary metric despite spend), meeting the account note condition to recommend a follow-up creative test.\"}\n  ],\n  \"rationale\": \"Ad_101 delivered 48 fulfilled paid featured-drink orders with a primary metric of 10.01 USD and met the secondary cancellation rate constraint of 5.94% against the 8.0% cap. Ad_102 shows a pending primary outcome count with zero settled outcomes in scope_440, qualifying it for a follow-up creative test per the account note. No budget is committed to further scaling ad_102 until testing concludes.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_102",
+        "detail": "ad_102 has a settled outcome count of zero (out=None/pending for primary metric despite spend), meeting the account note condition to recommend a follow-up creative test."
+      }
+    ],
+    "rationale": "Ad_101 delivered 48 fulfilled paid featured-drink orders with a primary metric of 10.01 USD and met the secondary cancellation rate constraint of 5.94% against the 8.0% cap. Ad_102 shows a pending primary outcome count with zero settled outcomes in scope_440, qualifying it for a follow-up creative test per the account note. No budget is committed to further scaling ad_102 until testing concludes."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_232",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_440"
+        },
+        "allocation_usd": 67
+      }
+    ],
+    "unallocated_budget_usd": 68,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_440"
+        },
+        "spend_usd": 480.52,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.01,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 202
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_440"
+        },
+        "spend_usd": 404.64,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8,
+          "meets_limit": true,
+          "numerator": 11,
+          "denominator": 198
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_232",
+        "detail": "Objective cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order, budget $135, cutoff 2026-07-22, limit paid_pickup_cancellation_rate <= 8%."
+      },
+      {
+        "source_id": "scope_440",
+        "detail": "Eligible scope in Los Angeles (google_display, Nearby tea shoppers who checked the pickup menu), cap $135."
+      },
+      {
+        "source_id": "scope_441",
+        "detail": "Ineligible scope in Orange County (google_display, Nearby tea shoppers who checked the pickup menu)."
+      },
+      {
+        "source_id": "ad-limit_93",
+        "detail": "Current approved ceiling for this delivery line."
+      },
+      {
+        "source_id": "delivery_984",
+        "detail": "ad_101 in scope_440: $480.52 spent, 46793 imps, 636 clicks."
+      },
+      {
+        "source_id": "outcome-report_2017",
+        "detail": "ad_101 in scope_440 qualifying outcomes: 48 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_1053",
+        "detail": "ad_101 in scope_440 paid_pickup_cancellation_rate: 12/202 (5.94%)."
+      },
+      {
+        "source_id": "delivery_983",
+        "detail": "ad_102 in scope_440: $404.64 spent, 33851 imps, 585 clicks."
+      },
+      {
+        "source_id": "outcome-report_2018",
+        "detail": "ad_102 in scope_440 qualifying outcomes: None (pending)."
+      },
+      {
+        "source_id": "secondary-report_1052",
+        "detail": "ad_102 in scope_440 paid_pickup_cancellation_rate: 11/198 (5.56%)."
+      },
+      {
+        "source_id": "ad_102",
+        "detail": "ad_102 has a settled outcome count of zero (out=None/pending for primary metric despite spend), meeting the account note condition to recommend a follow-up creative test."
+      }
+    ],
+    "rationale": "Ad_101 delivered 48 fulfilled paid featured-drink orders with a primary metric of 10.01 USD and met the secondary cancellation rate constraint of 5.94% against the 8.0% cap. Ad_102 shows a pending primary outcome count with zero settled outcomes in scope_440, qualifying it for a follow-up creative test per the account note. No budget is committed to further scaling ad_102 until testing concludes."
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "case_id": "case_317",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-14",
+  "model": "gemini-3.5-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_317"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_317"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_317",
+        "as_of": "2026-03-14"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_06"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": \"ad_151\",\n      \"element\": \"copy\",\n      \"proposed_change\": \"Add opening line 'Check all four devices before you start switching your household.'\",\n      \"reference\": \"ad_151 copy\",\n      \"reason\": \"Successfully improved cost per outcome from $9.15 (ad_28) to $4.40 (ad_151) in Dallas-Fort Worth.\",\n      \"source_id\": \"ad_151\"\n    }\n  ],\n  \"proposed_tests\": [],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"delivery_556\",\n      \"detail\": \"Arm B achieved 108 outcomes at $4.40 primary value.\"\n    },\n    {\n      \"source_id\": \"delivery_555\",\n      \"detail\": \"Arm A achieved 52 outcomes at $9.15 primary value.\"\n    }\n  ],\n  \"rationale\": \"Fund ad_151 in scope_148 as it achieved a lower cost per qualifying household ($4.40 vs $9.15 for ad_28) after adding the opening copy line 'Check all four devices before you start switching your household.' Ad_29 is excluded due to zero eligibility in scope_149. No additional tests are proposed since the A/B test cleanly established the winning creative.\"\n}",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_151",
+        "element": "copy",
+        "proposed_change": "Add opening line 'Check all four devices before you start switching your household.'",
+        "reference": "ad_151 copy",
+        "reason": "Successfully improved cost per outcome from $9.15 (ad_28) to $4.40 (ad_151) in Dallas-Fort Worth.",
+        "source_id": "ad_151"
+      }
+    ],
+    "proposed_tests": [],
+    "extra_evidence_refs": [
+      {
+        "source_id": "delivery_556",
+        "detail": "Arm B achieved 108 outcomes at $4.40 primary value."
+      },
+      {
+        "source_id": "delivery_555",
+        "detail": "Arm A achieved 52 outcomes at $9.15 primary value."
+      }
+    ],
+    "rationale": "Fund ad_151 in scope_148 as it achieved a lower cost per qualifying household ($4.40 vs $9.15 for ad_28) after adding the opening copy line 'Check all four devices before you start switching your household.' Ad_29 is excluded due to zero eligibility in scope_149. No additional tests are proposed since the A/B test cleanly established the winning creative."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_317",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_151",
+        "scope": {
+          "scope_id": "scope_148"
+        },
+        "allocation_usd": 145
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_151",
+        "scope": {
+          "scope_id": "scope_148"
+        },
+        "spend_usd": 475.56,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 8.73,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 44,
+          "denominator": 504
+        }
+      },
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_148"
+        },
+        "spend_usd": 475.56,
+        "qualifying_outcomes": 52,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 8.57,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 280
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_151",
+        "element": "copy",
+        "proposed_change": "Add opening line 'Check all four devices before you start switching your household.'",
+        "reference": "ad_151 copy",
+        "reason": "Successfully improved cost per outcome from $9.15 (ad_28) to $4.40 (ad_151) in Dallas-Fort Worth.",
+        "source_id": "ad_151"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_317",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "arm_01 (ad_28, delivery_555): $475.56 spent, 52 outcomes ($9.15/outcome), 8.57% (24/280, passed <= 10%); arm_02 (ad_151, delivery_556): $475.56 spent, 108 outcomes ($4.4/outcome), 8.73% (44/504, passed <= 10%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_317",
+        "detail": "Objective cost_per_outcome on four_distinct_lines_active_and_ports_complete, budget $145, cutoff 2026-03-14, limit number_transfer_failure_rate <= 10%."
+      },
+      {
+        "source_id": "scope_148",
+        "detail": "Eligible scope in Dallas–Fort Worth (instagram_feed, Households checking whether four unlocked phones can switch), cap $145."
+      },
+      {
+        "source_id": "scope_149",
+        "detail": "Ineligible scope in Houston (instagram_feed, Households checking whether four unlocked phones can switch)."
+      },
+      {
+        "source_id": "ab-test_317",
+        "detail": "Completed A/B comparison reported 2026-03-09."
+      },
+      {
+        "source_id": "delivery_556",
+        "detail": "ad_151 in scope_148: $475.56 spent, 31488 imps, 1346 clicks."
+      },
+      {
+        "source_id": "outcome-report_1168",
+        "detail": "ad_151 in scope_148 qualifying outcomes: 108 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_646",
+        "detail": "ad_151 in scope_148 number_transfer_failure_rate: 44/504 (8.73%)."
+      },
+      {
+        "source_id": "delivery_555",
+        "detail": "ad_28 in scope_148: $475.56 spent, 31488 imps, 1233 clicks."
+      },
+      {
+        "source_id": "outcome-report_1166",
+        "detail": "ad_28 in scope_148 qualifying outcomes: 52 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_645",
+        "detail": "ad_28 in scope_148 number_transfer_failure_rate: 24/280 (8.57%)."
+      }
+    ],
+    "rationale": "Fund ad_151 in scope_148 as it achieved a lower cost per qualifying household ($4.40 vs $9.15 for ad_28) after adding the opening copy line 'Check all four devices before you start switching your household.' Ad_29 is excluded due to zero eligibility in scope_149. No additional tests are proposed since the A/B test cleanly established the winning creative."
+  }
+}

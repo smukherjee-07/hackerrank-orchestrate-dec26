@@ -1,0 +1,287 @@
+{
+  "case_id": "case_320",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-14",
+  "model": "gemini-3.1-flash-lite",
+  "tool_calls": [
+    {
+      "tool": "get_request_and_brief",
+      "args": {
+        "case_id": "case_320"
+      }
+    },
+    {
+      "tool": "get_scope_performance",
+      "args": {
+        "case_id": "case_320"
+      }
+    },
+    {
+      "tool": "get_ab_tests",
+      "args": {
+        "case_id": "case_320",
+        "as_of": "2026-07-14"
+      }
+    },
+    {
+      "tool": "get_ads_and_creatives",
+      "args": {
+        "campaign_id": "campaign_25"
+      }
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "count": 0
+      }
+    },
+    {
+      "tool": "allocate_budget_deterministic",
+      "args": {
+        "excluded": []
+      }
+    }
+  ],
+  "llm_raw_text": "{\n  \"creative_handoff_exclusions\": [],\n  \"creative_recommendations_json\": [\n    {\n      \"ad_variant_id\": null,\n      \"element\": \"Video sequence\",\n      \"proposed_change\": \"Reorder video to prioritize the ear-fit shot in the first 0-3 seconds, maintaining the existing 'everyday setting' use case.\",\n      \"reference\": \"00:00-00:03\",\n      \"reason\": \"Testing if immediate visual confirmation of fit improves conversion efficiency while keeping the context (use case) consistent.\",\n      \"source_id\": \"ad_118\"\n    }\n  ],\n  \"proposed_tests\": [\n    {\n      \"arms\": [\n        \"Arm A: Original edit (everyday setting first)\",\n        \"Arm B: Modified edit (ear-fit shot first)\"\n      ],\n      \"varied\": [\n        \"Video sequence (first 3 seconds)\"\n      ],\n      \"held_fixed\": [\n        \"Use case context\",\n        \"Copy\",\n        \"CTA\"\n      ],\n      \"decision_rule\": \"Switch if Arm B demonstrates a lower cost per retained order while maintaining a return rate <= 10%.\",\n      \"test_arm_cost_usd\": null,\n      \"num_arms\": 2,\n      \"one_time_fee_usd\": 0,\n      \"test_delivery_days\": null,\n      \"test_reporting_days\": null,\n      \"test_result_deadline\": null\n    }\n  ],\n  \"extra_evidence_refs\": [\n    {\n      \"source_id\": \"ad_117\",\n      \"detail\": \"Primary cost $3.18, return rate 6.45% (meets criteria).\"\n    },\n    {\n      \"source_id\": \"ad_118\",\n      \"detail\": \"Primary cost $4.66, return rate 6.67% (meets criteria).\"\n    }\n  ],\n  \"rationale\": \"Allocate the $150 budget proportionally to current basel",
+  "llm_parsed": {
+    "creative_handoff_exclusions": [],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Video sequence",
+        "proposed_change": "Reorder video to prioritize the ear-fit shot in the first 0-3 seconds, maintaining the existing 'everyday setting' use case.",
+        "reference": "00:00-00:03",
+        "reason": "Testing if immediate visual confirmation of fit improves conversion efficiency while keeping the context (use case) consistent.",
+        "source_id": "ad_118"
+      }
+    ],
+    "proposed_tests": [
+      {
+        "arms": [
+          "Arm A: Original edit (everyday setting first)",
+          "Arm B: Modified edit (ear-fit shot first)"
+        ],
+        "varied": [
+          "Video sequence (first 3 seconds)"
+        ],
+        "held_fixed": [
+          "Use case context",
+          "Copy",
+          "CTA"
+        ],
+        "decision_rule": "Switch if Arm B demonstrates a lower cost per retained order while maintaining a return rate <= 10%.",
+        "test_arm_cost_usd": null,
+        "num_arms": 2,
+        "one_time_fee_usd": 0,
+        "test_delivery_days": null,
+        "test_reporting_days": null,
+        "test_result_deadline": null
+      }
+    ],
+    "extra_evidence_refs": [
+      {
+        "source_id": "ad_117",
+        "detail": "Primary cost $3.18, return rate 6.45% (meets criteria)."
+      },
+      {
+        "source_id": "ad_118",
+        "detail": "Primary cost $4.66, return rate 6.67% (meets criteria)."
+      }
+    ],
+    "rationale": "Allocate the $150 budget proportionally to current baseline performance: $60 to ad_117 (scope_1407) and $90 to ad_118 (scope_1408). Both ads meet the return rate requirement (<=10%), whereas ad_121 is excluded due to failing the return rate rule (14.94%). The proposed test should be implemented to determine if prioritizing the ear-fit visual improves conversion efficiency without altering the use case."
+  },
+  "verifier_issues": [],
+  "final_plan": {
+    "case_id": "case_320",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1407"
+        },
+        "allocation_usd": 55
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_1408"
+        },
+        "allocation_usd": 85
+      }
+    ],
+    "unallocated_budget_usd": 10,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1407"
+        },
+        "spend_usd": 349.35,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 10,
+          "denominator": 155
+        }
+      },
+      {
+        "ad_variant_id": "ad_121",
+        "scope": {
+          "scope_id": "scope_1407"
+        },
+        "spend_usd": 349.35,
+        "qualifying_outcomes": 150,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 14.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": false,
+          "numerator": 65,
+          "denominator": 435
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_1408"
+        },
+        "spend_usd": 349.35,
+        "qualifying_outcomes": 75,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.66,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10,
+          "meets_limit": true,
+          "numerator": 15,
+          "denominator": 225
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": null,
+        "element": "Video sequence",
+        "proposed_change": "Reorder video to prioritize the ear-fit shot in the first 0-3 seconds, maintaining the existing 'everyday setting' use case.",
+        "reference": "00:00-00:03",
+        "reason": "Testing if immediate visual confirmation of fit improves conversion efficiency while keeping the context (use case) consistent.",
+        "source_id": "ad_118"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Arm A: Original edit (everyday setting first)",
+          "Arm B: Modified edit (ear-fit shot first)"
+        ],
+        "varied": [
+          "Video sequence (first 3 seconds)"
+        ],
+        "held_fixed": [
+          "Use case context",
+          "Copy",
+          "CTA"
+        ],
+        "decision_rule": "Switch if Arm B demonstrates a lower cost per retained order while maintaining a return rate <= 10%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_320",
+        "detail": "Objective cost_per_outcome on retained_eligible_soundgear_clips_order, budget $150, cutoff 2026-07-14, limit eligible_soundgear_clips_return_rate <= 10%."
+      },
+      {
+        "source_id": "scope_1407",
+        "detail": "Eligible scope in California (instagram_feed, Open-ear shoppers comparing earbuds for work calls)."
+      },
+      {
+        "source_id": "scope_1408",
+        "detail": "Eligible scope in Florida (instagram_feed, Open-ear shoppers comparing earbuds for work calls), cap $130."
+      },
+      {
+        "source_id": "ad-limit_538",
+        "detail": "Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "delivery_2410",
+        "detail": "ad_117 in scope_1407: $349.35 spent, 23572 imps, 840 clicks."
+      },
+      {
+        "source_id": "outcome-report_5056",
+        "detail": "ad_117 in scope_1407 qualifying outcomes: 110 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2421",
+        "detail": "ad_117 in scope_1407 eligible_soundgear_clips_return_rate: 10/155 (6.45%)."
+      },
+      {
+        "source_id": "delivery_2412",
+        "detail": "ad_121 in scope_1407: $349.35 spent, 22874 imps, 1349 clicks."
+      },
+      {
+        "source_id": "outcome-report_5060",
+        "detail": "ad_121 in scope_1407 qualifying outcomes: 150 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2423",
+        "detail": "ad_121 in scope_1407 eligible_soundgear_clips_return_rate: 65/435 (14.94%)."
+      },
+      {
+        "source_id": "ad-limit_539",
+        "detail": "Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "delivery_2411",
+        "detail": "ad_118 in scope_1408: $349.35 spent, 20822 imps, 1105 clicks."
+      },
+      {
+        "source_id": "outcome-report_5058",
+        "detail": "ad_118 in scope_1408 qualifying outcomes: 75 (confirmed)."
+      },
+      {
+        "source_id": "secondary-report_2422",
+        "detail": "ad_118 in scope_1408 eligible_soundgear_clips_return_rate: 15/225 (6.67%)."
+      },
+      {
+        "source_id": "ad_117",
+        "detail": "Primary cost $3.18, return rate 6.45% (meets criteria)."
+      },
+      {
+        "source_id": "ad_118",
+        "detail": "Primary cost $4.66, return rate 6.67% (meets criteria)."
+      }
+    ],
+    "rationale": "Allocate the $150 budget proportionally to current baseline performance: $60 to ad_117 (scope_1407) and $90 to ad_118 (scope_1408). Both ads meet the return rate requirement (<=10%), whereas ad_121 is excluded due to failing the return rate rule (14.94%). The proposed test should be implemented to determine if prioritizing the ear-fit visual improves conversion efficiency without altering the use case."
+  }
+}
